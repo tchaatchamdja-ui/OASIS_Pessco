@@ -60,6 +60,10 @@ declare global {
     access?: AccesPr;
     /** L'évaluation dont la fiche est ouverte. */
     currentEvalId?: string | null;
+    /** La page ouverte de l'écran. */
+    currentPage?: string;
+    /** Les secteurs que le compte peut éditer ; `null` : tous. */
+    allowedSecteurs?: string[] | null;
   }
 
   interface Window {
@@ -77,10 +81,8 @@ declare global {
     _pendingDocFile?: File | null;
     /** `pr-shell.js` — le privilège de validation, sur un secteur ou en général. */
     prCanValidate?: (secteurId?: string) => boolean;
-    /** `pr-evaluation-fiche.js` — l'échappement d'un texte libre des généralités. */
-    _genEsc?: (s: unknown) => string;
-    /** `pr-evaluation-fiche.js` — ouvrir la fiche d'une évaluation. */
-    openEvalDetail?: (evalId: string) => void;
+    /** `pr-shell.js` — refermer le volet latéral. */
+    closeSlicer?: () => void;
     /** `pr-shell.js` — ouvrir le volet latéral. */
     openSlicer?: (titre: string, corps: string, pied?: string, options?: { drawer?: boolean; retour?: boolean }) => void;
     /** `pr-shell.js` — déplier ou replier une section. */

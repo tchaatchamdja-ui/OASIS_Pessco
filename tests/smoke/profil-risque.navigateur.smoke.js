@@ -33,6 +33,35 @@ const { demarrer, verifier, bilan, refusAttendus, abandonsAttendus } = require('
 
 const RACINE = path.join(__dirname, '..', '..');
 const SOURCE_NAV = path.join(RACINE, 'public', 'modules', 'profil_risque', 'js', 'pr-shell.js');
+
+// ── Les sources de l'écran, où qu'elles vivent ──
+//
+// Trois gardes de cette suite lisaient « tous les fichiers de l'écran » dans
+// `public/modules/profil_risque/js/` seul. PR passe en TypeScript un fichier à
+// la fois (ADR-003, n° 5.f.128 à 5.f.135) : chaque conversion leur retirait un
+// fichier, **sans qu'aucun ne le dise**. Mesuré le 21 novembre 2026, la fiche
+// d'évaluation convertie : le garde des comptes-rendus comptait zéro appel
+// `reunionEvalEditInline(` au lieu de trois, et sa moitié « les noms retirés
+// n'apparaissent nulle part » ne regardait plus que la coquille. Les sources se
+// lisent donc des deux côtés — le JavaScript qui reste, le TypeScript converti.
+function sourcesDeLEcran() {
+  const liste = [];
+  const js = path.join(RACINE, 'public', 'modules', 'profil_risque', 'js');
+  if (fs.existsSync(js)) {
+    fs.readdirSync(js).filter((f) => f.endsWith('.js')).forEach((f) => liste.push(path.join(js, f)));
+  }
+  const parcourir = (dir) => {
+    if (!fs.existsSync(dir)) return;
+    fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) parcourir(p);
+      else if (/\.ts$/.test(e.name)) liste.push(p);
+    });
+  };
+  parcourir(path.join(RACINE, 'frontend', 'profil_risque'));
+  return liste.map((f) => ({ fichier: path.basename(f), texte: fs.readFileSync(f, 'utf8') }));
+}
+
 const IDENTIFIANT = 'superadmin@anac.bj';
 const MOT_DE_PASSE = 'Aerosup@2026!Uemoa';
 
@@ -80,10 +109,8 @@ function aiguillageEtChemins() {
   if (!rendues.length) {
     throw new Error('refus : l’aiguillage de PR ne se lit plus dans pr-shell.js.');
   }
-  const js = path.join(RACINE, 'public', 'modules', 'profil_risque', 'js');
   const ouvrables = new Set();
-  fs.readdirSync(js).filter((f) => f.endsWith('.js')).forEach((f) => {
-    const t = fs.readFileSync(path.join(js, f), 'utf8');
+  sourcesDeLEcran().forEach(({ texte: t }) => {
     for (const m of t.matchAll(/navigateTo\(\s*'([\w-]+)'/g)) ouvrables.add(m[1]);
     for (const m of t.matchAll(/currentPage\s*=\s*'([\w-]+)'/g)) ouvrables.add(m[1]);
   });
@@ -107,11 +134,8 @@ function aiguillageEtChemins() {
 // maintenant l'inverse : que les trois noms n'apparaissent **nulle part** dans
 // l'écran, et que le chemin qui les a remplacés y soit toujours.
 function cheminParFenetreRetire() {
-  const js = path.join(RACINE, 'public', 'modules', 'profil_risque', 'js');
   const noms = ['openReunionEvaluateursList', 'openReunionEvaluateursForm', 'saveReunionEval'];
-  let texte = '';
-  fs.readdirSync(js).filter((f) => f.endsWith('.js'))
-    .forEach((f) => { texte += fs.readFileSync(path.join(js, f), 'utf8'); });
+  let texte = sourcesDeLEcran().map((s) => s.texte).join('\n');
   const page = path.join(RACINE, 'public', 'modules', 'profil_risque', 'index.html');
   if (fs.existsSync(page)) texte += fs.readFileSync(page, 'utf8');
   return {
@@ -132,15 +156,14 @@ function cheminParFenetreRetire() {
 // soi, c'est laisser revenir la page sans que rien ne le dise.
 function pagePlansRetiree() {
   const racine = path.join(RACINE, 'public', 'modules', 'profil_risque');
-  const shell = fs.readFileSync(path.join(racine, 'js', 'pr-shell.js'), 'utf8');
   const page = fs.readFileSync(path.join(racine, 'index.html'), 'utf8');
-  const js = fs.readdirSync(path.join(racine, 'js')).filter((f) => f.endsWith('.js'));
+  // Toutes les sources, JavaScript et TypeScript : voir `sourcesDeLEcran`.
+  const sources = sourcesDeLEcran();
   return {
-    fichier: js.includes('pr-plans.js'),
-    cas: /case 'plans'/.test(shell),
+    fichier: sources.some((s) => /^(pr-)?plans\.(js|ts)$/.test(s.fichier)),
+    cas: sources.some((s) => /case 'plans'/.test(s.texte)),
     script: /pr-plans\.js/.test(page),
-    facette: js.some((f) => fs.readFileSync(path.join(racine, 'js', f), 'utf8')
-      .includes('_planFilters')),
+    facette: sources.some((s) => s.texte.includes('_planFilters')),
   };
 }
 

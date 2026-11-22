@@ -1,334 +1,10 @@
 {
- "releve": "2026-11-19",
+ "releve": "2026-11-21",
  "gestesNommes": 88,
  "occurrences": 167,
  "exerces": 85,
  "indecidables": 3,
  "gestes": [
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 161,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "_inlineCommentReveal('${commentRowId}','${cSlot}','${noteKey}')",
-   "nom": "_inlineCommentReveal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 171,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "setScore('${evalId}','${noteField}','${noteKey}',${n},'${writeMode}')",
-   "nom": "setScore",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 291,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "exportEvalExcel('${evalId}')",
-   "nom": "exportEvalExcel",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 292,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "exportEvalPDF('${evalId}')",
-   "nom": "exportEvalPDF",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 293,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "document.getElementById('evalImportFile').click();",
-   "nom": "document.getElementById",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 294,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "importEvalExcel(event,'${evalId}','conformite')",
-   "nom": "importEvalExcel",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 295,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "expandCollapseAll('evalModalBody',true)",
-   "nom": "expandCollapseAll",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 296,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "expandCollapseAll('evalModalBody',false)",
-   "nom": "expandCollapseAll",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 365,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "switchEvalTab('${evalId}','generalites')",
-   "nom": "switchEvalTab",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 368,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "switchEvalTab('${evalId}','conformite')",
-   "nom": "switchEvalTab",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 371,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "switchEvalTab('${evalId}','performance')",
-   "nom": "switchEvalTab",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 374,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "switchEvalTab('${evalId}','complexite')",
-   "nom": "switchEvalTab",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 377,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "switchEvalTab('${evalId}','reunion_evaluateurs')",
-   "nom": "switchEvalTab",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 380,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "switchEvalTab('${evalId}','reunion_prestataire')",
-   "nom": "switchEvalTab",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 529,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "toggleAccordion('${saAccId}')",
-   "nom": "toggleAccordion",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 579,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "toggleAccordion('${saAccId}')",
-   "nom": "toggleAccordion",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 628,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "toggleAccordion('${saAccId}')",
-   "nom": "toggleAccordion",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 652,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "closeSlicer()",
-   "nom": "closeSlicer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 659,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "saveEvalScores('${evalId}')",
-   "nom": "saveEvalScores",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 666,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "soumettreMesNotes('${evalId}')",
-   "nom": "soumettreMesNotes",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 675,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "soumettreDirecteur('${evalId}')",
-   "nom": "soumettreDirecteur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 677,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "decisionDirecteur('${evalId}','accepter')",
-   "nom": "decisionDirecteur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 678,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "decisionDirecteur('${evalId}','renvoyer')",
-   "nom": "decisionDirecteur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 679,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "decisionDirecteur('${evalId}','rejeter')",
-   "nom": "decisionDirecteur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 681,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "decisionDirecteur('${evalId}','valider')",
-   "nom": "decisionDirecteur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 683,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "reevaluerEval('${evalId}')",
-   "nom": "reevaluerEval",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 742,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();event.preventDefault();startConsolidation('${evalId}')",
-   "nom": "startConsolidation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 769,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();event.preventDefault();reunionEvalEditInline('${evalId}','${m.id}')",
-   "nom": "reunionEvalEditInline",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 770,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();event.preventDefault();exportReunionPdf('${m.id}','${evalId}')",
-   "nom": "exportReunionPdf",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 787,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();event.preventDefault();reunionEvalEditInline('${evalId}','')",
-   "nom": "reunionEvalEditInline",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 788,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();event.preventDefault();soumettreDirecteur('${evalId}')",
-   "nom": "soumettreDirecteur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 936,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "reunionPrestSaveFromTab('${evalId}','${prestId}')",
-   "nom": "reunionPrestSaveFromTab",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 937,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "exportReunionPrestPdf('${cur.id}','${evalId}')",
-   "nom": "exportReunionPrestPdf",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 938,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "decisionDirecteur('${evalId}','cloturer')",
-   "nom": "decisionDirecteur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 1413,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "_loadReunionEvalTab('${evalId}')",
-   "nom": "_loadReunionEvalTab",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-evaluation-fiche.js",
-   "ligne": 1414,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "reunionEvalSaveFromTab('${evalId}')",
-   "nom": "reunionEvalSaveFromTab",
-   "exerce": true
-  },
   {
    "fichier": "public/modules/profil_risque/js/pr-shell.js",
    "ligne": 241,
@@ -772,6 +448,330 @@
    "evenement": "click",
    "source": "expandCollapseAll('resultsContainer',false)",
    "nom": "expandCollapseAll",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-comptes-rendus.ts",
+   "ligne": 148,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "_loadReunionEvalTab('${evalId}')",
+   "nom": "_loadReunionEvalTab",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-comptes-rendus.ts",
+   "ligne": 149,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "reunionEvalSaveFromTab('${evalId}')",
+   "nom": "reunionEvalSaveFromTab",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-contexte.ts",
+   "ligne": 173,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "_inlineCommentReveal('${commentRowId}','${cSlot}','${noteKey}')",
+   "nom": "_inlineCommentReveal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-contexte.ts",
+   "ligne": 183,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "setScore('${evalId}','${noteField}','${noteKey}',${n},'${writeMode}')",
+   "nom": "setScore",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 75,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "exportEvalExcel('${evalId}')",
+   "nom": "exportEvalExcel",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 76,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "exportEvalPDF('${evalId}')",
+   "nom": "exportEvalPDF",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 77,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "document.getElementById('evalImportFile').click();",
+   "nom": "document.getElementById",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 78,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "importEvalExcel(event,'${evalId}','conformite')",
+   "nom": "importEvalExcel",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 79,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "expandCollapseAll('evalModalBody',true)",
+   "nom": "expandCollapseAll",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 80,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "expandCollapseAll('evalModalBody',false)",
+   "nom": "expandCollapseAll",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 149,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "switchEvalTab('${evalId}','generalites')",
+   "nom": "switchEvalTab",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 152,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "switchEvalTab('${evalId}','conformite')",
+   "nom": "switchEvalTab",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 155,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "switchEvalTab('${evalId}','performance')",
+   "nom": "switchEvalTab",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 158,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "switchEvalTab('${evalId}','complexite')",
+   "nom": "switchEvalTab",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 161,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "switchEvalTab('${evalId}','reunion_evaluateurs')",
+   "nom": "switchEvalTab",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 164,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "switchEvalTab('${evalId}','reunion_prestataire')",
+   "nom": "switchEvalTab",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 313,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "toggleAccordion('${saAccId}')",
+   "nom": "toggleAccordion",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 363,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "toggleAccordion('${saAccId}')",
+   "nom": "toggleAccordion",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 412,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "toggleAccordion('${saAccId}')",
+   "nom": "toggleAccordion",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 436,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "closeSlicer()",
+   "nom": "closeSlicer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 443,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "saveEvalScores('${evalId}')",
+   "nom": "saveEvalScores",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 450,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "soumettreMesNotes('${evalId}')",
+   "nom": "soumettreMesNotes",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 459,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "soumettreDirecteur('${evalId}')",
+   "nom": "soumettreDirecteur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 461,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "decisionDirecteur('${evalId}','accepter')",
+   "nom": "decisionDirecteur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 462,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "decisionDirecteur('${evalId}','renvoyer')",
+   "nom": "decisionDirecteur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 463,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "decisionDirecteur('${evalId}','rejeter')",
+   "nom": "decisionDirecteur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 465,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "decisionDirecteur('${evalId}','valider')",
+   "nom": "decisionDirecteur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-rendu.ts",
+   "ligne": 467,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "reevaluerEval('${evalId}')",
+   "nom": "reevaluerEval",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-reunions.ts",
+   "ligne": 77,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();event.preventDefault();startConsolidation('${evalId}')",
+   "nom": "startConsolidation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-reunions.ts",
+   "ligne": 104,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();event.preventDefault();reunionEvalEditInline('${evalId}','${m.id}')",
+   "nom": "reunionEvalEditInline",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-reunions.ts",
+   "ligne": 105,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();event.preventDefault();exportReunionPdf('${m.id}','${evalId}')",
+   "nom": "exportReunionPdf",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-reunions.ts",
+   "ligne": 122,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();event.preventDefault();reunionEvalEditInline('${evalId}','')",
+   "nom": "reunionEvalEditInline",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-reunions.ts",
+   "ligne": 123,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();event.preventDefault();soumettreDirecteur('${evalId}')",
+   "nom": "soumettreDirecteur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-reunions.ts",
+   "ligne": 271,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "reunionPrestSaveFromTab('${evalId}','${prestId}')",
+   "nom": "reunionPrestSaveFromTab",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-reunions.ts",
+   "ligne": 272,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "exportReunionPrestPdf('${cur.id}','${evalId}')",
+   "nom": "exportReunionPrestPdf",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fiche-reunions.ts",
+   "ligne": 273,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "decisionDirecteur('${evalId}','cloturer')",
+   "nom": "decisionDirecteur",
    "exerce": true
   },
   {

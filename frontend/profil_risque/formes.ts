@@ -77,6 +77,11 @@ export interface EvaluationPr {
   commentaire_directeur?: string;
   /** La réévaluation : l'origine, et le cycle suivant. */
   parent_id?: string; enfant_id?: string; cycle?: number;
+  /** Les commentaires d'indicateur, par axe puis par clé d'indicateur. */
+  commentaires_indicateurs?: Record<string, Record<string, string | undefined> | undefined>;
+  domaine_id?: string;
+  /** Le nombre minimal d'évaluateurs désignés. */
+  nb_evaluateurs_min?: number | string | null;
 }
 
 /** Un compte, tel que la liste des utilisateurs le rend. */
@@ -115,6 +120,30 @@ export interface EntitePr {
   domaine_id?: string; secteur_id?: string; sous_activite_id?: string; csn?: number | string;
   trigramme?: string; contact_nom?: string; contact_tel?: string; contact_email?: string;
   date_certification?: string; is_nouveau?: boolean | number; date_butoir?: string;
+}
+
+/** Une note changée pendant une consolidation. */
+export interface ChangementNote {
+  sa_code?: string | undefined; sa_nom?: string | undefined; type: string; ind_code?: string | undefined; ind_label?: string | undefined;
+  old: number; new: number; round?: number; in_progress?: boolean;
+}
+
+/** L'instantané des notes au départ d'une consolidation, gardé dans le navigateur. */
+export interface InstantaneNotes {
+  notes_conf?: Record<string, number>; notes_perf?: Record<string, number>; notes_comp?: Record<string, number>; started_at?: string;
+}
+
+/** Une réunion des évaluateurs, telle que `/eval-reunions` la rend. */
+export interface ReunionEvalPr {
+  id: string; eval_id?: string; date?: string; participants?: string[]; ordre_du_jour?: string; compte_rendu?: string;
+  consolidation_data?: { cumulative_changes?: ChangementNote[]; rounds_count?: number; last_finished_at?: string };
+}
+
+/** La réunion avec le prestataire, telle que `/eval-reunions-prest` la rend. */
+export interface ReunionPrestPr {
+  id?: string; eval_id?: string; prestataire_id?: string; date?: string;
+  participants_aac?: string[]; participants_prestataire?: string[]; resume_echanges?: string; recommandations?: string;
+  signature_prestataire?: string; signature_aac?: string;
 }
 
 /** Un document de la bibliothèque, tel que `/api/documents` le rend. */

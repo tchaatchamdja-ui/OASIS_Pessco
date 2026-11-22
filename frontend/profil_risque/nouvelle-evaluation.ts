@@ -8,7 +8,7 @@ import type { UtilisateurPr } from './formes';
 import { requis, t } from './partage';
 
 /** Un évaluateur éligible, tel que la gestion des droits le rend. */
-export interface EvaluateurPr { id?: string; username?: string; email?: string; nom?: string; prenom?: string; fullName?: string; nom_utilisateur?: string }
+export interface EvaluateurPr { id?: string; username?: string; email?: string; nom?: string; prenom?: string; fullName?: string; nom_utilisateur?: string; privilege?: string }
 
 declare global {
   interface Window {

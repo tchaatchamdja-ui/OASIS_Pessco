@@ -6,6 +6,7 @@
 import { prCanCreateEval, prManagedSecteurs } from './evaluations-commun';
 import type { UtilisateurPr } from './formes';
 import { requis, t } from './partage';
+import { MODULE_API } from './adresse';
 
 /** Un évaluateur éligible, tel que la gestion des droits le rend. */
 export interface EvaluateurPr { id?: string; username?: string; email?: string; nom?: string; prenom?: string; fullName?: string; nom_utilisateur?: string; privilege?: string }

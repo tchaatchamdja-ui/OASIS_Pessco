@@ -8,6 +8,7 @@
 import type { DonneesErreur } from '../socle/commun';
 import type { EntitePr, IndicesPr } from './formes';
 import { requis, t } from './partage';
+import { MODULE_API } from './adresse';
 
 /** Ce que `/indicateurs/import` rend, ou l'échec que le geste en compose. */
 export interface RapportImport {

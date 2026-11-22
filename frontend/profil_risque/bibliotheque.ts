@@ -3,11 +3,19 @@
 //
 // Converti à la lettre depuis `pr-bibliotheque.js` : le balisage est rendu
 // caractère pour caractère, chaque requête part avec le même corps. Les noms de
-// la coquille (`pr-shell.js`) et de `pr-parametres.js` — encore en JavaScript —
+// la coquille (`pr-shell.js`) et de `pr-parametres.js` — d'autres paquets —
 // se lisent sur la page au moment de l'appel, comme l'ancien les lisait par
 // leur nom ; ceux du socle, sur `window`, où il les pose.
 import type { DonneesErreur } from '../socle/commun';
 import { requis, t } from './partage';
+import { PR_PRIV_CONTRIB } from './droits';
+
+declare global {
+  interface Window {
+    /** Le fichier choisi pour la bibliothèque, entre le choix et l'envoi. */
+    _pendingDocFile?: File | null;
+  }
+}
 
 // ══════════════════════════════════════
 //  BIBLIOTHEQUE (Change 7: file picker workflow)

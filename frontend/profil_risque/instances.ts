@@ -15,6 +15,7 @@
 // Converti à la lettre depuis `pr-instances.js` : les mêmes gardes, dans le
 // même ordre, et la même requête.
 import { t } from './partage';
+import { MODULE_API } from './adresse';
 
 export const PR_VUE_REGIONALE = 'Vue régionale (toutes les instances)';
 

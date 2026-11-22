@@ -1,152 +1,13 @@
 {
- "releve": "2026-11-21",
+ "releve": "2026-11-22",
  "gestesNommes": 88,
  "occurrences": 167,
  "exerces": 85,
  "indecidables": 3,
  "gestes": [
   {
-   "fichier": "public/modules/profil_risque/js/pr-shell.js",
-   "ligne": 241,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "navigateTo('${key}')",
-   "nom": "navigateTo",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-shell.js",
-   "ligne": 257,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "setTheme('${th}')",
-   "nom": "setTheme",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-shell.js",
-   "ligne": 262,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "setLang('${l.toLowerCase()}')",
-   "nom": "setLang",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-shell.js",
-   "ligne": 266,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "toggleSidebar()",
-   "nom": "toggleSidebar",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-shell.js",
-   "ligne": 270,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "toggleMobileSidebar()",
-   "nom": "toggleMobileSidebar",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-shell.js",
-   "ligne": 274,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "toggleMobileSidebar()",
-   "nom": "toggleMobileSidebar",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-shell.js",
-   "ligne": 281,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "prToggleNotifPanel()",
-   "nom": "prToggleNotifPanel",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-shell.js",
-   "ligne": 314,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "APP_STATE.currentSub='${s.id}';renderPage();",
-   "nom": "APP_STATE.currentSub",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-shell.js",
-   "ligne": 372,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "closeModal()",
-   "nom": "closeModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-shell.js",
-   "ligne": 442,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "closeSlicer()",
-   "nom": "closeSlicer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-shell.js",
-   "ligne": 447,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "closeSlicer()",
-   "nom": "closeSlicer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-shell.js",
-   "ligne": 377,
-   "forme": "écouteur",
-   "evenement": "click",
-   "nom": "div:click",
-   "source": "div.addEventListener('click', (e) => { if (e.target === div) closeModal(); });",
-   "id": null,
-   "exerce": null
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-shell.js",
-   "ligne": 382,
-   "forme": "écouteur",
-   "evenement": "input",
-   "nom": "ta:input",
-   "source": "ta.addEventListener('input', grow);",
-   "id": null,
-   "exerce": null
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-shell.js",
-   "ligne": 433,
-   "forme": "écouteur",
-   "evenement": "click",
-   "nom": "overlay:click",
-   "source": "overlay.addEventListener('click', closeSlicer);",
-   "id": null,
-   "exerce": null
-  },
-  {
-   "fichier": "public/modules/profil_risque/js/pr-shell.js",
-   "ligne": 471,
-   "forme": "écouteur",
-   "evenement": "input",
-   "nom": "ta:input",
-   "source": "ta.addEventListener('input', grow);",
-   "id": null,
-   "exerce": null
-  },
-  {
    "fichier": "frontend/profil_risque/bibliotheque.ts",
-   "ligne": 52,
+   "ligne": 60,
    "forme": "en ligne",
    "evenement": "click",
    "source": "triggerFileUpload()",
@@ -155,7 +16,7 @@
   },
   {
    "fichier": "frontend/profil_risque/bibliotheque.ts",
-   "ligne": 53,
+   "ligne": 61,
    "forme": "en ligne",
    "evenement": "change",
    "source": "handleDocFileSelected(event)",
@@ -164,7 +25,7 @@
   },
   {
    "fichier": "frontend/profil_risque/bibliotheque.ts",
-   "ligne": 63,
+   "ligne": 71,
    "forme": "en ligne",
    "evenement": "click",
    "source": "downloadDoc('${d.id}')",
@@ -173,7 +34,7 @@
   },
   {
    "fichier": "frontend/profil_risque/bibliotheque.ts",
-   "ligne": 64,
+   "ligne": 72,
    "forme": "en ligne",
    "evenement": "click",
    "source": "deleteDoc('${d.id}')",
@@ -182,7 +43,7 @@
   },
   {
    "fichier": "frontend/profil_risque/bibliotheque.ts",
-   "ligne": 100,
+   "ligne": 108,
    "forme": "en ligne",
    "evenement": "click",
    "source": "closeModal()",
@@ -191,11 +52,83 @@
   },
   {
    "fichier": "frontend/profil_risque/bibliotheque.ts",
-   "ligne": 101,
+   "ligne": 109,
    "forme": "en ligne",
    "evenement": "click",
    "source": "uploadDocWithFile()",
    "nom": "uploadDocWithFile",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/coquille.ts",
+   "ligne": 180,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "navigateTo('${key}')",
+   "nom": "navigateTo",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/coquille.ts",
+   "ligne": 196,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "setTheme('${th}')",
+   "nom": "setTheme",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/coquille.ts",
+   "ligne": 201,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "setLang('${l.toLowerCase()}')",
+   "nom": "setLang",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/coquille.ts",
+   "ligne": 205,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "toggleSidebar()",
+   "nom": "toggleSidebar",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/coquille.ts",
+   "ligne": 209,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "toggleMobileSidebar()",
+   "nom": "toggleMobileSidebar",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/coquille.ts",
+   "ligne": 213,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "toggleMobileSidebar()",
+   "nom": "toggleMobileSidebar",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/coquille.ts",
+   "ligne": 220,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "prToggleNotifPanel()",
+   "nom": "prToggleNotifPanel",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/coquille.ts",
+   "ligne": 253,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "APP_STATE.currentSub='${s.id}';renderPage();",
+   "nom": "APP_STATE.currentSub",
    "exerce": true
   },
   {
@@ -451,8 +384,75 @@
    "exerce": true
   },
   {
+   "fichier": "frontend/profil_risque/fenetres.ts",
+   "ligne": 34,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "closeModal()",
+   "nom": "closeModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fenetres.ts",
+   "ligne": 105,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "closeSlicer()",
+   "nom": "closeSlicer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fenetres.ts",
+   "ligne": 110,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "closeSlicer()",
+   "nom": "closeSlicer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/profil_risque/fenetres.ts",
+   "ligne": 39,
+   "forme": "écouteur",
+   "evenement": "click",
+   "nom": "div:click",
+   "source": "div.addEventListener('click', (e) => { if (e.target === div) closeModal(); });",
+   "id": null,
+   "exerce": null
+  },
+  {
+   "fichier": "frontend/profil_risque/fenetres.ts",
+   "ligne": 44,
+   "forme": "écouteur",
+   "evenement": "input",
+   "nom": "ta:input",
+   "source": "ta.addEventListener('input', grow);",
+   "id": null,
+   "exerce": null
+  },
+  {
+   "fichier": "frontend/profil_risque/fenetres.ts",
+   "ligne": 96,
+   "forme": "écouteur",
+   "evenement": "click",
+   "nom": "overlay:click",
+   "source": "overlay.addEventListener('click', closeSlicer);",
+   "id": null,
+   "exerce": null
+  },
+  {
+   "fichier": "frontend/profil_risque/fenetres.ts",
+   "ligne": 134,
+   "forme": "écouteur",
+   "evenement": "input",
+   "nom": "ta:input",
+   "source": "ta.addEventListener('input', grow);",
+   "id": null,
+   "exerce": null
+  },
+  {
    "fichier": "frontend/profil_risque/fiche-comptes-rendus.ts",
-   "ligne": 148,
+   "ligne": 149,
    "forme": "en ligne",
    "evenement": "click",
    "source": "_loadReunionEvalTab('${evalId}')",
@@ -461,7 +461,7 @@
   },
   {
    "fichier": "frontend/profil_risque/fiche-comptes-rendus.ts",
-   "ligne": 149,
+   "ligne": 150,
    "forme": "en ligne",
    "evenement": "click",
    "source": "reunionEvalSaveFromTab('${evalId}')",
@@ -704,7 +704,7 @@
   },
   {
    "fichier": "frontend/profil_risque/fiche-reunions.ts",
-   "ligne": 77,
+   "ligne": 78,
    "forme": "en ligne",
    "evenement": "click",
    "source": "event.stopPropagation();event.preventDefault();startConsolidation('${evalId}')",
@@ -713,7 +713,7 @@
   },
   {
    "fichier": "frontend/profil_risque/fiche-reunions.ts",
-   "ligne": 104,
+   "ligne": 105,
    "forme": "en ligne",
    "evenement": "click",
    "source": "event.stopPropagation();event.preventDefault();reunionEvalEditInline('${evalId}','${m.id}')",
@@ -722,7 +722,7 @@
   },
   {
    "fichier": "frontend/profil_risque/fiche-reunions.ts",
-   "ligne": 105,
+   "ligne": 106,
    "forme": "en ligne",
    "evenement": "click",
    "source": "event.stopPropagation();event.preventDefault();exportReunionPdf('${m.id}','${evalId}')",
@@ -731,7 +731,7 @@
   },
   {
    "fichier": "frontend/profil_risque/fiche-reunions.ts",
-   "ligne": 122,
+   "ligne": 123,
    "forme": "en ligne",
    "evenement": "click",
    "source": "event.stopPropagation();event.preventDefault();reunionEvalEditInline('${evalId}','')",
@@ -740,7 +740,7 @@
   },
   {
    "fichier": "frontend/profil_risque/fiche-reunions.ts",
-   "ligne": 123,
+   "ligne": 124,
    "forme": "en ligne",
    "evenement": "click",
    "source": "event.stopPropagation();event.preventDefault();soumettreDirecteur('${evalId}')",
@@ -749,7 +749,7 @@
   },
   {
    "fichier": "frontend/profil_risque/fiche-reunions.ts",
-   "ligne": 271,
+   "ligne": 272,
    "forme": "en ligne",
    "evenement": "click",
    "source": "reunionPrestSaveFromTab('${evalId}','${prestId}')",
@@ -758,7 +758,7 @@
   },
   {
    "fichier": "frontend/profil_risque/fiche-reunions.ts",
-   "ligne": 272,
+   "ligne": 273,
    "forme": "en ligne",
    "evenement": "click",
    "source": "exportReunionPrestPdf('${cur.id}','${evalId}')",
@@ -767,7 +767,7 @@
   },
   {
    "fichier": "frontend/profil_risque/fiche-reunions.ts",
-   "ligne": 273,
+   "ligne": 274,
    "forme": "en ligne",
    "evenement": "click",
    "source": "decisionDirecteur('${evalId}','cloturer')",
@@ -776,7 +776,7 @@
   },
   {
    "fichier": "frontend/profil_risque/instances.ts",
-   "ligne": 49,
+   "ligne": 50,
    "forme": "action de barre",
    "evenement": "change",
    "nom": "prAppliquerInstance",
@@ -804,7 +804,7 @@
   },
   {
    "fichier": "frontend/profil_risque/nouvelle-evaluation.ts",
-   "ligne": 55,
+   "ligne": 56,
    "forme": "en ligne",
    "evenement": "click",
    "source": "closeModal()",
@@ -813,7 +813,7 @@
   },
   {
    "fichier": "frontend/profil_risque/nouvelle-evaluation.ts",
-   "ligne": 56,
+   "ligne": 57,
    "forme": "en ligne",
    "evenement": "click",
    "source": "createEval()",
@@ -822,7 +822,7 @@
   },
   {
    "fichier": "frontend/profil_risque/nouvelle-evaluation.ts",
-   "ligne": 60,
+   "ligne": 61,
    "forme": "écouteur",
    "evenement": "change",
    "nom": "champPrest:change",
@@ -832,7 +832,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres-saisie.ts",
-   "ligne": 120,
+   "ligne": 121,
    "forme": "en ligne",
    "evenement": "click",
    "source": "this.parentNode.remove()",
@@ -841,7 +841,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres-saisie.ts",
-   "ligne": 213,
+   "ligne": 214,
    "forme": "en ligne",
    "evenement": "click",
    "source": "closeModal()",
@@ -850,7 +850,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres-saisie.ts",
-   "ligne": 214,
+   "ligne": 215,
    "forme": "en ligne",
    "evenement": "click",
    "source": "deleteEntity('${collection}','${itemId}')",
@@ -859,7 +859,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres-saisie.ts",
-   "ligne": 215,
+   "ligne": 216,
    "forme": "en ligne",
    "evenement": "click",
    "source": "saveEntity('${collection}','${itemId||''}')",
@@ -868,7 +868,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres-saisie.ts",
-   "ligne": 308,
+   "ligne": 309,
    "forme": "en ligne",
    "evenement": "click",
    "source": "saveIndices()",
@@ -877,7 +877,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 51,
+   "ligne": 52,
    "forme": "en ligne",
    "evenement": "click",
    "source": "APP_STATE.currentSub='${o.id}';renderPage();",
@@ -886,7 +886,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 59,
+   "ligne": 60,
    "forme": "en ligne",
    "evenement": "click",
    "source": "basculerBarreParam()",
@@ -895,7 +895,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 171,
+   "ligne": 172,
    "forme": "en ligne",
    "evenement": "click",
    "source": "printPage('printStart_indicateurs')",
@@ -904,7 +904,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 172,
+   "ligne": 173,
    "forme": "en ligne",
    "evenement": "click",
    "source": "exportIndicateursExcel()",
@@ -913,7 +913,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 173,
+   "ligne": 174,
    "forme": "en ligne",
    "evenement": "click",
    "source": "document.getElementById('indImportFile').click();",
@@ -922,7 +922,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 174,
+   "ligne": 175,
    "forme": "en ligne",
    "evenement": "change",
    "source": "importIndicateursExcel(event)",
@@ -931,7 +931,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 176,
+   "ligne": 177,
    "forme": "en ligne",
    "evenement": "click",
    "source": "openEntityModal('indicateurs_conf')",
@@ -940,7 +940,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 177,
+   "ligne": 178,
    "forme": "en ligne",
    "evenement": "click",
    "source": "openEntityModal('indicateurs_perf')",
@@ -949,7 +949,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 178,
+   "ligne": 179,
    "forme": "en ligne",
    "evenement": "click",
    "source": "openEntityModal('indicateurs_complex')",
@@ -958,7 +958,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 180,
+   "ligne": 181,
    "forme": "en ligne",
    "evenement": "click",
    "source": "expandCollapseAll('indAccordion',true)",
@@ -967,7 +967,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 181,
+   "ligne": 182,
    "forme": "en ligne",
    "evenement": "click",
    "source": "expandCollapseAll('indAccordion',false)",
@@ -976,7 +976,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 197,
+   "ligne": 198,
    "forme": "en ligne",
    "evenement": "change",
    "source": "window._indFilters.type=this.value;renderPage();",
@@ -985,7 +985,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 206,
+   "ligne": 207,
    "forme": "en ligne",
    "evenement": "change",
    "source": "window._indFilters.domaine=this.value;renderPage();",
@@ -994,7 +994,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 213,
+   "ligne": 214,
    "forme": "en ligne",
    "evenement": "change",
    "source": "window._indFilters.secteur=this.value;renderPage();",
@@ -1003,7 +1003,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 220,
+   "ligne": 221,
    "forme": "en ligne",
    "evenement": "change",
    "source": "window._indFilters.sa=this.value;renderPage();",
@@ -1012,7 +1012,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 227,
+   "ligne": 228,
    "forme": "en ligne",
    "evenement": "input",
    "source": "_pesSearchInput(this, () => { window._indFilters.search=document.getElementById('pr-ind-search').value; renderPage(); })",
@@ -1021,7 +1021,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 230,
+   "ligne": 231,
    "forme": "en ligne",
    "evenement": "click",
    "source": "window._indFilters={type:'',domaine:'',secteur:'',sa:'',search:''};renderPage();",
@@ -1030,7 +1030,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 262,
+   "ligne": 263,
    "forme": "en ligne",
    "evenement": "click",
    "source": "toggleAccordion('${secAccId}')",
@@ -1039,7 +1039,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 273,
+   "ligne": 274,
    "forme": "en ligne",
    "evenement": "click",
    "source": "openEntityModal('indicateurs_conf','${i.id}')",
@@ -1048,7 +1048,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 288,
+   "ligne": 289,
    "forme": "en ligne",
    "evenement": "click",
    "source": "toggleAccordion('${confId}')",
@@ -1057,7 +1057,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 309,
+   "ligne": 310,
    "forme": "en ligne",
    "evenement": "click",
    "source": "toggleAccordion('${perfId}')",
@@ -1066,7 +1066,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 320,
+   "ligne": 321,
    "forme": "en ligne",
    "evenement": "click",
    "source": "openEntityModal('indicateurs_perf','${i.id}')",
@@ -1075,7 +1075,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 381,
+   "ligne": 382,
    "forme": "en ligne",
    "evenement": "click",
    "source": "toggleAccordion('${saAccId}')",
@@ -1084,7 +1084,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 392,
+   "ligne": 393,
    "forme": "en ligne",
    "evenement": "click",
    "source": "openEntityModal('indicateurs_complex','${i.id}')",
@@ -1093,7 +1093,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 406,
+   "ligne": 407,
    "forme": "en ligne",
    "evenement": "click",
    "source": "toggleAccordion('${secAccId}')",
@@ -1102,7 +1102,7 @@
   },
   {
    "fichier": "frontend/profil_risque/parametres.ts",
-   "ligne": 418,
+   "ligne": 419,
    "forme": "en ligne",
    "evenement": "click",
    "source": "toggleAccordion('${compId}')",

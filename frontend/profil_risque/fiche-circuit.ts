@@ -6,6 +6,7 @@
 // document imprimé reste en français seulement : la maîtrise d'ouvrage l'a
 // tranché le 3 octobre 2026, ce n'est pas un oubli.
 import { requis, t } from './partage';
+import { MODULE_API } from './adresse';
 import { _persistPendingComments } from './fiche-comptes-rendus';
 import { saveEvalScores } from './fiche-notes';
 import type { DonneesErreur } from '../socle/commun';

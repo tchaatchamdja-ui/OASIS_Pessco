@@ -15,6 +15,7 @@ import type {
 } from './formes';
 import { renderParamIndices } from './parametres-saisie';
 import { requis, t } from './partage';
+import { NAV_CONFIG } from './navigation';
 
 /** Les filtres du barème des indicateurs, que ses gestes en ligne écrivent. */
 export interface FiltresIndicateurs { type: string; domaine: string; secteur: string; sa: string; search: string }

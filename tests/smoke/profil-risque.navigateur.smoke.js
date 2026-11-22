@@ -32,7 +32,10 @@ const puppeteer = require('puppeteer');
 const { demarrer, verifier, bilan, refusAttendus, abandonsAttendus } = require('./harness');
 
 const RACINE = path.join(__dirname, '..', '..');
-const SOURCE_NAV = path.join(RACINE, 'public', 'modules', 'profil_risque', 'js', 'pr-shell.js');
+// La table des pages et l'aiguillage vivaient dans `pr-shell.js` ; converti,
+// chacun a son fichier (ADR-003, n° 5.f.136).
+const SOURCE_NAV = path.join(RACINE, 'frontend', 'profil_risque', 'navigation.ts');
+const SOURCE_AIGUILLAGE = path.join(RACINE, 'frontend', 'profil_risque', 'coquille.ts');
 
 // ── Les sources de l'écran, où qu'elles vivent ──
 //
@@ -91,10 +94,10 @@ const PAGES_SANS_CHEMIN = {};
 // Les pages **et leurs sous-vues**, lues dans la source.
 function navDeclaree() {
   const texte = fs.readFileSync(SOURCE_NAV, 'utf8');
-  const bloc = /const NAV_CONFIG = \{([\s\S]*?)\n\};/.exec(texte);
+  const bloc = /const NAV_CONFIG\b[^=]*= \{([\s\S]*?)\n\};/.exec(texte);
   if (!bloc) {
     throw new Error('refus : NAV_CONFIG introuvable dans'
-      + ' public/modules/profil_risque/js/pr-shell.js — le contrôle ne sait plus'
+      + ' frontend/profil_risque/navigation.ts — le contrôle ne sait plus'
       + ' quelles pages l’écran déclare.');
   }
   const pages = [...bloc[1].matchAll(/^\s{4}([\w-]+):\s*\{/gm)].map((m) => m[1]);
@@ -104,10 +107,11 @@ function navDeclaree() {
 }
 
 function aiguillageEtChemins() {
-  const texte = fs.readFileSync(SOURCE_NAV, 'utf8');
-  const rendues = [...texte.matchAll(/^\s*case '([\w-]+)': content = \w+\(\);/gm)].map((m) => m[1]);
+  const texte = fs.readFileSync(SOURCE_AIGUILLAGE, 'utf8');
+  // Converti, chaque page vient de son paquet : `requis('renderX')()`.
+  const rendues = [...texte.matchAll(/^\s*case '([\w-]+)': content = (?:requis\('\w+'\)|\w+)\(\);/gm)].map((m) => m[1]);
   if (!rendues.length) {
-    throw new Error('refus : l’aiguillage de PR ne se lit plus dans pr-shell.js.');
+    throw new Error('refus : l’aiguillage de PR ne se lit plus dans coquille.ts.');
   }
   const ouvrables = new Set();
   sourcesDeLEcran().forEach(({ texte: t }) => {

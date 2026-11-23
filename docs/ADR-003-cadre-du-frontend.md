@@ -868,7 +868,7 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            | PLAN (`planification`) | 5 955 | **93 gestes nommés, 87 exercés** — le plafond : le seul reste, la barre de sous-onglets, est inatteignable —, 5 indécidables — relevé figé et gardé, suite n° 0.b du 4 novembre 2026, repris le 12 novembre avec la correction du nommage (n° 5.f.83), mesuré par **deux** suites depuis le 14 novembre, `planification-navigateur` et `plan-gestes` (n° 5.f.99) ; l'approbation du directeur et la transmission rendues à l'écran (n° 5.f.100) ; **converti** — 13 fichiers sur 13 : les trois sans interface, puis « Mes activités », les profils de risque, le calendrier, le tableau de bord et sa carte calendrier, la validation et l'historique, la liste et le détail des plans, les fenêtres de saisie, les actes du circuit et les pastilles, la coquille (n° 5.f.101, 5.f.102, 5.f.104 à 5.f.109) ; plus aucun fichier en JavaScript ; l'état déclaré en un seul endroit, la façade `window.PL` retirée, une course des discussions corrigée (n° 5.f.110 à 5.f.112) |
            | CARE (`mesures`) | 6 422 | **89 gestes nommés, 86 exercés** — le plafond : aucun reste non exercé —, 3 indécidables — idem, 4 novembre 2026, repris le 16 novembre et mesuré par **deux** suites, `mesures-navigateur` et `mesures-gestes` (n° 5.f.114, 5.f.115) ; **converti** — 9 fichiers sur 9 : les libellés, les instances, les Paramètres, les états et leur page, le suivi, le traitement, la qualification, la coquille (n° 5.f.116 à 5.f.124) ; plus aucun fichier en JavaScript, la frontière `restant.d.ts` retirée ; la façade retirée — 73 noms posés pour personne, 160 gardés, chacun avec un lecteur (n° 5.f.125) ; l'état et les formes de l'API déclarés une fois, sans signature d'index (n° 5.f.126) |
            | PR (`profil_risque`) | 7 154 | **88 gestes nommés, 85 exercés** — le plafond : les trois restants sont des écouteurs indécidables, exercés par `pr-gestes` —, 3 indécidables — relevé du 5 novembre 2026 (n° 5.f.69 et 5.f.70), repris le 19 novembre et mesuré par **deux** suites, `profil-risque-navigateur` et `pr-gestes` (n° 5.f.127) ; **converti** — 9 fichiers sur 9 : les libellés et les indices, l'instance regardée, la bibliothèque, le tableau de bord, les Paramètres, les évaluations, les profils et les statistiques, la fiche d'évaluation, la coquille (n° 5.f.128 à 5.f.136) ; plus aucun fichier en JavaScript, la frontière `restant.d.ts` retirée ; la façade retirée — 76 noms posés pour personne, 96 gardés (n° 5.f.137) ; l'état déclaré en un seul endroit (n° 5.f.138) |
-           | RAMP | 12 489 | **209 gestes nommés, 209 exercés** — mesurés par deux suites, `ramp-navigateur` et `ramp-gestes` (n° 5.f.139) |
+           | RAMP | 12 489 | **209 gestes nommés, 209 exercés** — mesurés par deux suites, `ramp-navigateur` et `ramp-gestes` (n° 5.f.139) ; **en conversion** — 1 fichier sur 13 : les libellés (n° 5.f.140) |
            | SURV (`execution`) | 24 162 | **323 gestes nommés, 320 exercés** (99 %) — tous les décidables —, 512 occurrences sur 518 dont 6 indécidables — mesuré par **treize** suites depuis le 13 novembre 2026, `surv`, `surv-pieces`, `surv-parametres`, `surv-coquille`, `surv-circuit`, `surv-plans`, `surv-processus`, `surv-documents`, `surv-dossiers`, `surv-barre`, `surv-constatations`, `surv-prestataire` et `surv-fenetres`, dont le relevé réunit les journaux (n° 5.f.81, 5.f.82, 5.f.84 à 5.f.98) ; le plus gros écran. Plus aucune de ses pages n'est sans chemin ; les comptes de l'organisme, le **plan d'actions correctives** et les **notifications** sont exercés en entier — 10 sur 10, 47 sur 47, 33 sur 33 —, la **coquille et sa barre de filtres** à 29 occurrences sur 30, le **paramétrage des checklists** à 60 sur 61 dont le seul reste est indécidable, le **remplisseur de checklist** en entier — 16 sur 16, ses quatre échanges de fichier compris —, les constatations à 59 sur 60, les activités à 66 sur 67 — leurs restes indécidables —, et le **formulaire de constatation** en entier — 18 occurrences sur 18, son tiroir, ses références, sa date due et sa preuve comprises. Plus aucun téléchargement de cet écran n’est sans ronde. **Plus aucun nom décidable n'est sans ronde.** `execViewFNC` et `execAccuserReception`, qu'on disait ici hors de portée — offerts au seul compte qui ne gouverne pas —, le sont en vue Prestataire, que la barre offre au super-administrateur (n° 5.f.97, qui corrige cette phrase). `exec-etats.js` est entier, 34 sur 34 — ses six occurrences d'hier étaient des indécidables, que le relevé sait désormais rapporter à leur geste (n° 5.f.89, qui corrige ce que le n° 5.f.88 en avait dit). La **page des plans** est entière à son tour, `exec-plans.js` 10 sur 10 — export, historique, réinitialisation et archivage (n° 5.f.90). La **configuration des processus** l'est aussi, `exec-processus-config.js` 17 sur 17 — ses deux filtres et le retrait d'un acteur (n° 5.f.91). Les **documents imprimables** sont éprouvés dans leur vraie fenêtre, le mouchard posé dedans — `exec-rapports.js` 6 sur 6, `exec-fiche.js` 10 sur 11 (n° 5.f.92). Les **tris des dossiers** en cours et archivés sont mesurés à deux lignes, `exec-prestataires.js` 8 sur 8 (n° 5.f.93). « Soumettre pour validation » depuis l'aperçu est exercé, `exec-fiche.js` 11 sur 11 — et un dossier supprimé que l'écran redemandait est corrigé (n° 5.f.94). La **barre du socle** est entière, `exec-adapters.js` 4 sur 4 — l'instance regardée et le renvoi vers la gestion des droits —, et un bouton des droits qui manquait quand le compte arrivait le dernier est corrigé (n° 5.f.95). La remise d'une constatation directe, l'œil des statistiques et le fond de la fenêtre de commentaire sont exercés, `exec-dashboard.js` 29 sur 29 (n° 5.f.96) ; l'accusé de réception et la consultation d'une constatation, du côté de l'organisme, le sont aussi — et le dernier « non exercé », `e`, était un paramètre que le relevé lisait comme un nom (n° 5.f.97). Les fonctions fléchées posées en propriété, que le relevé laissait dehors — seize, et non sept —, sont nommées par leur texte des deux côtés ; les cinq renoncements qu'aucune suite ne pressait le sont par `surv-fenetres` (n° 5.f.98). |
 
            ── Ce tableau a dit « non mesuré » pendant un mois de trop ──
@@ -16007,3 +16007,134 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            | Suites | `taille` 76, `unitaires` 182, `frontend` 13, `traductions` 24, `profil-risque` 33, `ramp` 305, `ramp-navigateur` 144, `ramp-gestes` 18 — toutes vertes |
            | Campagne | n° 55 : **1 917 contrôles, aucun rouge**, sortie 0. La n° 53 avait deux rouges de tenue de compte, le nombre de suites (35 → 36) et la couverture déclarée de RAMP (193 → 209), corrigés puis `taille` et `unitaires` rejouées. La n° 54 a perdu dix suites de navigateur (« Target closed », délais de protocole), dont six de SURV que rien n'avait touchées, sous la pression mémoire de la machine : refaite sans rien changer |
            | Conversion | à venir : 13 fichiers, ceux sans interface d'abord |
+
+       5.f.140 [x] **RAMP en TypeScript, premier fichier : les libellés** —
+           fait le 23 novembre 2026. `ramp-i18n.js` (1 998 lignes) : la table
+           des libellés en trois langues, `rt` et `rtn`.
+
+           Il est la seule feuille de RAMP : il ne lit aucun autre fichier de
+           l'écran, sauf la langue de son état, et douze le lisent. C'est par
+           lui que l'écran commence, comme CARE (n° 5.f.116) et PR
+           (n° 5.f.128).
+
+           ── Sept fichiers, un sas ──
+
+           | Fichier | Lignes | Ce qu'il porte |
+           |---|---|---|
+           | `traductions.fr.ts` | 420 | le volet français : il **définit** les clés. La coquille, les listes, le tableau de bord, les messages, les paramètres |
+           | `traductions-fiche.fr.ts` | 289 | sa seconde moitié : le rapport POI, la fiche et son plan d'actions, les statistiques, le générateur de tables |
+           | `traductions.en.ts`, `traductions.pt.ts` | 389 chacun | les deux autres volets, typés par le français |
+           | `traductions-fiche.en.ts`, `traductions-fiche.pt.ts` | 277 chacun | leurs secondes moitiés, typées par celle du français |
+           | `traductions.ts` | 67 | `RAMP_TR`, `rt` et `rtn` |
+           | `globales/ramp-i18n.ts` | 37 | le sas : il pose les trois noms sur `window` |
+
+           Les trois volets sont transportés **tels quels**, texte et
+           commentaires de section : 639 clés chacun, aucune en double, les
+           mêmes dans les trois, aucune valeur vide.
+
+           ── Un volet en deux fichiers ──
+
+           En un seul fichier, chaque volet faisait de 658 à 684 lignes, et
+           `taille` l'a refusé : aucun fichier de `frontend/` ne dépasse 600
+           lignes, et la règle ne connaît pas d'exception. Ce n'était pas le cas
+           de PLAN, de CARE ni de PR, dont les tables sont plus courtes.
+
+           Chaque volet est donc coupé à une frontière de section, « Rapport
+           POI ». La seconde moitié est **étalée à la fin** du volet
+           (`...FICHE`), et l'ordre des clés reste celui de l'ancienne table :
+           le comparateur le lit, et l'étalement mis en tête lui donne 700
+           écarts. Elle porte le même nom que le volet entier (`FR`, `EN`,
+           `PT`), et c'est voulu : `taille` et `traductions` reconnaissent un
+           volet converti à sa constante nommée de la langue. Sous `FR_FICHE`,
+           ses 267 clés n'auraient été lues par aucun des deux : le motif
+           `\bconst PT\b` ne reconnaît pas `const PT_FICHE`, et le contrôle des
+           accents l'aurait lu vide, le défaut qu'il a déjà eu trois fois (n° 5.f.128).
+
+           Le typage tient d'une moitié à l'autre, et cinq contre-essais le
+           montrent, tous refusés par `tsc` :
+
+           | | Défaut | Refus |
+           |---|---|---|
+           | T1 | une clé ôtée de la première moitié anglaise | `TS2741`, propriété manquante |
+           | T2 | une clé en trop dans la même | `TS2353`, propriété inconnue |
+           | T3 | une clé de la seconde moitié redite dans la première, en portugais | `TS2783`, écrasée par l'étalement |
+           | T4 | une clé ôtée de la seconde moitié portugaise | `TS2741` |
+           | T5 | une clé en trop dans la seconde moitié anglaise | `TS2353` |
+
+           Le contrôle des accents portugais lit les deux moitiés : « Codigo »
+           glissé dans l'une ou l'autre donne un rouge qui la nomme.
+
+           `rt` garde ses règles, que la conversion ne corrige pas :
+           - une traduction **vide** compte pour absente (`||`) ;
+           - une langue inconnue lit le français ;
+           - chaque `{n}` est remplacé à **chaque** occurrence, par
+             `split`/`join` : la règle de CARE, l'inverse de celles de PLAN et
+             de PR ;
+           - l'argument passe tel quel à `join`, et un `undefined` y devient
+             donc une virgule, non « undefined ». `String(a)` l'aurait corrigé
+             en silence : c'est le troisième mutant.
+
+           ── La langue, lue sur une globale lexicale ──
+
+           L'ancien lisait `RAMP_STATE`, une `const` du premier niveau de
+           `ramp-app.js`, que ce fichier **ne pose pas** sur `window`
+           (mesuré). CARE avait pu lire `window.MES_STATE`, RAMP ne le peut pas.
+           `traductions.ts` déclare donc la globale pour lui seul
+           (`declare const RAMP_STATE`) et la lit par son nom. esbuild laisse
+           intact un identifiant qu'il ne déclare pas, et la page le résout
+           dans la portée globale que partagent les scripts classiques, comme
+           l'ancien. C'est la première lecture de ce genre dans `frontend/`.
+           Elle disparaîtra quand `ramp-app.js` sera converti et que l'état
+           s'importera.
+
+           ── La surface ──
+
+           | Nom | Sur `window` avant ? | Lu par |
+           |---|---|---|
+           | `rt` | oui | douze fichiers, en identifiant nu |
+           | `RAMP_TR` | oui (`Object.assign`) | aucun autre fichier |
+           | `rtn` | oui (`Object.assign`) | **personne**, pas même son fichier |
+
+           Les trois sont posés : retirer un nom est l'affaire de la façade,
+           à part et mesurée (n° 5.f.125, 5.f.137). `rtn` en sera le premier
+           candidat.
+
+           ── La comparaison ──
+
+           | | |
+           |---|---|
+           | Scénarios comparés | **378 664**, l'ancien fichier contre le paquet construit par `construire.mjs`, en développement et en production (minifié), 189 332 chacun, chacun dans son contexte. Chaque clé, plus `''`, `constructor`, `__proto__`, `toString`, `valueOf`, `hasOwnProperty` et une inconnue, dans onze états (aucun état, `null`, sans langue, `fr`, `en`, `pt`, `''`, une langue inconnue, `constructor`, `__proto__`, `toString`) et quatorze jeux d'arguments piégés (`undefined`, `null`, `$&`, `$1$$`, `{1}` qui en introduit un autre, un objet, un tableau). Aussi : `rt` appelé par son nom nu, `rtn` sur onze nombres, la table valeur par valeur et dans son ordre, son prototype, la langue changée après le chargement, et des traductions **vidées à l'exécution**. **0 écart**, et l'ancien contre lui-même rend 0 aussi |
+           | Mutations | **10, toutes détectées**, de 33 à 48 200 écarts : ne remplacer que la première occurrence, `??` au lieu de `||`, `String(a)`, l'anglais par défaut, un accent portugais, `>=` dans le pluriel, `rtn` non posé, deux clés permutées, l'anglais pour une langue inconnue, la seconde moitié étalée en tête. Et les cinq de typage ci-dessus |
+
+           Le deuxième mutant **survivait d'abord** : aucune valeur de la table
+           n'est vide, et rien ne distingue alors `||` de `??`. Le comparateur
+           vide donc des traductions à l'exécution, dans les deux contextes. Il
+           vérifie du même coup que `rt` lit bien la table posée sur `window`,
+           et non une copie.
+
+           Seul écart avant cela : le message d'une erreur que les deux
+           lèvent, `texte.split is not a function`, devenu `r.split…` une fois
+           le paquet minifié (`rt('constructor', x)`, où la table rend une
+           fonction). Même erreur, même type : le comparateur en retire
+           désormais l'identifiant local.
+
+           ── Ce qui a suivi ──
+
+           - `construire.mjs` construit l'ensemble `ramp` vers
+             `public/modules/ramp/app/`, que `.gitignore` et `.dockerignore`
+             écartent ;
+           - la page charge `app/ramp-i18n.js` à la place de
+             `js/ramp-i18n.js`, au même rang, avant `ramp-notif.js` ;
+           - `taille` lit la table de RAMP dans `frontend/ramp`, et ses appels
+             dans `public/`, comme pour PLAN, CARE et PR ;
+           - `traductions` la lit dans `frontend/ramp`, ce que sa table de
+             modules prévoyait déjà.
+
+           ── Où en est RAMP ──
+
+           | | |
+           |---|---|
+           | Fichiers convertis | **1 sur 13** |
+           | Relevé des gestes | **209 sur 209**, inchangé : 366 occurrences, 0 indécidable, rejoué sur le paquet converti. `ramp-i18n.js` ne portait aucun geste |
+           | Suites | `taille` 76, `unitaires` 182, `frontend` 13, `traductions` 24, `ramp` 305, et `ramp-navigateur` et `ramp-gestes` par le relevé — toutes vertes |
+           | Campagne | n° 56 : **1 917 contrôles, aucun rouge**, sortie 0 |

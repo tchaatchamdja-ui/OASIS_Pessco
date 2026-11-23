@@ -99,6 +99,8 @@ const SORTIE_SAS = {
   mesures: join('modules', 'mesures', 'app'),
   // PR, de même, à partir du 19 novembre 2026 (ADR-003, n° 5.f.128).
   profil_risque: join('modules', 'profil_risque', 'app'),
+  // RAMP, de même, à partir du 23 novembre 2026 (ADR-003, n° 5.f.140).
+  ramp: join('modules', 'ramp', 'app'),
 };
 
 const ensembles = readdirSync(ICI, { withFileTypes: true })

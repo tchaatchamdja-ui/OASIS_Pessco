@@ -16,6 +16,7 @@ public/app/
 public/modules/planification/app/
 public/modules/mesures/app/
 public/modules/profil_risque/app/
+public/modules/ramp/app/
 .DS_Store
 *.log
 *.tmp

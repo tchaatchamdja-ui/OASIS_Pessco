@@ -42,3 +42,5 @@ public/modules/planification/app/
 # CARE en cours de conversion (ADR-003, n° 5.f.116), selon la même règle que PLAN.
 public/modules/mesures/app/
 public/modules/profil_risque/app/
+# RAMP de même depuis le 23 novembre 2026 (n° 5.f.140).
+public/modules/ramp/app/

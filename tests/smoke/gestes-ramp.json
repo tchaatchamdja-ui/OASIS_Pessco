@@ -1,8 +1,8 @@
 {
- "releve": "2026-11-12",
+ "releve": "2026-11-23",
  "gestesNommes": 209,
  "occurrences": 366,
- "exerces": 193,
+ "exerces": 209,
  "indecidables": 0,
  "gestes": [
   {
@@ -48,7 +48,7 @@
    "evenement": "click",
    "source": "rampBasculerPaysUemoa(${_rArg(nom)})",
    "nom": "rampBasculerPaysUemoa",
-   "exerce": false
+   "exerce": true
   },
   {
    "fichier": "public/modules/ramp/js/ramp-app.js",
@@ -57,7 +57,7 @@
    "evenement": "click",
    "source": "rampViderPaysUemoa()",
    "nom": "rampViderPaysUemoa",
-   "exerce": false
+   "exerce": true
   },
   {
    "fichier": "public/modules/ramp/js/ramp-app.js",
@@ -562,7 +562,7 @@
    "evenement": "click",
    "source": "rampComOuvrirPartage(${_rArg(pa.id)})",
    "nom": "rampComOuvrirPartage",
-   "exerce": false
+   "exerce": true
   },
   {
    "fichier": "public/modules/ramp/js/ramp-communication.js",
@@ -580,7 +580,7 @@
    "evenement": "click",
    "source": "rampComBasculerLettre(${_rArg(cle)})",
    "nom": "rampComBasculerLettre",
-   "exerce": false
+   "exerce": true
   },
   {
    "fichier": "public/modules/ramp/js/ramp-communication.js",
@@ -2228,7 +2228,7 @@
    "evenement": "click",
    "source": "rampPoiPartager()",
    "nom": "rampPoiPartager",
-   "exerce": false
+   "exerce": true
   },
   {
    "fichier": "public/modules/ramp/js/ramp-poi-partage.js",
@@ -2237,7 +2237,7 @@
    "evenement": "click",
    "source": "rampPoiRappelerPartage(${_rArg(pa.id)}, ${_rArg(etat)})",
    "nom": "rampPoiRappelerPartage",
-   "exerce": false
+   "exerce": true
   },
   {
    "fichier": "public/modules/ramp/js/ramp-poi.js",
@@ -2516,7 +2516,7 @@
    "evenement": "click",
    "source": "rampPoiOuvrirPartage()",
    "nom": "rampPoiOuvrirPartage",
-   "exerce": false
+   "exerce": true
   },
   {
    "fichier": "public/modules/ramp/js/ramp-poi.js",
@@ -3128,7 +3128,7 @@
    "evenement": "click",
    "source": "rampRevelerMotDePasse(${_rArg(u.id)})",
    "nom": "rampRevelerMotDePasse",
-   "exerce": false
+   "exerce": true
   },
   {
    "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
@@ -3137,7 +3137,7 @@
    "evenement": "click",
    "source": "rampOuvrirUtilisateur(${_rArg(u.id)})",
    "nom": "rampOuvrirUtilisateur",
-   "exerce": false
+   "exerce": true
   },
   {
    "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
@@ -3146,7 +3146,7 @@
    "evenement": "click",
    "source": "rampReinitialiserMotDePasse(${_rArg(u.id)})",
    "nom": "rampReinitialiserMotDePasse",
-   "exerce": false
+   "exerce": true
   },
   {
    "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
@@ -3155,7 +3155,7 @@
    "evenement": "click",
    "source": "rampBasculerCompte(${_rArg(u.id)}, ${actif ? 'false' : 'true'})",
    "nom": "rampBasculerCompte",
-   "exerce": false
+   "exerce": true
   },
   {
    "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
@@ -3164,7 +3164,7 @@
    "evenement": "click",
    "source": "rampOuvrirUtilisateur('')",
    "nom": "rampOuvrirUtilisateur",
-   "exerce": false
+   "exerce": true
   },
   {
    "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
@@ -3173,7 +3173,7 @@
    "evenement": "input",
    "source": "rampChercherUtilisateur(this.value)",
    "nom": "rampChercherUtilisateur",
-   "exerce": false
+   "exerce": true
   },
   {
    "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
@@ -3218,7 +3218,7 @@
    "evenement": "click",
    "source": "rampEnregistrerUtilisateur(${_rArg(id || '')})",
    "nom": "rampEnregistrerUtilisateur",
-   "exerce": false
+   "exerce": true
   },
   {
    "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
@@ -3263,7 +3263,7 @@
    "evenement": "click",
    "source": "rampVoirMotDePasse(${_rArg(id)})",
    "nom": "rampVoirMotDePasse",
-   "exerce": false
+   "exerce": true
   },
   {
    "fichier": "public/modules/ramp/js/ramp-vues.js",
@@ -3290,7 +3290,7 @@
    "evenement": "change",
    "nom": "rampAppliquerInstance",
    "source": "(v) => rampAppliquerInstance(v)",
-   "exerce": false
+   "exerce": true
   },
   {
    "fichier": "public/modules/ramp/js/ramp-vues.js",
@@ -3299,7 +3299,7 @@
    "evenement": "click",
    "nom": "{ window.location.href = '/modules/droits/index.",
    "source": "() => { window.location.href = '/modules/droits/index.html?module=RAMP'; }",
-   "exerce": false
+   "exerce": true
   }
  ]
 }

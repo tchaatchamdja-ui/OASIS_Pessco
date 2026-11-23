@@ -868,7 +868,7 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            | PLAN (`planification`) | 5 955 | **93 gestes nommés, 87 exercés** — le plafond : le seul reste, la barre de sous-onglets, est inatteignable —, 5 indécidables — relevé figé et gardé, suite n° 0.b du 4 novembre 2026, repris le 12 novembre avec la correction du nommage (n° 5.f.83), mesuré par **deux** suites depuis le 14 novembre, `planification-navigateur` et `plan-gestes` (n° 5.f.99) ; l'approbation du directeur et la transmission rendues à l'écran (n° 5.f.100) ; **converti** — 13 fichiers sur 13 : les trois sans interface, puis « Mes activités », les profils de risque, le calendrier, le tableau de bord et sa carte calendrier, la validation et l'historique, la liste et le détail des plans, les fenêtres de saisie, les actes du circuit et les pastilles, la coquille (n° 5.f.101, 5.f.102, 5.f.104 à 5.f.109) ; plus aucun fichier en JavaScript ; l'état déclaré en un seul endroit, la façade `window.PL` retirée, une course des discussions corrigée (n° 5.f.110 à 5.f.112) |
            | CARE (`mesures`) | 6 422 | **89 gestes nommés, 86 exercés** — le plafond : aucun reste non exercé —, 3 indécidables — idem, 4 novembre 2026, repris le 16 novembre et mesuré par **deux** suites, `mesures-navigateur` et `mesures-gestes` (n° 5.f.114, 5.f.115) ; **converti** — 9 fichiers sur 9 : les libellés, les instances, les Paramètres, les états et leur page, le suivi, le traitement, la qualification, la coquille (n° 5.f.116 à 5.f.124) ; plus aucun fichier en JavaScript, la frontière `restant.d.ts` retirée ; la façade retirée — 73 noms posés pour personne, 160 gardés, chacun avec un lecteur (n° 5.f.125) ; l'état et les formes de l'API déclarés une fois, sans signature d'index (n° 5.f.126) |
            | PR (`profil_risque`) | 7 154 | **88 gestes nommés, 85 exercés** — le plafond : les trois restants sont des écouteurs indécidables, exercés par `pr-gestes` —, 3 indécidables — relevé du 5 novembre 2026 (n° 5.f.69 et 5.f.70), repris le 19 novembre et mesuré par **deux** suites, `profil-risque-navigateur` et `pr-gestes` (n° 5.f.127) ; **converti** — 9 fichiers sur 9 : les libellés et les indices, l'instance regardée, la bibliothèque, le tableau de bord, les Paramètres, les évaluations, les profils et les statistiques, la fiche d'évaluation, la coquille (n° 5.f.128 à 5.f.136) ; plus aucun fichier en JavaScript, la frontière `restant.d.ts` retirée ; la façade retirée — 76 noms posés pour personne, 96 gardés (n° 5.f.137) ; l'état déclaré en un seul endroit (n° 5.f.138) |
-           | RAMP | 12 489 | **209 gestes nommés, 193 exercés** — idem, 3 novembre 2026 |
+           | RAMP | 12 489 | **209 gestes nommés, 209 exercés** — mesurés par deux suites, `ramp-navigateur` et `ramp-gestes` (n° 5.f.139) |
            | SURV (`execution`) | 24 162 | **323 gestes nommés, 320 exercés** (99 %) — tous les décidables —, 512 occurrences sur 518 dont 6 indécidables — mesuré par **treize** suites depuis le 13 novembre 2026, `surv`, `surv-pieces`, `surv-parametres`, `surv-coquille`, `surv-circuit`, `surv-plans`, `surv-processus`, `surv-documents`, `surv-dossiers`, `surv-barre`, `surv-constatations`, `surv-prestataire` et `surv-fenetres`, dont le relevé réunit les journaux (n° 5.f.81, 5.f.82, 5.f.84 à 5.f.98) ; le plus gros écran. Plus aucune de ses pages n'est sans chemin ; les comptes de l'organisme, le **plan d'actions correctives** et les **notifications** sont exercés en entier — 10 sur 10, 47 sur 47, 33 sur 33 —, la **coquille et sa barre de filtres** à 29 occurrences sur 30, le **paramétrage des checklists** à 60 sur 61 dont le seul reste est indécidable, le **remplisseur de checklist** en entier — 16 sur 16, ses quatre échanges de fichier compris —, les constatations à 59 sur 60, les activités à 66 sur 67 — leurs restes indécidables —, et le **formulaire de constatation** en entier — 18 occurrences sur 18, son tiroir, ses références, sa date due et sa preuve comprises. Plus aucun téléchargement de cet écran n’est sans ronde. **Plus aucun nom décidable n'est sans ronde.** `execViewFNC` et `execAccuserReception`, qu'on disait ici hors de portée — offerts au seul compte qui ne gouverne pas —, le sont en vue Prestataire, que la barre offre au super-administrateur (n° 5.f.97, qui corrige cette phrase). `exec-etats.js` est entier, 34 sur 34 — ses six occurrences d'hier étaient des indécidables, que le relevé sait désormais rapporter à leur geste (n° 5.f.89, qui corrige ce que le n° 5.f.88 en avait dit). La **page des plans** est entière à son tour, `exec-plans.js` 10 sur 10 — export, historique, réinitialisation et archivage (n° 5.f.90). La **configuration des processus** l'est aussi, `exec-processus-config.js` 17 sur 17 — ses deux filtres et le retrait d'un acteur (n° 5.f.91). Les **documents imprimables** sont éprouvés dans leur vraie fenêtre, le mouchard posé dedans — `exec-rapports.js` 6 sur 6, `exec-fiche.js` 10 sur 11 (n° 5.f.92). Les **tris des dossiers** en cours et archivés sont mesurés à deux lignes, `exec-prestataires.js` 8 sur 8 (n° 5.f.93). « Soumettre pour validation » depuis l'aperçu est exercé, `exec-fiche.js` 11 sur 11 — et un dossier supprimé que l'écran redemandait est corrigé (n° 5.f.94). La **barre du socle** est entière, `exec-adapters.js` 4 sur 4 — l'instance regardée et le renvoi vers la gestion des droits —, et un bouton des droits qui manquait quand le compte arrivait le dernier est corrigé (n° 5.f.95). La remise d'une constatation directe, l'œil des statistiques et le fond de la fenêtre de commentaire sont exercés, `exec-dashboard.js` 29 sur 29 (n° 5.f.96) ; l'accusé de réception et la consultation d'une constatation, du côté de l'organisme, le sont aussi — et le dernier « non exercé », `e`, était un paramètre que le relevé lisait comme un nom (n° 5.f.97). Les fonctions fléchées posées en propriété, que le relevé laissait dehors — seize, et non sept —, sont nommées par leur texte des deux côtés ; les cinq renoncements qu'aucune suite ne pressait le sont par `surv-fenetres` (n° 5.f.98). |
 
            ── Ce tableau a dit « non mesuré » pendant un mois de trop ──
@@ -15946,3 +15946,64 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            | Relevé des gestes | **85 sur 88**, inchangé — refigé : les mêmes noms, en même nombre ; seules les lignes bougent, les déclarations retirées des modules |
            | Suites | `taille` 76, `unitaires` 182, `frontend` 13, `traductions` 24, `profil-risque` 33, et les deux suites de navigateur par le relevé — toutes vertes |
            | Campagne | n° 52 : **1 899 contrôles, aucun rouge**, sortie 0 — la n° 51 avait un rouge, le relevé figé resté en arrière quand `pr-gestes` avait cédé sous la pression mémoire pendant le relevé ; refigé seul, puis campagne entière refaite |
+
+       5.f.139 [x] **RAMP : les seize gestes restants couverts avant la
+           conversion — 209 sur 209** — fait le 23 novembre 2026.
+
+           RAMP est le prochain écran à convertir, et la règle est de le
+           mesurer d'abord, comme PLAN (n° 5.f.99), CARE (n° 5.f.114) et PR
+           (n° 5.f.127). Sur 209 noms, seize restaient non exercés, aucun
+           indécidable. Les seize sont pressés par une seconde suite,
+           `ramp-gestes`, sur le socle commun des suites de module :
+
+           - **les États membres** de la barre régionale : retenir un État le
+             marque et filtre ; la remise vide le choix, et son bouton part
+             avec lui ;
+           - **le partage d'une transmission** validée, dont la lettre est
+             partie : sans État, refusé dans la fenêtre avant tout appel ;
+             vers deux États, un seul envoi ; rouvert, le formulaire rappelle
+             les deux, et le rappel d'un État le lui retire ;
+           - **la consultation** depuis « Communication » : l'œil ouvre le
+             volet du partage, la lettre partie se déplie avec son texte
+             figé et se replie au même geste ;
+           - **l'instance regardée** et **la gestion des droits**, avec la
+             discipline de SURV, PLAN, CARE et PR ;
+           - **les comptes de l'organisme**, en vue Prestataire : la
+             recherche, un courriel faux refusé, l'ouverture avec un seul
+             droit, l'œil qui refuse un mauvais mot de passe et rend le
+             temporaire avec le bon, l'édition, la désactivation, la
+             réinitialisation confirmée ; puis le retour en vue AAC.
+
+           La transmission est bâtie par l'API — fiche, soumission,
+           validation, lettre à l'Autorité —, puis ouverte **par l'œil de sa
+           ligne**, depuis « Traiter Inspections » : c'est le chemin de
+           l'agent, et c'est lui qui charge le droit de saisie que le bouton
+           de partage lit. La ronde rend ce qu'elle a pris : l'instance
+           d'origine, les États rappelés, la vue AAC. Un seul refus est
+           déclaré attendu : le 403 du mauvais mot de passe.
+
+           ── Ce que les premières exécutions ont trouvé ──
+
+           Aucun défaut de RAMP : les quatre étaient dans la suite.
+
+           | Rouge | Cause |
+           |---|---|
+           | Les États membres absents | le harnais regarde le Bénin ; la vue régionale est l'instance **vide**. La ronde y passe, puis rend l'origine |
+           | Le bouton de partage absent | la fiche ouverte par l'appel direct ne charge pas le droit de saisie : `peutSaisir` faux, le bouton non posé |
+           | L'œil du mot de passe, l'onglet des partages | RAMP écrit l'argument de ses gestes en JSON (`_rArg`) : `rampComOnglet("partages")`, entre guillemets **doubles** ; mes motifs attendaient des simples |
+
+           ── Contre-essais ──
+
+           | | Défaut réintroduit dans RAMP | Rouge |
+           |---|---|---|
+           | M1 | le partage ne refuse plus un envoi sans État | le refus avant tout appel, et la requête échouée — `POST 400 …/partager` |
+           | M2 | la remise des États membres ne vide plus rien | la remise |
+
+           ── Où en est RAMP ──
+
+           | | |
+           |---|---|
+           | Relevé des gestes | **209 sur 209**, 0 indécidable — 193 avant ; mesuré par **deux** suites, `ramp-navigateur` et `ramp-gestes` |
+           | Suites | `taille` 76, `unitaires` 182, `frontend` 13, `traductions` 24, `profil-risque` 33, `ramp` 305, `ramp-navigateur` 144, `ramp-gestes` 18 — toutes vertes |
+           | Campagne | n° 55 : **1 917 contrôles, aucun rouge**, sortie 0. La n° 53 avait deux rouges de tenue de compte, le nombre de suites (35 → 36) et la couverture déclarée de RAMP (193 → 209), corrigés puis `taille` et `unitaires` rejouées. La n° 54 a perdu dix suites de navigateur (« Target closed », délais de protocole), dont six de SURV que rien n'avait touchées, sous la pression mémoire de la machine : refaite sans rien changer |
+           | Conversion | à venir : 13 fichiers, ceux sans interface d'abord |

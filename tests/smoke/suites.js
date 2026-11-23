@@ -127,6 +127,11 @@ const SUITES = [
   // cycle, le rapport, les notes d'un évaluateur désigné, les fonds des
   // fenêtres et l'instance — les dix noms que sa suite d'origine ne pressait pas.
   { nom: 'pr-gestes', port: 4820, fichier: './pr-gestes.smoke' },
+  // RAMP, avant sa conversion : les pays UEMOA, le partage d'une POI et son
+  // rappel, la lettre d'une communication, l'instance, la gestion des droits et
+  // les comptes de la vue prestataire — les noms que sa suite d'origine ne
+  // pressait pas.
+  { nom: 'ramp-gestes', port: 4821, fichier: './ramp-gestes.smoke' },
   { nom: 'ramp-navigateur', port: 4801, fichier: './ramp.navigateur.smoke' },
   { nom: 'droits-navigateur', port: 4802, fichier: './droits.navigateur.smoke' },
   { nom: 'planification-navigateur', port: 4803, fichier: './planification.navigateur.smoke' },

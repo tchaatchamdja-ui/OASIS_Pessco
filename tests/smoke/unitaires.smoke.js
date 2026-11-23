@@ -1831,8 +1831,8 @@ function refusEtConsole() {
 function tableDesSuites() {
   const { SUITES, choisir } = require('./suites');
 
-  verifier('suites : la table en porte trente-cinq, et chacune dit son nom, son port et son fichier',
-    SUITES.length === 35
+  verifier('suites : la table en porte trente-six, et chacune dit son nom, son port et son fichier',
+    SUITES.length === 36
     && SUITES.every((s) => typeof s.nom === 'string' && s.nom.length > 2
       && Number.isInteger(s.port) && typeof s.fichier === 'string'),
     `${SUITES.length} suites`);

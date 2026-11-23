@@ -20,24 +20,24 @@
 //
 // Les vingt-quatre sont posés : retirer un nom n'est pas l'objet d'une
 // conversion. Aucun autre fichier de PR ne les déclare — mesuré.
+//
+// ── La façade retirée (n° 5.f.137) ──
+//
+// Quatorze noms ne sont plus posés : personne ne les lit sur `window` — ni un
+// gestionnaire en ligne, ni un autre paquet, ni la page, ni le portail, ni le
+// socle. Le sas ne pose plus que les dix qu'on y lit. Les noms retirés :
+// `APERCU_VUES`, `APERCU_AXES`, `prVueApercu`, `renderApercuProfils`,
+// `renderProfilIndividuel`, `prSeuils`, `prTauxColor`, `prMakeGauge`,
+// `_prStatsPortee`, `_prStatsTendancesHtml`, `_prStatsRisquesHtml`,
+// `_prStatsSousActivites`, `_prStatsIndicateursHtml`, `_prStatsTauxHtml`.
 import {
   renderProfils, setSABarSelection, setTauxBarSelection,
 } from '../profils';
 import {
   openIndividualGroup, openIndividualIndicator,
 } from '../profils-indicateur';
-import {
-  APERCU_AXES, APERCU_VUES, ouvrirProfilPrestataire, prVueApercu, renderApercuProfils, renderProfilIndividuel, retourVuePrestataires, setVueApercu,
-} from '../profils-apercu';
-import {
-  prMakeGauge, prSeuils, prTauxColor,
-} from '../profils-jauges';
-import {
-  _prStatsPortee, _prStatsRisquesHtml, _prStatsSousActivites, _prStatsTendancesHtml,
-} from '../statistiques';
-import {
-  _prStatsIndicateursHtml, _prStatsTauxHtml, printPage, renderStatistiques,
-} from '../statistiques-indicateurs';
+import { ouvrirProfilPrestataire, retourVuePrestataires, setVueApercu } from '../profils-apercu';
+import { printPage, renderStatistiques } from '../statistiques-indicateurs';
 
 declare global {
   interface Window {
@@ -46,23 +46,9 @@ declare global {
     setSABarSelection?: typeof setSABarSelection;
     openIndividualIndicator?: typeof openIndividualIndicator;
     openIndividualGroup?: typeof openIndividualGroup;
-    APERCU_VUES?: typeof APERCU_VUES;
-    APERCU_AXES?: typeof APERCU_AXES;
-    prVueApercu?: typeof prVueApercu;
     setVueApercu?: typeof setVueApercu;
     ouvrirProfilPrestataire?: typeof ouvrirProfilPrestataire;
     retourVuePrestataires?: typeof retourVuePrestataires;
-    renderApercuProfils?: typeof renderApercuProfils;
-    renderProfilIndividuel?: typeof renderProfilIndividuel;
-    prSeuils?: typeof prSeuils;
-    prTauxColor?: typeof prTauxColor;
-    prMakeGauge?: typeof prMakeGauge;
-    _prStatsPortee?: typeof _prStatsPortee;
-    _prStatsTendancesHtml?: typeof _prStatsTendancesHtml;
-    _prStatsRisquesHtml?: typeof _prStatsRisquesHtml;
-    _prStatsSousActivites?: typeof _prStatsSousActivites;
-    _prStatsIndicateursHtml?: typeof _prStatsIndicateursHtml;
-    _prStatsTauxHtml?: typeof _prStatsTauxHtml;
     renderStatistiques?: typeof renderStatistiques;
     printPage?: typeof printPage;
   }
@@ -73,22 +59,8 @@ window.setTauxBarSelection = setTauxBarSelection;
 window.setSABarSelection = setSABarSelection;
 window.openIndividualIndicator = openIndividualIndicator;
 window.openIndividualGroup = openIndividualGroup;
-window.APERCU_VUES = APERCU_VUES;
-window.APERCU_AXES = APERCU_AXES;
-window.prVueApercu = prVueApercu;
 window.setVueApercu = setVueApercu;
 window.ouvrirProfilPrestataire = ouvrirProfilPrestataire;
 window.retourVuePrestataires = retourVuePrestataires;
-window.renderApercuProfils = renderApercuProfils;
-window.renderProfilIndividuel = renderProfilIndividuel;
-window.prSeuils = prSeuils;
-window.prTauxColor = prTauxColor;
-window.prMakeGauge = prMakeGauge;
-window._prStatsPortee = _prStatsPortee;
-window._prStatsTendancesHtml = _prStatsTendancesHtml;
-window._prStatsRisquesHtml = _prStatsRisquesHtml;
-window._prStatsSousActivites = _prStatsSousActivites;
-window._prStatsIndicateursHtml = _prStatsIndicateursHtml;
-window._prStatsTauxHtml = _prStatsTauxHtml;
 window.renderStatistiques = renderStatistiques;
 window.printPage = printPage;

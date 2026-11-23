@@ -30,7 +30,14 @@
 // Le sas se charge **à la place** de l'ancien, à la même position : le premier
 // des scripts de l'écran, avant `pr-shell.js`, qui appelle `t` dès son premier
 // niveau.
-import { TRANSLATIONS, t } from '../traductions';
+//
+// ── La façade retirée (n° 5.f.137) ──
+//
+// Un nom n'est plus posé : personne ne le lit sur `window` — ni un gestionnaire
+// en ligne, ni un autre paquet, ni la page, ni le portail, ni le socle. Le sas
+// ne pose plus que les neuf qu'on y lit. `t` reste : les autres paquets le
+// lisent ici, par `partage.ts`. Le nom retiré : `TRANSLATIONS`.
+import { t } from '../traductions';
 import {
   calculateTaux, calculateTauxCompGlobal, calculateTauxConfGlobal, getIndice3Levels, getIntensityLabel,
   getRiskBadgeClass, getRiskIndex, getSecurityIndex,
@@ -38,8 +45,6 @@ import {
 
 declare global {
   interface Window {
-    /** Les trois volets des libellés de PR. */
-    TRANSLATIONS?: typeof TRANSLATIONS;
     calculateTaux?: typeof calculateTaux;
     calculateTauxConfGlobal?: typeof calculateTauxConfGlobal;
     calculateTauxCompGlobal?: typeof calculateTauxCompGlobal;
@@ -51,7 +56,6 @@ declare global {
   }
 }
 
-window.TRANSLATIONS = TRANSLATIONS;
 window.t = t;
 window.calculateTaux = calculateTaux;
 window.calculateTauxConfGlobal = calculateTauxConfGlobal;

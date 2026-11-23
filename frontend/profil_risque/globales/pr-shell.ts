@@ -24,15 +24,21 @@
 // La frontière de la cohabitation (`restant.d.ts`) disparaît avec ce fichier :
 // plus rien de PR n'est en JavaScript. Les types de l'état vivent dans
 // `etat.ts`, les déclarations de `window` ici.
+//
+// ── La façade retirée (n° 5.f.137) ──
+//
+// Neuf noms ne sont plus posés : personne ne les lit sur `window` — ni un
+// gestionnaire en ligne, ni un autre paquet, ni la page, ni le portail, ni le
+// socle. Le sas ne pose plus que les dix-huit qu'on y lit. `MODULE_API` reste :
+// les épreuves le lisent sur la page, par son nom. Les noms retirés :
+// `NAV_CONFIG`, `PR_PRIV_VALIDE`, `PR_PRIV_CONTRIB`, `prMeilleurPriv`,
+// `prPrivilegeLabel`, `getM1Role`, `isM1Admin`, `initProfilRisqueModule`,
+// `updateNavUI`.
 import { MODULE_API } from '../adresse';
-import { NAV_CONFIG } from '../navigation';
 import { etatInitial } from '../etat';
+import { prCanValidate, prPrivilegeOn } from '../droits';
 import {
-  getM1Role, isM1Admin, PR_PRIV_CONTRIB, PR_PRIV_VALIDE, prCanValidate, prMeilleurPriv, prPrivilegeLabel, prPrivilegeOn,
-} from '../droits';
-import {
-  initProfilRisqueModule, loadAllData, navigateTo, renderApp, renderPage, setLang, setTheme, toggleMobileSidebar,
-  toggleSidebar, updateNavUI,
+  loadAllData, navigateTo, renderApp, renderPage, setLang, setTheme, toggleMobileSidebar, toggleSidebar,
 } from '../coquille';
 import {
   closeModal, closeSlicer, expandCollapseAll, openSlicer, showModal, toggleAccordion,
@@ -41,19 +47,10 @@ import {
 declare global {
   interface Window {
     MODULE_API?: typeof MODULE_API;
-    NAV_CONFIG?: typeof NAV_CONFIG;
-    PR_PRIV_VALIDE?: typeof PR_PRIV_VALIDE;
-    PR_PRIV_CONTRIB?: typeof PR_PRIV_CONTRIB;
     prPrivilegeOn?: typeof prPrivilegeOn;
-    prMeilleurPriv?: typeof prMeilleurPriv;
     prCanValidate?: typeof prCanValidate;
-    prPrivilegeLabel?: typeof prPrivilegeLabel;
-    getM1Role?: typeof getM1Role;
-    isM1Admin?: typeof isM1Admin;
-    initProfilRisqueModule?: typeof initProfilRisqueModule;
     loadAllData?: typeof loadAllData;
     navigateTo?: typeof navigateTo;
-    updateNavUI?: typeof updateNavUI;
     setTheme?: typeof setTheme;
     setLang?: typeof setLang;
     // `toggleSidebar` : déjà déclaré par le portail (`portail/demarrage.ts`), de
@@ -74,19 +71,10 @@ declare global {
 window.APP_STATE = etatInitial();
 
 window.MODULE_API = MODULE_API;
-window.NAV_CONFIG = NAV_CONFIG;
-window.PR_PRIV_VALIDE = PR_PRIV_VALIDE;
-window.PR_PRIV_CONTRIB = PR_PRIV_CONTRIB;
 window.prPrivilegeOn = prPrivilegeOn;
-window.prMeilleurPriv = prMeilleurPriv;
 window.prCanValidate = prCanValidate;
-window.prPrivilegeLabel = prPrivilegeLabel;
-window.getM1Role = getM1Role;
-window.isM1Admin = isM1Admin;
-window.initProfilRisqueModule = initProfilRisqueModule;
 window.loadAllData = loadAllData;
 window.navigateTo = navigateTo;
-window.updateNavUI = updateNavUI;
 window.setTheme = setTheme;
 window.setLang = setLang;
 window.toggleSidebar = toggleSidebar;

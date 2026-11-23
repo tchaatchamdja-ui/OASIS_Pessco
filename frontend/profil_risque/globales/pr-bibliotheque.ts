@@ -17,16 +17,20 @@
 //
 // Les sept sont posés : retirer un nom n'est pas l'objet d'une conversion.
 // Aucun autre fichier de PR ne les déclare — mesuré.
+//
+// ── La façade retirée (n° 5.f.137) ──
+//
+// Un nom n'est plus posé : personne ne le lit sur `window` — ni un gestionnaire
+// en ligne, ni un autre paquet, ni la page, ni le portail, ni le socle. Le sas
+// ne pose plus que les six qu'on y lit. Le nom retiré : `DOC_MAX_BYTES`.
 import {
-  DOC_MAX_BYTES, deleteDoc, downloadDoc, handleDocFileSelected, renderBibliotheque, triggerFileUpload,
-  uploadDocWithFile,
+  deleteDoc, downloadDoc, handleDocFileSelected, renderBibliotheque, triggerFileUpload, uploadDocWithFile,
 } from '../bibliotheque';
 
 declare global {
   interface Window {
     renderBibliotheque?: typeof renderBibliotheque;
     triggerFileUpload?: typeof triggerFileUpload;
-    DOC_MAX_BYTES?: typeof DOC_MAX_BYTES;
     handleDocFileSelected?: typeof handleDocFileSelected;
     uploadDocWithFile?: typeof uploadDocWithFile;
     deleteDoc?: typeof deleteDoc;
@@ -36,7 +40,6 @@ declare global {
 
 window.renderBibliotheque = renderBibliotheque;
 window.triggerFileUpload = triggerFileUpload;
-window.DOC_MAX_BYTES = DOC_MAX_BYTES;
 window.handleDocFileSelected = handleDocFileSelected;
 window.uploadDocWithFile = uploadDocWithFile;
 window.deleteDoc = deleteDoc;

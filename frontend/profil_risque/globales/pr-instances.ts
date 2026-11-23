@@ -18,16 +18,19 @@
 // Les trois sont posés : ils étaient atteignables par leur nom, et retirer un
 // nom n'est pas l'objet d'une conversion. Aucun autre fichier de PR ne les
 // déclare — mesuré.
-import { PR_VUE_REGIONALE, prAppliquerInstance, prDessinerActions } from '../instances';
+//
+// ── La façade retirée (n° 5.f.137) ──
+//
+// Deux noms ne sont plus posés : personne ne les lit sur `window` — ni un
+// gestionnaire en ligne, ni un autre paquet, ni la page, ni le portail, ni le
+// socle. Le sas ne pose plus que celui qu'on y lit. Les noms retirés :
+// `PR_VUE_REGIONALE`, `prAppliquerInstance`.
+import { prDessinerActions } from '../instances';
 
 declare global {
   interface Window {
-    PR_VUE_REGIONALE?: typeof PR_VUE_REGIONALE;
-    prAppliquerInstance?: typeof prAppliquerInstance;
     prDessinerActions?: typeof prDessinerActions;
   }
 }
 
-window.PR_VUE_REGIONALE = PR_VUE_REGIONALE;
-window.prAppliquerInstance = prAppliquerInstance;
 window.prDessinerActions = prDessinerActions;

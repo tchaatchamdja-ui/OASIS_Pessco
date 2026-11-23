@@ -15,20 +15,23 @@
 // paquets déjà convertis lisent `openEvalDetail` et `_genEsc` par `requis`.
 // Retirer un nom n'est pas l'objet d'une conversion. Aucun autre fichier de PR
 // ne les déclare — mesuré.
+//
+// ── La façade retirée (n° 5.f.137) ──
+//
+// Quinze noms ne sont plus posés : personne ne les lit sur `window` — ni un
+// gestionnaire en ligne, ni un autre paquet, ni la page, ni le portail, ni le
+// socle. Le sas ne pose plus que les vingt-deux qu'on y lit. Les noms retirés :
+// `_prEvalContexte`, `_prEvalCorpsHtml`, `_prEvalEnteteHtml`,
+// `_prEvalOngletsHtml`, `_prEvalGeneralitesHtml`, `_prEvalConformiteHtml`,
+// `_prEvalPerformanceHtml`, `_prEvalComplexiteHtml`, `_prEvalPiedHtml`,
+// `_computeConsolidationChanges`, `_renderConsolidationTable`,
+// `_loadReunionPrestTab`, `refreshEvalTotals`, `_printCompteRendu`,
+// `_persistPendingComments`.
+import { _loadReunionEvalTab, openEvalDetail, startConsolidation, switchEvalTab } from '../fiche-reunions';
+import { _inlineCommentReveal, saveEvalScores, setScore } from '../fiche-notes';
 import {
-  _prEvalContexte,
-} from '../fiche-contexte';
-import {
-  _prEvalComplexiteHtml, _prEvalConformiteHtml, _prEvalCorpsHtml, _prEvalEnteteHtml, _prEvalGeneralitesHtml, _prEvalOngletsHtml, _prEvalPerformanceHtml, _prEvalPiedHtml,
-} from '../fiche-rendu';
-import {
-  _computeConsolidationChanges, _loadReunionEvalTab, _loadReunionPrestTab, _renderConsolidationTable, openEvalDetail, startConsolidation, switchEvalTab,
-} from '../fiche-reunions';
-import {
-  _inlineCommentReveal, refreshEvalTotals, saveEvalScores, setScore,
-} from '../fiche-notes';
-import {
-  _genEsc, _persistPendingComments, _printCompteRendu, exportReunionPdf, exportReunionPrestPdf, reunionEvalEditInline, reunionEvalSaveFromTab, reunionPrestSaveFromTab,
+  _genEsc, exportReunionPdf, exportReunionPrestPdf, reunionEvalEditInline, reunionEvalSaveFromTab,
+  reunionPrestSaveFromTab,
 } from '../fiche-comptes-rendus';
 import {
   decisionDirecteur, deleteEval, exportEvalExcel, exportEvalPDF, importEvalExcel, reevaluerEval, soumettreDirecteur, soumettreMesNotes, updateCycleDate,
@@ -36,34 +39,19 @@ import {
 
 declare global {
   interface Window {
-    _prEvalContexte?: typeof _prEvalContexte;
-    _prEvalCorpsHtml?: typeof _prEvalCorpsHtml;
-    _prEvalEnteteHtml?: typeof _prEvalEnteteHtml;
-    _prEvalOngletsHtml?: typeof _prEvalOngletsHtml;
-    _prEvalGeneralitesHtml?: typeof _prEvalGeneralitesHtml;
-    _prEvalConformiteHtml?: typeof _prEvalConformiteHtml;
-    _prEvalPerformanceHtml?: typeof _prEvalPerformanceHtml;
-    _prEvalComplexiteHtml?: typeof _prEvalComplexiteHtml;
-    _prEvalPiedHtml?: typeof _prEvalPiedHtml;
     openEvalDetail?: typeof openEvalDetail;
     _loadReunionEvalTab?: typeof _loadReunionEvalTab;
-    _computeConsolidationChanges?: typeof _computeConsolidationChanges;
-    _renderConsolidationTable?: typeof _renderConsolidationTable;
     startConsolidation?: typeof startConsolidation;
-    _loadReunionPrestTab?: typeof _loadReunionPrestTab;
     switchEvalTab?: typeof switchEvalTab;
     _inlineCommentReveal?: typeof _inlineCommentReveal;
     setScore?: typeof setScore;
-    refreshEvalTotals?: typeof refreshEvalTotals;
     saveEvalScores?: typeof saveEvalScores;
     exportReunionPdf?: typeof exportReunionPdf;
     exportReunionPrestPdf?: typeof exportReunionPrestPdf;
-    _printCompteRendu?: typeof _printCompteRendu;
     reunionEvalEditInline?: typeof reunionEvalEditInline;
     reunionEvalSaveFromTab?: typeof reunionEvalSaveFromTab;
     reunionPrestSaveFromTab?: typeof reunionPrestSaveFromTab;
     _genEsc?: typeof _genEsc;
-    _persistPendingComments?: typeof _persistPendingComments;
     soumettreMesNotes?: typeof soumettreMesNotes;
     soumettreDirecteur?: typeof soumettreDirecteur;
     decisionDirecteur?: typeof decisionDirecteur;
@@ -76,34 +64,19 @@ declare global {
   }
 }
 
-window._prEvalContexte = _prEvalContexte;
-window._prEvalCorpsHtml = _prEvalCorpsHtml;
-window._prEvalEnteteHtml = _prEvalEnteteHtml;
-window._prEvalOngletsHtml = _prEvalOngletsHtml;
-window._prEvalGeneralitesHtml = _prEvalGeneralitesHtml;
-window._prEvalConformiteHtml = _prEvalConformiteHtml;
-window._prEvalPerformanceHtml = _prEvalPerformanceHtml;
-window._prEvalComplexiteHtml = _prEvalComplexiteHtml;
-window._prEvalPiedHtml = _prEvalPiedHtml;
 window.openEvalDetail = openEvalDetail;
 window._loadReunionEvalTab = _loadReunionEvalTab;
-window._computeConsolidationChanges = _computeConsolidationChanges;
-window._renderConsolidationTable = _renderConsolidationTable;
 window.startConsolidation = startConsolidation;
-window._loadReunionPrestTab = _loadReunionPrestTab;
 window.switchEvalTab = switchEvalTab;
 window._inlineCommentReveal = _inlineCommentReveal;
 window.setScore = setScore;
-window.refreshEvalTotals = refreshEvalTotals;
 window.saveEvalScores = saveEvalScores;
 window.exportReunionPdf = exportReunionPdf;
 window.exportReunionPrestPdf = exportReunionPrestPdf;
-window._printCompteRendu = _printCompteRendu;
 window.reunionEvalEditInline = reunionEvalEditInline;
 window.reunionEvalSaveFromTab = reunionEvalSaveFromTab;
 window.reunionPrestSaveFromTab = reunionPrestSaveFromTab;
 window._genEsc = _genEsc;
-window._persistPendingComments = _persistPendingComments;
 window.soumettreMesNotes = soumettreMesNotes;
 window.soumettreDirecteur = soumettreDirecteur;
 window.decisionDirecteur = decisionDirecteur;

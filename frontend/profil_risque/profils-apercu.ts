@@ -3,7 +3,7 @@
 // Une partie de `pr-profils.js`, convertie à la lettre : le balisage est rendu
 // caractère pour caractère.
 import type { EvaluationPr, IndicateurPr, SousActivitePr } from './formes';
-import type { FiltresProfils } from './profils';
+import type { FiltresProfils } from './etat';
 
 /** Un axe de l'aperçu : la clé de son taux, son type de jauge, son libellé. */
 interface AxeApercu { key: 'tauxConf' | 'tauxPerf' | 'tauxComp'; type: string; label: string }
@@ -184,7 +184,7 @@ export function renderApercuProfils(D: DonneesPr, allValids: EvaluationPr[], mod
 //  Profil individuel — détail des indicateurs d'un prestataire
 // ══════════════════════════════════════
 export function renderProfilIndividuel(D: DonneesPr, allValids: EvaluationPr[], applyFilters: (evals: EvaluationPr[]) => EvaluationPr[], filtersHtml: string): string {
-    const f = window._profilFilters as FiltresProfils;
+    const f = window._profilFilters!;
     // Required selection: prestataire (and implicitly its secteur)
     const filteredEvals = applyFilters(allValids);
 

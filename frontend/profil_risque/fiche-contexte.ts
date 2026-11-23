@@ -5,20 +5,11 @@
 // rendu caractère pour caractère, chaque requête part avec le même corps. Le
 // document imprimé reste en français seulement : la maîtrise d'ouvrage l'a
 // tranché le 3 octobre 2026, ce n'est pas un oubli.
-import type { EvaluationPr, IndicateurPr } from './formes';
+import type { CleNotes, EvaluationPr, IndicateurPr } from './formes';
 import { requis, t } from './partage';
 
-/** Le champ des notes d'un axe. */
-export type CleNotes = 'notes_conf' | 'notes_perf' | 'notes_comp';
 /** Le statut d'un indicateur noté par plusieurs évaluateurs. */
 export interface StatutIndicateur { status: string; votes: number[] }
-
-declare global {
-  interface Window {
-    /** L'onglet ouvert de la fiche d'évaluation. */
-    _evalDetailTab?: string;
-  }
-}
 
 /** Le contexte de la fiche, tel que `_prEvalContexte` le rend. */
 export type ContexteFiche = NonNullable<ReturnType<typeof _prEvalContexte>>;

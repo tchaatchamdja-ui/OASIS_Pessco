@@ -6,16 +6,8 @@
 // document imprimé reste en français seulement : la maîtrise d'ouvrage l'a
 // tranché le 3 octobre 2026, ce n'est pas un oubli.
 import type { ContexteFiche } from './fiche-contexte';
-import type { GeneralitesPr, SousActivitePr } from './formes';
-import type { EvaluateurPr } from './nouvelle-evaluation';
+import type { EvaluateurPr, GeneralitesPr, SousActivitePr } from './formes';
 import { requis, t } from './partage';
-
-declare global {
-  interface Window {
-    /** Le chargement différé d'un onglet de réunion, à lancer une fois la fiche posée. */
-    _evalPendingLoader?: { kind: string; evalId: string; prestataireId?: string | undefined } | null;
-  }
-}
 
 // Corps de la fiche : barre d'outils, rappel d'un renvoi, entête et onglets.
 export function _prEvalCorpsHtml(c: ContexteFiche): string {

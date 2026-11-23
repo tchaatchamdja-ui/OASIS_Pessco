@@ -7,24 +7,6 @@ import { requis, t } from './partage';
 import { renderStatistiques } from './statistiques-indicateurs';
 import type { EvaluationPr } from './formes';
 
-/** Les filtres des profils, que leurs gestes en ligne écrivent. */
-export interface FiltresProfils { domaine: string; secteur: string; prestataire: string; search: string }
-
-declare global {
-  interface Window {
-    /** Les filtres des profils. */
-    _profilFilters?: FiltresProfils;
-    /** Le graphe des taux du tableau de bord et des statistiques : sa vue, son axe, sa barre retenue. */
-    _dashBarChart?: { mode: string; metric: string; secteur: string; prestataire: string; selected: string; selectedSA?: string };
-    /** Le graphe des tendances : sa vue, son axe, sa période. */
-    _dashTrend?: { mode: string; metric: string; start: string; end: string };
-    /** La vue de l'aperçu des profils : domaine, secteur ou organisme. */
-    _profilVue?: string;
-    /** Les graphes des sous-activités, composés une fois et relus au même rendu. */
-    _saBarChartsHtml?: string;
-  }
-}
-
 // ══════════════════════════════════════
 //  PROFILS DE RISQUE (Change 8: filters + export)
 // ══════════════════════════════════════
@@ -34,7 +16,7 @@ export function renderProfils(): string {
     const D = requis('APP_STATE').data!;
     const sub = requis('APP_STATE').currentSub;
     const allValids = (D.evaluations || []).filter(e => e.statut === 'valide');
-    const f = window._profilFilters as FiltresProfils;
+    const f = window._profilFilters!;
 
     // Filtres neutralisés selon la vue de « Profils détaillés » :
     // par domaine → secteur et prestataire ; par secteur → prestataire.

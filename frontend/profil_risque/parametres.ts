@@ -16,20 +16,7 @@ import type {
 import { renderParamIndices } from './parametres-saisie';
 import { requis, t } from './partage';
 import { NAV_CONFIG } from './navigation';
-
-/** Les filtres du barème des indicateurs, que ses gestes en ligne écrivent. */
-export interface FiltresIndicateurs { type: string; domaine: string; secteur: string; sa: string; search: string }
-
-declare global {
-  interface Window {
-    /** Les filtres des domaines — posés, et lus par personne. */
-    _domFilters?: { domaine: string; secteur: string; sa: string; search: string };
-    /** Les filtres du barème des indicateurs. */
-    _indFilters?: FiltresIndicateurs;
-    /** Les filtres des organismes — posés, et lus par personne : la vue est au portail. */
-    _prestFilters?: { domaine: string; secteur: string; search: string };
-  }
-}
+import type { FiltresIndicateurs } from './etat';
 
 // ══════════════════════════════════════
 //  PARAMETRES
@@ -47,7 +34,7 @@ export function renderParametres(): string {
 
     const repliee = !!E.paramBarreRepliee;
     const bascule = t(repliee ? 'sous_menu_deplier' : 'sous_menu_replier');
-    const entrees = ((NAV_CONFIG['parametres'] as { subs?: { id: string; labelKey: string; icon?: string }[] }).subs || []).map((o) => `
+    const entrees = (NAV_CONFIG['parametres']!.subs || []).map((o) => `
         <button class="cfg-sidebar-item ${sub === o.id ? 'active' : ''}"
                 onclick="APP_STATE.currentSub='${o.id}';renderPage();"
                 title="${window.oasisEsc(t(o.labelKey))}">
@@ -154,7 +141,7 @@ export function renderParamIndicateurs(): string {
     const E = requis('APP_STATE');
     const D = E.data!;
     const isAdmin = E.user?.role === 'Administrateur';
-    const f = window._indFilters as FiltresIndicateurs;
+    const f = window._indFilters!;
     const secteurs = D.secteurs || [];
     const sousActivites = D.sousActivites || [];
     const domaines = D.domaines || [];

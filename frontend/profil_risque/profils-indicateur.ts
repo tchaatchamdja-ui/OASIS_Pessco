@@ -2,10 +2,8 @@
 //
 // Une partie de `pr-profils.js`, convertie à la lettre : le balisage est rendu
 // caractère pour caractère.
-import type { EvaluationPr, IndicateurPr, PrestatairePr } from './formes';
+import type { CleNotes, EvaluationPr, IndicateurPr, PrestatairePr } from './formes';
 
-/** Le champ des notes d'un axe. */
-type CleNotes = 'notes_conf' | 'notes_perf' | 'notes_comp';
 /** Le taux d'un groupe d'indicateurs pour une évaluation. */
 interface TauxGroupe { sum: number; max: number; cnt: number; total: number; taux: number }
 import { requis, t } from './partage';

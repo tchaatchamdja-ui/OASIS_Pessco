@@ -13,14 +13,6 @@ import type {
   ChangementNote, EvaluationPr, GeneralitesPr, InstantaneNotes, ReunionEvalPr, ReunionPrestPr,
 } from './formes';
 
-declare global {
-  interface Window {
-    /** Le jeton du dernier chargement des réunions : seul le plus récent écrit. */
-    _reunionEvalGen?: number;
-    _reunionPrestGen?: number;
-  }
-}
-
 export function openEvalDetail(evalId: string): void {
     const c = _prEvalContexte(evalId);
     if (!c) return;

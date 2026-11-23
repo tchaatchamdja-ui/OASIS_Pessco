@@ -4,19 +4,9 @@
 //
 // La quatrième partie de `pr-evaluations.js`, convertie à la lettre.
 import { prCanCreateEval, prManagedSecteurs } from './evaluations-commun';
-import type { UtilisateurPr } from './formes';
+import type { EvaluateurPr, UtilisateurPr } from './formes';
 import { requis, t } from './partage';
 import { MODULE_API } from './adresse';
-
-/** Un évaluateur éligible, tel que la gestion des droits le rend. */
-export interface EvaluateurPr { id?: string; username?: string; email?: string; nom?: string; prenom?: string; fullName?: string; nom_utilisateur?: string; privilege?: string }
-
-declare global {
-  interface Window {
-    /** Les évaluateurs éligibles, par couple « domaine|secteur » ; `null` tant que la liste charge. */
-    _evalEligibleCache?: Record<string, EvaluateurPr[] | null | undefined>;
-  }
-}
 
 // Un champ de la fenêtre, lu comme l'ancien le lisait : il lève s'il manque.
 const champ = (id: string): HTMLInputElement => document.getElementById(id) as HTMLInputElement;
@@ -93,7 +83,7 @@ export async function createEval(): Promise<void> {
 window._evalEligibleCache = window._evalEligibleCache || {};
 export function evalEligibleEvaluators(domaineId: string | undefined, secteurId: string | undefined): EvaluateurPr[] | null | undefined {
     const key = `${domaineId || ''}|${secteurId || ''}`;
-    const cache = window._evalEligibleCache as Record<string, EvaluateurPr[] | null | undefined>;
+    const cache = window._evalEligibleCache!;
     if (cache[key] !== undefined) return cache[key];
     cache[key] = null; // en cours de chargement
     const qs = new URLSearchParams();

@@ -7,18 +7,8 @@
 import type { AccesPr, EvaluationPr } from './formes';
 import { requis, t } from './partage';
 
-/** Les filtres des listes d'évaluations, que leurs gestes en ligne écrivent. */
-export interface FiltresEvaluations { domaine: string; secteur: string; statut: string; search: string }
-
 /** Une étape du fil d'avancement. */
 export interface EtapeEval { key: string; label: string }
-
-declare global {
-  interface Window {
-    /** Les filtres des listes d'évaluations. */
-    _evalFilters?: FiltresEvaluations;
-  }
-}
 
 // ══════════════════════════════════════
 //  EVALUATIONS (with filters, accordion details, latest+drafts only)

@@ -7,17 +7,6 @@
 // ce fichier déclare — il est le seul à les écrire avec la coquille.
 import { t } from './partage';
 
-declare global {
-  interface Window {
-    /** La position de défilement au moment où la fenêtre s'ouvre. */
-    _modalScrollY?: number;
-    /** La position à rendre au prochain rendu de la page, la fenêtre refermée. */
-    _pendingScrollY?: number | undefined;
-    /** Les sections ouvertes à rouvrir au prochain rendu de la page. */
-    _pendingExpandedAccs?: string[] | undefined;
-  }
-}
-
 // ── Modal helper ──
 export function showModal(title: string, bodyHtml: string, footerHtml = '', size = ''): void {
     const ICONS = window.ICONS;

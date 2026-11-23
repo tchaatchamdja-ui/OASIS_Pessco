@@ -3,17 +3,16 @@
 // Une partie de `pr-profils.js`, convertie à la lettre : le balisage est rendu
 // caractère pour caractère.
 import type { EvaluationPr, SousActivitePr } from './formes';
+import type { FiltresTableau } from './etat';
 import { prMakeGauge, type SeuilsPr } from './profils-jauges';
 
 /** La répartition des risques. */
 export interface RepartitionRisques { very_high: number; high: number; moderate: number; low: number; very_low: number }
 /** Les seuils des trois axes. */
 export interface SeuilsAxes { conf: SeuilsPr; perf: SeuilsPr; comp: SeuilsPr }
-/** Les filtres du tableau de bord, que les statistiques reprennent. */
-type FiltresTableau = Partial<{ domaine: string; secteur: string; prestataire: string }>;
 /** Ce que la portée des statistiques rend à ceux qui l'assemblent. */
 export interface PorteeStats {
-  D: DonneesPr; f: FiltresTableau; allValids: EvaluationPr[]; latestEvals: EvaluationPr[]; riskCounts: RepartitionRisques;
+  D: DonneesPr; f: Partial<FiltresTableau>; allValids: EvaluationPr[]; latestEvals: EvaluationPr[]; riskCounts: RepartitionRisques;
   thresholds: SeuilsAxes; avgConf: number; avgPerf: number; avgComp: number;
   makeGauge: (label: string, pct: number, id: string, type: string) => string;
 }
@@ -30,7 +29,7 @@ import { requis, t } from './partage';
 export function _prStatsPortee(): PorteeStats {
     const D = requis('APP_STATE').data!;
     // Utilise les mêmes filtres que le tableau de bord
-    const f: FiltresTableau = window._dashFilters || {};
+    const f: Partial<FiltresTableau> = window._dashFilters || {};
     const allValids = (D.evaluations || []).filter(e => e.statut === 'valide');
 
     // Get latest validated per prestataire
@@ -131,7 +130,7 @@ export function _prStatsTendancesHtml(D: DonneesPr, allValids: EvaluationPr[]): 
     });
 
     // Apply dashboard filters
-    const _dashF: FiltresTableau = window._dashFilters || {};
+    const _dashF: Partial<FiltresTableau> = window._dashFilters || {};
     const deltasFiltered = deltas.filter(d => {
         const se = (D.secteurs || []).find(s => s.id === d.secteur_id);
         if (_dashF.prestataire && d.pid !== _dashF.prestataire) return false;

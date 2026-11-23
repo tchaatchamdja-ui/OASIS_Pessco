@@ -4,7 +4,7 @@
 // La deuxième partie de `pr-evaluations.js`, convertie à la lettre : le
 // balisage est rendu caractère pour caractère.
 import {
-  type FiltresEvaluations, ICON_COLLAPSE, ICON_EXPAND, buildSynthesisAccordion, getLatestEvals, prCanCreateEval, prCanReevaluer, prCanSeeEval,
+  ICON_COLLAPSE, ICON_EXPAND, buildSynthesisAccordion, getLatestEvals, prCanCreateEval, prCanReevaluer, prCanSeeEval,
   prCanSeeEvalsEnCours, prCanSupprimerEval, prReevaluationEnCours,
 } from './evaluations-commun';
 import type { EvaluationPr } from './formes';
@@ -26,7 +26,7 @@ export function renderEvaluations(): string {
             Accès réservé aux privilèges Gestionnaire et Validateur, ainsi qu'aux contributeurs désignés sur une évaluation.
         </div>`;
     }
-    const f = window._evalFilters as FiltresEvaluations;
+    const f = window._evalFilters!;
 
     // Show all non-validated evaluations: drafts, submitted to director, returned
     const IN_PROGRESS_STATUTS = ['brouillon', 'soumis_directeur', 'renvoyee', 'acceptee', 'cloturee', 'rejetee'];
@@ -166,7 +166,7 @@ export function renderEvaluations(): string {
 
 export function renderEvalResults(): string {
     const D = requis('APP_STATE').data!;
-    const f = window._evalFilters as FiltresEvaluations;
+    const f = window._evalFilters!;
     let validEvals = getLatestEvals((D.evaluations || []).filter(e => e.statut === 'valide'));
 
     // Apply filters

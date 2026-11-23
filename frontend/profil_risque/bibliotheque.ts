@@ -10,13 +10,6 @@ import type { DonneesErreur } from '../socle/commun';
 import { requis, t } from './partage';
 import { PR_PRIV_CONTRIB } from './droits';
 
-declare global {
-  interface Window {
-    /** Le fichier choisi pour la bibliothèque, entre le choix et l'envoi. */
-    _pendingDocFile?: File | null;
-  }
-}
-
 // ══════════════════════════════════════
 //  BIBLIOTHEQUE (Change 7: file picker workflow)
 // ══════════════════════════════════════

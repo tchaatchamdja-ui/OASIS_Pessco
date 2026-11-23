@@ -28,13 +28,6 @@ interface Agregat {
   matrixPositions: Record<string, string[]>;
 }
 
-declare global {
-  interface Window {
-    /** Les filtres du tableau de bord, que ses gestes en ligne écrivent. */
-    _dashFilters?: { domaine: string; secteur: string; prestataire: string };
-  }
-}
-
 // ══════════════════════════════════════
 //  DASHBOARD
 // ══════════════════════════════════════

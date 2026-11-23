@@ -8,8 +8,7 @@
 import { requis, t } from './partage';
 import { MODULE_API } from './adresse';
 import { openEvalDetail } from './fiche-reunions';
-import type { CleNotes } from './fiche-contexte';
-import type { GeneralitesPr } from './formes';
+import type { CleNotes, GeneralitesPr } from './formes';
 
 // Reveal an inline comment textarea below an indicator (replaces the "Ajouter un commentaire" button)
 export function _inlineCommentReveal(rowId: string, slot: string, key: string): void {

@@ -148,3 +148,9 @@ export interface ReunionPrestPr {
 
 /** Un document de la bibliothèque, tel que `/api/documents` le rend. */
 export interface DocumentPr { id: string; nom?: string; type?: string; taille?: number; date_upload?: string }
+
+/** Le champ des notes d'un axe. */
+export type CleNotes = 'notes_conf' | 'notes_perf' | 'notes_comp';
+
+/** Un évaluateur éligible, tel que la gestion des droits le rend. */
+export interface EvaluateurPr { id?: string; username?: string; email?: string; nom?: string; prenom?: string; fullName?: string; nom_utilisateur?: string; privilege?: string }

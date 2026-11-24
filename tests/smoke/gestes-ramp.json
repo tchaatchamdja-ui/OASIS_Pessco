@@ -3068,150 +3068,6 @@
    "exerce": true
   },
   {
-   "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
-   "ligne": 64,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampRevelerMotDePasse(${_rArg(u.id)})",
-   "nom": "rampRevelerMotDePasse",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
-   "ligne": 75,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirUtilisateur(${_rArg(u.id)})",
-   "nom": "rampOuvrirUtilisateur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
-   "ligne": 77,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampReinitialiserMotDePasse(${_rArg(u.id)})",
-   "nom": "rampReinitialiserMotDePasse",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
-   "ligne": 80,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampBasculerCompte(${_rArg(u.id)}, ${actif ? 'false' : 'true'})",
-   "nom": "rampBasculerCompte",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
-   "ligne": 100,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirUtilisateur('')",
-   "nom": "rampOuvrirUtilisateur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
-   "ligne": 105,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "rampChercherUtilisateur(this.value)",
-   "nom": "rampChercherUtilisateur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
-   "ligne": 137,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
-   "ligne": 138,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
-   "ligne": 141,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
-   "ligne": 189,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
-   "ligne": 190,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampEnregistrerUtilisateur(${_rArg(id || '')})",
-   "nom": "rampEnregistrerUtilisateur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
-   "ligne": 253,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
-   "ligne": 254,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
-   "ligne": 257,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
-   "ligne": 267,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-utilisateurs.js",
-   "ligne": 268,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampVoirMotDePasse(${_rArg(id)})",
-   "nom": "rampVoirMotDePasse",
-   "exerce": true
-  },
-  {
    "fichier": "frontend/ramp/poi-partage.ts",
    "ligne": 63,
    "forme": "en ligne",
@@ -3263,6 +3119,150 @@
    "evenement": "click",
    "source": "rampPoiRappelerPartage(${arg(pa.id)}, ${arg(etat)})",
    "nom": "rampPoiRappelerPartage",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/utilisateurs.ts",
+   "ligne": 112,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampRevelerMotDePasse(${arg(u.id)})",
+   "nom": "rampRevelerMotDePasse",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/utilisateurs.ts",
+   "ligne": 123,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirUtilisateur(${arg(u.id)})",
+   "nom": "rampOuvrirUtilisateur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/utilisateurs.ts",
+   "ligne": 125,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampReinitialiserMotDePasse(${arg(u.id)})",
+   "nom": "rampReinitialiserMotDePasse",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/utilisateurs.ts",
+   "ligne": 128,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampBasculerCompte(${arg(u.id)}, ${actif ? 'false' : 'true'})",
+   "nom": "rampBasculerCompte",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/utilisateurs.ts",
+   "ligne": 148,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirUtilisateur('')",
+   "nom": "rampOuvrirUtilisateur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/utilisateurs.ts",
+   "ligne": 153,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "rampChercherUtilisateur(this.value)",
+   "nom": "rampChercherUtilisateur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/utilisateurs.ts",
+   "ligne": 186,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/utilisateurs.ts",
+   "ligne": 187,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/utilisateurs.ts",
+   "ligne": 190,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/utilisateurs.ts",
+   "ligne": 238,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/utilisateurs.ts",
+   "ligne": 239,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampEnregistrerUtilisateur(${arg(id || '')})",
+   "nom": "rampEnregistrerUtilisateur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/utilisateurs.ts",
+   "ligne": 302,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/utilisateurs.ts",
+   "ligne": 303,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/utilisateurs.ts",
+   "ligne": 306,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/utilisateurs.ts",
+   "ligne": 316,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/utilisateurs.ts",
+   "ligne": 317,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampVoirMotDePasse(${arg(id)})",
+   "nom": "rampVoirMotDePasse",
    "exerce": true
   },
   {

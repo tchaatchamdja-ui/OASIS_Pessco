@@ -1,6 +1,6 @@
 // OASIS — « Inspections d'aéronefs sur aire de trafic » (RAMP) : ce que les
 // paquets de RAMP partagent, lu sur la page et non importé (ADR-003, 5.c —
-// n° 5.f.142, 5.f.143).
+// n° 5.f.142 à 5.f.144).
 //
 // Chaque sas de RAMP est un **paquet séparé**, chargé à la position du fichier
 // qu'il remplace. Un paquet qui importerait `traductions.ts` emporterait sa
@@ -62,6 +62,10 @@ export interface EtatRamp {
   instance?: EtatInstance;
   poiEnCours?: FicheEnCours | null;
   poiPartages?: { poi_id?: string | undefined; liste?: PartageFait[] } | null;
+  // Le compte, en vue Prestataire : administrateur de son organisme, ou porteur
+  // des droits que celui-ci lui a confiés (n° 5.f.144).
+  adminPrestataire?: unknown;
+  droitsPrestataire?: string[];
 }
 
 declare const RAMP_STATE: EtatRamp;
@@ -78,11 +82,14 @@ declare const RAMP_STATE: EtatRamp;
 // | `_rAttr`, `_rArg`, `RAMP_ICONS` | `ramp-app.js` |
 // | `rampPoiQuand` | `ramp-poi.js` |
 // | `RAMP_COM` | `ramp-communication.js`, chargé **après** : d'où le `typeof` |
+// | `_rNorm`, `rampVuePrestataire` | `ramp-app.js` (n° 5.f.144) |
 declare const _rAttr: (v: unknown) => string;
 declare const _rArg: (v: unknown) => string;
 declare const RAMP_ICONS: Record<string, string>;
 declare const rampPoiQuand: (iso: unknown, par?: unknown) => string;
 declare const RAMP_COM: { etats?: string[] } | undefined;
+declare const _rNorm: (v: unknown) => string;
+declare const rampVuePrestataire: () => boolean;
 
 /** Une valeur échappée pour un attribut (`_rAttr`). */
 export const attr = (v: unknown): string => _rAttr(v);
@@ -94,6 +101,10 @@ export const icones = (): Record<string, string> => RAMP_ICONS;
 export const quand = (...args: [iso: unknown, par?: unknown]): string => rampPoiQuand(...args);
 /** L'état du menu Communication, s'il est chargé (`RAMP_COM`). */
 export const rampCom = (): { etats?: string[] } | undefined => (typeof RAMP_COM !== 'undefined' ? RAMP_COM : undefined);
+/** Une valeur ramenée à sa forme de recherche (`_rNorm`). */
+export const norm = (v: unknown): string => _rNorm(v);
+/** La vue active est-elle la vue Prestataire (`rampVuePrestataire`) ? */
+export const vuePrestataire = (): boolean => rampVuePrestataire();
 
 declare global {
   interface Window {
@@ -104,6 +115,8 @@ declare global {
     _rEsc?: (v: unknown) => string;
     rampAfficherModal?: (html: string) => void;
     rampFermerModal?: () => void;
+    // `ramp-app.js` : une `function` du premier niveau (n° 5.f.144).
+    rampRenderPage?: () => void;
   }
 }
 
@@ -157,4 +170,14 @@ export function rampAfficherModal(html: string): void {
 /** La modale de l'écran, vidée (`ramp-apercu`). */
 export function rampFermerModal(): void {
   requis('rampFermerModal')();
+}
+
+/** La page courante, redessinée (`ramp-app`). */
+export function rampRenderPage(): void {
+  requis('rampRenderPage')();
+}
+
+/** Une confirmation, par la fenêtre du socle : les arguments reçus, et eux seuls. */
+export function confirmer(...args: Parameters<NonNullable<Window['oasisConfirmer']>>): Promise<boolean> {
+  return requis('oasisConfirmer')(...args);
 }

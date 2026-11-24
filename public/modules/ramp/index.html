@@ -85,7 +85,7 @@
   <!-- Requêtes entre États membres (vue AAC). -->
   <script src="/modules/ramp/js/ramp-communication.js"></script>
   <!-- Comptes de l'organisme, en vue Prestataire. -->
-  <script src="/modules/ramp/js/ramp-utilisateurs.js"></script>
+  <script src="/modules/ramp/app/ramp-utilisateurs.js"></script>
   <!-- Bascule Vue AAC / Vue Prestataire et accès à la Gestion des Droits. -->
   <script src="/modules/ramp/app/ramp-vues.js"></script>
   <script>
@@ -112,7 +112,7 @@
           ['rampRenderParametres', '/modules/ramp/js/ramp-parametres.js'],
           ['rampRenderStatistiques', '/modules/ramp/js/ramp-stats.js'],
           ['rampDessinerActions', '/modules/ramp/app/ramp-vues.js'],
-          ['rampRenderMesUtilisateurs', '/modules/ramp/js/ramp-utilisateurs.js'],
+          ['rampRenderMesUtilisateurs', '/modules/ramp/app/ramp-utilisateurs.js'],
           ['rampRenderCommunication', '/modules/ramp/js/ramp-communication.js'],
         ].filter(([fn]) => typeof window[fn] !== 'function').map(([, src]) => new Promise((ok, ko) => {
           const el = document.createElement('script');

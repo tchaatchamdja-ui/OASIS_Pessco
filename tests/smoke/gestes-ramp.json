@@ -412,366 +412,6 @@
    "exerce": true
   },
   {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 165,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampComOnglet(${_rArg(cle)})",
-   "nom": "rampComOnglet",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 190,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampComNouvelle()",
-   "nom": "rampComNouvelle",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 195,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampComFiltre('statut', this.value)",
-   "nom": "rampComFiltre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 200,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampComFiltre('etat', this.value)",
-   "nom": "rampComFiltre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 206,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "rampComFiltre('recherche', this.value)",
-   "nom": "rampComFiltre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 207,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampComReset()",
-   "nom": "rampComReset",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 250,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampComOuvrir(${_rArg(r.id)})",
-   "nom": "rampComOuvrir",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 321,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampComRegFiltre('etat', this.value)",
-   "nom": "rampComRegFiltre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 325,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampComRegFiltre('exploitant', this.value)",
-   "nom": "rampComRegFiltre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 329,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampComRegFiltre('categorie', this.value)",
-   "nom": "rampComRegFiltre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 338,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "rampComRegFiltre('recherche', this.value)",
-   "nom": "rampComRegFiltre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 340,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampComRegReset()",
-   "nom": "rampComRegReset",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 388,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirApercu(${_rArg(i.id)})",
-   "nom": "rampOuvrirApercu",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 392,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampComPreuvesEcart(${_rArg(i.id)}, ${_rArg(a.id)})",
-   "nom": "rampComPreuvesEcart",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 397,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampComRequeteEcart(${_rArg(i.id)}, ${_rArg(a.id)})",
-   "nom": "rampComRequeteEcart",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 420,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerSlider()",
-   "nom": "rampFermerSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 503,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampComOuvrirPartage(${_rArg(pa.id)})",
-   "nom": "rampComOuvrirPartage",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 526,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerSlider()",
-   "nom": "rampFermerSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 581,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampComBasculerLettre(${_rArg(cle)})",
-   "nom": "rampComBasculerLettre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 724,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampComBasculerEcart(${_rArg(e.id)})",
-   "nom": "rampComBasculerEcart",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 802,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerSlider()",
-   "nom": "rampFermerSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 834,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampComRetirerDesignation()",
-   "nom": "rampComRetirerDesignation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 849,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampComCible('annee', this.value)",
-   "nom": "rampComCible",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 854,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampComCible('etat', this.value)",
-   "nom": "rampComCible",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 859,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampComCible('exploitant', this.value)",
-   "nom": "rampComCible",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 864,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampComCible('immatriculation', this.value)",
-   "nom": "rampComCible",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 870,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "rampComCible('recherche', this.value)",
-   "nom": "rampComCible",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 897,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampComChoisirInspection(${_rArg(i.id)})",
-   "nom": "rampComChoisirInspection",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 916,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampComBasculerEtat(${_rArg(e)})",
-   "nom": "rampComBasculerEtat",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 923,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "rampComSaisie('objet', this.value)",
-   "nom": "rampComSaisie",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 928,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "rampComSaisie('message', this.value)",
-   "nom": "rampComSaisie",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 937,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerSlider()",
-   "nom": "rampFermerSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 938,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampComEnvoyer()",
-   "nom": "rampComEnvoyer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 950,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampComRetirerPiece(${n})",
-   "nom": "rampComRetirerPiece",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 953,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.nextElementSibling.click()",
-   "nom": "this.nextElementSibling.click",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 955,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampComJoindre(this)",
-   "nom": "rampComJoindre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 976,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerSlider()",
-   "nom": "rampFermerSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 1078,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampComRouvrir()",
-   "nom": "rampComRouvrir",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 1080,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampComCloturer()",
-   "nom": "rampComCloturer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-communication.js",
-   "ligne": 1082,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampComRepondre()",
-   "nom": "rampComRepondre",
-   "exerce": true
-  },
-  {
    "fichier": "public/modules/ramp/js/ramp-parametres.js",
    "ligne": 87,
    "forme": "en ligne",
@@ -2732,6 +2372,366 @@
    "evenement": "click",
    "source": "rampRetirerLigneImport(${n})",
    "nom": "rampRetirerLigneImport",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-nouvelle.ts",
+   "ligne": 148,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampComBasculerEcart(${arg(e.id)})",
+   "nom": "rampComBasculerEcart",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-nouvelle.ts",
+   "ligne": 226,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerSlider()",
+   "nom": "rampFermerSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-nouvelle.ts",
+   "ligne": 258,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampComRetirerDesignation()",
+   "nom": "rampComRetirerDesignation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-nouvelle.ts",
+   "ligne": 273,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampComCible('annee', this.value)",
+   "nom": "rampComCible",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-nouvelle.ts",
+   "ligne": 278,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampComCible('etat', this.value)",
+   "nom": "rampComCible",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-nouvelle.ts",
+   "ligne": 283,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampComCible('exploitant', this.value)",
+   "nom": "rampComCible",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-nouvelle.ts",
+   "ligne": 288,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampComCible('immatriculation', this.value)",
+   "nom": "rampComCible",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-nouvelle.ts",
+   "ligne": 294,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "rampComCible('recherche', this.value)",
+   "nom": "rampComCible",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-nouvelle.ts",
+   "ligne": 321,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampComChoisirInspection(${arg(i.id)})",
+   "nom": "rampComChoisirInspection",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-nouvelle.ts",
+   "ligne": 340,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampComBasculerEtat(${arg(e)})",
+   "nom": "rampComBasculerEtat",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-nouvelle.ts",
+   "ligne": 347,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "rampComSaisie('objet', this.value)",
+   "nom": "rampComSaisie",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-nouvelle.ts",
+   "ligne": 352,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "rampComSaisie('message', this.value)",
+   "nom": "rampComSaisie",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-nouvelle.ts",
+   "ligne": 361,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerSlider()",
+   "nom": "rampFermerSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-nouvelle.ts",
+   "ligne": 362,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampComEnvoyer()",
+   "nom": "rampComEnvoyer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-nouvelle.ts",
+   "ligne": 374,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampComRetirerPiece(${n})",
+   "nom": "rampComRetirerPiece",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-nouvelle.ts",
+   "ligne": 377,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.nextElementSibling.click()",
+   "nom": "this.nextElementSibling.click",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-nouvelle.ts",
+   "ligne": 379,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampComJoindre(this)",
+   "nom": "rampComJoindre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-regional.ts",
+   "ligne": 86,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampComRegFiltre('etat', this.value)",
+   "nom": "rampComRegFiltre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-regional.ts",
+   "ligne": 90,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampComRegFiltre('exploitant', this.value)",
+   "nom": "rampComRegFiltre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-regional.ts",
+   "ligne": 94,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampComRegFiltre('categorie', this.value)",
+   "nom": "rampComRegFiltre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-regional.ts",
+   "ligne": 103,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "rampComRegFiltre('recherche', this.value)",
+   "nom": "rampComRegFiltre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-regional.ts",
+   "ligne": 105,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampComRegReset()",
+   "nom": "rampComRegReset",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-regional.ts",
+   "ligne": 153,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirApercu(${arg(i.id)})",
+   "nom": "rampOuvrirApercu",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-regional.ts",
+   "ligne": 157,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampComPreuvesEcart(${arg(i.id)}, ${arg(a.id)})",
+   "nom": "rampComPreuvesEcart",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-regional.ts",
+   "ligne": 162,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampComRequeteEcart(${arg(i.id)}, ${arg(a.id)})",
+   "nom": "rampComRequeteEcart",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-regional.ts",
+   "ligne": 185,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerSlider()",
+   "nom": "rampFermerSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-regional.ts",
+   "ligne": 268,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampComOuvrirPartage(${arg(pa.id)})",
+   "nom": "rampComOuvrirPartage",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-regional.ts",
+   "ligne": 291,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerSlider()",
+   "nom": "rampFermerSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication-regional.ts",
+   "ligne": 346,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampComBasculerLettre(${arg(cle)})",
+   "nom": "rampComBasculerLettre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication.ts",
+   "ligne": 236,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampComOnglet(${arg(cle)})",
+   "nom": "rampComOnglet",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication.ts",
+   "ligne": 261,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampComNouvelle()",
+   "nom": "rampComNouvelle",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication.ts",
+   "ligne": 266,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampComFiltre('statut', this.value)",
+   "nom": "rampComFiltre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication.ts",
+   "ligne": 271,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampComFiltre('etat', this.value)",
+   "nom": "rampComFiltre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication.ts",
+   "ligne": 277,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "rampComFiltre('recherche', this.value)",
+   "nom": "rampComFiltre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication.ts",
+   "ligne": 278,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampComReset()",
+   "nom": "rampComReset",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication.ts",
+   "ligne": 321,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampComOuvrir(${arg(r.id)})",
+   "nom": "rampComOuvrir",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication.ts",
+   "ligne": 343,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerSlider()",
+   "nom": "rampFermerSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication.ts",
+   "ligne": 445,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampComRouvrir()",
+   "nom": "rampComRouvrir",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication.ts",
+   "ligne": 447,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampComCloturer()",
+   "nom": "rampComCloturer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/communication.ts",
+   "ligne": 449,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampComRepondre()",
+   "nom": "rampComRepondre",
    "exerce": true
   },
   {

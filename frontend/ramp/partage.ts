@@ -1,6 +1,6 @@
 // OASIS — « Inspections d'aéronefs sur aire de trafic » (RAMP) : ce que les
 // paquets de RAMP partagent, lu sur la page et non importé (ADR-003, 5.c —
-// n° 5.f.142 à 5.f.145).
+// n° 5.f.142 à 5.f.146).
 //
 // Chaque sas de RAMP est un **paquet séparé**, chargé à la position du fichier
 // qu'il remplace. Un paquet qui importerait `traductions.ts` emporterait sa
@@ -127,6 +127,9 @@ export interface EtatRamp {
   pacEvaluationRepliee?: unknown;
   pacSuiviEdite?: unknown;
   preuveAction?: unknown;
+  // Les États membres connus de l'instance, à défaut de ceux que la route des
+  // requêtes renvoie (n° 5.f.146).
+  etatsInspection?: string[];
 }
 
 declare const RAMP_STATE: EtatRamp;
@@ -142,11 +145,12 @@ declare const RAMP_STATE: EtatRamp;
 // |---|---|
 // | `_rAttr`, `_rArg`, `RAMP_ICONS` | `ramp-app.js` |
 // | `rampPoiQuand` | `ramp-poi.js` |
-// | `RAMP_COM` | `ramp-communication.js`, chargé **après** : d'où le `typeof` |
+// | `RAMP_COM` | `ramp-communication.js`, chargé **après** : d'où le `typeof`. Depuis le n° 5.f.146, son sas le pose sur `window`, où le nom nu le trouve encore |
 // | `_rNorm`, `rampVuePrestataire` | `ramp-app.js` (n° 5.f.144) |
 // | `rampDate`, `RAMP_API`, `rampPeutContribuer`, `rampEstAdmin`, `rampEstRegional` | `ramp-app.js` (n° 5.f.145) |
 // | `rampTaille`, `rampHorodatage` | `ramp-parametres.js`, chargé **après** (n° 5.f.145) |
 // | `RAMP_PIECE_TAILLE_MAX` | `ramp-poi-actions.js` (n° 5.f.145) |
+// | `rampFamille`, `rampBadgeCat` | `ramp-app.js` (n° 5.f.146) |
 declare const _rAttr: (v: unknown) => string;
 declare const _rArg: (v: unknown) => string;
 declare const RAMP_ICONS: Record<string, string>;
@@ -162,6 +166,8 @@ declare const rampEstRegional: () => boolean;
 declare const rampTaille: (o: unknown) => string;
 declare const rampHorodatage: (v: unknown) => string;
 declare const RAMP_PIECE_TAILLE_MAX: number;
+declare const rampFamille: (nom: string) => { code?: unknown; label?: string }[];
+declare const rampBadgeCat: (c: unknown) => string;
 
 /** Une valeur échappée pour un attribut (`_rAttr`). */
 export const attr = (v: unknown): string => _rAttr(v);
@@ -193,6 +199,10 @@ export const taille = (o: unknown): string => rampTaille(o);
 export const horodatage = (v: unknown): string => rampHorodatage(v);
 /** La taille maximale d'une pièce (`RAMP_PIECE_TAILLE_MAX`). */
 export const pieceTailleMax = (): number => RAMP_PIECE_TAILLE_MAX;
+/** Une famille des paramètres du module, lue sur l'état chargé (`rampFamille`). */
+export const famille = (nom: string): { code?: unknown; label?: string }[] => rampFamille(nom);
+/** Le badge de catégorie d'un écart (`rampBadgeCat`). */
+export const badgeCat = (c: unknown): string => rampBadgeCat(c);
 
 declare global {
   interface Window {

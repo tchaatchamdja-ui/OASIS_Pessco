@@ -87,7 +87,7 @@
   <!-- Comptes de l'organisme, en vue Prestataire. -->
   <script src="/modules/ramp/js/ramp-utilisateurs.js"></script>
   <!-- Bascule Vue AAC / Vue Prestataire et accès à la Gestion des Droits. -->
-  <script src="/modules/ramp/js/ramp-vues.js"></script>
+  <script src="/modules/ramp/app/ramp-vues.js"></script>
   <script>
     window.OASIS_MODULE_KEY = "ramp";
     window.OASIS_MODULE_RIGHTS = "RAMP";
@@ -111,7 +111,7 @@
           ['rampOuvrirPac', '/modules/ramp/js/ramp-pac.js'],
           ['rampRenderParametres', '/modules/ramp/js/ramp-parametres.js'],
           ['rampRenderStatistiques', '/modules/ramp/js/ramp-stats.js'],
-          ['rampDessinerActions', '/modules/ramp/js/ramp-vues.js'],
+          ['rampDessinerActions', '/modules/ramp/app/ramp-vues.js'],
           ['rampRenderMesUtilisateurs', '/modules/ramp/js/ramp-utilisateurs.js'],
           ['rampRenderCommunication', '/modules/ramp/js/ramp-communication.js'],
         ].filter(([fn]) => typeof window[fn] !== 'function').map(([, src]) => new Promise((ok, ko) => {

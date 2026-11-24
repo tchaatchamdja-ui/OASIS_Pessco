@@ -1556,10 +1556,15 @@ function conservation() {
 // les autres modules lui disent chez quelle AAC il travaille. La règle est du
 // front, et aucune requête ne la mène — d'où cette épreuve, qui exécute le
 // vrai fichier dans une portée de papier et lui pose les quatre profils.
+//
+// Le vrai fichier est, depuis le 23 novembre 2026, le **paquet construit**
+// (`app/ramp-vues.js`, ADR-003 n° 5.f.142) : c'est lui que la page charge.
+// Un paquet pose ses noms sur `window` et y lit ceux des autres scripts. La
+// portée de papier est donc sa propre `window`, comme une page l'est.
 function barreDeRamp() {
   const vm = require('vm');
   const source = fs.readFileSync(
-    path.join(__dirname, '..', '..', 'public', 'modules', 'ramp', 'js', 'ramp-vues.js'), 'utf8',
+    path.join(__dirname, '..', '..', 'public', 'modules', 'ramp', 'app', 'ramp-vues.js'), 'utf8',
   );
 
   const mention = (vue, instance) => {
@@ -1572,8 +1577,9 @@ function barreDeRamp() {
       oasisModuleActions: () => {},
       oasisModuleMention: (t) => { dit = t; },
       setTimeout: () => {},
+      addEventListener: () => {},
     };
-    portee.window = { addEventListener: () => {} };
+    portee.window = portee;
     vm.createContext(portee);
     vm.runInContext(source, portee);
     portee.rampDessinerActions();

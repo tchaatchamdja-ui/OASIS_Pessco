@@ -3266,17 +3266,17 @@
    "exerce": true
   },
   {
-   "fichier": "public/modules/ramp/js/ramp-vues.js",
-   "ligne": 84,
+   "fichier": "frontend/ramp/vues.ts",
+   "ligne": 102,
    "forme": "action de barre",
    "evenement": "click",
    "nom": "rampAppliquerVue",
-   "source": "(k) => rampAppliquerVue(k)",
+   "source": "(k) => rampAppliquerVue(k as string)",
    "exerce": true
   },
   {
-   "fichier": "public/modules/ramp/js/ramp-vues.js",
-   "ligne": 95,
+   "fichier": "frontend/ramp/vues.ts",
+   "ligne": 113,
    "forme": "action de barre",
    "evenement": "change",
    "nom": "rampAppliquerVue",
@@ -3284,8 +3284,8 @@
    "exerce": true
   },
   {
-   "fichier": "public/modules/ramp/js/ramp-vues.js",
-   "ligne": 108,
+   "fichier": "frontend/ramp/vues.ts",
+   "ligne": 126,
    "forme": "action de barre",
    "evenement": "change",
    "nom": "rampAppliquerInstance",
@@ -3293,8 +3293,8 @@
    "exerce": true
   },
   {
-   "fichier": "public/modules/ramp/js/ramp-vues.js",
-   "ligne": 114,
+   "fichier": "frontend/ramp/vues.ts",
+   "ligne": 132,
    "forme": "action de barre",
    "evenement": "click",
    "nom": "{ window.location.href = '/modules/droits/index.",

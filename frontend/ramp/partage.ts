@@ -1,6 +1,6 @@
 // OASIS — « Inspections d'aéronefs sur aire de trafic » (RAMP) : ce que les
 // paquets de RAMP partagent, lu sur la page et non importé (ADR-003, 5.c —
-// n° 5.f.142 à 5.f.144).
+// n° 5.f.142 à 5.f.145).
 //
 // Chaque sas de RAMP est un **paquet séparé**, chargé à la position du fichier
 // qu'il remplace. Un paquet qui importerait `traductions.ts` emporterait sa
@@ -55,6 +55,58 @@ export interface PartageFait {
   rappelable?: unknown;
 }
 
+/** Une preuve déposée sur un écart, rattachée à une action. */
+export interface PreuvePac {
+  id?: string;
+  action?: string;
+  intitule?: string;
+  commentaire?: string;
+  nom_origine?: string;
+  taille?: number;
+  depose_le?: string;
+}
+
+/** Un commentaire de suivi de la vérification. */
+export interface SuiviPac {
+  id?: string;
+  date?: string;
+  auteur?: string;
+  texte?: string;
+  modifie_le?: string;
+}
+
+/** Ce que l'autorité prononce sur un plan : chaque volet, un objet libre. */
+export interface EvaluationPac {
+  acceptation: Record<string, unknown>;
+  verification: { suivis?: SuiviPac[]; [cle: string]: unknown };
+  cloture: { effective?: unknown; date_solde?: unknown; solde_par?: unknown; [cle: string]: unknown };
+}
+
+/** L'inspection telle que les états la tiennent, avec ses écarts. */
+export interface InspectionEtat {
+  id?: string;
+  date?: string;
+  status?: string;
+  exploitant?: string;
+  immatriculation?: string;
+  poi_reference?: string;
+  anomalies?: EcartSuivi[];
+}
+
+/** Un écart suivi : son plan, ses preuves, son évaluation et son inspection (n° 5.f.145). */
+export interface EcartSuivi {
+  id?: unknown;
+  itemCode?: string;
+  categorie?: string;
+  description?: string;
+  stdRef?: string;
+  pac?: Record<string, unknown> & { soumis_le?: string; soumis_par?: string; renvoye_le?: string; renvoye_par?: string };
+  preuves?: PreuvePac[];
+  evaluation?: Partial<EvaluationPac>;
+  suivi?: Record<string, unknown>[];
+  inspection?: InspectionEtat;
+}
+
 /** Ce que ces fichiers lisent de l'état de l'écran, et rien de plus. */
 export interface EtatRamp {
   lang?: string;
@@ -66,6 +118,15 @@ export interface EtatRamp {
   // des droits que celui-ci lui a confiés (n° 5.f.144).
   adminPrestataire?: unknown;
   droitsPrestataire?: string[];
+  // Le suivi d'un écart (n° 5.f.145) : les données chargées, l'écart ouvert,
+  // le volet à redessiner, le panneau replié, le suivi en édition, l'action
+  // dont on dépose la preuve.
+  data?: unknown;
+  pacEnCours?: EcartSuivi | null;
+  voletRejouer?: (() => void) | null;
+  pacEvaluationRepliee?: unknown;
+  pacSuiviEdite?: unknown;
+  preuveAction?: unknown;
 }
 
 declare const RAMP_STATE: EtatRamp;
@@ -83,6 +144,9 @@ declare const RAMP_STATE: EtatRamp;
 // | `rampPoiQuand` | `ramp-poi.js` |
 // | `RAMP_COM` | `ramp-communication.js`, chargé **après** : d'où le `typeof` |
 // | `_rNorm`, `rampVuePrestataire` | `ramp-app.js` (n° 5.f.144) |
+// | `rampDate`, `RAMP_API`, `rampPeutContribuer`, `rampEstAdmin`, `rampEstRegional` | `ramp-app.js` (n° 5.f.145) |
+// | `rampTaille`, `rampHorodatage` | `ramp-parametres.js`, chargé **après** (n° 5.f.145) |
+// | `RAMP_PIECE_TAILLE_MAX` | `ramp-poi-actions.js` (n° 5.f.145) |
 declare const _rAttr: (v: unknown) => string;
 declare const _rArg: (v: unknown) => string;
 declare const RAMP_ICONS: Record<string, string>;
@@ -90,6 +154,14 @@ declare const rampPoiQuand: (iso: unknown, par?: unknown) => string;
 declare const RAMP_COM: { etats?: string[] } | undefined;
 declare const _rNorm: (v: unknown) => string;
 declare const rampVuePrestataire: () => boolean;
+declare const rampDate: (v: unknown) => string;
+declare const RAMP_API: string;
+declare const rampPeutContribuer: () => boolean;
+declare const rampEstAdmin: () => boolean;
+declare const rampEstRegional: () => boolean;
+declare const rampTaille: (o: unknown) => string;
+declare const rampHorodatage: (v: unknown) => string;
+declare const RAMP_PIECE_TAILLE_MAX: number;
 
 /** Une valeur échappée pour un attribut (`_rAttr`). */
 export const attr = (v: unknown): string => _rAttr(v);
@@ -105,6 +177,22 @@ export const rampCom = (): { etats?: string[] } | undefined => (typeof RAMP_COM 
 export const norm = (v: unknown): string => _rNorm(v);
 /** La vue active est-elle la vue Prestataire (`rampVuePrestataire`) ? */
 export const vuePrestataire = (): boolean => rampVuePrestataire();
+/** Une date courte (`rampDate`). */
+export const dateCourte = (v: unknown): string => rampDate(v);
+/** La racine de l'API du module (`RAMP_API`). */
+export const rampApiRacine = (): string => RAMP_API;
+/** Le compte peut-il contribuer (`rampPeutContribuer`) ? */
+export const peutContribuer = (): boolean => rampPeutContribuer();
+/** Le compte est-il administrateur (`rampEstAdmin`) ? */
+export const estAdmin = (): boolean => rampEstAdmin();
+/** Le compte est-il coordonnateur régional (`rampEstRegional`) ? */
+export const estRegional = (): boolean => rampEstRegional();
+/** Une taille de fichier, lisible (`rampTaille`). */
+export const taille = (o: unknown): string => rampTaille(o);
+/** Une date et une heure, lisibles (`rampHorodatage`). */
+export const horodatage = (v: unknown): string => rampHorodatage(v);
+/** La taille maximale d'une pièce (`RAMP_PIECE_TAILLE_MAX`). */
+export const pieceTailleMax = (): number => RAMP_PIECE_TAILLE_MAX;
 
 declare global {
   interface Window {
@@ -117,6 +205,12 @@ declare global {
     rampFermerModal?: () => void;
     // `ramp-app.js` : une `function` du premier niveau (n° 5.f.144).
     rampRenderPage?: () => void;
+    // `ramp-app.js` et `ramp-apercu.js` : des `function` du premier niveau (n° 5.f.145).
+    rampLibelleItem?: (code: unknown) => string;
+    rampLoadData?: () => Promise<unknown>;
+    rampMemoriserDefilement?: () => () => void;
+    rampAfficherSlider?: (html: string, taille?: string) => void;
+    rampFermerSlider?: () => void;
   }
 }
 
@@ -180,4 +274,39 @@ export function rampRenderPage(): void {
 /** Une confirmation, par la fenêtre du socle : les arguments reçus, et eux seuls. */
 export function confirmer(...args: Parameters<NonNullable<Window['oasisConfirmer']>>): Promise<boolean> {
   return requis('oasisConfirmer')(...args);
+}
+
+/** Le libellé d'un item (`ramp-app`). */
+export function libelleItem(code: unknown): string {
+  return requis('rampLibelleItem')(code);
+}
+
+/** Les données du module, rechargées (`ramp-app`). */
+export function loadData(): Promise<unknown> {
+  return requis('rampLoadData')();
+}
+
+/** La position de défilement, retenue (`ramp-app`) : rend la fonction qui la restitue. */
+export function memoriserDefilement(): () => void {
+  return requis('rampMemoriserDefilement')();
+}
+
+/** Le volet glissé depuis la droite, rempli (`ramp-apercu`) : les arguments reçus, et eux seuls. */
+export function rampAfficherSlider(...args: [html: string, taille?: string]): void {
+  requis('rampAfficherSlider')(...args);
+}
+
+/** Le volet glissé, refermé (`ramp-apercu`). */
+export function rampFermerSlider(): void {
+  requis('rampFermerSlider')();
+}
+
+/** Le jour courant, au format de la page (le socle) : les arguments reçus, et eux seuls. */
+export function jourCourant(...args: Parameters<NonNullable<Window['oasisJour']>>): string {
+  return requis('oasisJour')(...args);
+}
+
+/** Le message d'une réponse en erreur (le socle) : les arguments reçus, et eux seuls. */
+export function messageErreur(...args: Parameters<NonNullable<Window['oasisMessageErreur']>>): string {
+  return requis('oasisMessageErreur')(...args);
 }

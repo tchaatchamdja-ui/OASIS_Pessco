@@ -772,339 +772,6 @@
    "exerce": true
   },
   {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 41,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerPac()",
-   "nom": "rampFermerPac",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 93,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampSupprimerPreuve(${_rArg(p.id)})",
-   "nom": "rampSupprimerPreuve",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 101,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirDepotPreuve(${_rArg(action)})",
-   "nom": "rampOuvrirDepotPreuve",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 141,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampEnregistrerPac(true)",
-   "nom": "rampEnregistrerPac",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 145,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPacModalRenvoi()",
-   "nom": "rampPacModalRenvoi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 146,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPacModalCloture()",
-   "nom": "rampPacModalCloture",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 172,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 173,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 176,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 191,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 193,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPacRenvoyer()",
-   "nom": "rampPacRenvoyer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 203,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 204,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 207,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 227,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 228,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPacCloturer()",
-   "nom": "rampPacCloturer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 338,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampEnregistrerPac(false)",
-   "nom": "rampEnregistrerPac",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 391,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPacBasculerEvaluation()",
-   "nom": "rampPacBasculerEvaluation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 400,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPacBasculerEvaluation()",
-   "nom": "rampPacBasculerEvaluation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 416,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPacEnregistrerSuivi(${_rArg(x.id)})",
-   "nom": "rampPacEnregistrerSuivi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 418,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPacEditerSuivi('')",
-   "nom": "rampPacEditerSuivi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 423,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPacEditerSuivi(${_rArg(x.id)})",
-   "nom": "rampPacEditerSuivi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 425,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPacSupprimerSuivi(${_rArg(x.id)})",
-   "nom": "rampPacSupprimerSuivi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 436,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPacAjouterSuivi('rampPacSuiviTexte')",
-   "nom": "rampPacAjouterSuivi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 475,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPacAjouterSuivi('rampPacSuiviResultats')",
-   "nom": "rampPacAjouterSuivi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 488,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPacEvaluer({ date_solde: this.value })",
-   "nom": "rampPacEvaluer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 493,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPacEvaluer({ solde_par: this.value })",
-   "nom": "rampPacEvaluer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 597,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerPac()",
-   "nom": "rampFermerPac",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 622,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPacModalCloture()",
-   "nom": "rampPacModalCloture",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 650,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampEnregistrerBrouillonPreuves()",
-   "nom": "rampEnregistrerBrouillonPreuves",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 679,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampSupprimerPreuve(${_rArg(p.id)})",
-   "nom": "rampSupprimerPreuve",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 687,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirDepotPreuve('')",
-   "nom": "rampOuvrirDepotPreuve",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 697,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 698,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 702,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 729,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-pac.js",
-   "ligne": 730,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampEnvoyerPreuve()",
-   "nom": "rampEnvoyerPreuve",
-   "exerce": true
-  },
-  {
    "fichier": "public/modules/ramp/js/ramp-parametres.js",
    "ligne": 87,
    "forme": "en ligne",
@@ -3065,6 +2732,339 @@
    "evenement": "click",
    "source": "rampRetirerLigneImport(${n})",
    "nom": "rampRetirerLigneImport",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 49,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPacBasculerEvaluation()",
+   "nom": "rampPacBasculerEvaluation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 58,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPacBasculerEvaluation()",
+   "nom": "rampPacBasculerEvaluation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 74,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPacEnregistrerSuivi(${arg(x.id)})",
+   "nom": "rampPacEnregistrerSuivi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 76,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPacEditerSuivi('')",
+   "nom": "rampPacEditerSuivi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 81,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPacEditerSuivi(${arg(x.id)})",
+   "nom": "rampPacEditerSuivi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 83,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPacSupprimerSuivi(${arg(x.id)})",
+   "nom": "rampPacSupprimerSuivi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 94,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPacAjouterSuivi('rampPacSuiviTexte')",
+   "nom": "rampPacAjouterSuivi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 133,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPacAjouterSuivi('rampPacSuiviResultats')",
+   "nom": "rampPacAjouterSuivi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 146,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPacEvaluer({ date_solde: this.value })",
+   "nom": "rampPacEvaluer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 151,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPacEvaluer({ solde_par: this.value })",
+   "nom": "rampPacEvaluer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 255,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerPac()",
+   "nom": "rampFermerPac",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 280,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPacModalCloture()",
+   "nom": "rampPacModalCloture",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 308,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampEnregistrerBrouillonPreuves()",
+   "nom": "rampEnregistrerBrouillonPreuves",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 337,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampSupprimerPreuve(${arg(p.id)})",
+   "nom": "rampSupprimerPreuve",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 345,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirDepotPreuve('')",
+   "nom": "rampOuvrirDepotPreuve",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 355,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 356,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 360,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 387,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 388,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampEnvoyerPreuve()",
+   "nom": "rampEnvoyerPreuve",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac.ts",
+   "ligne": 59,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerPac()",
+   "nom": "rampFermerPac",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac.ts",
+   "ligne": 111,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampSupprimerPreuve(${arg(p.id)})",
+   "nom": "rampSupprimerPreuve",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac.ts",
+   "ligne": 119,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirDepotPreuve(${arg(action)})",
+   "nom": "rampOuvrirDepotPreuve",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac.ts",
+   "ligne": 159,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampEnregistrerPac(true)",
+   "nom": "rampEnregistrerPac",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac.ts",
+   "ligne": 163,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPacModalRenvoi()",
+   "nom": "rampPacModalRenvoi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac.ts",
+   "ligne": 164,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPacModalCloture()",
+   "nom": "rampPacModalCloture",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac.ts",
+   "ligne": 190,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac.ts",
+   "ligne": 191,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac.ts",
+   "ligne": 194,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac.ts",
+   "ligne": 209,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac.ts",
+   "ligne": 211,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPacRenvoyer()",
+   "nom": "rampPacRenvoyer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac.ts",
+   "ligne": 221,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac.ts",
+   "ligne": 222,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac.ts",
+   "ligne": 225,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac.ts",
+   "ligne": 245,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac.ts",
+   "ligne": 246,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPacCloturer()",
+   "nom": "rampPacCloturer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac.ts",
+   "ligne": 356,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampEnregistrerPac(false)",
+   "nom": "rampEnregistrerPac",
    "exerce": true
   },
   {

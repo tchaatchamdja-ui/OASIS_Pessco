@@ -1,5 +1,5 @@
 {
- "releve": "2026-11-23",
+ "releve": "2026-11-24",
  "gestesNommes": 209,
  "occurrences": 366,
  "exerces": 209,
@@ -2186,60 +2186,6 @@
    "exerce": true
   },
   {
-   "fichier": "public/modules/ramp/js/ramp-poi-partage.js",
-   "ligne": 49,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-partage.js",
-   "ligne": 50,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-partage.js",
-   "ligne": 53,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-partage.js",
-   "ligne": 79,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-partage.js",
-   "ligne": 80,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPoiPartager()",
-   "nom": "rampPoiPartager",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-partage.js",
-   "ligne": 102,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPoiRappelerPartage(${_rArg(pa.id)}, ${_rArg(etat)})",
-   "nom": "rampPoiRappelerPartage",
-   "exerce": true
-  },
-  {
    "fichier": "public/modules/ramp/js/ramp-poi.js",
    "ligne": 126,
    "forme": "en ligne",
@@ -3263,6 +3209,60 @@
    "evenement": "click",
    "source": "rampVoirMotDePasse(${_rArg(id)})",
    "nom": "rampVoirMotDePasse",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-partage.ts",
+   "ligne": 63,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-partage.ts",
+   "ligne": 64,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-partage.ts",
+   "ligne": 67,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-partage.ts",
+   "ligne": 93,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-partage.ts",
+   "ligne": 94,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPoiPartager()",
+   "nom": "rampPoiPartager",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-partage.ts",
+   "ligne": 116,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPoiRappelerPartage(${arg(pa.id)}, ${arg(etat)})",
+   "nom": "rampPoiRappelerPartage",
    "exerce": true
   },
   {

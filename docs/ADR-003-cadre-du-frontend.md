@@ -868,7 +868,7 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            | PLAN (`planification`) | 5 955 | **93 gestes nommés, 87 exercés** — le plafond : le seul reste, la barre de sous-onglets, est inatteignable —, 5 indécidables — relevé figé et gardé, suite n° 0.b du 4 novembre 2026, repris le 12 novembre avec la correction du nommage (n° 5.f.83), mesuré par **deux** suites depuis le 14 novembre, `planification-navigateur` et `plan-gestes` (n° 5.f.99) ; l'approbation du directeur et la transmission rendues à l'écran (n° 5.f.100) ; **converti** — 13 fichiers sur 13 : les trois sans interface, puis « Mes activités », les profils de risque, le calendrier, le tableau de bord et sa carte calendrier, la validation et l'historique, la liste et le détail des plans, les fenêtres de saisie, les actes du circuit et les pastilles, la coquille (n° 5.f.101, 5.f.102, 5.f.104 à 5.f.109) ; plus aucun fichier en JavaScript ; l'état déclaré en un seul endroit, la façade `window.PL` retirée, une course des discussions corrigée (n° 5.f.110 à 5.f.112) |
            | CARE (`mesures`) | 6 422 | **89 gestes nommés, 86 exercés** — le plafond : aucun reste non exercé —, 3 indécidables — idem, 4 novembre 2026, repris le 16 novembre et mesuré par **deux** suites, `mesures-navigateur` et `mesures-gestes` (n° 5.f.114, 5.f.115) ; **converti** — 9 fichiers sur 9 : les libellés, les instances, les Paramètres, les états et leur page, le suivi, le traitement, la qualification, la coquille (n° 5.f.116 à 5.f.124) ; plus aucun fichier en JavaScript, la frontière `restant.d.ts` retirée ; la façade retirée — 73 noms posés pour personne, 160 gardés, chacun avec un lecteur (n° 5.f.125) ; l'état et les formes de l'API déclarés une fois, sans signature d'index (n° 5.f.126) |
            | PR (`profil_risque`) | 7 154 | **88 gestes nommés, 85 exercés** — le plafond : les trois restants sont des écouteurs indécidables, exercés par `pr-gestes` —, 3 indécidables — relevé du 5 novembre 2026 (n° 5.f.69 et 5.f.70), repris le 19 novembre et mesuré par **deux** suites, `profil-risque-navigateur` et `pr-gestes` (n° 5.f.127) ; **converti** — 9 fichiers sur 9 : les libellés et les indices, l'instance regardée, la bibliothèque, le tableau de bord, les Paramètres, les évaluations, les profils et les statistiques, la fiche d'évaluation, la coquille (n° 5.f.128 à 5.f.136) ; plus aucun fichier en JavaScript, la frontière `restant.d.ts` retirée ; la façade retirée — 76 noms posés pour personne, 96 gardés (n° 5.f.137) ; l'état déclaré en un seul endroit (n° 5.f.138) |
-           | RAMP | 12 489 | **209 gestes nommés, 209 exercés** — mesurés par deux suites, `ramp-navigateur` et `ramp-gestes` (n° 5.f.139) ; **en conversion** — 3 fichiers sur 13 : les libellés, le retour d'action, la barre supérieure (n° 5.f.140 à 5.f.142) |
+           | RAMP | 12 489 | **209 gestes nommés, 209 exercés** — mesurés par deux suites, `ramp-navigateur` et `ramp-gestes` (n° 5.f.139) ; **en conversion** — 4 fichiers sur 13 : les libellés, le retour d'action, la barre supérieure, le partage d'une transmission (n° 5.f.140 à 5.f.143) |
            | SURV (`execution`) | 24 162 | **323 gestes nommés, 320 exercés** (99 %) — tous les décidables —, 512 occurrences sur 518 dont 6 indécidables — mesuré par **treize** suites depuis le 13 novembre 2026, `surv`, `surv-pieces`, `surv-parametres`, `surv-coquille`, `surv-circuit`, `surv-plans`, `surv-processus`, `surv-documents`, `surv-dossiers`, `surv-barre`, `surv-constatations`, `surv-prestataire` et `surv-fenetres`, dont le relevé réunit les journaux (n° 5.f.81, 5.f.82, 5.f.84 à 5.f.98) ; le plus gros écran. Plus aucune de ses pages n'est sans chemin ; les comptes de l'organisme, le **plan d'actions correctives** et les **notifications** sont exercés en entier — 10 sur 10, 47 sur 47, 33 sur 33 —, la **coquille et sa barre de filtres** à 29 occurrences sur 30, le **paramétrage des checklists** à 60 sur 61 dont le seul reste est indécidable, le **remplisseur de checklist** en entier — 16 sur 16, ses quatre échanges de fichier compris —, les constatations à 59 sur 60, les activités à 66 sur 67 — leurs restes indécidables —, et le **formulaire de constatation** en entier — 18 occurrences sur 18, son tiroir, ses références, sa date due et sa preuve comprises. Plus aucun téléchargement de cet écran n’est sans ronde. **Plus aucun nom décidable n'est sans ronde.** `execViewFNC` et `execAccuserReception`, qu'on disait ici hors de portée — offerts au seul compte qui ne gouverne pas —, le sont en vue Prestataire, que la barre offre au super-administrateur (n° 5.f.97, qui corrige cette phrase). `exec-etats.js` est entier, 34 sur 34 — ses six occurrences d'hier étaient des indécidables, que le relevé sait désormais rapporter à leur geste (n° 5.f.89, qui corrige ce que le n° 5.f.88 en avait dit). La **page des plans** est entière à son tour, `exec-plans.js` 10 sur 10 — export, historique, réinitialisation et archivage (n° 5.f.90). La **configuration des processus** l'est aussi, `exec-processus-config.js` 17 sur 17 — ses deux filtres et le retrait d'un acteur (n° 5.f.91). Les **documents imprimables** sont éprouvés dans leur vraie fenêtre, le mouchard posé dedans — `exec-rapports.js` 6 sur 6, `exec-fiche.js` 10 sur 11 (n° 5.f.92). Les **tris des dossiers** en cours et archivés sont mesurés à deux lignes, `exec-prestataires.js` 8 sur 8 (n° 5.f.93). « Soumettre pour validation » depuis l'aperçu est exercé, `exec-fiche.js` 11 sur 11 — et un dossier supprimé que l'écran redemandait est corrigé (n° 5.f.94). La **barre du socle** est entière, `exec-adapters.js` 4 sur 4 — l'instance regardée et le renvoi vers la gestion des droits —, et un bouton des droits qui manquait quand le compte arrivait le dernier est corrigé (n° 5.f.95). La remise d'une constatation directe, l'œil des statistiques et le fond de la fenêtre de commentaire sont exercés, `exec-dashboard.js` 29 sur 29 (n° 5.f.96) ; l'accusé de réception et la consultation d'une constatation, du côté de l'organisme, le sont aussi — et le dernier « non exercé », `e`, était un paramètre que le relevé lisait comme un nom (n° 5.f.97). Les fonctions fléchées posées en propriété, que le relevé laissait dehors — seize, et non sept —, sont nommées par leur texte des deux côtés ; les cinq renoncements qu'aucune suite ne pressait le sont par `surv-fenetres` (n° 5.f.98). |
 
            ── Ce tableau a dit « non mesuré » pendant un mois de trop ──
@@ -16288,3 +16288,77 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            | Relevé des gestes | **209 sur 209**, refigé : les quatre gestes de la barre passent de `js/ramp-vues.js` à `frontend/ramp/vues.ts`, mêmes noms, même nombre. L'un change de source, `rampAppliquerVue(k as string)` |
            | Suites | `taille` 77, `unitaires` 182, `frontend` 13, `traductions` 24, `ramp` 305, et `ramp-navigateur` et `ramp-gestes` par le relevé — toutes vertes |
            | Campagne | n° 57 : **1 918 contrôles, aucun rouge**, sur les n° 5.f.141 et 5.f.142 réunis |
+
+       5.f.143 [x] **RAMP en TypeScript, quatrième fichier : le partage d'une
+           transmission — et deux arguments de trop** — fait le 24 novembre
+           2026. `ramp-poi-partage.js` (151 lignes) : le formulaire qui met
+           une fiche transmise à la disposition d'autres États membres,
+           rappelle ce qui est déjà parti, et permet de revenir sur un envoi.
+
+           Seul `ramp-poi.js` le lit, par le bouton de la fiche ; la page le
+           nomme dans sa liste de réparation, que le garde du n° 5.f.141
+           vérifie.
+
+           ── Trois fichiers ──
+
+           | Fichier | Lignes | Ce qu'il porte |
+           |---|---|---|
+           | `poi-partage.ts` | 165 | les quatre fonctions, transcrites à la lettre, le HTML au caractère près |
+           | `globales/ramp-poi-partage.ts` | 34 | le sas : quatre noms posés |
+           | `partage.ts` | 89 → 160 | ce que ce fichier lit d'autres scripts, ajouté |
+
+           ── Ce qu'il lit ailleurs ──
+
+           | Nom | Défini par | Lu |
+           |---|---|---|
+           | `_rEsc`, `rampAfficherModal`, `rampFermerModal` | `ramp-app.js`, `ramp-apercu.js` : des `function` | sur `window`, à l'appel |
+           | `_rAttr`, `_rArg`, `RAMP_ICONS` | `ramp-app.js` : des `const` | par leur nom |
+           | `rampPoiQuand` | `ramp-poi.js` : une `const` | par leur nom |
+           | `RAMP_COM` | `ramp-communication.js` : une `const`, chargée **après** | par son nom, derrière le même `typeof` |
+
+           Les quatre `const` sont aussi publiées sur `window`, mais à la fin
+           de leur fichier, et `ramp-communication.js` se charge après celui-ci.
+           Les lire par leur nom, comme l'ancien, est la seule lecture qui ne
+           dépende pas de l'ordre des balises.
+
+           ── Deux arguments de trop ──
+
+           La première comparaison a rendu **32 972 écarts**, tous de la même
+           forme : `rampApi('/requetes')` arrivait avec deux arguments, le
+           second `undefined`. Le relais de `partage.ts` écrivait
+           `requis('rampApi')(chemin, options)`, et transmettait donc toujours
+           deux valeurs ; `rampToast` de même. Une fois corrigés, il en restait
+           11 960, `rampPoiQuand` relayé de la même façon.
+
+           Sans effet sur la page aujourd'hui : `rampApi` et le socle
+           traitent un `undefined` comme une absence. Mais un relais qui
+           change l'arité n'est plus transparent, et une fonction qui lit
+           `arguments.length` le verrait. Les trois relais transmettent
+           désormais les arguments reçus, et eux seuls.
+
+           La barre (n° 5.f.142) emprunte les mêmes relais : son comparateur,
+           rejoué sur les paquets reconstruits, rend toujours **0 écart sur
+           50 684**. Ses appels passaient déjà deux arguments.
+
+           ── La comparaison ──
+
+           | | |
+           |---|---|
+           | Scénarios comparés | **71 602**, 35 801 par paquet, développement et production. La page est de papier : `document` répond à ce que le fichier lui demande, et sa modale contient ce que `rampAfficherModal` y a écrit — le redessin à l'arrivée des États se juge donc sur le HTML réel. Six fiches, six états des partages déjà faits, quatre états du menu Communication (absent compris), sept issues de la requête (acceptée, vide, `null`, refusée avec ou sans message, par une chaîne, par `null`), trois états de la modale, la zone d'erreur présente ou non ; pour l'envoi, six jeux de cases (cochées, grisées) et trois jeux d'États cochés ; l'état absent. Sont comparés les requêtes et leur arité, le HTML entier, les messages d'erreur, les retours d'action, l'état et `RAMP_COM` après coup. **0 écart**, et l'ancien contre lui-même rend 0 aussi |
+           | Mutations | **18, toutes détectées**, de 168 à 16 416 écarts : la lettre non partie comptée, la longueur des États ignorée, le redessin sans modale, le cache des partages d'une autre fiche, la case inversée, les pièces à zéro, le séparateur, le bouton de rappel sur tout partage, le cache gardé après un rappel, le message du serveur ignoré, une case grisée comptée, l'État requis ôté, la modale restée ouverte, `rampPoiPartager` non posé, un refus `null` qui ne lève plus, l'auteur passé à la date, le `typeof` de `RAMP_COM` ôté, le texte échappé comme un attribut |
+
+           Le comparateur avait d'abord rendu **rien du tout**, sans erreur :
+           une requête bornée ne se résolvait jamais, la boucle d'événements
+           de Node se vidait, et le processus sortait à 0. Il garde désormais
+           la boucle ouverte jusqu'au compte. Le quinzième mutant tient la
+           lettre de l'ancien : `e.message` sans garde, si bien qu'un refus
+           `null` lève dans le `catch` — ici comme là.
+
+           ── Où en est RAMP ──
+
+           | | |
+           |---|---|
+           | Fichiers convertis | **4 sur 13** |
+           | Relevé des gestes | **209 sur 209**, refigé : les six gestes de la modale passent de `js/ramp-poi-partage.js` à `frontend/ramp/poi-partage.ts`, mêmes noms, même nombre. L'un change de source, `_rArg` devenu `arg` |
+           | Suites | `taille` 77, `unitaires` 182, `frontend` 13, `traductions` 24, `ramp` 305, et `ramp-navigateur` et `ramp-gestes` par le relevé — toutes vertes |
+           | Campagne | n° 58 : **1 918 contrôles, aucun rouge** |

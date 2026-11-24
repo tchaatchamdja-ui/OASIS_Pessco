@@ -1,6 +1,6 @@
 // OASIS — « Inspections d'aéronefs sur aire de trafic » (RAMP) : ce que les
 // paquets de RAMP partagent, lu sur la page et non importé (ADR-003, 5.c —
-// n° 5.f.142).
+// n° 5.f.142, 5.f.143).
 //
 // Chaque sas de RAMP est un **paquet séparé**, chargé à la position du fichier
 // qu'il remplace. Un paquet qui importerait `traductions.ts` emporterait sa
@@ -38,20 +38,72 @@ export interface EtatInstance {
   instances?: string[];
 }
 
+/** Une transmission en cours : la fiche ouverte, ses lettres et ses pièces. */
+export interface FicheEnCours {
+  id?: string;
+  reference?: string;
+  communications?: { cible?: string; envoye?: unknown }[];
+  pieces?: unknown[];
+}
+
+/** Ce qu'une transmission a déjà mis à disposition, et de quels États. */
+export interface PartageFait {
+  id?: string;
+  etats?: string[];
+  elements?: Record<string, unknown>;
+  partage_le?: string;
+  rappelable?: unknown;
+}
+
 /** Ce que ces fichiers lisent de l'état de l'écran, et rien de plus. */
 export interface EtatRamp {
   lang?: string;
   vue?: EtatVue;
   instance?: EtatInstance;
+  poiEnCours?: FicheEnCours | null;
+  poiPartages?: { poi_id?: string | undefined; liste?: PartageFait[] } | null;
 }
 
 declare const RAMP_STATE: EtatRamp;
+
+// ── Les autres noms lus par leur nom (n° 5.f.143) ──
+//
+// Quatre `const` du premier niveau d'autres scripts, encore en JavaScript. Ils
+// les publient aussi sur `window`, mais **à la fin** de leur fichier, et deux
+// de ces fichiers se chargent après ceux de RAMP qui les lisent : on les lit
+// donc par leur nom, comme l'ancien, au moment de l'appel.
+//
+// | Nom | Défini par |
+// |---|---|
+// | `_rAttr`, `_rArg`, `RAMP_ICONS` | `ramp-app.js` |
+// | `rampPoiQuand` | `ramp-poi.js` |
+// | `RAMP_COM` | `ramp-communication.js`, chargé **après** : d'où le `typeof` |
+declare const _rAttr: (v: unknown) => string;
+declare const _rArg: (v: unknown) => string;
+declare const RAMP_ICONS: Record<string, string>;
+declare const rampPoiQuand: (iso: unknown, par?: unknown) => string;
+declare const RAMP_COM: { etats?: string[] } | undefined;
+
+/** Une valeur échappée pour un attribut (`_rAttr`). */
+export const attr = (v: unknown): string => _rAttr(v);
+/** Une valeur passée en argument d'un `onclick` (`_rArg`). */
+export const arg = (v: unknown): string => _rArg(v);
+/** Les icônes du module (`RAMP_ICONS`). */
+export const icones = (): Record<string, string> => RAMP_ICONS;
+/** Une date et son auteur, lisibles (`rampPoiQuand`) : les arguments reçus, et eux seuls. */
+export const quand = (...args: [iso: unknown, par?: unknown]): string => rampPoiQuand(...args);
+/** L'état du menu Communication, s'il est chargé (`RAMP_COM`). */
+export const rampCom = (): { etats?: string[] } | undefined => (typeof RAMP_COM !== 'undefined' ? RAMP_COM : undefined);
 
 declare global {
   interface Window {
     // `ramp-app.js`, encore en JavaScript : une `function` du premier niveau,
     // donc sur `window`.
     rampApi?: (chemin: string, options?: RequestInit) => Promise<unknown>;
+    // `ramp-app.js` et `ramp-apercu.js` : des `function` du premier niveau.
+    _rEsc?: (v: unknown) => string;
+    rampAfficherModal?: (html: string) => void;
+    rampFermerModal?: () => void;
   }
 }
 
@@ -78,12 +130,31 @@ export function rt(cle: string, ...valeurs: unknown[]): string {
   return requis('rt')(cle, ...valeurs);
 }
 
+// Les deux suivantes transmettent **les arguments reçus, et eux seuls** :
+// `rampApi('/requetes')` arrive avec un argument, comme l'ancien l'envoyait,
+// non avec un second `undefined` (mesuré, n° 5.f.143).
+
 /** Un retour d'action, par la fonction que la page porte (`ramp-notif`). */
-export function rampToast(message: unknown, type?: string): HTMLElement | null {
-  return requis('rampToast')(message, type);
+export function rampToast(...args: [message: unknown, type?: string]): HTMLElement | null {
+  return requis('rampToast')(...args);
 }
 
 /** Une requête au module, par la fonction que la page porte (`ramp-app`). */
-export function rampApi(chemin: string, options?: RequestInit): Promise<unknown> {
-  return requis('rampApi')(chemin, options);
+export function rampApi(...args: [chemin: string, options?: RequestInit]): Promise<unknown> {
+  return requis('rampApi')(...args);
+}
+
+/** Une valeur échappée pour le texte (`ramp-app`). */
+export function esc(v: unknown): string {
+  return requis('_rEsc')(v);
+}
+
+/** La modale de l'écran, remplie (`ramp-apercu`). */
+export function rampAfficherModal(html: string): void {
+  requis('rampAfficherModal')(html);
+}
+
+/** La modale de l'écran, vidée (`ramp-apercu`). */
+export function rampFermerModal(): void {
+  requis('rampFermerModal')();
 }

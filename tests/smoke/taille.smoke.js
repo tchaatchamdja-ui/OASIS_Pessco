@@ -1121,6 +1121,40 @@ module.exports = async function tailleSmoke() {
     pagesCollisionnees.length ? pagesCollisionnees.join(' · ')
       : `${COLLISIONS.length} collision(s) connue(s) tenue(s) latente(s) : ${COLLISIONS.map((c) => c.nom).join(', ')}`);
 
+  // ── Toute liste de réparation nomme un script servi, qui pose son nom ──
+  //
+  // La page de RAMP répare une coquille servie depuis le cache : elle liste des
+  // paires `['rampToast', '/modules/ramp/js/ramp-notif.js']`, et recharge le
+  // script dont la fonction manque. Ce chemin n'est pas une balise : ni la
+  // construction ni aucun garde ne le lisait. Converti, un fichier quitte `js/`
+  // pour `app/`, et la paire continue de nommer l'ancien. Rien ne rougit, la
+  // page démarre, et le défaut attend le seul jour où la liste sert : celui où
+  // un script manque. Elle demande alors un fichier disparu, et le démarrage
+  // échoue sur « script manquant », à l'endroit même qu'elle devait réparer.
+  //
+  // Trouvé en convertissant `ramp-notif.js`, le premier des neuf fichiers
+  // listés à partir (ADR-003, n° 5.f.141). Deux exigences : le fichier existe
+  // sous `public/`, construit ou non, et il porte le nom qu'on y attend.
+  const PAIRE_REPARATION = /\[\s*'([A-Za-z_$][\w$]*)'\s*,\s*'(\/[^'?]+\.js)'\s*\]/g;
+  const reparations = [];
+  const reparationsFausses = [];
+  pagesHtml().forEach((fichier) => {
+    const texte = fs.readFileSync(fichier, 'utf8');
+    for (const m of texte.matchAll(PAIRE_REPARATION)) {
+      reparations.push(m[2]);
+      const servi = path.join(RACINE, 'public', m[2]);
+      if (!fs.existsSync(servi)) {
+        reparationsFausses.push(`${relatif(fichier)} → ${m[2]} : absent`);
+      } else if (!new RegExp(`\\b${m[1].replace(/\$/g, '\\$')}\\b`).test(fs.readFileSync(servi, 'utf8'))) {
+        reparationsFausses.push(`${relatif(fichier)} → ${m[2]} : ne porte pas ${m[1]}`);
+      }
+    }
+  });
+  verifier('toute liste de réparation nomme un script servi, qui pose son nom',
+    reparations.length > 0 && reparationsFausses.length === 0,
+    reparationsFausses.length ? reparationsFausses.join(' · ')
+      : `${reparations.length} paire(s) lue(s)`);
+
   // ── Aucun fichier du portail ne redéclare l'état partagé ──
   //
   // Sept noms sont passés de `let` au premier niveau d'`app.js` à des propriétés
@@ -2499,7 +2533,11 @@ module.exports = async function tailleSmoke() {
     // 2 377 → 2 473 : le garde qui vérifie qu'un écran charge le fichier du
     // socle dont il appelle les noms. Il est né d'un défaut que rien d'autre
     // ne pouvait voir — cinq téléchargements de SURV levaient une exception.
-    'taille.smoke.js': 2473,
+    //
+    // 2 473 → 2 602 : le garde des listes de réparation. Un chemin qu'aucune
+    // balise ne porte, lu par aucune construction : converti, un fichier de
+    // RAMP l'aurait laissé nommer un script disparu (n° 5.f.141).
+    'taille.smoke.js': 2602,
     // 1 802 → 1 997 : cinq contrôles de plus, et les deux derniers tiennent le
     // relevé lui-même. Trois sur le nommage — l'aide de fichier qui écrit un
     // gestionnaire, le refus de poursuivre l'indirection d'un cran de plus, le

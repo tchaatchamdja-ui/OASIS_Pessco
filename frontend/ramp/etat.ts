@@ -1,6 +1,6 @@
 // OASIS — « Inspections d'aéronefs sur aire de trafic » (RAMP) : les types de
 // l'état de l'écran, et de ce que les écrans y lisent (ADR-003, 5.c —
-// n° 5.f.148 et 5.f.149).
+// n° 5.f.148 à 5.f.150).
 //
 // Ils vivaient dans `partage.ts`, qui les réexporte : aucun import ne change.
 // Ils n'en sortent que pour la place — l'écran des paramètres ajoute à l'état
@@ -8,7 +8,9 @@
 // cents lignes. Des types seuls : rien ici ne s'exécute, et les paquets
 // construits n'en changent pas d'un octet.
 //
-// `RAMP_STATE` lui-même s'y importera quand `ramp-app.js` sera converti.
+// `RAMP_STATE` lui-même n'y vit pas : il naît dans `app-etat.ts` (n° 5.f.150),
+// et les autres paquets le lisent sur `window` — un import en ferait une copie
+// par paquet.
 
 /** La vue active : AAC ou Prestataire, et ce que la barre en montre. */
 export interface EtatVue {
@@ -233,7 +235,7 @@ export interface EtatRamp {
   // Le dépôt, les contacts et les paramètres (n° 5.f.148). `ramp-app.js` pose
   // ces champs au départ, et l'ancien les lisait sans garde : ils sont dus.
   user: CompteRamp | null;
-  filtres: Record<string, unknown>;
+  filtres: FiltresRamp;
   etatsContact: string[];
   paramOnglet: string;
   paramBarreRepliee: boolean;
@@ -259,6 +261,23 @@ export interface EtatRamp {
   poiVoletsTransmission: Record<string, boolean>;
   poiCommentairesReplies: boolean;
   pieceEnCours: PiecePoi | null;
+  // La coquille (n° 5.f.150) : le compte, la page, la barre latérale, le thème,
+  // le tri de chaque tableau, l'aperçu d'un rapport, la recherche et les
+  // trimestres ouverts, les catégories masquées, les groupes et les lignes
+  // dépliés. `ramp-app.js` les pose tous au départ.
+  privilege: string;
+  currentPage: string;
+  sidebarCollapsed: boolean;
+  theme: string;
+  tri: Record<string, TriRamp | null>;
+  apercu: InspectionRamp | null;
+  apercuPoi: FicheEnCours | null;
+  rechercheOuverte: boolean;
+  trimestresOuvert: boolean;
+  catMasquees: Record<string, boolean>;
+  groupesOuverts: Record<string, boolean>;
+  ecartsDeplies: Record<string, boolean>;
+  inspectionsDepliees: Record<string, boolean>;
 }
 
 /** Une inspection, telle que les statistiques la lisent (n° 5.f.147). */
@@ -312,7 +331,7 @@ export interface AnalyseImport {
 }
 
 /** Le compte connecté, tel que l'écran des paramètres le lit (n° 5.f.148). */
-export interface CompteRamp { username?: string; role_ramp?: string; etats?: string[] }
+export interface CompteRamp { username?: string; role_ramp?: string; etats?: string[]; prenom?: string; nom?: string }
 
 /** Un fichier qu'un État a déposé. */
 export interface Depot {
@@ -373,3 +392,56 @@ export interface EcranAeronefs {
   chargement: boolean; resultat: PageAeronefs | null; page: number; ouverts: Record<string, boolean>;
   filtres: Record<string, string>;
 }
+
+// ── La coquille (n° 5.f.150) ──
+
+/** Le tri d'un tableau : la colonne, et le sens. */
+export interface TriRamp { cle: string; sens: string }
+
+/**
+ * Les filtres du module : les onze communs aux écrans, et ceux du dépôt, que
+ * l'index laisse lire par leur nom.
+ */
+export interface FiltresRamp {
+  [cle: string]: unknown;
+  annee?: string; trimestre?: string | string[]; etat?: string; exploitant?: string; aeronef?: string;
+  immatriculation?: string; categorie?: string; action?: string; statut?: string; recherche?: string;
+  paysUemoa?: string[];
+}
+
+/** Un écart tel que son inspection le porte. */
+export interface AnomalieRamp {
+  [cle: string]: unknown;
+  id?: string; itemCode?: string; categorie?: unknown; action?: unknown; description?: string; stdRef?: string;
+  preuves?: unknown[]; pac?: { soumis_le?: string }; evaluation?: { cloture?: { effective?: unknown } };
+}
+
+/** Un écart, avec l'inspection qui le porte. */
+export interface EcartRamp extends AnomalieRamp { inspection: InspectionRamp }
+
+/**
+ * Une inspection, telle que la coquille, les listes et l'aperçu la lisent.
+ * L'aperçu reprend chaque champ du formulaire : l'index les laisse lire par
+ * leur nom, sans les énumérer tous.
+ */
+export interface InspectionRamp {
+  [cle: string]: unknown;
+  id?: string; date?: unknown; pays?: string; exploitant?: string; aeronef?: string; immatriculation?: string;
+  vol?: string; status?: string; poi_reference?: string; poi_id?: string; itemsInspectes?: unknown;
+  anomalies?: AnomalieRamp[] | null;
+}
+
+/** Les données que la coquille charge au départ. */
+export interface DonneesRamp { inspections: InspectionRamp[]; parametres: ParametresRamp; depots: Depot[]; contacts: Contact[] }
+
+/** Une entrée du menu : son libellé, son icône, et la vue qui la porte. */
+export interface EntreeNav { cle: string; icon: string; aac?: boolean; prestataire?: boolean; reserve?: string }
+
+/** Une facette des filtres : la liste qu'elle parcourt, et la valeur qu'elle y lit. */
+export interface FacetteRamp { source: 'inspections' | 'ecarts'; valeur: (x: Record<string, unknown>) => unknown }
+
+/** Les écarts comptés par catégorie, et leur total. */
+export interface CompteCat { [cle: string]: number; total: number; 1: number; 2: number; 3: number; G: number }
+
+/** Les écarts d'un exploitant : par catégorie, pondérés, et rapportés aux items inspectés. */
+export interface CompteExp extends CompteCat { score: number; items: number }

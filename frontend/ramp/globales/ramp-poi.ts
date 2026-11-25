@@ -10,7 +10,8 @@
 //
 // | Lu par | Noms |
 // |---|---|
-// | `ramp-app.js`, par leur nom nu | `rampChargerPoi`, `rampRenderPoi`, `rampAjouterInspection` |
+// | `ramp-app.js`, par leur nom nu ; sur `window` à l'appel depuis le n° 5.f.150 | `rampChargerPoi`, `rampRenderPoi` |
+// | `ramp-app.js`, dans un `onclick` | `rampAjouterInspection` |
 // | la page, dans sa liste de réparation | `rampRenderPoi` |
 // | `partage.ts`, par son nom nu | `rampPoiQuand` |
 // | les gabarits, dans leurs `onclick` | la plupart des autres |
@@ -63,6 +64,15 @@ import {
   rampPoiEquipe, rampPoiRedessinerEquipe, rampPoiRetirerInspecteur, rampRenvoyerPoi,
   rampSoumettrePoi, rampSupprimerPoi, rampValiderPoi, rampVoirInspectionDuPoi,
 } from '../poi-actions';
+
+// La coquille les lit sur `window` : elle aiguille l'écran, et le charge
+// (n° 5.f.150).
+declare global {
+  interface Window {
+    rampChargerPoi?: typeof rampChargerPoi;
+    rampRenderPoi?: typeof rampRenderPoi;
+  }
+}
 
 Object.assign(window, {
   RAMP_POI_VIDE, rampChargerPoi, rampPoiCtx, rampRenderPoi, rampPoiLignes, rampAjouterInspection,

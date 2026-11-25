@@ -1,6 +1,6 @@
 // OASIS — « Inspections d'aéronefs sur aire de trafic » (RAMP) : ce que les
 // paquets de RAMP partagent, lu sur la page et non importé (ADR-003, 5.c —
-// n° 5.f.142 à 5.f.148).
+// n° 5.f.142 à 5.f.150).
 //
 // Chaque sas de RAMP est un **paquet séparé**, chargé à la position du fichier
 // qu'il remplace. Un paquet qui importerait `traductions.ts` emporterait sa
@@ -10,14 +10,15 @@
 // `window`, **au moment de l'appel**, comme les fichiers en JavaScript la
 // lisaient par son nom.
 //
-// ── Et l'état, qui n'est pas sur `window` ──
+// ── Et l'état ──
 //
-// `RAMP_STATE` est une `const` du premier niveau de `ramp-app.js`, encore en
-// JavaScript, et ce fichier ne la pose pas sur `window` (mesuré, n° 5.f.140).
-// On la lit donc par son nom, comme l'ancien : esbuild laisse intact un
-// identifiant qu'il ne déclare pas, et la page le résout dans la portée globale
-// que partagent les scripts classiques. Absente, elle lève `ReferenceError`,
-// comme l'ancien. Elle s'importera d'`etat.ts` quand `ramp-app.js` sera converti.
+// `RAMP_STATE` était une `const` du premier niveau de `ramp-app.js`, hors de
+// `window` (mesuré, n° 5.f.140) : on la lisait par son nom, qu'esbuild laisse
+// intact et que la page résolvait dans la portée globale des scripts
+// classiques. Depuis le n° 5.f.150, elle naît dans `app-etat.ts`, et le sas de
+// la coquille la pose sur `window`, où le nom nu la trouve encore. On ne
+// l'importe pas : chaque paquet en emporterait sa copie, et l'état cesserait
+// d'être un. Absente, elle lève `ReferenceError`, comme l'ancien.
 
 // Les types de l'état vivent dans `etat.ts` (n° 5.f.148) ; on les réexporte,
 // pour que les imports de `./partage` restent ce qu'ils sont.
@@ -49,6 +50,11 @@ declare const RAMP_STATE: EtatRamp;
 // | `rampFamille`, `rampBadgeCat` | `ramp-app.js` (n° 5.f.146) |
 // | `RAMP_MOIS_COURT`, `rampPeutImporter` | `ramp-app.js` (n° 5.f.147) |
 // | `RAMP_MOIS`, `rampRole` | `ramp-app.js` (n° 5.f.148) |
+//
+// Depuis le n° 5.f.150, `ramp-app.js` est un paquet : son sas pose sur `window`
+// tous ceux de ses noms que cette table nomme — `rampVuePrestataire` compris,
+// que l'ancien n'y posait pas, une `const` d'un script classique se lisant
+// ailleurs sans cela —, et le nom nu les y trouve encore.
 declare const _rAttr: (v: unknown) => string;
 declare const _rArg: (v: unknown) => string;
 declare const RAMP_ICONS: Record<string, string>;
@@ -115,8 +121,8 @@ export const messageDe = (e: unknown): string | undefined => (e as { message?: s
 
 declare global {
   interface Window {
-    // `ramp-app.js`, encore en JavaScript : une `function` du premier niveau,
-    // donc sur `window`.
+    // `ramp-app.js` : une `function` du premier niveau, donc sur `window` ; son
+    // sas l'y pose depuis le n° 5.f.150.
     rampApi?: (chemin: string, options?: RequestInit) => Promise<unknown>;
     // `ramp-app.js` et `ramp-apercu.js` : des `function` du premier niveau.
     _rEsc?: (v: unknown) => string;
@@ -330,4 +336,109 @@ export function champRequis(...args: Parameters<Window['oasisChampRequis']>): st
 /** Une page du module, ouverte (`ramp-app`) : les arguments reçus, et eux seuls. */
 export function naviguer(...args: Parameters<NonNullable<Window['rampNavigateTo']>>): void {
   requis('rampNavigateTo')(...args);
+}
+
+// ── Ce que `ramp-app` lit ailleurs (n° 5.f.150) ──
+//
+// Le socle, d'abord : sept noms que `ramp-app.js` lisait par leur nom nu. Puis
+// les écrans des autres paquets, que la coquille aiguille : ils gardent leur
+// nom, et se lisent sur `window` au moment de l'appel — leur sas les y déclare.
+// Tous transmettent les arguments reçus, et eux seuls.
+
+/** Une requête JSON, par le client du socle. */
+export function requeteJson(...args: Parameters<Window['oasisJson']>): Promise<unknown> {
+  return requis('oasisJson')(...args);
+}
+
+/** Une valeur échappée, par le barème du socle. */
+export function echapper(v: unknown): string {
+  return requis('oasisEsc')(v);
+}
+
+/** Une saisie appliquée après un temps de repos (le socle). */
+export function saisieDifferee(...args: Parameters<Window['oasisSaisieDifferee']>): ReturnType<Window['oasisSaisieDifferee']> {
+  return requis('oasisSaisieDifferee')(...args);
+}
+
+/** Un thème, appliqué à la page (le socle). */
+export function appliquerTheme(theme: string): void {
+  requis('oasisAppliquerTheme')(theme);
+}
+
+/** Le nom d'un thème, dans la langue de la page (le socle). */
+export function nomTheme(cle: string): string {
+  return requis('oasisNomTheme')(cle);
+}
+
+/** La langue de la page, posée (le socle). */
+export function poserLangue(...args: Parameters<Window['oasisPoserLangue']>): string {
+  return requis('oasisPoserLangue')(...args);
+}
+
+/** Les thèmes que le socle propose (`OASIS_THEMES`). */
+export const themes = (): readonly string[] => requis('OASIS_THEMES');
+
+/** L'écran « Dépôt », chargé (`ramp-parametres`). */
+export function rampChargerDepots(): Promise<void> {
+  return requis('rampChargerDepots')();
+}
+
+/** L'écran « Dépôt » (`ramp-parametres`). */
+export function rampRenderDepot(): string {
+  return requis('rampRenderDepot')();
+}
+
+/** Le carnet des correspondants, chargé (`ramp-parametres`). */
+export function rampChargerContacts(): Promise<void> {
+  return requis('rampChargerContacts')();
+}
+
+/** Le carnet des correspondants (`ramp-parametres`). */
+export function rampRenderContacts(): string {
+  return requis('rampRenderContacts')();
+}
+
+/** L'écran « Paramètres » (`ramp-parametres`). */
+export function rampRenderParametres(): string {
+  return requis('rampRenderParametres')();
+}
+
+/** L'écran « Inspection » (`ramp-poi`). */
+export function rampRenderPoi(): string {
+  return requis('rampRenderPoi')();
+}
+
+/** Les comptes de l'organisme (`ramp-utilisateurs`). */
+export function rampRenderMesUtilisateurs(): string {
+  return requis('rampRenderMesUtilisateurs')();
+}
+
+/** Le menu « Partages » (`ramp-communication`). */
+export function rampRenderCommunication(): string {
+  return requis('rampRenderCommunication')();
+}
+
+/** Les statistiques (`ramp-stats`). */
+export function rampRenderStatistiques(): string {
+  return requis('rampRenderStatistiques')();
+}
+
+/** L'importation (`ramp-stats`). */
+export function rampRenderImportation(): string {
+  return requis('rampRenderImportation')();
+}
+
+// Deux noms que l'ancien lisait sous `typeof` : absents, il passait outre, sans
+// lever. Les relais font de même.
+
+/** Le compte peut-il gérer les comptes de l'organisme (`ramp-utilisateurs`) ? Faux si le fichier manque. */
+export function peutGererComptes(): unknown {
+  const f = window.rampPeutGererComptes;
+  return typeof f === 'function' && f();
+}
+
+/** Une inspection d'un autre État, tenue par l'écran des partages (`ramp-communication`) ; `null` si le fichier manque. */
+export function inspectionRegionale(id: unknown): ReturnType<NonNullable<Window['rampComInspectionRegionale']>> {
+  const f = window.rampComInspectionRegionale;
+  return typeof f === 'function' ? f(id) : null;
 }

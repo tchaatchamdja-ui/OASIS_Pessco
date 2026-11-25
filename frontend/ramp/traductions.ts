@@ -25,16 +25,17 @@
 // par une balise classique. esbuild laisse intact un identifiant qu'il ne
 // déclare pas, et la page le résout dans la portée globale partagée des
 // scripts, comme l'ancien. `typeof` garde le cas où `ramp-app.js` n'est pas
-// encore chargé.
+// encore chargé. Depuis le n° 5.f.150, le sas de la coquille pose l'état sur
+// `window`, où le nom nu le trouve encore.
 import { FR, type Cle } from './traductions.fr';
 import { EN } from './traductions.en';
 import { PT } from './traductions.pt';
 
 export type { Cle };
 
-// La globale lexicale de `ramp-app.js`, déclarée pour ce seul fichier. Rien ici
-// n'en lit autre chose que la langue. Elle sera importée d'`etat.ts` quand
-// `ramp-app.js` sera converti.
+// L'état de la coquille, déclaré pour ce seul fichier. Rien ici n'en lit autre
+// chose que la langue. Il ne s'importe pas : ce paquet en emporterait sa propre
+// copie (n° 5.f.150).
 declare const RAMP_STATE: { lang?: string } | undefined;
 
 /** Les trois volets, sous le nom et la forme que la page connaissait. */

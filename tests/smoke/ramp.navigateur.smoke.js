@@ -44,7 +44,12 @@ const {
 } = require('./harness');
 
 const RACINE = path.join(__dirname, '..', '..');
-const SOURCE_NAV = path.join(RACINE, 'public', 'modules', 'ramp', 'js', 'ramp-app.js');
+// La coquille est en TypeScript depuis le n° 5.f.150 : les menus dans
+// `app-socle.ts`, l'aiguillage dans `app-coquille.ts`, et ce qui ouvre une page
+// dans toutes les parts de `frontend/ramp/`.
+const SOURCES_RAMP = path.join(RACINE, 'frontend', 'ramp');
+const SOURCE_NAV = path.join(SOURCES_RAMP, 'app-socle.ts');
+const SOURCE_AIGUILLAGE = path.join(SOURCES_RAMP, 'app-coquille.ts');
 
 const IDENTIFIANT = 'superadmin@anac.bj';
 const MOT_DE_PASSE = 'Aerosup@2026!Uemoa';      // posé par le harnais
@@ -66,12 +71,12 @@ const MOT_DE_PASSE = 'Aerosup@2026!Uemoa';      // posé par le harnais
 // exigerait les huit mesurerait sa propre ignorance des droits.*
 function navDeclaree() {
   const texte = fs.readFileSync(SOURCE_NAV, 'utf8');
-  const bloc = /const RAMP_NAV = \{([\s\S]*?)\n\};/.exec(texte);
+  const bloc = /const RAMP_NAV(?:: [^=]+)? = \{([\s\S]*?)\n\};/.exec(texte);
   if (!bloc) {
-    throw new Error('refus : RAMP_NAV introuvable dans public/modules/ramp/js/ramp-app.js —'
+    throw new Error('refus : RAMP_NAV introuvable dans frontend/ramp/app-socle.ts —'
       + ' le contrôle ne sait plus quelles pages l’écran déclare.');
   }
-  const entrees = [...bloc[1].matchAll(/^\s{4}(\w+):\s*\{([^}]*)\}/gm)]
+  const entrees = [...bloc[1].matchAll(/^\s{2}(\w+):\s*\{([^}]*)\}/gm)]
     .map((m) => ({ cle: m[1], gardee: /\b(aac|prestataire|reserve)\s*:/.test(m[2]) }));
   if (!entrees.length) throw new Error('refus : RAMP_NAV ne se lit plus entrée par entrée.');
   return entrees;
@@ -80,21 +85,22 @@ function navDeclaree() {
 // Les cas de l'aiguillage, et ce qui peut les ouvrir. Lus dans la source : une
 // liste tenue ici aurait divergé, et le contrôle aurait mesuré sa propre liste.
 function aiguillageEtChemins() {
-  const texte = fs.readFileSync(SOURCE_NAV, 'utf8');
+  const texte = fs.readFileSync(SOURCE_AIGUILLAGE, 'utf8');
   const rendues = [...texte.matchAll(/^\s*case '(\w+)': return ramp\w+\(\);/gm)].map((m) => m[1]);
   if (!rendues.length) {
-    throw new Error('refus : l’aiguillage de rampCorpsDeLaPage ne se lit plus dans ramp-app.js.');
+    throw new Error('refus : l’aiguillage de rampCorpsDeLaPage ne se lit plus dans app-coquille.ts.');
   }
   // Le défaut de l'aiguillage est une page atteignable sans cas nommé.
   const defaut = /default: return ramp(\w+)\(\);/.exec(texte);
   // Tout ce qu'un geste de l'écran sait ouvrir, tous fichiers confondus : une
   // page peut n'avoir aucune entrée de menu et rester atteignable par un bouton
-  // — « Traiter », sur la table des inspections, ouvre `inspection`.
-  const js = path.join(RACINE, 'public', 'modules', 'ramp', 'js');
+  // — « Traiter », sur la table des inspections, ouvre `inspection`. Un geste
+  // s'écrit `rampNavigateTo('…')` dans un gabarit, `naviguer('…')` dans le code
+  // d'une part, qui passe par le relais de `partage.ts`.
   const ouvrables = new Set();
-  fs.readdirSync(js).filter((f) => f.endsWith('.js')).forEach((f) => {
-    const t = fs.readFileSync(path.join(js, f), 'utf8');
-    for (const m of t.matchAll(/rampNavigateTo\(\s*'(\w+)'/g)) ouvrables.add(m[1]);
+  fs.readdirSync(SOURCES_RAMP).filter((f) => f.endsWith('.ts')).forEach((f) => {
+    const t = fs.readFileSync(path.join(SOURCES_RAMP, f), 'utf8');
+    for (const m of t.matchAll(/\b(?:rampNavigateTo|naviguer)\(\s*'(\w+)'/g)) ouvrables.add(m[1]);
   });
   return { rendues, ouvrables: [...ouvrables], defaut: defaut ? defaut[1] : null };
 }

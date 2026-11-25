@@ -1,5 +1,5 @@
 {
- "releve": "2026-11-24",
+ "releve": "2026-11-25",
  "gestesNommes": 209,
  "occurrences": 366,
  "exerces": 209,
@@ -409,862 +409,6 @@
    "nom": "window:resize",
    "source": "window.addEventListener('resize', () => requestAnimationFrame(() => {",
    "id": null,
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 87,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirDepot('${d.id}')",
-   "nom": "rampOuvrirDepot",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 90,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampSupprimerDepot('${d.id}')",
-   "nom": "rampSupprimerDepot",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 123,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampSetFiltre('depotAnnee', this.value)",
-   "nom": "rampSetFiltre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 127,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampSetFiltre('depotMois', this.value)",
-   "nom": "rampSetFiltre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 131,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampSetFiltre('depotAuteur', this.value)",
-   "nom": "rampSetFiltre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 138,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "rampChercherDepot(this.value)",
-   "nom": "rampChercherDepot",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 140,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampResetFiltresDepot()",
-   "nom": "rampResetFiltresDepot",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 154,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirDepot()",
-   "nom": "rampOuvrirDepot",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 199,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 200,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 203,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 209,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "document.getElementById('rampFichierDepot').click()",
-   "nom": "document.getElementById",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 215,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "document.getElementById('rampNomFichier').textContent = this.files[0] ? this.files[0].name : 'Choisir un fichier';",
-   "nom": "document.getElementById",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 241,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 242,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampEnregistrerDepot()",
-   "nom": "rampEnregistrerDepot",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 358,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirContact('${c.id}')",
-   "nom": "rampOuvrirContact",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 360,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampBasculerContact('${c.id}')",
-   "nom": "rampBasculerContact",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 363,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampSupprimerContact('${c.id}')",
-   "nom": "rampSupprimerContact",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 381,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampExporterContacts()",
-   "nom": "rampExporterContacts",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 384,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirContact()",
-   "nom": "rampOuvrirContact",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 398,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 399,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 402,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 429,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 430,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampEnregistrerContact()",
-   "nom": "rampEnregistrerContact",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 569,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampParamOnglet('${x.cle}')",
-   "nom": "rampParamOnglet",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 584,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();${ouvrir || 'rampOuvrirParam'}('${p.id}')",
-   "nom": "rampOuvrirParam",
-   "interpole": true,
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 586,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();rampBasculerParam('${p.id}')",
-   "nom": "rampBasculerParam",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 589,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();rampSupprimerParam('${p.id}')",
-   "nom": "rampSupprimerParam",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 634,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampBasculerGroupeItems(${_rArg(id)})",
-   "nom": "rampBasculerGroupeItems",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 644,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();rampBasculerGroupeItems(${_rArg(id)})",
-   "nom": "rampBasculerGroupeItems",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 684,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirGroupe()",
-   "nom": "rampOuvrirGroupe",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 686,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirParam('', '${cle}')",
-   "nom": "rampOuvrirParam",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 691,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampExporterParametres('${cle}')",
-   "nom": "rampExporterParametres",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 720,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampBasculerBarreParam()",
-   "nom": "rampBasculerBarreParam",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 759,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 760,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 763,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 810,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 811,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampEnregistrerParam()",
-   "nom": "rampEnregistrerParam",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 831,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 832,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 835,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 864,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 865,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampEnregistrerGroupe()",
-   "nom": "rampEnregistrerGroupe",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1044,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPaysUemoa(${_rArg(p.id)}, this.checked)",
-   "nom": "rampPaysUemoa",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1049,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirPays(${_rArg(p.id)})",
-   "nom": "rampOuvrirPays",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1052,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampBasculerPays(${_rArg(p.id)})",
-   "nom": "rampBasculerPays",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1054,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampSupprimerPays(${_rArg(p.id)})",
-   "nom": "rampSupprimerPays",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1070,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirPays()",
-   "nom": "rampOuvrirPays",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1097,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPaysSetFiltre('uemoa', this.value)",
-   "nom": "rampPaysSetFiltre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1102,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPaysSetFiltre('aac', this.value)",
-   "nom": "rampPaysSetFiltre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1109,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "rampPaysChercher(this.value)",
-   "nom": "rampPaysChercher",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1111,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPaysReset()",
-   "nom": "rampPaysReset",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1121,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1122,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1125,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1169,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1170,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampEnregistrerPays()",
-   "nom": "rampEnregistrerPays",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1317,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampAptSetFiltre('${cle}', this.value)",
-   "nom": "rampAptSetFiltre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1343,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirAeroport('${_rAttr(a.id)}')",
-   "nom": "rampOuvrirAeroport",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1346,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampBasculerAeroport('${_rAttr(a.id)}')",
-   "nom": "rampBasculerAeroport",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1348,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampSupprimerAeroport('${_rAttr(a.id)}')",
-   "nom": "rampSupprimerAeroport",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1358,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampAptBasculer(${_rArg(pays)})",
-   "nom": "rampAptBasculer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1364,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();rampAptBasculer(${_rArg(pays)})",
-   "nom": "rampAptBasculer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1376,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();rampOuvrirAeroport('', ${_rArg(pays)})",
-   "nom": "rampOuvrirAeroport",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1405,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampAptToutDeplier(true)",
-   "nom": "rampAptToutDeplier",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1406,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampAptToutDeplier(false)",
-   "nom": "rampAptToutDeplier",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1407,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirAeroport()",
-   "nom": "rampOuvrirAeroport",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1432,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "rampAptChercher(this.value)",
-   "nom": "rampAptChercher",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1434,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampAptReset()",
-   "nom": "rampAptReset",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1453,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1454,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1457,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1492,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1493,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampEnregistrerAeroport()",
-   "nom": "rampEnregistrerAeroport",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1649,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirAeronef('${_rAttr(a.id)}')",
-   "nom": "rampOuvrirAeronef",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1652,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampBasculerAeronef('${_rAttr(a.id)}')",
-   "nom": "rampBasculerAeronef",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1654,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampSupprimerAeronef('${_rAttr(a.id)}')",
-   "nom": "rampSupprimerAeronef",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1666,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampAerBasculer(${_rArg(designation)})",
-   "nom": "rampAerBasculer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1672,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();rampAerBasculer(${_rArg(designation)})",
-   "nom": "rampAerBasculer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1683,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();rampOuvrirAeronef('', ${_rArg(designation)})",
-   "nom": "rampOuvrirAeronef",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1706,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampAerPage(${r.page - 1})",
-   "nom": "rampAerPage",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1709,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampAerPage(${r.page + 1})",
-   "nom": "rampAerPage",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1721,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampAerToutDeplier(true)",
-   "nom": "rampAerToutDeplier",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1722,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampAerToutDeplier(false)",
-   "nom": "rampAerToutDeplier",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1723,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirAeronef()",
-   "nom": "rampOuvrirAeronef",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1749,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampAerSetFiltre('${cle}', this.value)",
-   "nom": "rampAerSetFiltre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1766,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "rampAerChercher(this.value)",
-   "nom": "rampAerChercher",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1768,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampAerReset()",
-   "nom": "rampAerReset",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1779,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1780,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1783,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1813,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-parametres.js",
-   "ligne": 1814,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampEnregistrerAeronef()",
-   "nom": "rampEnregistrerAeronef",
    "exerce": true
   },
   {
@@ -1961,6 +1105,330 @@
    "exerce": true
   },
   {
+   "fichier": "frontend/ramp/aeronefs.ts",
+   "ligne": 121,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirAeronef('${attr(a.id)}')",
+   "nom": "rampOuvrirAeronef",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeronefs.ts",
+   "ligne": 124,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampBasculerAeronef('${attr(a.id)}')",
+   "nom": "rampBasculerAeronef",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeronefs.ts",
+   "ligne": 126,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampSupprimerAeronef('${attr(a.id)}')",
+   "nom": "rampSupprimerAeronef",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeronefs.ts",
+   "ligne": 138,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampAerBasculer(${arg(designation)})",
+   "nom": "rampAerBasculer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeronefs.ts",
+   "ligne": 144,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();rampAerBasculer(${arg(designation)})",
+   "nom": "rampAerBasculer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeronefs.ts",
+   "ligne": 155,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();rampOuvrirAeronef('', ${arg(designation)})",
+   "nom": "rampOuvrirAeronef",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeronefs.ts",
+   "ligne": 178,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampAerPage(${r.page - 1})",
+   "nom": "rampAerPage",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeronefs.ts",
+   "ligne": 181,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampAerPage(${r.page + 1})",
+   "nom": "rampAerPage",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeronefs.ts",
+   "ligne": 193,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampAerToutDeplier(true)",
+   "nom": "rampAerToutDeplier",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeronefs.ts",
+   "ligne": 194,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampAerToutDeplier(false)",
+   "nom": "rampAerToutDeplier",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeronefs.ts",
+   "ligne": 195,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirAeronef()",
+   "nom": "rampOuvrirAeronef",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeronefs.ts",
+   "ligne": 222,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampAerSetFiltre('${cle}', this.value)",
+   "nom": "rampAerSetFiltre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeronefs.ts",
+   "ligne": 239,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "rampAerChercher(this.value)",
+   "nom": "rampAerChercher",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeronefs.ts",
+   "ligne": 241,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampAerReset()",
+   "nom": "rampAerReset",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeronefs.ts",
+   "ligne": 252,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeronefs.ts",
+   "ligne": 253,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeronefs.ts",
+   "ligne": 256,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeronefs.ts",
+   "ligne": 286,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeronefs.ts",
+   "ligne": 287,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampEnregistrerAeronef()",
+   "nom": "rampEnregistrerAeronef",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeroports.ts",
+   "ligne": 98,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampAptSetFiltre('${cle}', this.value)",
+   "nom": "rampAptSetFiltre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeroports.ts",
+   "ligne": 124,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirAeroport('${attr(a.id)}')",
+   "nom": "rampOuvrirAeroport",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeroports.ts",
+   "ligne": 127,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampBasculerAeroport('${attr(a.id)}')",
+   "nom": "rampBasculerAeroport",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeroports.ts",
+   "ligne": 129,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampSupprimerAeroport('${attr(a.id)}')",
+   "nom": "rampSupprimerAeroport",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeroports.ts",
+   "ligne": 139,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampAptBasculer(${arg(pays)})",
+   "nom": "rampAptBasculer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeroports.ts",
+   "ligne": 145,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();rampAptBasculer(${arg(pays)})",
+   "nom": "rampAptBasculer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeroports.ts",
+   "ligne": 157,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();rampOuvrirAeroport('', ${arg(pays)})",
+   "nom": "rampOuvrirAeroport",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeroports.ts",
+   "ligne": 186,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampAptToutDeplier(true)",
+   "nom": "rampAptToutDeplier",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeroports.ts",
+   "ligne": 187,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampAptToutDeplier(false)",
+   "nom": "rampAptToutDeplier",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeroports.ts",
+   "ligne": 188,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirAeroport()",
+   "nom": "rampOuvrirAeroport",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeroports.ts",
+   "ligne": 213,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "rampAptChercher(this.value)",
+   "nom": "rampAptChercher",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeroports.ts",
+   "ligne": 215,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampAptReset()",
+   "nom": "rampAptReset",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeroports.ts",
+   "ligne": 234,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeroports.ts",
+   "ligne": 235,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeroports.ts",
+   "ligne": 238,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeroports.ts",
+   "ligne": 273,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/aeroports.ts",
+   "ligne": 274,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampEnregistrerAeroport()",
+   "nom": "rampEnregistrerAeroport",
+   "exerce": true
+  },
+  {
    "fichier": "frontend/ramp/communication-nouvelle.ts",
    "ligne": 148,
    "forme": "en ligne",
@@ -2318,6 +1786,231 @@
    "evenement": "click",
    "source": "rampComRepondre()",
    "nom": "rampComRepondre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/contacts.ts",
+   "ligne": 77,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirContact('${c.id}')",
+   "nom": "rampOuvrirContact",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/contacts.ts",
+   "ligne": 79,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampBasculerContact('${c.id}')",
+   "nom": "rampBasculerContact",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/contacts.ts",
+   "ligne": 82,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampSupprimerContact('${c.id}')",
+   "nom": "rampSupprimerContact",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/contacts.ts",
+   "ligne": 100,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampExporterContacts()",
+   "nom": "rampExporterContacts",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/contacts.ts",
+   "ligne": 103,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirContact()",
+   "nom": "rampOuvrirContact",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/contacts.ts",
+   "ligne": 117,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/contacts.ts",
+   "ligne": 118,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/contacts.ts",
+   "ligne": 121,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/contacts.ts",
+   "ligne": 148,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/contacts.ts",
+   "ligne": 149,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampEnregistrerContact()",
+   "nom": "rampEnregistrerContact",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/depots.ts",
+   "ligne": 93,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirDepot('${d.id}')",
+   "nom": "rampOuvrirDepot",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/depots.ts",
+   "ligne": 96,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampSupprimerDepot('${d.id}')",
+   "nom": "rampSupprimerDepot",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/depots.ts",
+   "ligne": 129,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampSetFiltre('depotAnnee', this.value)",
+   "nom": "rampSetFiltre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/depots.ts",
+   "ligne": 133,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampSetFiltre('depotMois', this.value)",
+   "nom": "rampSetFiltre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/depots.ts",
+   "ligne": 137,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampSetFiltre('depotAuteur', this.value)",
+   "nom": "rampSetFiltre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/depots.ts",
+   "ligne": 144,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "rampChercherDepot(this.value)",
+   "nom": "rampChercherDepot",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/depots.ts",
+   "ligne": 146,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampResetFiltresDepot()",
+   "nom": "rampResetFiltresDepot",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/depots.ts",
+   "ligne": 160,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirDepot()",
+   "nom": "rampOuvrirDepot",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/depots.ts",
+   "ligne": 205,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/depots.ts",
+   "ligne": 206,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/depots.ts",
+   "ligne": 209,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/depots.ts",
+   "ligne": 215,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "document.getElementById('rampFichierDepot').click()",
+   "nom": "document.getElementById",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/depots.ts",
+   "ligne": 221,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "document.getElementById('rampNomFichier').textContent = this.files[0] ? this.files[0].name : 'Choisir un fichier';",
+   "nom": "document.getElementById",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/depots.ts",
+   "ligne": 247,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/depots.ts",
+   "ligne": 248,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampEnregistrerDepot()",
+   "nom": "rampEnregistrerDepot",
    "exerce": true
   },
   {
@@ -2705,6 +2398,313 @@
    "evenement": "click",
    "source": "rampEnregistrerPac(false)",
    "nom": "rampEnregistrerPac",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres-formulaires.ts",
+   "ligne": 39,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres-formulaires.ts",
+   "ligne": 40,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres-formulaires.ts",
+   "ligne": 43,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres-formulaires.ts",
+   "ligne": 90,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres-formulaires.ts",
+   "ligne": 91,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampEnregistrerParam()",
+   "nom": "rampEnregistrerParam",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres-formulaires.ts",
+   "ligne": 111,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres-formulaires.ts",
+   "ligne": 112,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres-formulaires.ts",
+   "ligne": 115,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres-formulaires.ts",
+   "ligne": 144,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres-formulaires.ts",
+   "ligne": 145,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampEnregistrerGroupe()",
+   "nom": "rampEnregistrerGroupe",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres.ts",
+   "ligne": 119,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampParamOnglet('${x.cle}')",
+   "nom": "rampParamOnglet",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres.ts",
+   "ligne": 134,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();${ouvrir || 'rampOuvrirParam'}('${p.id}')",
+   "nom": "rampOuvrirParam",
+   "interpole": true,
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres.ts",
+   "ligne": 136,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();rampBasculerParam('${p.id}')",
+   "nom": "rampBasculerParam",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres.ts",
+   "ligne": 139,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();rampSupprimerParam('${p.id}')",
+   "nom": "rampSupprimerParam",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres.ts",
+   "ligne": 184,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampBasculerGroupeItems(${arg(id)})",
+   "nom": "rampBasculerGroupeItems",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres.ts",
+   "ligne": 194,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();rampBasculerGroupeItems(${arg(id)})",
+   "nom": "rampBasculerGroupeItems",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres.ts",
+   "ligne": 234,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirGroupe()",
+   "nom": "rampOuvrirGroupe",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres.ts",
+   "ligne": 236,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirParam('', '${cle}')",
+   "nom": "rampOuvrirParam",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres.ts",
+   "ligne": 241,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampExporterParametres('${cle}')",
+   "nom": "rampExporterParametres",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/parametres.ts",
+   "ligne": 270,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampBasculerBarreParam()",
+   "nom": "rampBasculerBarreParam",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pays.ts",
+   "ligne": 114,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPaysUemoa(${arg(p.id)}, this.checked)",
+   "nom": "rampPaysUemoa",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pays.ts",
+   "ligne": 119,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirPays(${arg(p.id)})",
+   "nom": "rampOuvrirPays",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pays.ts",
+   "ligne": 122,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampBasculerPays(${arg(p.id)})",
+   "nom": "rampBasculerPays",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pays.ts",
+   "ligne": 124,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampSupprimerPays(${arg(p.id)})",
+   "nom": "rampSupprimerPays",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pays.ts",
+   "ligne": 140,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirPays()",
+   "nom": "rampOuvrirPays",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pays.ts",
+   "ligne": 167,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPaysSetFiltre('uemoa', this.value)",
+   "nom": "rampPaysSetFiltre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pays.ts",
+   "ligne": 172,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPaysSetFiltre('aac', this.value)",
+   "nom": "rampPaysSetFiltre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pays.ts",
+   "ligne": 179,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "rampPaysChercher(this.value)",
+   "nom": "rampPaysChercher",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pays.ts",
+   "ligne": 181,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPaysReset()",
+   "nom": "rampPaysReset",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pays.ts",
+   "ligne": 191,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pays.ts",
+   "ligne": 192,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pays.ts",
+   "ligne": 195,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pays.ts",
+   "ligne": 239,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pays.ts",
+   "ligne": 240,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampEnregistrerPays()",
+   "nom": "rampEnregistrerPays",
    "exerce": true
   },
   {

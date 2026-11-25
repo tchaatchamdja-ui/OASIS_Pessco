@@ -13,7 +13,7 @@
 // |---|---|---|
 // | `rt` | **oui** : `function`, et l'`Object.assign` | douze fichiers, en identifiant nu |
 // | `RAMP_TR` | **oui** : l'`Object.assign` | aucun autre fichier |
-// | `rtn` | **oui** : l'`Object.assign` | **personne**, pas même ce fichier |
+// | `rtn` | **oui** : l'`Object.assign` | `ramp-app.js` et `ramp-parametres.js`, en identifiant nu, dans leurs gabarits — la première version de cette table disait « personne », à tort (constaté au n° 5.f.148) |
 //
 // Les trois sont posés : retirer un nom n'est pas l'objet d'une conversion, et
 // la façade se retire à part, mesurée (n° 5.f.125, 5.f.137). Aucun autre fichier

@@ -868,7 +868,7 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            | PLAN (`planification`) | 5 955 | **93 gestes nommés, 87 exercés** — le plafond : le seul reste, la barre de sous-onglets, est inatteignable —, 5 indécidables — relevé figé et gardé, suite n° 0.b du 4 novembre 2026, repris le 12 novembre avec la correction du nommage (n° 5.f.83), mesuré par **deux** suites depuis le 14 novembre, `planification-navigateur` et `plan-gestes` (n° 5.f.99) ; l'approbation du directeur et la transmission rendues à l'écran (n° 5.f.100) ; **converti** — 13 fichiers sur 13 : les trois sans interface, puis « Mes activités », les profils de risque, le calendrier, le tableau de bord et sa carte calendrier, la validation et l'historique, la liste et le détail des plans, les fenêtres de saisie, les actes du circuit et les pastilles, la coquille (n° 5.f.101, 5.f.102, 5.f.104 à 5.f.109) ; plus aucun fichier en JavaScript ; l'état déclaré en un seul endroit, la façade `window.PL` retirée, une course des discussions corrigée (n° 5.f.110 à 5.f.112) |
            | CARE (`mesures`) | 6 422 | **89 gestes nommés, 86 exercés** — le plafond : aucun reste non exercé —, 3 indécidables — idem, 4 novembre 2026, repris le 16 novembre et mesuré par **deux** suites, `mesures-navigateur` et `mesures-gestes` (n° 5.f.114, 5.f.115) ; **converti** — 9 fichiers sur 9 : les libellés, les instances, les Paramètres, les états et leur page, le suivi, le traitement, la qualification, la coquille (n° 5.f.116 à 5.f.124) ; plus aucun fichier en JavaScript, la frontière `restant.d.ts` retirée ; la façade retirée — 73 noms posés pour personne, 160 gardés, chacun avec un lecteur (n° 5.f.125) ; l'état et les formes de l'API déclarés une fois, sans signature d'index (n° 5.f.126) |
            | PR (`profil_risque`) | 7 154 | **88 gestes nommés, 85 exercés** — le plafond : les trois restants sont des écouteurs indécidables, exercés par `pr-gestes` —, 3 indécidables — relevé du 5 novembre 2026 (n° 5.f.69 et 5.f.70), repris le 19 novembre et mesuré par **deux** suites, `profil-risque-navigateur` et `pr-gestes` (n° 5.f.127) ; **converti** — 9 fichiers sur 9 : les libellés et les indices, l'instance regardée, la bibliothèque, le tableau de bord, les Paramètres, les évaluations, les profils et les statistiques, la fiche d'évaluation, la coquille (n° 5.f.128 à 5.f.136) ; plus aucun fichier en JavaScript, la frontière `restant.d.ts` retirée ; la façade retirée — 76 noms posés pour personne, 96 gardés (n° 5.f.137) ; l'état déclaré en un seul endroit (n° 5.f.138) |
-           | RAMP | 12 489 | **209 gestes nommés, 209 exercés** — mesurés par deux suites, `ramp-navigateur` et `ramp-gestes` (n° 5.f.139) ; **en conversion** — 8 fichiers sur 13 : les libellés, le retour d'action, la barre supérieure, le partage d'une transmission, les comptes de l'organisme, le suivi d'un écart, le menu « Partages », les statistiques et l'importation (n° 5.f.140 à 5.f.147) |
+           | RAMP | 12 489 | **209 gestes nommés, 209 exercés** — mesurés par deux suites, `ramp-navigateur` et `ramp-gestes` (n° 5.f.139) ; **en conversion** — 9 fichiers sur 13 : les libellés, le retour d'action, la barre supérieure, le partage d'une transmission, les comptes de l'organisme, le suivi d'un écart, le menu « Partages », les statistiques et l'importation, le dépôt, les contacts et les paramètres (n° 5.f.140 à 5.f.148) |
            | SURV (`execution`) | 24 162 | **323 gestes nommés, 320 exercés** (99 %) — tous les décidables —, 512 occurrences sur 518 dont 6 indécidables — mesuré par **treize** suites depuis le 13 novembre 2026, `surv`, `surv-pieces`, `surv-parametres`, `surv-coquille`, `surv-circuit`, `surv-plans`, `surv-processus`, `surv-documents`, `surv-dossiers`, `surv-barre`, `surv-constatations`, `surv-prestataire` et `surv-fenetres`, dont le relevé réunit les journaux (n° 5.f.81, 5.f.82, 5.f.84 à 5.f.98) ; le plus gros écran. Plus aucune de ses pages n'est sans chemin ; les comptes de l'organisme, le **plan d'actions correctives** et les **notifications** sont exercés en entier — 10 sur 10, 47 sur 47, 33 sur 33 —, la **coquille et sa barre de filtres** à 29 occurrences sur 30, le **paramétrage des checklists** à 60 sur 61 dont le seul reste est indécidable, le **remplisseur de checklist** en entier — 16 sur 16, ses quatre échanges de fichier compris —, les constatations à 59 sur 60, les activités à 66 sur 67 — leurs restes indécidables —, et le **formulaire de constatation** en entier — 18 occurrences sur 18, son tiroir, ses références, sa date due et sa preuve comprises. Plus aucun téléchargement de cet écran n’est sans ronde. **Plus aucun nom décidable n'est sans ronde.** `execViewFNC` et `execAccuserReception`, qu'on disait ici hors de portée — offerts au seul compte qui ne gouverne pas —, le sont en vue Prestataire, que la barre offre au super-administrateur (n° 5.f.97, qui corrige cette phrase). `exec-etats.js` est entier, 34 sur 34 — ses six occurrences d'hier étaient des indécidables, que le relevé sait désormais rapporter à leur geste (n° 5.f.89, qui corrige ce que le n° 5.f.88 en avait dit). La **page des plans** est entière à son tour, `exec-plans.js` 10 sur 10 — export, historique, réinitialisation et archivage (n° 5.f.90). La **configuration des processus** l'est aussi, `exec-processus-config.js` 17 sur 17 — ses deux filtres et le retrait d'un acteur (n° 5.f.91). Les **documents imprimables** sont éprouvés dans leur vraie fenêtre, le mouchard posé dedans — `exec-rapports.js` 6 sur 6, `exec-fiche.js` 10 sur 11 (n° 5.f.92). Les **tris des dossiers** en cours et archivés sont mesurés à deux lignes, `exec-prestataires.js` 8 sur 8 (n° 5.f.93). « Soumettre pour validation » depuis l'aperçu est exercé, `exec-fiche.js` 11 sur 11 — et un dossier supprimé que l'écran redemandait est corrigé (n° 5.f.94). La **barre du socle** est entière, `exec-adapters.js` 4 sur 4 — l'instance regardée et le renvoi vers la gestion des droits —, et un bouton des droits qui manquait quand le compte arrivait le dernier est corrigé (n° 5.f.95). La remise d'une constatation directe, l'œil des statistiques et le fond de la fenêtre de commentaire sont exercés, `exec-dashboard.js` 29 sur 29 (n° 5.f.96) ; l'accusé de réception et la consultation d'une constatation, du côté de l'organisme, le sont aussi — et le dernier « non exercé », `e`, était un paramètre que le relevé lisait comme un nom (n° 5.f.97). Les fonctions fléchées posées en propriété, que le relevé laissait dehors — seize, et non sept —, sont nommées par leur texte des deux côtés ; les cinq renoncements qu'aucune suite ne pressait le sont par `surv-fenetres` (n° 5.f.98). |
 
            ── Ce tableau a dit « non mesuré » pendant un mois de trop ──
@@ -16720,3 +16720,125 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            | Relevé des gestes | **209 sur 209**, refigé : les quarante-six occurrences de l'écran passent de `js/ramp-stats.js` à `frontend/ramp/stats.ts` (trois), `stats-temps.ts` (dix), `stats-generateur.ts` (vingt et une), `stats-page.ts` (six) et `importation.ts` (six), mêmes noms, mêmes évènements ; dix-sept changent de source, par les seuls relais ; les autres fichiers sont identiques |
            | Suites | `taille` 77, `unitaires` 182, `frontend` 13, `traductions` 24, `ramp` 305, `ramp-gestes` 18, `ramp-navigateur` 144 — toutes vertes |
            | Campagne | n° 64 : **1 918 contrôles, aucun rouge** |
+
+       5.f.148 [x] **RAMP en TypeScript, neuvième fichier : le dépôt, les
+           contacts et les paramètres — et deux fonctions sur `window`
+           qu'aucune liste ne nommait** — fait le 25 novembre 2026.
+           `ramp-parametres.js` (1 891 lignes) : l'écran « Dépôt » — les
+           relevés mensuels que chaque État dépose, leurs facettes, l'envoi
+           d'un fichier —, le carnet des correspondants, et l'écran
+           « Paramètres » avec ses six sous-menus, dont trois servis par leur
+           propre route : les pays de l'ISO 3166-1, les aéroports du
+           dispositif, la nomenclature des aéronefs, paginée par le serveur.
+
+           `ramp-app.js` l'aiguille (`rampRenderDepot`, `rampRenderContacts`,
+           `rampRenderParametres`, et les deux chargements) ; `ramp-poi.js` et
+           `ramp-poi-actions.js` y lisent `rampTaille` et `rampHorodatage` par
+           leur nom nu ; la page le nomme dans sa liste de réparation, que le
+           garde du n° 5.f.141 vérifie.
+
+           ── Dix fichiers ──
+
+           | Fichier | Lignes | Ce qu'il porte |
+           |---|---|---|
+           | `depots.ts` | 295 | le dépôt : tailles et dates lisibles, droits, facettes, formulaire, envoi |
+           | `contacts.ts` | 193 | le carnet : portée d'un coordonnateur, table triée, formulaire, bascule, export |
+           | `parametres.ts` | 289 | les familles, les sous-menus, la bande latérale, l'écran assemblé, l'export |
+           | `parametres-formulaires.ts` | 218 | les formulaires d'un paramètre et d'un groupe d'items, leur enregistrement, bascule et retrait |
+           | `pays.ts` | 297 | les pays : filtres, table, liens et courriels, formulaire, case UEMOA |
+           | `aeroports.ts` | 317 | les aéroports : filtres, bandeaux par pays, formulaire |
+           | `aeronefs.ts` | 331 | la nomenclature : requête, frappe différée, pages, bandeaux, formulaire |
+           | `globales/ramp-parametres.ts` | 102 | le sas : quatre-vingt-huit noms posés, pris aux sept parts |
+           | `etat.ts` | 275 | **nouveau** : les types de l'état, sortis de `partage.ts` |
+           | `partage.ts` | 482 → 330 | cinq relais, deux noms lus par leur nom nu, et les types réexportés |
+
+           Sept parts, chacune taillée dans l'ancien d'un seul bloc, à ses
+           propres titres. La transcription est **mécanique** ; les imports
+           aussi, désormais, calculés sur le seul code — un nom qui n'apparaît
+           que dans l'`onclick` d'un gabarit n'est pas importé. Le script a
+           appris en chemin les expressions régulières littérales : il prenait
+           le `\/\/` de `/^https?:\/\//` pour un commentaire, qui avalait la fin
+           d'un gabarit. Les types sont venus ensuite, par remplacements
+           exacts, chacun vérifié présent le nombre de fois attendu.
+
+           `partage.ts` aurait passé les six cents lignes : ses types en
+           sortent vers `etat.ts`, le nom que son en-tête annonçait, et il les
+           réexporte — aucun import ne change. Des types seuls : les huit
+           paquets déjà construits en sortent **identiques à l'octet**,
+           mesuré.
+
+           ── Ce qu'il lit ailleurs, en plus ──
+
+           | Nom | Défini par | Lu |
+           |---|---|---|
+           | `RAMP_MOIS`, `rampRole` | `ramp-app.js` : des `const` | par leur nom (`moisLongs`, `role`) |
+           | `rampTelecharger` | le sas des statistiques (n° 5.f.147) | sur `window`, à l'appel (`telecharger`), les arguments reçus et eux seuls |
+           | `rtn` | le sas des libellés | sur `window`, à l'appel |
+           | `oasisChampRequis` | le socle | sur `window`, à l'appel (`champRequis`) |
+           | quinze champs de l'état (`filtres`, `pays`, `aeroports`, `aeronefs`, `paramOnglet`, `groupesItems`…) | `ramp-app.js` | sur l'état, à l'appel |
+
+           Le relais des mois s'appelle `moisLongs`, non `mois` : une `const
+           mois` locale l'aurait masqué dans les facettes du dépôt. Les quinze
+           champs sont déclarés **dus**, non facultatifs : `ramp-app.js` les
+           pose au départ, et l'ancien les lisait sans garde.
+
+           La table du n° 5.f.140 disait `rtn` lu par **personne**. C'était
+           faux : `ramp-app.js` et `ramp-parametres.js` l'appellent dans leurs
+           gabarits. Le nom était posé quand même, l'erreur était sans effet ;
+           la table est corrigée.
+
+           ── La surface ──
+
+           L'`Object.assign` de l'ancien nommait quatre-vingt-six noms :
+           soixante-treize `function` et treize `const`. Deux `function` lui
+           échappaient et étaient publiées quand même, comme au n° 5.f.146 :
+           `rampFiltresDepots` et `rampLigneContact`. Le sas pose les
+           quatre-vingt-huit. Les cinq autres `const` (`rampPaysFiltres`,
+           `rampPeutModifierDepot`…) et le minuteur de la frappe n'étaient pas
+           sur `window`, et ne le sont pas. `rampTaille` et `rampHorodatage`
+           ne sont plus des `const` d'un script classique : ils ne sont plus
+           que sur `window`, où le nom nu de `ramp-poi.js` les trouve encore.
+
+           ── La comparaison ──
+
+           | | |
+           |---|---|
+           | Scénarios comparés | **3 914**, 1 957 par paquet, développement et production. Les trois écrans sous cinq comptes (gestionnaire, régional, national borné à son État, national sans portée, lecteur), huit sous-menus, deux droits d'écrire, dix variantes d'état (bande repliée, groupes repliés, familles vides, orphelins, listes en chargement ou vides, nomenclature chargée) ; le dépôt sous huit jeux de critères, ses facettes, ses droits pour chaque dépôt et chaque compte, dix tailles, la recherche sous trois pages, l'envoi sous quatre saisies, trois champs de fichier, quatre réponses et sept issues de la requête ; les contacts sous sept tris et trois carnets, leur formulaire, cinq saisies ; les paramètres : onglets, bande pas à pas, chargements à la demande, libellés de groupe, familles de repli, ordre proposé, formulaires d'un paramètre pour onze couples et d'un groupe, huit familles enregistrées ; les pays sous sept jeux de filtres, la case UEMOA sous quatre valeurs, six saisies ; les aéroports sous six filtres et trois jeux de bandeaux ; les aéronefs sous quatre filtres et quatre pages, la frappe différée et son annulation, cinq résultats. L'état absent ou vide, pour chaque fonction. Sont comparés le résultat, chaque élément lu et chaque propriété posée, les requêtes et leur arité, le `FormData` champ par champ, les minuteries — et la fonction qu'elles lancent —, les retours, les confirmations, les rejets non traités rattachés à leur côté, et l'état après coup. **0 écart**, et l'ancien contre lui-même rend 0 aussi |
+           | Mutations | **93, toutes détectées**, de 1 à 85 écarts : vingt et une dans `depots.ts` (les six années, les seuils du kilo-octet et du méga-octet, la date invalide, le déposant, le régional qui télécharge, les facettes refaites, le filtre du mois, le nom d'origine cherché, la valeur courante d'une facette, l'ordre des mois, le droit de déposer, la page sans corps, la remise à zéro, le mois courant, le `trim`, le fichier requis, les `credentials`, le refus, l'ordre de l'envoi, la confirmation), douze dans `contacts.ts` (le régional, le national, la portée vide, les deux clés de tri, les autres informations, les États du carnet, les États gérables, les deux champs requis, la méthode, l'ordre des noms), quatorze dans `parametres.ts` (l'onglet par défaut, le libellé de groupe, la famille de repli, la bande, les deux chargements à la demande, les colonnes du groupe et du pays, la pondération nulle, le groupe ouvert, les orphelins, les actions d'un groupe, le pluriel, l'export par défaut), douze dans `parametres-formulaires.ts` (la bascule d'un groupe, la liste des pays chargée et triée, la famille d'un paramètre existant, l'ordre maximal et proposé, l'ordre envoyé, le code, la pondération, l'UEMOA, le rechargement, la recherche dans toutes les familles), dix dans `pays.ts` (les deux filtres, le champ remis à zéro, le schéma du lien, le courriel valide, la case désactivée, la majuscule, les deux lettres, la case retenue, le redessin après refus), onze dans `aeroports.ts` (les listes refaites, le critère mis de côté, la bascule, le tout déplier, les bandeaux remis à zéro, les internationaux, les tranches, les pays des inspections, le pays proposé, le pays déplié, le `trim`), onze dans `aeronefs.ts` (les filtres envoyés, la recherche, la page et les bandeaux qu'un filtre remet à zéro, l'annulation de la frappe, son délai, le résumé des constructeurs, la pagination, le bouton précédent, la majuscule, la désignation proposée), et `rampLigneContact` et `rampTaille` non posés |
+
+           Six mutants ont d'abord **survécu**, et c'était encore le
+           comparateur qu'ils montraient : aucun contact ne partageait son nom
+           avec un autre ; trois bascules de la bande retombaient sur l'état
+           du mutant ; aucun courriel ne portait un `@` sans être valide ; et
+           trois remises à zéro — les bandeaux d'aéroports, la page et les
+           bandeaux d'aéronefs — étaient déjà faites par le geste d'avant. Une
+           neuvième section les couvre, les jeux de données sont complétés, et
+           les quatre-vingt-treize ont été **tous rejoués** contre le
+           comparateur final : changer un jeu peut faire perdre une détection
+           autant qu'en gagner une.
+
+           Le comparateur s'est trompé trois fois. Le contexte n'avait pas
+           `URLSearchParams`, et la nomenclature ne se chargeait pas. Le
+           journal nommait une minuterie par le nom de sa fonction, que la
+           minification change (`k`) : il la nomme désormais par la clé de
+           `window` qui la porte. Et `lire` rendait `undefined` pour un nom
+           absent, sur lequel le comparateur levait — un mutant de la surface
+           le faisait **échouer** au lieu d'être détecté. Il est détecté.
+
+           Un écart est apparu, lu avant d'être écarté. Quand le serveur rend
+           autre chose qu'une liste, le message de l'erreur — affiché dans un
+           retour — décrit l'expression fautive : `RAMP_STATE.data.depots.filter
+           is not a function` devient `rampEtat(...).data.depots.filter is not
+           a function`, et `s(...)` une fois minifié. Le comportement est le
+           même ; seul change le texte que le moteur tire de l'expression. Le
+           comparateur en retire l'expression, comme les identifiants minifiés
+           au n° 5.f.140.
+
+           ── Où en est RAMP ──
+
+           | | |
+           |---|---|
+           | Fichiers convertis | **9 sur 13** |
+           | Relevé des gestes | **209 sur 209**, refigé : les quatre-vingt-quinze occurrences de l'écran passent de `js/ramp-parametres.js` à `depots.ts` (quinze), `contacts.ts` (dix), `parametres.ts` (dix), `parametres-formulaires.ts` (dix), `pays.ts` (quatorze), `aeroports.ts` (dix-sept) et `aeronefs.ts` (dix-neuf), mêmes noms, mêmes évènements ; dix-huit changent de source, par les seuls relais ; les autres fichiers sont identiques |
+           | Suites | `taille` 77, `unitaires` 182, `frontend` 13, `traductions` 24, `ramp` 305, `ramp-gestes` 18, et `ramp-navigateur` par le relevé et la campagne — toutes vertes |
+           | Campagne | n° 65 : **1 918 contrôles, aucun rouge** |

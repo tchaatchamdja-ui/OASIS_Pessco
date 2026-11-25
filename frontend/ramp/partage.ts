@@ -1,6 +1,6 @@
 // OASIS — « Inspections d'aéronefs sur aire de trafic » (RAMP) : ce que les
 // paquets de RAMP partagent, lu sur la page et non importé (ADR-003, 5.c —
-// n° 5.f.142 à 5.f.147).
+// n° 5.f.142 à 5.f.148).
 //
 // Chaque sas de RAMP est un **paquet séparé**, chargé à la position du fichier
 // qu'il remplace. Un paquet qui importerait `traductions.ts` emporterait sa
@@ -19,189 +19,15 @@
 // que partagent les scripts classiques. Absente, elle lève `ReferenceError`,
 // comme l'ancien. Elle s'importera d'`etat.ts` quand `ramp-app.js` sera converti.
 
-/** La vue active : AAC ou Prestataire, et ce que la barre en montre. */
-export interface EtatVue {
-  vue?: string;
-  disponible?: boolean;
-  gestion_droits?: boolean;
-  prestataire_id?: string;
-  prestataire_nom?: string;
-  exploitants?: string[];
-  prestataires?: { id: string; nom?: string; trigramme?: string }[];
-}
-
-/** L'instance regardée : l'État dont le super-administrateur tient le poste. */
-export interface EtatInstance {
-  disponible?: boolean;
-  courante?: string;
-  locale?: string;
-  instances?: string[];
-}
-
-/** Une transmission en cours : la fiche ouverte, ses lettres et ses pièces. */
-export interface FicheEnCours {
-  id?: string;
-  reference?: string;
-  communications?: { cible?: string; envoye?: unknown }[];
-  pieces?: unknown[];
-}
-
-/** Ce qu'une transmission a déjà mis à disposition, et de quels États. */
-export interface PartageFait {
-  id?: string;
-  etats?: string[];
-  elements?: Record<string, unknown>;
-  partage_le?: string;
-  rappelable?: unknown;
-}
-
-/** Une preuve déposée sur un écart, rattachée à une action. */
-export interface PreuvePac {
-  id?: string;
-  action?: string;
-  intitule?: string;
-  commentaire?: string;
-  nom_origine?: string;
-  taille?: number;
-  depose_le?: string;
-}
-
-/** Un commentaire de suivi de la vérification. */
-export interface SuiviPac {
-  id?: string;
-  date?: string;
-  auteur?: string;
-  texte?: string;
-  modifie_le?: string;
-}
-
-/** Ce que l'autorité prononce sur un plan : chaque volet, un objet libre. */
-export interface EvaluationPac {
-  acceptation: Record<string, unknown>;
-  verification: { suivis?: SuiviPac[]; [cle: string]: unknown };
-  cloture: { effective?: unknown; date_solde?: unknown; solde_par?: unknown; [cle: string]: unknown };
-}
-
-/** L'inspection telle que les états la tiennent, avec ses écarts. */
-export interface InspectionEtat {
-  id?: string;
-  date?: string;
-  status?: string;
-  exploitant?: string;
-  immatriculation?: string;
-  poi_reference?: string;
-  anomalies?: EcartSuivi[];
-}
-
-/** Un écart suivi : son plan, ses preuves, son évaluation et son inspection (n° 5.f.145). */
-export interface EcartSuivi {
-  id?: unknown;
-  itemCode?: string;
-  categorie?: string;
-  description?: string;
-  stdRef?: string;
-  pac?: Record<string, unknown> & { soumis_le?: string; soumis_par?: string; renvoye_le?: string; renvoye_par?: string };
-  preuves?: PreuvePac[];
-  evaluation?: Partial<EvaluationPac>;
-  suivi?: Record<string, unknown>[];
-  inspection?: InspectionEtat;
-}
-
-/** Ce que ces fichiers lisent de l'état de l'écran, et rien de plus. */
-export interface EtatRamp {
-  lang?: string;
-  vue?: EtatVue;
-  instance?: EtatInstance;
-  poiEnCours?: FicheEnCours | null;
-  poiPartages?: { poi_id?: string | undefined; liste?: PartageFait[] } | null;
-  // Le compte, en vue Prestataire : administrateur de son organisme, ou porteur
-  // des droits que celui-ci lui a confiés (n° 5.f.144).
-  adminPrestataire?: unknown;
-  droitsPrestataire?: string[];
-  // Le suivi d'un écart (n° 5.f.145) : les données chargées, l'écart ouvert,
-  // le volet à redessiner, le panneau replié, le suivi en édition, l'action
-  // dont on dépose la preuve.
-  data?: unknown;
-  pacEnCours?: EcartSuivi | null;
-  voletRejouer?: (() => void) | null;
-  pacEvaluationRepliee?: unknown;
-  pacSuiviEdite?: unknown;
-  preuveAction?: unknown;
-  // Les États membres connus de l'instance, à défaut de ceux que la route des
-  // requêtes renvoie (n° 5.f.146).
-  etatsInspection?: string[];
-  // Les statistiques et l'importation (n° 5.f.147) : les lignes et les blocs
-  // dépliés, les parts et les États retirés des graphiques, la série, le pas
-  // et les périodes du temps, le générateur de tables, l'aperçu d'un import.
-  lignesDepliees?: Record<string, boolean>;
-  anneauxMasques?: Record<string, Record<string, boolean>>;
-  etatsExclus?: Record<string, boolean>;
-  etatsSerie?: string;
-  tempsAnnee?: string;
-  tempsPas?: string;
-  tempsMenu?: string;
-  tempsSelection?: Record<string, string[]>;
-  tempsSerie?: string;
-  statsAeronefMode?: string;
-  aeronefsCorrespondances?: Record<string, string> | null;
-  tableChamps?: ChampTable[] | null;
-  tableLiees?: Record<string, string[]>;
-  tableColonnes?: ColonneTable[];
-  tableFiltres?: Record<string, string>;
-  tableTotaux?: Record<string, boolean>;
-  importPrevisu?: LigneImport[];
-  importAnalyse?: AnalyseImport | null;
-}
-
-/** Une inspection, telle que les statistiques la lisent (n° 5.f.147). */
-export interface InspectionStat {
-  id?: unknown;
-  date?: unknown;
-  pays?: string;
-  exploitant?: string;
-  aeronef?: string;
-  immatriculation?: string;
-  status?: string;
-  itemsInspectes?: unknown;
-  anomalies?: EcartStat[] | null;
-}
-
-/** Un écart, avec l'inspection qui le porte. */
-export interface EcartStat {
-  itemCode?: string;
-  categorie?: unknown;
-  action?: string;
-  inspection: InspectionStat;
-}
-
-/** Un champ du catalogue du générateur de tables. */
-export interface ChampTable { cle: string; label?: string; famille: string; type?: string }
-
-/** Une colonne posée dans la table en construction. */
-export interface ColonneTable { cle: string; role?: string; mode?: string }
-
-/** Une ligne lue d'un classeur d'import. */
-export interface LigneImport {
-  sort?: string;
-  hors_perimetre?: unknown;
-  poi_reference?: string;
-  date?: unknown;
-  pays?: string;
-  exploitant?: string;
-  aeronef?: string;
-  immatriculation?: string;
-  vol?: string;
-  itemsInspectes?: unknown;
-  anomalies?: unknown[];
-}
-
-/** Ce que le serveur a lu du classeur, et ses totaux. */
-export interface AnalyseImport {
-  fichier?: string;
-  lignes?: LigneImport[];
-  colonnes_ignorees?: string[];
-  totaux?: { nouvelles?: number; majs?: number; doublons?: number; hors_perimetre?: number };
-}
+// Les types de l'état vivent dans `etat.ts` (n° 5.f.148) ; on les réexporte,
+// pour que les imports de `./partage` restent ce qu'ils sont.
+import type { EcartStat, EtatRamp, InspectionStat, ParametreRamp } from './etat';
+export type {
+  EtatVue, EtatInstance, FicheEnCours, PartageFait, PreuvePac, SuiviPac, EvaluationPac, InspectionEtat,
+  EcartSuivi, EtatRamp, InspectionStat, EcartStat, ChampTable, ColonneTable, LigneImport, AnalyseImport,
+  CompteRamp, Depot, Contact, ParametreRamp, ParametresRamp, DonneesParam, PaysRamp, Aeroport, Aeronef,
+  PageAeronefs, EcranPays, EcranAeroports, EcranAeronefs,
+} from './etat';
 
 declare const RAMP_STATE: EtatRamp;
 
@@ -219,10 +45,11 @@ declare const RAMP_STATE: EtatRamp;
 // | `RAMP_COM` | `ramp-communication.js`, chargé **après** : d'où le `typeof`. Depuis le n° 5.f.146, son sas le pose sur `window`, où le nom nu le trouve encore |
 // | `_rNorm`, `rampVuePrestataire` | `ramp-app.js` (n° 5.f.144) |
 // | `rampDate`, `RAMP_API`, `rampPeutContribuer`, `rampEstAdmin`, `rampEstRegional` | `ramp-app.js` (n° 5.f.145) |
-// | `rampTaille`, `rampHorodatage` | `ramp-parametres.js`, chargé **après** (n° 5.f.145) |
+// | `rampTaille`, `rampHorodatage` | `ramp-parametres.js`, chargé **après** (n° 5.f.145). Depuis le n° 5.f.148, son sas les pose sur `window`, où le nom nu les trouve encore |
 // | `RAMP_PIECE_TAILLE_MAX` | `ramp-poi-actions.js` (n° 5.f.145) |
 // | `rampFamille`, `rampBadgeCat` | `ramp-app.js` (n° 5.f.146) |
 // | `RAMP_MOIS_COURT`, `rampPeutImporter` | `ramp-app.js` (n° 5.f.147) |
+// | `RAMP_MOIS`, `rampRole` | `ramp-app.js` (n° 5.f.148) |
 declare const _rAttr: (v: unknown) => string;
 declare const _rArg: (v: unknown) => string;
 declare const RAMP_ICONS: Record<string, string>;
@@ -238,10 +65,12 @@ declare const rampEstRegional: () => boolean;
 declare const rampTaille: (o: unknown) => string;
 declare const rampHorodatage: (v: unknown) => string;
 declare const RAMP_PIECE_TAILLE_MAX: number;
-declare const rampFamille: (nom: string) => { code?: unknown; label?: string }[];
+declare const rampFamille: (nom: string) => ParametreRamp[];
 declare const rampBadgeCat: (c: unknown) => string;
 declare const RAMP_MOIS_COURT: string[];
 declare const rampPeutImporter: () => boolean;
+declare const RAMP_MOIS: string[];
+declare const rampRole: () => string;
 
 /** Une valeur échappée pour un attribut (`_rAttr`). */
 export const attr = (v: unknown): string => _rAttr(v);
@@ -274,13 +103,17 @@ export const horodatage = (v: unknown): string => rampHorodatage(v);
 /** La taille maximale d'une pièce (`RAMP_PIECE_TAILLE_MAX`). */
 export const pieceTailleMax = (): number => RAMP_PIECE_TAILLE_MAX;
 /** Une famille des paramètres du module, lue sur l'état chargé (`rampFamille`). */
-export const famille = (nom: string): { code?: unknown; label?: string }[] => rampFamille(nom);
+export const famille = (nom: string): ParametreRamp[] => rampFamille(nom);
 /** Le badge de catégorie d'un écart (`rampBadgeCat`). */
 export const badgeCat = (c: unknown): string => rampBadgeCat(c);
 /** Les mois, abrégés (`RAMP_MOIS_COURT`). */
 export const moisCourt = (): string[] => RAMP_MOIS_COURT;
 /** Le compte peut-il importer (`rampPeutImporter`) ? */
 export const peutImporter = (): boolean => rampPeutImporter();
+/** Les mois, en toutes lettres (`RAMP_MOIS`). */
+export const moisLongs = (): string[] => RAMP_MOIS;
+/** Le rôle du compte dans le module (`rampRole`). */
+export const role = (): string => rampRole();
 /** Le message d'une erreur levée : lu sans garde, comme l'ancien lisait `e.message`. */
 export const messageDe = (e: unknown): string | undefined => (e as { message?: string }).message;
 
@@ -479,4 +312,19 @@ export function kpiCarte(...args: Parameters<Window['oasisKpiCarte']>): string {
 /** Un groupe de cartes (le socle) : les arguments reçus, et eux seuls. */
 export function kpiGroupe(...args: Parameters<Window['oasisKpiGroupe']>): string {
   return requis('oasisKpiGroupe')(...args);
+}
+
+/** Un libellé au singulier ou au pluriel (`ramp-i18n`) : les arguments reçus, et eux seuls. */
+export function rtn(...args: Parameters<NonNullable<Window['rtn']>>): string {
+  return requis('rtn')(...args);
+}
+
+/** Un classeur composé par le serveur, téléchargé (`ramp-stats`) : les arguments reçus, et eux seuls. */
+export function telecharger(...args: Parameters<NonNullable<Window['rampTelecharger']>>): Promise<void> {
+  return requis('rampTelecharger')(...args);
+}
+
+/** « Tel champ requis », dans la langue de l'écran (le socle) : les arguments reçus, et eux seuls. */
+export function champRequis(...args: Parameters<Window['oasisChampRequis']>): string {
+  return requis('oasisChampRequis')(...args);
 }

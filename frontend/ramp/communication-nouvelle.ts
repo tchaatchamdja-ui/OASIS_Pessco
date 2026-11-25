@@ -9,11 +9,11 @@
 // Converti à la lettre : les mêmes gardes, dans le même ordre, les mêmes
 // requêtes, le même HTML au caractère près.
 import {
-  arg, attr, dateCourte, esc, icones, messageErreur, norm, rampAfficherSlider, rampApi,
+  arg, attr, dateCourte, esc, icones, messageDe, messageErreur, norm, rampAfficherSlider, rampApi,
   rampApiRacine, rampEtat, rampFermerSlider, rampToast, rt,
 } from './partage';
 import {
-  type BrouillonCom, type CibleCom, type EcartRegional, type InspectionRegionale, RAMP_COM, messageDe,
+  type BrouillonCom, type CibleCom, type EcartRegional, type InspectionRegionale, RAMP_COM,
   rampChargerEcartsRegionaux, rampChargerRequetes, rampComEtats, rampComInspectionRegionale,
 } from './communication';
 import { rampComRegAnnees, rampComRegValeurs } from './communication-regional';

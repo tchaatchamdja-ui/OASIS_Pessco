@@ -17103,3 +17103,31 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            | Relevé des gestes | **209 sur 209**, refigé : les quarante-cinq occurrences de la coquille passent de `js/ramp-app.js` et `js/ramp-apercu.js` aux parts (recherche 14, États et écarts 10, coquille 9, inspections 4, aperçu 2, filtres 2, tableau 2, volets 2), mêmes noms, mêmes évènements, **mêmes sources** au caractère près ; les autres fichiers sont identiques |
            | Suites | `taille` 77, `unitaires` 182, `frontend` 13, `traductions` 24, `ramp` 305, `ramp-gestes` 18, et `ramp-navigateur` par la campagne — toutes vertes |
            | Campagne | n° 69 : **1 918 contrôles, aucun rouge**. La n° 68 avait rendu trois exceptions de navigateur — `ramp-navigateur` (« Target closed »), `droits-navigateur` (délai du protocole dépassé) et `planification-navigateur` (contexte détruit par une navigation) ; rejouées seules, elles ont rendu 144, 12 et 53, les comptes attendus, et les 70 contrôles affichés par CARE n'étaient que les comptes des trois suites tombées, reportés sur la suivante par le harnais. La campagne entière a été rejouée plutôt que de commiter sur un rouge, même expliqué |
+
+       5.f.151 [x] **RAMP : une seule lecture du message d'une erreur — et
+           un paquet qui en portait deux** — fait le 25 novembre 2026. La
+           conversion avait laissé six définitions de `messageDe` : celle de
+           `partage.ts`, et cinq copies écrites fichier par fichier, quand
+           chaque fichier converti devait tenir seul. Quatre étaient
+           identiques à celle de `partage.ts` au caractère près
+           (`communication.ts`, `pac.ts`, `poi-partage.ts`,
+           `utilisateurs.ts`) ; elles disparaissent, et leurs fichiers
+           importent celle de `partage.ts`. Trois fichiers la prenaient chez
+           un voisin plutôt qu'à la source — `pac-suivi.ts` chez `pac.ts`,
+           `communication-regional.ts` et `communication-nouvelle.ts` chez
+           `communication.ts` — ; ils la prennent désormais dans
+           `partage.ts`.
+
+           La copie de `vues.ts` reste : elle n'est pas la même. Elle garde
+           `null` et rend `undefined`, quand les autres lèvent sur un refus
+           `null` comme l'ancien code levait en lisant `e.message`. Fondre
+           les deux changerait ce qu'un refus `null` affiche.
+
+           ── Ce qu'on a mesuré ──
+
+           | | |
+           |---|---|
+           | Paquets | Construits avant et après : sept identiques à l'octet ; dans `ramp-communication.js`, `ramp-poi-partage.js` et `ramp-utilisateurs.js`, la même ligne `var messageDe = (e) => e.message;` change seulement de place. `ramp-pac.js` en portait **deux**, `messageDe` et `messageDe2` — celle de `partage.ts` et celle de `pac.ts`, que l'assemblage avait renommée — ; il n'en porte plus qu'une, et les dix appels qui lisaient `messageDe2` lisent la même fonction, au même corps |
+           | Relevé des gestes | **209 sur 209**, refigé : seuls cinquante numéros de ligne bougent, ceux des gestes situés sous une définition retirée (`utilisateurs.ts` 16, `pac.ts` 17, `communication.ts` 11, `poi-partage.ts` 6) ; noms, évènements et sources sont identiques |
+           | Suites | `taille`, `unitaires`, `frontend`, `traductions`, `ramp`, `ramp-gestes`, et `ramp-navigateur` par la campagne — toutes vertes |
+           | Campagne | n° 70 : **1 918 contrôles, aucun rouge** |

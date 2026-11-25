@@ -9,14 +9,9 @@
 // Converti à la lettre depuis `ramp-poi-partage.js` : les mêmes gardes, dans
 // le même ordre, les mêmes requêtes, le même HTML au caractère près.
 import {
-  type PartageFait, arg, attr, esc, icones, quand, rampAfficherModal, rampApi, rampCom,
+  type PartageFait, arg, attr, esc, icones, messageDe, quand, rampAfficherModal, rampApi, rampCom,
   rampEtat, rampFermerModal, rampToast, rt,
 } from './partage';
-
-// Le message d'une erreur levée par la requête : l'ancien lisait `e.message`
-// sur ce qu'il recevait, sans garde. Un refus `null` lève donc dans le `catch`,
-// ici comme là.
-const messageDe = (e: unknown): string | undefined => (e as { message?: string }).message;
 
 // ── Partage d'une transmission ──
 // Le formulaire dit à qui, et quoi : les deux lettres et les pièces se cochent

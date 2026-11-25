@@ -17,17 +17,13 @@
 // ordre, les mêmes requêtes, le même HTML au caractère près.
 import {
   type EcartSuivi, type InspectionEtat, arg, attr, dateCourte, esc, horodatage, icones, jourCourant,
-  libelleItem, loadData, peutContribuer, rampAfficherModal, rampAfficherSlider, rampApi,
+  libelleItem, loadData, messageDe, peutContribuer, rampAfficherModal, rampAfficherSlider, rampApi,
   rampApiRacine, rampEtat, rampFermerModal, rampFermerSlider, rampRenderPage, rampToast, rt,
   taille,
 } from './partage';
 import {
   rampPacEvaluation, rampPacEvaluationHtml, rampPacPeutEvaluer, rampPacResultatsHtml,
 } from './pac-suivi';
-
-// Le message d'une erreur levée : l'ancien lisait `x.message` sur ce qu'il
-// recevait, sans garde. Un refus `null` lève donc dans le `catch`, ici comme là.
-export const messageDe = (e: unknown): string | undefined => (e as { message?: string }).message;
 
 export const RAMP_PAC_CHAMPS = ['cause_primaire', 'action_curative', 'curative_date_prevue',
   'actions_correctives', 'corrective_date_prevue'];

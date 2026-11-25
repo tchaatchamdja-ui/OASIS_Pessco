@@ -10,12 +10,12 @@
 // ordre, les mêmes requêtes, le même HTML au caractère près.
 import {
   type EcartSuivi, type EvaluationPac, type PreuvePac, arg, attr, confirmer, dateCourte, esc, estAdmin,
-  estRegional, horodatage, icones, loadData, memoriserDefilement, messageErreur, peutContribuer,
+  estRegional, horodatage, icones, loadData, memoriserDefilement, messageDe, messageErreur, peutContribuer,
   rampAfficherModal, rampAfficherSlider, rampApi, rampApiRacine, rampEtat,
   rampFermerModal, rampToast, rt, taille,
 } from './partage';
 import {
-  rampEcartDe, rampPacPreuves, rampPacReperes, rampPacSoumis, rampVoletPac, messageDe,
+  rampEcartDe, rampPacPreuves, rampPacReperes, rampPacSoumis, rampVoletPac,
 } from './pac';
 import { RAMP_PIECE_TAILLE_MAX } from './poi-pieces';
 

@@ -21,7 +21,7 @@
 // Converti à la lettre depuis `ramp-communication.js` : les mêmes gardes, dans
 // le même ordre, les mêmes requêtes, le même HTML au caractère près.
 import {
-  arg, attr, badgeCat, confirmer, dateCourte, esc, icones, norm, rampApi, rampApiRacine,
+  arg, attr, badgeCat, confirmer, dateCourte, esc, icones, messageDe, norm, rampApi, rampApiRacine,
   rampAfficherSlider, rampEtat, rampFermerSlider, rampRenderPage, rampToast, rt, vuePrestataire,
 } from './partage';
 import { rampComPartagesHtml, rampComRegionalHtml } from './communication-regional';
@@ -79,10 +79,6 @@ export interface EtatCom {
   partages: PartageRecu[]; partagesDemandes: boolean; partageOuvert: PartageRecu | null;
   partageLettres: Record<string, boolean>;
 }
-
-// Le message d'une erreur levée : l'ancien lisait `e.message` sur ce qu'il
-// recevait, sans garde. Un refus `null` lève donc dans le `catch`, ici comme là.
-export const messageDe = (e: unknown): string | undefined => (e as { message?: string }).message;
 
 export const RAMP_COM: EtatCom = {
   chargement: false, demande: false,

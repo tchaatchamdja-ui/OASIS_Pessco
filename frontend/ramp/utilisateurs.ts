@@ -9,7 +9,7 @@
 // Converti à la lettre depuis `ramp-utilisateurs.js` : les mêmes gardes, dans
 // le même ordre, les mêmes requêtes, le même HTML au caractère près.
 import {
-  arg, attr, confirmer, esc, icones, norm, rampAfficherModal, rampApi, rampEtat,
+  arg, attr, confirmer, esc, icones, messageDe, norm, rampAfficherModal, rampApi, rampEtat,
   rampFermerModal, rampRenderPage, rampToast, rt, vuePrestataire,
 } from './partage';
 
@@ -48,11 +48,6 @@ interface ReponseComptes { utilisateurs?: CompteOrganisme[]; roles?: Libelle[]; 
 export const RAMP_MES_USERS: EtatMesUtilisateurs = {
   chargement: false, demande: false, liste: [], roles: [], droits: [], recherche: '',
 };
-
-// Le message d'une erreur levée par la requête : l'ancien lisait `e.message`
-// sur ce qu'il recevait, sans garde. Un refus `null` lève donc dans le `catch`,
-// ici comme là.
-const messageDe = (e: unknown): string | undefined => (e as { message?: string }).message;
 
 // L'administrateur de l'organisme gère les comptes d'office ; les autres ne
 // le font que si le droit leur a été confié. Ce qu'elle rend est la valeur de

@@ -10,12 +10,12 @@
 // Converti à la lettre : les mêmes gardes, dans le même ordre, les mêmes
 // requêtes, le même HTML au caractère près.
 import {
-  arg, attr, badgeCat, dateCourte, esc, famille, icones, norm, rampAfficherSlider, rampApi,
+  arg, attr, badgeCat, dateCourte, esc, famille, icones, messageDe, norm, rampAfficherSlider, rampApi,
   rampApiRacine, rampEtat, rampRenderPage, rampToast, rt,
 } from './partage';
 import {
   type EcartRegional, type EtatCom, type InspectionRegionale, type PartageRecu, type LettrePartage, type PieceCom, RAMP_COM,
-  messageDe, rampChargerEcartsRegionaux, rampChargerPartages, rampComInspectionRegionale,
+  rampChargerEcartsRegionaux, rampChargerPartages, rampComInspectionRegionale,
 } from './communication';
 
 // ══════════════════════════════════════

@@ -1,6 +1,6 @@
 // OASIS — « Inspections d'aéronefs sur aire de trafic » (RAMP) : ce que les
 // paquets de RAMP partagent, lu sur la page et non importé (ADR-003, 5.c —
-// n° 5.f.142 à 5.f.146).
+// n° 5.f.142 à 5.f.147).
 //
 // Chaque sas de RAMP est un **paquet séparé**, chargé à la position du fichier
 // qu'il remplace. Un paquet qui importerait `traductions.ts` emporterait sa
@@ -130,6 +130,77 @@ export interface EtatRamp {
   // Les États membres connus de l'instance, à défaut de ceux que la route des
   // requêtes renvoie (n° 5.f.146).
   etatsInspection?: string[];
+  // Les statistiques et l'importation (n° 5.f.147) : les lignes et les blocs
+  // dépliés, les parts et les États retirés des graphiques, la série, le pas
+  // et les périodes du temps, le générateur de tables, l'aperçu d'un import.
+  lignesDepliees?: Record<string, boolean>;
+  anneauxMasques?: Record<string, Record<string, boolean>>;
+  etatsExclus?: Record<string, boolean>;
+  etatsSerie?: string;
+  tempsAnnee?: string;
+  tempsPas?: string;
+  tempsMenu?: string;
+  tempsSelection?: Record<string, string[]>;
+  tempsSerie?: string;
+  statsAeronefMode?: string;
+  aeronefsCorrespondances?: Record<string, string> | null;
+  tableChamps?: ChampTable[] | null;
+  tableLiees?: Record<string, string[]>;
+  tableColonnes?: ColonneTable[];
+  tableFiltres?: Record<string, string>;
+  tableTotaux?: Record<string, boolean>;
+  importPrevisu?: LigneImport[];
+  importAnalyse?: AnalyseImport | null;
+}
+
+/** Une inspection, telle que les statistiques la lisent (n° 5.f.147). */
+export interface InspectionStat {
+  id?: unknown;
+  date?: unknown;
+  pays?: string;
+  exploitant?: string;
+  aeronef?: string;
+  immatriculation?: string;
+  status?: string;
+  itemsInspectes?: unknown;
+  anomalies?: EcartStat[] | null;
+}
+
+/** Un écart, avec l'inspection qui le porte. */
+export interface EcartStat {
+  itemCode?: string;
+  categorie?: unknown;
+  action?: string;
+  inspection: InspectionStat;
+}
+
+/** Un champ du catalogue du générateur de tables. */
+export interface ChampTable { cle: string; label?: string; famille: string; type?: string }
+
+/** Une colonne posée dans la table en construction. */
+export interface ColonneTable { cle: string; role?: string; mode?: string }
+
+/** Une ligne lue d'un classeur d'import. */
+export interface LigneImport {
+  sort?: string;
+  hors_perimetre?: unknown;
+  poi_reference?: string;
+  date?: unknown;
+  pays?: string;
+  exploitant?: string;
+  aeronef?: string;
+  immatriculation?: string;
+  vol?: string;
+  itemsInspectes?: unknown;
+  anomalies?: unknown[];
+}
+
+/** Ce que le serveur a lu du classeur, et ses totaux. */
+export interface AnalyseImport {
+  fichier?: string;
+  lignes?: LigneImport[];
+  colonnes_ignorees?: string[];
+  totaux?: { nouvelles?: number; majs?: number; doublons?: number; hors_perimetre?: number };
 }
 
 declare const RAMP_STATE: EtatRamp;
@@ -151,6 +222,7 @@ declare const RAMP_STATE: EtatRamp;
 // | `rampTaille`, `rampHorodatage` | `ramp-parametres.js`, chargé **après** (n° 5.f.145) |
 // | `RAMP_PIECE_TAILLE_MAX` | `ramp-poi-actions.js` (n° 5.f.145) |
 // | `rampFamille`, `rampBadgeCat` | `ramp-app.js` (n° 5.f.146) |
+// | `RAMP_MOIS_COURT`, `rampPeutImporter` | `ramp-app.js` (n° 5.f.147) |
 declare const _rAttr: (v: unknown) => string;
 declare const _rArg: (v: unknown) => string;
 declare const RAMP_ICONS: Record<string, string>;
@@ -168,6 +240,8 @@ declare const rampHorodatage: (v: unknown) => string;
 declare const RAMP_PIECE_TAILLE_MAX: number;
 declare const rampFamille: (nom: string) => { code?: unknown; label?: string }[];
 declare const rampBadgeCat: (c: unknown) => string;
+declare const RAMP_MOIS_COURT: string[];
+declare const rampPeutImporter: () => boolean;
 
 /** Une valeur échappée pour un attribut (`_rAttr`). */
 export const attr = (v: unknown): string => _rAttr(v);
@@ -203,6 +277,12 @@ export const pieceTailleMax = (): number => RAMP_PIECE_TAILLE_MAX;
 export const famille = (nom: string): { code?: unknown; label?: string }[] => rampFamille(nom);
 /** Le badge de catégorie d'un écart (`rampBadgeCat`). */
 export const badgeCat = (c: unknown): string => rampBadgeCat(c);
+/** Les mois, abrégés (`RAMP_MOIS_COURT`). */
+export const moisCourt = (): string[] => RAMP_MOIS_COURT;
+/** Le compte peut-il importer (`rampPeutImporter`) ? */
+export const peutImporter = (): boolean => rampPeutImporter();
+/** Le message d'une erreur levée : lu sans garde, comme l'ancien lisait `e.message`. */
+export const messageDe = (e: unknown): string | undefined => (e as { message?: string }).message;
 
 declare global {
   interface Window {
@@ -221,6 +301,18 @@ declare global {
     rampMemoriserDefilement?: () => () => void;
     rampAfficherSlider?: (html: string, taille?: string) => void;
     rampFermerSlider?: () => void;
+    // `ramp-app.js` : des `function` du premier niveau (n° 5.f.147).
+    rampFiltrer?: () => { inspections: InspectionStat[]; ecarts: EcartStat[] };
+    rampPonderations?: () => Record<string, number>;
+    rampEstClos?: (statut: unknown) => boolean;
+    rampParseDate?: (v: unknown) => Date | null;
+    rampAppliquerTri?: <T>(liste: T[], ecran: string, valeurDe: (o: T, k: string) => unknown) => T[];
+    rampGroupeDeLItem?: (code: unknown) => string;
+    rampTh?: (ecran: string, cle: string, libelle: string, style?: string) => string;
+    rampBarreFiltres?: (options?: Record<string, unknown>) => string;
+    rampBarrePays?: (dansVolet?: boolean) => string;
+    rampCartesInspections?: () => string;
+    rampRecharger?: () => Promise<void>;
   }
 }
 
@@ -319,4 +411,72 @@ export function jourCourant(...args: Parameters<NonNullable<Window['oasisJour']>
 /** Le message d'une réponse en erreur (le socle) : les arguments reçus, et eux seuls. */
 export function messageErreur(...args: Parameters<NonNullable<Window['oasisMessageErreur']>>): string {
   return requis('oasisMessageErreur')(...args);
+}
+
+// Les suivantes, de `ramp-app.js` (n° 5.f.147), transmettent elles aussi les
+// arguments reçus, et eux seuls.
+
+/** Les inspections et les écarts que les filtres retiennent (`ramp-app`). */
+export function rampFiltrer(): { inspections: InspectionStat[]; ecarts: EcartStat[] } {
+  return requis('rampFiltrer')();
+}
+
+/** Le poids de chaque catégorie dans le score (`ramp-app`). */
+export function rampPonderations(): Record<string, number> {
+  return requis('rampPonderations')();
+}
+
+/** Un statut d'inspection dit-il l'écart clos (`ramp-app`) ? */
+export function rampEstClos(statut: unknown): boolean {
+  return requis('rampEstClos')(statut);
+}
+
+/** Une date lue, sous toutes ses écritures (`ramp-app`). */
+export function rampParseDate(v: unknown): Date | null {
+  return requis('rampParseDate')(v);
+}
+
+/** Une liste triée selon l'en-tête choisi de l'écran (`ramp-app`). */
+export function rampAppliquerTri<T>(...args: [liste: T[], ecran: string, valeurDe: (o: T, k: string) => unknown]): T[] {
+  return requis('rampAppliquerTri')(...args);
+}
+
+/** Le groupe d'un item (`ramp-app`). */
+export function rampGroupeDeLItem(code: unknown): string {
+  return requis('rampGroupeDeLItem')(code);
+}
+
+/** Un en-tête de colonne triable (`ramp-app`) : les arguments reçus, et eux seuls. */
+export function rampTh(...args: [ecran: string, cle: string, libelle: string, style?: string]): string {
+  return requis('rampTh')(...args);
+}
+
+/** La barre des filtres (`ramp-app`) : les arguments reçus, et eux seuls. */
+export function rampBarreFiltres(...args: [options?: Record<string, unknown>]): string {
+  return requis('rampBarreFiltres')(...args);
+}
+
+/** La barre des États membres (`ramp-app`) : les arguments reçus, et eux seuls. */
+export function rampBarrePays(...args: [dansVolet?: boolean]): string {
+  return requis('rampBarrePays')(...args);
+}
+
+/** Les cartes des inspections (`ramp-app`). */
+export function rampCartesInspections(): string {
+  return requis('rampCartesInspections')();
+}
+
+/** Les inspections, rechargées (`ramp-app`). */
+export function rampRecharger(): Promise<void> {
+  return requis('rampRecharger')();
+}
+
+/** Une carte d'indicateur (le socle) : les arguments reçus, et eux seuls. */
+export function kpiCarte(...args: Parameters<Window['oasisKpiCarte']>): string {
+  return requis('oasisKpiCarte')(...args);
+}
+
+/** Un groupe de cartes (le socle) : les arguments reçus, et eux seuls. */
+export function kpiGroupe(...args: Parameters<Window['oasisKpiGroupe']>): string {
+  return requis('oasisKpiGroupe')(...args);
 }

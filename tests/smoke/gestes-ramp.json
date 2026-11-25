@@ -1961,420 +1961,6 @@
    "exerce": true
   },
   {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 128,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampBasculerPartAnneau(${_rArg(cle)}, ${_rArg(lbl)})",
-   "nom": "rampBasculerPartAnneau",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 216,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampBasculerEtatGraphe(${_rArg(n)})",
-   "nom": "rampBasculerEtatGraphe",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 300,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampChoisirAnneeTemps(this.value)",
-   "nom": "rampChoisirAnneeTemps",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 322,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampSerieTemps(${_rArg(cle)})",
-   "nom": "rampSerieTemps",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 337,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPasTemps(${_rArg(cle)})",
-   "nom": "rampPasTemps",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 341,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampMenuTemps(${_rArg(cle)})",
-   "nom": "rampMenuTemps",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 346,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampBasculerPeriode(${_rArg(cle)}, ${_rArg(k)})",
-   "nom": "rampBasculerPeriode",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 351,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampViderPeriodes(${_rArg(cle)})",
-   "nom": "rampViderPeriodes",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 365,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampMenuTemps(${_rArg('annee')})",
-   "nom": "rampMenuTemps",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 369,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampMenuTemps(${_rArg('annee')})",
-   "nom": "rampMenuTemps",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 374,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampBasculerPeriode(${_rArg('annee')}, ${_rArg(k)})",
-   "nom": "rampBasculerPeriode",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 379,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampViderPeriodes(${_rArg('annee')})",
-   "nom": "rampViderPeriodes",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 487,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampSerieEtats(${_rArg(cle)})",
-   "nom": "rampSerieEtats",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 577,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampGenFiltre(${_rArg(cle)}, this.value)",
-   "nom": "rampGenFiltre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 600,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampGenFiltresReset()",
-   "nom": "rampGenFiltresReset",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 626,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampGenTotal(${_rArg(cle)}, this.checked)",
-   "nom": "rampGenTotal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 689,
-   "forme": "en ligne",
-   "evenement": "dragstart",
-   "source": "rampGenDragStart(event, ${_rArg(c.cle)})",
-   "nom": "rampGenDragStart",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 690,
-   "forme": "en ligne",
-   "evenement": "dblclick",
-   "source": "rampGenAjouter(${_rArg(c.cle)})",
-   "nom": "rampGenAjouter",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 703,
-   "forme": "en ligne",
-   "evenement": "dragstart",
-   "source": "rampGenOrdreDebut(event, ${i})",
-   "nom": "rampGenOrdreDebut",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 704,
-   "forme": "en ligne",
-   "evenement": "dragover",
-   "source": "event.preventDefault();",
-   "nom": "event.preventDefault",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 705,
-   "forme": "en ligne",
-   "evenement": "drop",
-   "source": "rampGenOrdreDepose(event, ${i})",
-   "nom": "rampGenOrdreDepose",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 716,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampGenRole(${i}, 'regroupement')",
-   "nom": "rampGenRole",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 719,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampGenRole(${i}, 'croisement')",
-   "nom": "rampGenRole",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 722,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampGenRole(${i}, 'donnee')",
-   "nom": "rampGenRole",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 726,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampGenMode(${i}, 'valeurs')",
-   "nom": "rampGenMode",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 728,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampGenMode(${i}, 'somme')",
-   "nom": "rampGenMode",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 733,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampGenRetirer(${i})",
-   "nom": "rampGenRetirer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 738,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 739,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 744,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 754,
-   "forme": "en ligne",
-   "evenement": "dragover",
-   "source": "event.preventDefault();",
-   "nom": "event.preventDefault",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 755,
-   "forme": "en ligne",
-   "evenement": "drop",
-   "source": "rampGenDrop(event)",
-   "nom": "rampGenDrop",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 774,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampGenVider()",
-   "nom": "rampGenVider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 777,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampGenExporter()",
-   "nom": "rampGenExporter",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 934,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampBasculerBloc('${cle}')",
-   "nom": "rampBasculerBloc",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 965,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampBasculerLigne(${_rArg(r.exploitant)})",
-   "nom": "rampBasculerLigne",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 997,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirGenerateur()",
-   "nom": "rampOuvrirGenerateur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 1061,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();rampExporterSituation()",
-   "nom": "rampExporterSituation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 1084,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampStatsAeronefMode('modele')",
-   "nom": "rampStatsAeronefMode",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 1086,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampStatsAeronefMode('designation')",
-   "nom": "rampStatsAeronefMode",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 1276,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "document.getElementById('rampFichierImport').click()",
-   "nom": "document.getElementById",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 1282,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampAnalyserClasseur(this.files[0]); this.value='';",
-   "nom": "rampAnalyserClasseur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 1284,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampTelechargerModele()",
-   "nom": "rampTelechargerModele",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 1312,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampAnnulerImport()",
-   "nom": "rampAnnulerImport",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 1314,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampConfirmerImport()",
-   "nom": "rampConfirmerImport",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-stats.js",
-   "ligne": 1347,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampRetirerLigneImport(${n})",
-   "nom": "rampRetirerLigneImport",
-   "exerce": true
-  },
-  {
    "fichier": "frontend/ramp/communication-nouvelle.ts",
    "ligne": 148,
    "forme": "en ligne",
@@ -2732,6 +2318,60 @@
    "evenement": "click",
    "source": "rampComRepondre()",
    "nom": "rampComRepondre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/importation.ts",
+   "ligne": 79,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "document.getElementById('rampFichierImport').click()",
+   "nom": "document.getElementById",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/importation.ts",
+   "ligne": 85,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampAnalyserClasseur(this.files[0]); this.value='';",
+   "nom": "rampAnalyserClasseur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/importation.ts",
+   "ligne": 87,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampTelechargerModele()",
+   "nom": "rampTelechargerModele",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/importation.ts",
+   "ligne": 115,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampAnnulerImport()",
+   "nom": "rampAnnulerImport",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/importation.ts",
+   "ligne": 117,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampConfirmerImport()",
+   "nom": "rampConfirmerImport",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/importation.ts",
+   "ligne": 150,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampRetirerLigneImport(${n})",
+   "nom": "rampRetirerLigneImport",
    "exerce": true
   },
   {
@@ -3119,6 +2759,366 @@
    "evenement": "click",
    "source": "rampPoiRappelerPartage(${arg(pa.id)}, ${arg(etat)})",
    "nom": "rampPoiRappelerPartage",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 85,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampGenFiltre(${arg(cle)}, this.value)",
+   "nom": "rampGenFiltre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 108,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampGenFiltresReset()",
+   "nom": "rampGenFiltresReset",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 134,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampGenTotal(${arg(cle)}, this.checked)",
+   "nom": "rampGenTotal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 197,
+   "forme": "en ligne",
+   "evenement": "dragstart",
+   "source": "rampGenDragStart(event, ${arg(c.cle)})",
+   "nom": "rampGenDragStart",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 198,
+   "forme": "en ligne",
+   "evenement": "dblclick",
+   "source": "rampGenAjouter(${arg(c.cle)})",
+   "nom": "rampGenAjouter",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 211,
+   "forme": "en ligne",
+   "evenement": "dragstart",
+   "source": "rampGenOrdreDebut(event, ${i})",
+   "nom": "rampGenOrdreDebut",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 212,
+   "forme": "en ligne",
+   "evenement": "dragover",
+   "source": "event.preventDefault();",
+   "nom": "event.preventDefault",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 213,
+   "forme": "en ligne",
+   "evenement": "drop",
+   "source": "rampGenOrdreDepose(event, ${i})",
+   "nom": "rampGenOrdreDepose",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 224,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampGenRole(${i}, 'regroupement')",
+   "nom": "rampGenRole",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 227,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampGenRole(${i}, 'croisement')",
+   "nom": "rampGenRole",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 230,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampGenRole(${i}, 'donnee')",
+   "nom": "rampGenRole",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 234,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampGenMode(${i}, 'valeurs')",
+   "nom": "rampGenMode",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 236,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampGenMode(${i}, 'somme')",
+   "nom": "rampGenMode",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 241,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampGenRetirer(${i})",
+   "nom": "rampGenRetirer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 246,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 247,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 252,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 262,
+   "forme": "en ligne",
+   "evenement": "dragover",
+   "source": "event.preventDefault();",
+   "nom": "event.preventDefault",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 263,
+   "forme": "en ligne",
+   "evenement": "drop",
+   "source": "rampGenDrop(event)",
+   "nom": "rampGenDrop",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 282,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampGenVider()",
+   "nom": "rampGenVider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-generateur.ts",
+   "ligne": 285,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampGenExporter()",
+   "nom": "rampGenExporter",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-page.ts",
+   "ligne": 65,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampBasculerBloc('${cle}')",
+   "nom": "rampBasculerBloc",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-page.ts",
+   "ligne": 96,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampBasculerLigne(${arg(r.exploitant)})",
+   "nom": "rampBasculerLigne",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-page.ts",
+   "ligne": 128,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirGenerateur()",
+   "nom": "rampOuvrirGenerateur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-page.ts",
+   "ligne": 192,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();rampExporterSituation()",
+   "nom": "rampExporterSituation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-page.ts",
+   "ligne": 215,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampStatsAeronefMode('modele')",
+   "nom": "rampStatsAeronefMode",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-page.ts",
+   "ligne": 217,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampStatsAeronefMode('designation')",
+   "nom": "rampStatsAeronefMode",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-temps.ts",
+   "ligne": 73,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampChoisirAnneeTemps(this.value)",
+   "nom": "rampChoisirAnneeTemps",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-temps.ts",
+   "ligne": 95,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampSerieTemps(${arg(cle)})",
+   "nom": "rampSerieTemps",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-temps.ts",
+   "ligne": 110,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPasTemps(${arg(cle)})",
+   "nom": "rampPasTemps",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-temps.ts",
+   "ligne": 114,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampMenuTemps(${arg(cle)})",
+   "nom": "rampMenuTemps",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-temps.ts",
+   "ligne": 119,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampBasculerPeriode(${arg(cle)}, ${arg(k)})",
+   "nom": "rampBasculerPeriode",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-temps.ts",
+   "ligne": 124,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampViderPeriodes(${arg(cle)})",
+   "nom": "rampViderPeriodes",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-temps.ts",
+   "ligne": 138,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampMenuTemps(${arg('annee')})",
+   "nom": "rampMenuTemps",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-temps.ts",
+   "ligne": 142,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampMenuTemps(${arg('annee')})",
+   "nom": "rampMenuTemps",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-temps.ts",
+   "ligne": 147,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampBasculerPeriode(${arg('annee')}, ${arg(k)})",
+   "nom": "rampBasculerPeriode",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats-temps.ts",
+   "ligne": 152,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampViderPeriodes(${arg('annee')})",
+   "nom": "rampViderPeriodes",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats.ts",
+   "ligne": 161,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampBasculerPartAnneau(${arg(cle)}, ${arg(lbl)})",
+   "nom": "rampBasculerPartAnneau",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats.ts",
+   "ligne": 250,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampBasculerEtatGraphe(${arg(n)})",
+   "nom": "rampBasculerEtatGraphe",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/stats.ts",
+   "ligne": 282,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampSerieEtats(${arg(cle)})",
+   "nom": "rampSerieEtats",
    "exerce": true
   },
   {

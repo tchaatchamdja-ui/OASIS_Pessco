@@ -868,7 +868,7 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            | PLAN (`planification`) | 5 955 | **93 gestes nommés, 87 exercés** — le plafond : le seul reste, la barre de sous-onglets, est inatteignable —, 5 indécidables — relevé figé et gardé, suite n° 0.b du 4 novembre 2026, repris le 12 novembre avec la correction du nommage (n° 5.f.83), mesuré par **deux** suites depuis le 14 novembre, `planification-navigateur` et `plan-gestes` (n° 5.f.99) ; l'approbation du directeur et la transmission rendues à l'écran (n° 5.f.100) ; **converti** — 13 fichiers sur 13 : les trois sans interface, puis « Mes activités », les profils de risque, le calendrier, le tableau de bord et sa carte calendrier, la validation et l'historique, la liste et le détail des plans, les fenêtres de saisie, les actes du circuit et les pastilles, la coquille (n° 5.f.101, 5.f.102, 5.f.104 à 5.f.109) ; plus aucun fichier en JavaScript ; l'état déclaré en un seul endroit, la façade `window.PL` retirée, une course des discussions corrigée (n° 5.f.110 à 5.f.112) |
            | CARE (`mesures`) | 6 422 | **89 gestes nommés, 86 exercés** — le plafond : aucun reste non exercé —, 3 indécidables — idem, 4 novembre 2026, repris le 16 novembre et mesuré par **deux** suites, `mesures-navigateur` et `mesures-gestes` (n° 5.f.114, 5.f.115) ; **converti** — 9 fichiers sur 9 : les libellés, les instances, les Paramètres, les états et leur page, le suivi, le traitement, la qualification, la coquille (n° 5.f.116 à 5.f.124) ; plus aucun fichier en JavaScript, la frontière `restant.d.ts` retirée ; la façade retirée — 73 noms posés pour personne, 160 gardés, chacun avec un lecteur (n° 5.f.125) ; l'état et les formes de l'API déclarés une fois, sans signature d'index (n° 5.f.126) |
            | PR (`profil_risque`) | 7 154 | **88 gestes nommés, 85 exercés** — le plafond : les trois restants sont des écouteurs indécidables, exercés par `pr-gestes` —, 3 indécidables — relevé du 5 novembre 2026 (n° 5.f.69 et 5.f.70), repris le 19 novembre et mesuré par **deux** suites, `profil-risque-navigateur` et `pr-gestes` (n° 5.f.127) ; **converti** — 9 fichiers sur 9 : les libellés et les indices, l'instance regardée, la bibliothèque, le tableau de bord, les Paramètres, les évaluations, les profils et les statistiques, la fiche d'évaluation, la coquille (n° 5.f.128 à 5.f.136) ; plus aucun fichier en JavaScript, la frontière `restant.d.ts` retirée ; la façade retirée — 76 noms posés pour personne, 96 gardés (n° 5.f.137) ; l'état déclaré en un seul endroit (n° 5.f.138) |
-           | RAMP | 12 489 | **209 gestes nommés, 209 exercés** — mesurés par deux suites, `ramp-navigateur` et `ramp-gestes` (n° 5.f.139) ; **en conversion** — 7 fichiers sur 13 : les libellés, le retour d'action, la barre supérieure, le partage d'une transmission, les comptes de l'organisme, le suivi d'un écart, le menu « Partages » (n° 5.f.140 à 5.f.146) |
+           | RAMP | 12 489 | **209 gestes nommés, 209 exercés** — mesurés par deux suites, `ramp-navigateur` et `ramp-gestes` (n° 5.f.139) ; **en conversion** — 8 fichiers sur 13 : les libellés, le retour d'action, la barre supérieure, le partage d'une transmission, les comptes de l'organisme, le suivi d'un écart, le menu « Partages », les statistiques et l'importation (n° 5.f.140 à 5.f.147) |
            | SURV (`execution`) | 24 162 | **323 gestes nommés, 320 exercés** (99 %) — tous les décidables —, 512 occurrences sur 518 dont 6 indécidables — mesuré par **treize** suites depuis le 13 novembre 2026, `surv`, `surv-pieces`, `surv-parametres`, `surv-coquille`, `surv-circuit`, `surv-plans`, `surv-processus`, `surv-documents`, `surv-dossiers`, `surv-barre`, `surv-constatations`, `surv-prestataire` et `surv-fenetres`, dont le relevé réunit les journaux (n° 5.f.81, 5.f.82, 5.f.84 à 5.f.98) ; le plus gros écran. Plus aucune de ses pages n'est sans chemin ; les comptes de l'organisme, le **plan d'actions correctives** et les **notifications** sont exercés en entier — 10 sur 10, 47 sur 47, 33 sur 33 —, la **coquille et sa barre de filtres** à 29 occurrences sur 30, le **paramétrage des checklists** à 60 sur 61 dont le seul reste est indécidable, le **remplisseur de checklist** en entier — 16 sur 16, ses quatre échanges de fichier compris —, les constatations à 59 sur 60, les activités à 66 sur 67 — leurs restes indécidables —, et le **formulaire de constatation** en entier — 18 occurrences sur 18, son tiroir, ses références, sa date due et sa preuve comprises. Plus aucun téléchargement de cet écran n’est sans ronde. **Plus aucun nom décidable n'est sans ronde.** `execViewFNC` et `execAccuserReception`, qu'on disait ici hors de portée — offerts au seul compte qui ne gouverne pas —, le sont en vue Prestataire, que la barre offre au super-administrateur (n° 5.f.97, qui corrige cette phrase). `exec-etats.js` est entier, 34 sur 34 — ses six occurrences d'hier étaient des indécidables, que le relevé sait désormais rapporter à leur geste (n° 5.f.89, qui corrige ce que le n° 5.f.88 en avait dit). La **page des plans** est entière à son tour, `exec-plans.js` 10 sur 10 — export, historique, réinitialisation et archivage (n° 5.f.90). La **configuration des processus** l'est aussi, `exec-processus-config.js` 17 sur 17 — ses deux filtres et le retrait d'un acteur (n° 5.f.91). Les **documents imprimables** sont éprouvés dans leur vraie fenêtre, le mouchard posé dedans — `exec-rapports.js` 6 sur 6, `exec-fiche.js` 10 sur 11 (n° 5.f.92). Les **tris des dossiers** en cours et archivés sont mesurés à deux lignes, `exec-prestataires.js` 8 sur 8 (n° 5.f.93). « Soumettre pour validation » depuis l'aperçu est exercé, `exec-fiche.js` 11 sur 11 — et un dossier supprimé que l'écran redemandait est corrigé (n° 5.f.94). La **barre du socle** est entière, `exec-adapters.js` 4 sur 4 — l'instance regardée et le renvoi vers la gestion des droits —, et un bouton des droits qui manquait quand le compte arrivait le dernier est corrigé (n° 5.f.95). La remise d'une constatation directe, l'œil des statistiques et le fond de la fenêtre de commentaire sont exercés, `exec-dashboard.js` 29 sur 29 (n° 5.f.96) ; l'accusé de réception et la consultation d'une constatation, du côté de l'organisme, le sont aussi — et le dernier « non exercé », `e`, était un paramètre que le relevé lisait comme un nom (n° 5.f.97). Les fonctions fléchées posées en propriété, que le relevé laissait dehors — seize, et non sept —, sont nommées par leur texte des deux côtés ; les cinq renoncements qu'aucune suite ne pressait le sont par `surv-fenetres` (n° 5.f.98). |
 
            ── Ce tableau a dit « non mesuré » pendant un mois de trop ──
@@ -16619,3 +16619,104 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            | Relevé des gestes | **209 sur 209**, refigé : les quarante occurrences de l'écran passent de `js/ramp-communication.js` à `frontend/ramp/communication.ts` (onze), `communication-regional.ts` (douze) et `communication-nouvelle.ts` (dix-sept), mêmes noms, même nombre ; dix changent de source, `_rArg` devenu `arg` ; les autres fichiers sont identiques |
            | Suites | `taille` 77, `unitaires` 182, `frontend` 13, `traductions` 24, `ramp` 305, et `ramp-navigateur` et `ramp-gestes` par le relevé — toutes vertes |
            | Campagne | n° 63 : **1 918 contrôles, aucun rouge** |
+
+       5.f.147 [x] **RAMP en TypeScript, huitième fichier : les statistiques
+           et l'importation — et onze relais vers `ramp-app.js`** — fait le
+           24 novembre 2026. `ramp-stats.js` (1 440 lignes) : l'écran
+           « Statistiques » — la situation générale par exploitant, les
+           anneaux et les barres des répartitions, les histogrammes par État,
+           la répartition dans le temps, le générateur de tables et son
+           export —, le téléchargement d'un classeur composé par le serveur,
+           et l'écran « Importation ».
+
+           `ramp-apercu.js` ouvre les deux écrans dans un volet
+           (`rampRenderStatistiques`, `rampRenderImportation`) et télécharge
+           ses exports par `rampTelecharger`, que `ramp-parametres.js` emploie
+           aussi ; la page nomme l'écran dans sa liste de réparation, que le
+           garde du n° 5.f.141 vérifie.
+
+           ── Sept fichiers ──
+
+           | Fichier | Lignes | Ce qu'il porte |
+           |---|---|---|
+           | `stats.ts` | 300 | la situation générale, les anneaux, les barres jointives, les histogrammes par État, leurs gestes, et les types de la situation |
+           | `stats-temps.ts` | 253 | la répartition dans le temps : périodes, année observée, pas, série, périodes retenues |
+           | `stats-generateur.ts` | 396 | le générateur de tables : catalogue, colonnes, rôles, ordre, filtres et totaux de l'export, le classeur |
+           | `stats-page.ts` | 338 | la page assemblée, l'export de la situation, le téléchargement d'un classeur |
+           | `importation.ts` | 221 | l'écran d'importation : le classeur lu, ses cartes, les lignes retirées, la confirmation |
+           | `globales/ramp-stats.ts` | 147 | le sas : soixante-dix noms posés, pris aux cinq parts |
+           | `partage.ts` | 322 → 482 | onze relais vers `ramp-app.js`, cinq autres (`moisCourt`, `peutImporter`, `messageDe`, `kpiCarte`, `kpiGroupe`), et les types que les deux écrans lisent |
+
+           Cinq parts, chacune taillée dans l'ancien d'un seul bloc, à ses
+           propres titres — sauf trois lignes de commentaire orphelines, qui
+           rejoignent les boutons de série qu'elles décrivent. La
+           transcription est **mécanique**, par le script du n° 5.f.146,
+           étendu de six noms ; les types sont venus ensuite, par
+           remplacements exacts, chacun vérifié présent le nombre de fois
+           attendu.
+
+           ── Ce qu'il lit ailleurs, en plus ──
+
+           | Nom | Défini par | Lu |
+           |---|---|---|
+           | `rampFiltrer`, `rampPonderations`, `rampEstClos`, `rampParseDate`, `rampAppliquerTri`, `rampGroupeDeLItem`, `rampTh`, `rampBarreFiltres`, `rampBarrePays`, `rampCartesInspections`, `rampRecharger` | `ramp-app.js` : des `function` | sur `window`, à l'appel, les arguments reçus et eux seuls |
+           | `RAMP_MOIS_COURT`, `rampPeutImporter` | `ramp-app.js` : des `const` | par leur nom |
+           | `oasisKpiCarte`, `oasisKpiGroupe` | le socle | sur `window`, à l'appel, les arguments reçus et eux seuls |
+           | quatorze champs de l'état (`lignesDepliees`, `anneauxMasques`, `tempsSelection`, `tableColonnes`, `importPrevisu`…) | `ramp-app.js` | sur l'état, à l'appel |
+
+           `messageDe` rejoint `partage.ts`. Il existe déjà dans trois
+           fichiers convertis (`poi-partage.ts`, `pac.ts`, `communication.ts`) ;
+           le paquet des statistiques ne pouvait pas l'importer de l'un d'eux
+           sans emporter tout le fichier. Les trois copies se retireront au
+           profit de celle-ci une fois la conversion finie.
+
+           ── La surface ──
+
+           L'`Object.assign` de l'ancien nommait soixante-dix noms : ses
+           cinquante-neuf `function` et ses onze `const`. Aucun nom n'était
+           publié sans être nommé — contrairement au n° 5.f.146 —, et le sas
+           pose les soixante-dix, dans l'ordre de l'ancien. La comparaison de
+           surface les vérifie tous, et la valeur des onze `const`.
+
+           ── La comparaison ──
+
+           | | |
+           |---|---|
+           | Scénarios comparés | **6 660**, 3 330 par paquet, développement et production. La page entière sous cinq jeux d'inspections, vue prestataire ou non, quinze états de l'écran et chaque bloc replié ; chaque geste seul, et par paires ; les anneaux, les barres jointives et les histogrammes par État sous trois jeux de masques et trois séries ; la répartition dans le temps sous quatre pas et quatre années retenues ; le générateur sous sept issues de la requête, trois catalogues, trois jeux de colonnes et une modale entière, absente ou partielle ; cinq suites de colonnes sous trois jeux de liaisons, de totaux et de filtres ; l'ordre glissé sous neuf couples, le glisser-déposer, le retrait ; l'export sous sept issues, un lien ou un jeton ; l'export de la situation et le téléchargement sous quatre réponses et un clic qui lève ; l'importation sous six analyses, quatre jeux de lignes, le droit d'importer ; la lecture d'un classeur sous cinq réponses, le retrait d'une ligne, l'annulation, la confirmation sous sept issues et deux rechargements. L'état absent ou vide, pour chaque fonction. Sont comparés le résultat, chaque élément lu et chaque propriété posée, les requêtes et leur arité, les minuteries et ce qu'elles lancent, les retours, les rejets non traités — rattachés au côté qui les lève —, `RAMP_BLOCS` et l'état après coup. **0 écart**, et l'ancien contre lui-même rend 0 aussi |
+           | Mutations | **68, toutes détectées**, de 1 à 1 630 écarts : dix-neuf dans `stats.ts` (le bloc replié, les clos, l'arrondi du score, les deux ordres de la situation, la pondération par défaut, le nombre d'items, la catégorie G, l'anneau vide, le total d'un anneau masqué, la palette, le masque, les barres nulles, le rang, les États exclus, le taux, le plancher d'une barre, l'ordre des États, l'exclusion), quinze dans `stats-temps.ts` (le semestre, le trimestre, le mois, l'année en cours, les cinq années, leur tri, le menu, l'année du menu, le retrait d'une période, le vidage, le filtre d'année, les périodes retenues, l'annuel, la série, le tri des périodes), quinze dans `stats-generateur.ts` (la garde du catalogue, les liaisons par défaut, le conflit avec soi, le filtre d'année, le tri en français, les colonnes comptées, les totaux par défaut, le défilement rendu, le doublon, la mesure, les deux ordres sans effet, les conflits de l'export, le jeton, l'ouverture différée), neuf dans `stats-page.ts` (le générateur réservé, la désignation, le ratio, le trimestre des cartes, les dix items, le détail exporté, le refus, la minuterie du lien, le repli de l'ouverture), neuf dans `importation.ts` (le plancher des lignes retenues, les importables, l'écran réservé, les totaux, l'annulation, l'ordre de la confirmation, la garde du fichier, les lignes par défaut, le modèle), et `rampTelechargerTable` non posé |
+
+           Quatre mutants ont d'abord **survécu**, et c'était encore le
+           comparateur qu'ils montraient : aucun jeu ne donnait ses États dans
+           un autre ordre que celui du tri ; aucune donnée ne portait l'année
+           en cours suivie d'une plus récente ; aucune liaison ne laissait une
+           famille incompatible avec elle-même ; aucun jeu ne donnait ses items
+           dans un autre ordre que celui de leurs comptes. Une neuvième section
+           les couvre, la comparaison est restée à 0, et les cinq ont été
+           rejoués contre elle — un cinquième, la surface, ne s'appliquait pas :
+           sa chaîne ne suivait pas la mise en page du sas.
+
+           Le comparateur s'est aussi trompé deux fois, avant tout écart. Une
+           suite de colonnes sans totaux le faisait lever
+           (`JSON.stringify(undefined).length`) : la garde qui tient le
+           processus en vie l'a laissé suspendu des heures sans rien dire. Il
+           s'arrête désormais net sur sa propre erreur. Et il comptait les
+           rejets non traités à part, sans savoir de quel côté ils venaient :
+           l'ancien contre lui-même en rendait huit — l'ancien lit `e.message`
+           sur un rejet `null`. Chaque rejet est désormais rattaché au scénario
+           et au côté qui le lève, et comparé comme le reste ; l'ancien et le
+           paquet en lèvent autant, aux mêmes endroits.
+
+           Huit écarts sont apparus et ont été lus avant d'être écartés : le
+           paquet de production nomme `e` ce que l'ancien nommait
+           `inspections`, dans le message `(inspections || []).map is not a
+           function`. Le comparateur retire aussi l'identifiant de cette
+           forme, comme au n° 5.f.140.
+
+           ── Où en est RAMP ──
+
+           | | |
+           |---|---|
+           | Fichiers convertis | **8 sur 13** |
+           | Relevé des gestes | **209 sur 209**, refigé : les quarante-six occurrences de l'écran passent de `js/ramp-stats.js` à `frontend/ramp/stats.ts` (trois), `stats-temps.ts` (dix), `stats-generateur.ts` (vingt et une), `stats-page.ts` (six) et `importation.ts` (six), mêmes noms, mêmes évènements ; dix-sept changent de source, par les seuls relais ; les autres fichiers sont identiques |
+           | Suites | `taille` 77, `unitaires` 182, `frontend` 13, `traductions` 24, `ramp` 305, `ramp-gestes` 18, `ramp-navigateur` 144 — toutes vertes |
+           | Campagne | n° 64 : **1 918 contrôles, aucun rouge** |

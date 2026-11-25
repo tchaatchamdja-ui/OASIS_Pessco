@@ -412,699 +412,6 @@
    "exerce": true
   },
   {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 64,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampChoisirAeronef(${_rArg(a.designation)})",
-   "nom": "rampChoisirAeronef",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 70,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();rampChoisirAeronef(${_rArg(a.designation)})",
-   "nom": "rampChoisirAeronef",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 80,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 81,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 84,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 90,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "rampChercherAeronefPoi(this.value)",
-   "nom": "rampChercherAeronefPoi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 141,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirPiece(${_rArg(pj.id)})",
-   "nom": "rampOuvrirPiece",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 143,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampSupprimerPiece(${_rArg(pj.id)})",
-   "nom": "rampSupprimerPiece",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 155,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirPiece()",
-   "nom": "rampOuvrirPiece",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 181,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 182,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 185,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 212,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 213,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampEnregistrerPiece()",
-   "nom": "rampEnregistrerPiece",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 321,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 322,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 325,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 343,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 344,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampConfirmerRenvoi()",
-   "nom": "rampConfirmerRenvoi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 388,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPoiRetirerInspecteur(${_rArg(m.id)})",
-   "nom": "rampPoiRetirerInspecteur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 469,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 470,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 473,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 493,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi-actions.js",
-   "ligne": 494,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampConfirmerValidation()",
-   "nom": "rampConfirmerValidation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 126,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirPoi(${_rArg(p.id)})",
-   "nom": "rampOuvrirPoi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 142,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();rampOuvrirPoi(${_rArg(p.id)})",
-   "nom": "rampOuvrirPoi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 146,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();rampSupprimerPoi(${_rArg(p.id)})",
-   "nom": "rampSupprimerPoi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 163,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampNouveauPoi()",
-   "nom": "rampNouveauPoi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 236,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampNavigateTo('etats')",
-   "nom": "rampNavigateTo",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 241,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPoiSetFiltre('statut', this.value)",
-   "nom": "rampPoiSetFiltre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 248,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPoiSetFiltre('etat', this.value)",
-   "nom": "rampPoiSetFiltre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 256,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "rampPoiChercher(this.value)",
-   "nom": "rampPoiChercher",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 258,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPoiReset()",
-   "nom": "rampPoiReset",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 279,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerPoi()",
-   "nom": "rampFermerPoi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 496,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPoiControle(${_rArg(item.code)}, this.checked)",
-   "nom": "rampPoiControle",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 503,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "rampPoiRemarque(${_rArg(item.code)}, this.value);rampPoiAjuster(this)",
-   "nom": "rampPoiRemarque",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 509,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPoiBasculerEcart(${_rArg(item.code)}, this.checked)",
-   "nom": "rampPoiBasculerEcart",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 517,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPoiEcart(${_rArg(item.code)}, 'categorie', this.value)",
-   "nom": "rampPoiEcart",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 522,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPoiEcart(${_rArg(item.code)}, 'standard', this.value)",
-   "nom": "rampPoiEcart",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 527,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPoiEcart(${_rArg(item.code)}, 'action', this.value)",
-   "nom": "rampPoiEcart",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 535,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPoiEcart(${_rArg(item.code)}, 'suivi', this.value)",
-   "nom": "rampPoiEcart",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 541,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "rampPoiEcart(${_rArg(item.code)}, 'description', this.value);rampPoiAjuster(this)",
-   "nom": "rampPoiEcart",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 556,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPoiBasculerGroupe(${_rArg(groupe.code)})",
-   "nom": "rampPoiBasculerGroupe",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 561,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();rampPoiBasculerGroupe(${_rArg(groupe.code)})",
-   "nom": "rampPoiBasculerGroupe",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 616,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "rampPoiChamp('${cle}', this.value)",
-   "nom": "rampPoiChamp",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 622,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPoiChamp('${cle}', this.value)",
-   "nom": "rampPoiChamp",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 638,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPoiChampOuvert('${cle}', this.value)",
-   "nom": "rampPoiChampOuvert",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 647,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "rampPoiChamp('${cle}', this.value)",
-   "nom": "rampPoiChamp",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 705,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPoiChamp('aeronef', this.value)",
-   "nom": "rampPoiChamp",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 712,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampOuvrirSelecteurAeronef()",
-   "nom": "rampOuvrirSelecteurAeronef",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 764,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPoiVoirEtape(${_rArg(e.cle)})",
-   "nom": "rampPoiVoirEtape",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 803,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampSoumettrePoi()",
-   "nom": "rampSoumettrePoi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 806,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampRenvoyerPoi()",
-   "nom": "rampRenvoyerPoi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 808,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampValiderPoi()",
-   "nom": "rampValiderPoi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 823,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPoiOuvrirPartage()",
-   "nom": "rampPoiOuvrirPartage",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 827,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampVoirInspectionDuPoi()",
-   "nom": "rampVoirInspectionDuPoi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1066,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPoiBasculerVersion('r${v.version}')",
-   "nom": "rampPoiBasculerVersion",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1136,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPoiBasculerCommentaires()",
-   "nom": "rampPoiBasculerCommentaires",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1151,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPoiBasculerCommentaires()",
-   "nom": "rampPoiBasculerCommentaires",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1162,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPoiCommentaireChamp(${i}, 'cible', this.value)",
-   "nom": "rampPoiCommentaireChamp",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1169,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPoiRetirerCommentaire(${i})",
-   "nom": "rampPoiRetirerCommentaire",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1172,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "rampPoiCommentaireChamp(${i}, 'texte', this.value)",
-   "nom": "rampPoiCommentaireChamp",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1180,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPoiBasculerVersion(${v.version})",
-   "nom": "rampPoiBasculerVersion",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1207,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPoiAjouterCommentaire()",
-   "nom": "rampPoiAjouterCommentaire",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1209,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampEnregistrerCommentaires()",
-   "nom": "rampEnregistrerCommentaires",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1412,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPoiBasculerVolet(${_rArg(cle)})",
-   "nom": "rampPoiBasculerVolet",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1479,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPoiReinitialiserLettre(${_rArg(cible)})",
-   "nom": "rampPoiReinitialiserLettre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1483,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampEnvoyerCommunication(${_rArg(cible)})",
-   "nom": "rampEnvoyerCommunication",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1587,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampEnregistrerPoi()",
-   "nom": "rampEnregistrerPoi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1611,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPoiToutDeplier(true)",
-   "nom": "rampPoiToutDeplier",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1612,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampPoiToutDeplier(false)",
-   "nom": "rampPoiToutDeplier",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1623,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPoiMeta('classe_action', this.value)",
-   "nom": "rampPoiMeta",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1631,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPoiMeta('statut_suivi', this.value)",
-   "nom": "rampPoiMeta",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1644,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "rampPoiAjouterInspecteur(this.value); this.value='';",
-   "nom": "rampPoiAjouterInspecteur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1656,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "rampPoiMeta('commentaires_pic', this.value)",
-   "nom": "rampPoiMeta",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/ramp/js/ramp-poi.js",
-   "ligne": 1661,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "rampPoiMeta('informations', this.value)",
-   "nom": "rampPoiMeta",
-   "exerce": true
-  },
-  {
    "fichier": "frontend/ramp/aeronefs.ts",
    "ligne": 121,
    "forme": "en ligne",
@@ -2069,7 +1376,7 @@
   },
   {
    "fichier": "frontend/ramp/pac-suivi.ts",
-   "ligne": 49,
+   "ligne": 50,
    "forme": "en ligne",
    "evenement": "click",
    "source": "rampPacBasculerEvaluation()",
@@ -2078,7 +1385,7 @@
   },
   {
    "fichier": "frontend/ramp/pac-suivi.ts",
-   "ligne": 58,
+   "ligne": 59,
    "forme": "en ligne",
    "evenement": "click",
    "source": "rampPacBasculerEvaluation()",
@@ -2087,7 +1394,7 @@
   },
   {
    "fichier": "frontend/ramp/pac-suivi.ts",
-   "ligne": 74,
+   "ligne": 75,
    "forme": "en ligne",
    "evenement": "click",
    "source": "rampPacEnregistrerSuivi(${arg(x.id)})",
@@ -2096,7 +1403,7 @@
   },
   {
    "fichier": "frontend/ramp/pac-suivi.ts",
-   "ligne": 76,
+   "ligne": 77,
    "forme": "en ligne",
    "evenement": "click",
    "source": "rampPacEditerSuivi('')",
@@ -2105,7 +1412,7 @@
   },
   {
    "fichier": "frontend/ramp/pac-suivi.ts",
-   "ligne": 81,
+   "ligne": 82,
    "forme": "en ligne",
    "evenement": "click",
    "source": "rampPacEditerSuivi(${arg(x.id)})",
@@ -2114,7 +1421,7 @@
   },
   {
    "fichier": "frontend/ramp/pac-suivi.ts",
-   "ligne": 83,
+   "ligne": 84,
    "forme": "en ligne",
    "evenement": "click",
    "source": "rampPacSupprimerSuivi(${arg(x.id)})",
@@ -2123,7 +1430,7 @@
   },
   {
    "fichier": "frontend/ramp/pac-suivi.ts",
-   "ligne": 94,
+   "ligne": 95,
    "forme": "en ligne",
    "evenement": "click",
    "source": "rampPacAjouterSuivi('rampPacSuiviTexte')",
@@ -2132,7 +1439,7 @@
   },
   {
    "fichier": "frontend/ramp/pac-suivi.ts",
-   "ligne": 133,
+   "ligne": 134,
    "forme": "en ligne",
    "evenement": "click",
    "source": "rampPacAjouterSuivi('rampPacSuiviResultats')",
@@ -2141,7 +1448,7 @@
   },
   {
    "fichier": "frontend/ramp/pac-suivi.ts",
-   "ligne": 146,
+   "ligne": 147,
    "forme": "en ligne",
    "evenement": "change",
    "source": "rampPacEvaluer({ date_solde: this.value })",
@@ -2150,7 +1457,7 @@
   },
   {
    "fichier": "frontend/ramp/pac-suivi.ts",
-   "ligne": 151,
+   "ligne": 152,
    "forme": "en ligne",
    "evenement": "change",
    "source": "rampPacEvaluer({ solde_par: this.value })",
@@ -2159,7 +1466,7 @@
   },
   {
    "fichier": "frontend/ramp/pac-suivi.ts",
-   "ligne": 255,
+   "ligne": 256,
    "forme": "en ligne",
    "evenement": "click",
    "source": "rampFermerPac()",
@@ -2168,7 +1475,7 @@
   },
   {
    "fichier": "frontend/ramp/pac-suivi.ts",
-   "ligne": 280,
+   "ligne": 281,
    "forme": "en ligne",
    "evenement": "click",
    "source": "rampPacModalCloture()",
@@ -2177,7 +1484,7 @@
   },
   {
    "fichier": "frontend/ramp/pac-suivi.ts",
-   "ligne": 308,
+   "ligne": 309,
    "forme": "en ligne",
    "evenement": "click",
    "source": "rampEnregistrerBrouillonPreuves()",
@@ -2186,7 +1493,7 @@
   },
   {
    "fichier": "frontend/ramp/pac-suivi.ts",
-   "ligne": 337,
+   "ligne": 338,
    "forme": "en ligne",
    "evenement": "click",
    "source": "rampSupprimerPreuve(${arg(p.id)})",
@@ -2195,7 +1502,7 @@
   },
   {
    "fichier": "frontend/ramp/pac-suivi.ts",
-   "ligne": 345,
+   "ligne": 346,
    "forme": "en ligne",
    "evenement": "click",
    "source": "rampOuvrirDepotPreuve('')",
@@ -2204,7 +1511,7 @@
   },
   {
    "fichier": "frontend/ramp/pac-suivi.ts",
-   "ligne": 355,
+   "ligne": 356,
    "forme": "en ligne",
    "evenement": "click",
    "source": "rampFermerModal()",
@@ -2213,7 +1520,7 @@
   },
   {
    "fichier": "frontend/ramp/pac-suivi.ts",
-   "ligne": 356,
+   "ligne": 357,
    "forme": "en ligne",
    "evenement": "click",
    "source": "event.stopPropagation();",
@@ -2222,16 +1529,7 @@
   },
   {
    "fichier": "frontend/ramp/pac-suivi.ts",
-   "ligne": 360,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "rampFermerModal()",
-   "nom": "rampFermerModal",
-   "exerce": true
-  },
-  {
-   "fichier": "frontend/ramp/pac-suivi.ts",
-   "ligne": 387,
+   "ligne": 361,
    "forme": "en ligne",
    "evenement": "click",
    "source": "rampFermerModal()",
@@ -2241,6 +1539,15 @@
   {
    "fichier": "frontend/ramp/pac-suivi.ts",
    "ligne": 388,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/pac-suivi.ts",
+   "ligne": 389,
    "forme": "en ligne",
    "evenement": "click",
    "source": "rampEnvoyerPreuve()",
@@ -2708,6 +2015,591 @@
    "exerce": true
   },
   {
+   "fichier": "frontend/ramp/poi-actions.ts",
+   "ligne": 41,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-actions.ts",
+   "ligne": 42,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-actions.ts",
+   "ligne": 45,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-actions.ts",
+   "ligne": 63,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-actions.ts",
+   "ligne": 64,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampConfirmerRenvoi()",
+   "nom": "rampConfirmerRenvoi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-actions.ts",
+   "ligne": 108,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPoiRetirerInspecteur(${arg(m.id)})",
+   "nom": "rampPoiRetirerInspecteur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-actions.ts",
+   "ligne": 189,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-actions.ts",
+   "ligne": 190,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-actions.ts",
+   "ligne": 193,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-actions.ts",
+   "ligne": 213,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-actions.ts",
+   "ligne": 214,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampConfirmerValidation()",
+   "nom": "rampConfirmerValidation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-aeronef.ts",
+   "ligne": 71,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampChoisirAeronef(${arg(a.designation)})",
+   "nom": "rampChoisirAeronef",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-aeronef.ts",
+   "ligne": 77,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();rampChoisirAeronef(${arg(a.designation)})",
+   "nom": "rampChoisirAeronef",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-aeronef.ts",
+   "ligne": 87,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-aeronef.ts",
+   "ligne": 88,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-aeronef.ts",
+   "ligne": 91,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-aeronef.ts",
+   "ligne": 97,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "rampChercherAeronefPoi(this.value)",
+   "nom": "rampChercherAeronefPoi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-commentaires.ts",
+   "ligne": 72,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPoiBasculerCommentaires()",
+   "nom": "rampPoiBasculerCommentaires",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-commentaires.ts",
+   "ligne": 87,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPoiBasculerCommentaires()",
+   "nom": "rampPoiBasculerCommentaires",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-commentaires.ts",
+   "ligne": 98,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPoiCommentaireChamp(${i}, 'cible', this.value)",
+   "nom": "rampPoiCommentaireChamp",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-commentaires.ts",
+   "ligne": 105,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPoiRetirerCommentaire(${i})",
+   "nom": "rampPoiRetirerCommentaire",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-commentaires.ts",
+   "ligne": 108,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "rampPoiCommentaireChamp(${i}, 'texte', this.value)",
+   "nom": "rampPoiCommentaireChamp",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-commentaires.ts",
+   "ligne": 116,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPoiBasculerVersion(${v.version})",
+   "nom": "rampPoiBasculerVersion",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-commentaires.ts",
+   "ligne": 143,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPoiAjouterCommentaire()",
+   "nom": "rampPoiAjouterCommentaire",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-commentaires.ts",
+   "ligne": 145,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampEnregistrerCommentaires()",
+   "nom": "rampEnregistrerCommentaires",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-entete.ts",
+   "ligne": 32,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "rampPoiChamp('${cle}', this.value)",
+   "nom": "rampPoiChamp",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-entete.ts",
+   "ligne": 38,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPoiChamp('${cle}', this.value)",
+   "nom": "rampPoiChamp",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-entete.ts",
+   "ligne": 54,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPoiChampOuvert('${cle}', this.value)",
+   "nom": "rampPoiChampOuvert",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-entete.ts",
+   "ligne": 63,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "rampPoiChamp('${cle}', this.value)",
+   "nom": "rampPoiChamp",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-entete.ts",
+   "ligne": 121,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPoiChamp('aeronef', this.value)",
+   "nom": "rampPoiChamp",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-entete.ts",
+   "ligne": 128,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirSelecteurAeronef()",
+   "nom": "rampOuvrirSelecteurAeronef",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-entete.ts",
+   "ligne": 180,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPoiVoirEtape(${arg(e.cle)})",
+   "nom": "rampPoiVoirEtape",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-entete.ts",
+   "ligne": 219,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampSoumettrePoi()",
+   "nom": "rampSoumettrePoi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-entete.ts",
+   "ligne": 222,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampRenvoyerPoi()",
+   "nom": "rampRenvoyerPoi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-entete.ts",
+   "ligne": 224,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampValiderPoi()",
+   "nom": "rampValiderPoi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-entete.ts",
+   "ligne": 239,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPoiOuvrirPartage()",
+   "nom": "rampPoiOuvrirPartage",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-entete.ts",
+   "ligne": 243,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampVoirInspectionDuPoi()",
+   "nom": "rampVoirInspectionDuPoi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-etapes.ts",
+   "ligne": 40,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPoiToutDeplier(true)",
+   "nom": "rampPoiToutDeplier",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-etapes.ts",
+   "ligne": 41,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPoiToutDeplier(false)",
+   "nom": "rampPoiToutDeplier",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-etapes.ts",
+   "ligne": 52,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPoiMeta('classe_action', this.value)",
+   "nom": "rampPoiMeta",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-etapes.ts",
+   "ligne": 60,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPoiMeta('statut_suivi', this.value)",
+   "nom": "rampPoiMeta",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-etapes.ts",
+   "ligne": 73,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPoiAjouterInspecteur(this.value); this.value='';",
+   "nom": "rampPoiAjouterInspecteur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-etapes.ts",
+   "ligne": 85,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "rampPoiMeta('commentaires_pic', this.value)",
+   "nom": "rampPoiMeta",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-etapes.ts",
+   "ligne": 90,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "rampPoiMeta('informations', this.value)",
+   "nom": "rampPoiMeta",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-etapes.ts",
+   "ligne": 281,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPoiBasculerVersion('r${v.version}')",
+   "nom": "rampPoiBasculerVersion",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-fiche.ts",
+   "ligne": 34,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerPoi()",
+   "nom": "rampFermerPoi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-fiche.ts",
+   "ligne": 253,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPoiControle(${arg(item.code)}, this.checked)",
+   "nom": "rampPoiControle",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-fiche.ts",
+   "ligne": 260,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "rampPoiRemarque(${arg(item.code)}, this.value);rampPoiAjuster(this)",
+   "nom": "rampPoiRemarque",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-fiche.ts",
+   "ligne": 266,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPoiBasculerEcart(${arg(item.code)}, this.checked)",
+   "nom": "rampPoiBasculerEcart",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-fiche.ts",
+   "ligne": 274,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPoiEcart(${arg(item.code)}, 'categorie', this.value)",
+   "nom": "rampPoiEcart",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-fiche.ts",
+   "ligne": 279,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPoiEcart(${arg(item.code)}, 'standard', this.value)",
+   "nom": "rampPoiEcart",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-fiche.ts",
+   "ligne": 284,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPoiEcart(${arg(item.code)}, 'action', this.value)",
+   "nom": "rampPoiEcart",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-fiche.ts",
+   "ligne": 292,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPoiEcart(${arg(item.code)}, 'suivi', this.value)",
+   "nom": "rampPoiEcart",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-fiche.ts",
+   "ligne": 298,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "rampPoiEcart(${arg(item.code)}, 'description', this.value);rampPoiAjuster(this)",
+   "nom": "rampPoiEcart",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-fiche.ts",
+   "ligne": 313,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPoiBasculerGroupe(${arg(groupe.code)})",
+   "nom": "rampPoiBasculerGroupe",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-fiche.ts",
+   "ligne": 318,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();rampPoiBasculerGroupe(${arg(groupe.code)})",
+   "nom": "rampPoiBasculerGroupe",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-liste.ts",
+   "ligne": 121,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirPoi(${arg(p.id)})",
+   "nom": "rampOuvrirPoi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-liste.ts",
+   "ligne": 137,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();rampOuvrirPoi(${arg(p.id)})",
+   "nom": "rampOuvrirPoi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-liste.ts",
+   "ligne": 141,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();rampSupprimerPoi(${arg(p.id)})",
+   "nom": "rampSupprimerPoi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-liste.ts",
+   "ligne": 158,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampNouveauPoi()",
+   "nom": "rampNouveauPoi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-liste.ts",
+   "ligne": 231,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampNavigateTo('etats')",
+   "nom": "rampNavigateTo",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-liste.ts",
+   "ligne": 236,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPoiSetFiltre('statut', this.value)",
+   "nom": "rampPoiSetFiltre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-liste.ts",
+   "ligne": 243,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "rampPoiSetFiltre('etat', this.value)",
+   "nom": "rampPoiSetFiltre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-liste.ts",
+   "ligne": 251,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "rampPoiChercher(this.value)",
+   "nom": "rampPoiChercher",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-liste.ts",
+   "ligne": 253,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPoiReset()",
+   "nom": "rampPoiReset",
+   "exerce": true
+  },
+  {
    "fichier": "frontend/ramp/poi-partage.ts",
    "ligne": 63,
    "forme": "en ligne",
@@ -2759,6 +2651,114 @@
    "evenement": "click",
    "source": "rampPoiRappelerPartage(${arg(pa.id)}, ${arg(etat)})",
    "nom": "rampPoiRappelerPartage",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-pieces.ts",
+   "ligne": 51,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirPiece(${arg(pj.id)})",
+   "nom": "rampOuvrirPiece",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-pieces.ts",
+   "ligne": 53,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampSupprimerPiece(${arg(pj.id)})",
+   "nom": "rampSupprimerPiece",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-pieces.ts",
+   "ligne": 65,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampOuvrirPiece()",
+   "nom": "rampOuvrirPiece",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-pieces.ts",
+   "ligne": 91,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-pieces.ts",
+   "ligne": 92,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-pieces.ts",
+   "ligne": 95,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-pieces.ts",
+   "ligne": 122,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampFermerModal()",
+   "nom": "rampFermerModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-pieces.ts",
+   "ligne": 123,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampEnregistrerPiece()",
+   "nom": "rampEnregistrerPiece",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-transmission.ts",
+   "ligne": 149,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPoiBasculerVolet(${arg(cle)})",
+   "nom": "rampPoiBasculerVolet",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-transmission.ts",
+   "ligne": 216,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampPoiReinitialiserLettre(${arg(cible)})",
+   "nom": "rampPoiReinitialiserLettre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-transmission.ts",
+   "ligne": 220,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampEnvoyerCommunication(${arg(cible)})",
+   "nom": "rampEnvoyerCommunication",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/ramp/poi-transmission.ts",
+   "ligne": 324,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "rampEnregistrerPoi()",
+   "nom": "rampEnregistrerPoi",
    "exerce": true
   },
   {

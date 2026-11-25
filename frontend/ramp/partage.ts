@@ -41,12 +41,11 @@ declare const RAMP_STATE: EtatRamp;
 // | Nom | Défini par |
 // |---|---|
 // | `_rAttr`, `_rArg`, `RAMP_ICONS` | `ramp-app.js` |
-// | `rampPoiQuand` | `ramp-poi.js` |
+// | `rampPoiQuand` | `ramp-poi.js`. Depuis le n° 5.f.149, son sas le pose sur `window`, où le nom nu le trouve encore |
 // | `RAMP_COM` | `ramp-communication.js`, chargé **après** : d'où le `typeof`. Depuis le n° 5.f.146, son sas le pose sur `window`, où le nom nu le trouve encore |
 // | `_rNorm`, `rampVuePrestataire` | `ramp-app.js` (n° 5.f.144) |
 // | `rampDate`, `RAMP_API`, `rampPeutContribuer`, `rampEstAdmin`, `rampEstRegional` | `ramp-app.js` (n° 5.f.145) |
 // | `rampTaille`, `rampHorodatage` | `ramp-parametres.js`, chargé **après** (n° 5.f.145). Depuis le n° 5.f.148, son sas les pose sur `window`, où le nom nu les trouve encore |
-// | `RAMP_PIECE_TAILLE_MAX` | `ramp-poi-actions.js` (n° 5.f.145) |
 // | `rampFamille`, `rampBadgeCat` | `ramp-app.js` (n° 5.f.146) |
 // | `RAMP_MOIS_COURT`, `rampPeutImporter` | `ramp-app.js` (n° 5.f.147) |
 // | `RAMP_MOIS`, `rampRole` | `ramp-app.js` (n° 5.f.148) |
@@ -64,7 +63,6 @@ declare const rampEstAdmin: () => boolean;
 declare const rampEstRegional: () => boolean;
 declare const rampTaille: (o: unknown) => string;
 declare const rampHorodatage: (v: unknown) => string;
-declare const RAMP_PIECE_TAILLE_MAX: number;
 declare const rampFamille: (nom: string) => ParametreRamp[];
 declare const rampBadgeCat: (c: unknown) => string;
 declare const RAMP_MOIS_COURT: string[];
@@ -100,8 +98,6 @@ export const estRegional = (): boolean => rampEstRegional();
 export const taille = (o: unknown): string => rampTaille(o);
 /** Une date et une heure, lisibles (`rampHorodatage`). */
 export const horodatage = (v: unknown): string => rampHorodatage(v);
-/** La taille maximale d'une pièce (`RAMP_PIECE_TAILLE_MAX`). */
-export const pieceTailleMax = (): number => RAMP_PIECE_TAILLE_MAX;
 /** Une famille des paramètres du module, lue sur l'état chargé (`rampFamille`). */
 export const famille = (nom: string): ParametreRamp[] => rampFamille(nom);
 /** Le badge de catégorie d'un écart (`rampBadgeCat`). */
@@ -146,6 +142,8 @@ declare global {
     rampBarrePays?: (dansVolet?: boolean) => string;
     rampCartesInspections?: () => string;
     rampRecharger?: () => Promise<void>;
+    // `ramp-app.js` : une `function` du premier niveau (n° 5.f.149).
+    rampNavigateTo?: (page: string) => void;
   }
 }
 
@@ -327,4 +325,9 @@ export function telecharger(...args: Parameters<NonNullable<Window['rampTelechar
 /** « Tel champ requis », dans la langue de l'écran (le socle) : les arguments reçus, et eux seuls. */
 export function champRequis(...args: Parameters<Window['oasisChampRequis']>): string {
   return requis('oasisChampRequis')(...args);
+}
+
+/** Une page du module, ouverte (`ramp-app`) : les arguments reçus, et eux seuls. */
+export function naviguer(...args: Parameters<NonNullable<Window['rampNavigateTo']>>): void {
+  requis('rampNavigateTo')(...args);
 }

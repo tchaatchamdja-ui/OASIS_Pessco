@@ -1,6 +1,6 @@
 // OASIS — « Inspections d'aéronefs sur aire de trafic » (RAMP) : les types de
 // l'état de l'écran, et de ce que les écrans y lisent (ADR-003, 5.c —
-// n° 5.f.148).
+// n° 5.f.148 et 5.f.149).
 //
 // Ils vivaient dans `partage.ts`, qui les réexporte : aucun import ne change.
 // Ils n'en sortent que pour la place — l'écran des paramètres ajoute à l'état
@@ -29,13 +29,101 @@ export interface EtatInstance {
   instances?: string[];
 }
 
-/** Une transmission en cours : la fiche ouverte, ses lettres et ses pièces. */
+/**
+ * La fiche POI ouverte : son en-tête, ses items, son équipe, son circuit, ses
+ * commentaires, ses lettres et ses pièces. Tous les champs sont facultatifs :
+ * l'ancien la lisait le plus souvent sous `|| {}` (n° 5.f.149).
+ */
 export interface FicheEnCours {
-  id?: string;
-  reference?: string;
-  communications?: { cible?: string; envoye?: unknown }[];
-  pieces?: unknown[];
+  id?: string | undefined;
+  reference?: string | undefined;
+  statut?: string;
+  entete?: EntetePoi;
+  items?: Record<string, ItemPoi>;
+  equipe?: InspecteurPoi[];
+  inspecteurs?: string;
+  classe_action?: string;
+  statut_suivi?: string;
+  commentaires_pic?: string;
+  informations?: string;
+  soumis_le?: string; soumis_par?: string; soumis_par_nom?: string;
+  valide_le?: string; valide_par?: string; valide_par_nom?: string;
+  renvoye_le?: string; motif_renvoi?: string;
+  transmis_le?: string; transmis_a?: string; transmis_par?: string; transmis_par_nom?: string;
+  inspection_id?: string;
+  commentaires?: VersionCommentaires[];
+  commentaires_modifiables?: unknown;
+  communications?: CommunicationPoi[];
+  pieces?: PiecePoi[];
 }
+
+/** L'en-tête d'une fiche POI : ses champs d'identification, tous du texte. */
+export type EntetePoi = Record<string, string>;
+
+/** Le constat porté sur un item : catégorie, référentiel, action, statut, description. */
+export type EcartPoi = Record<string, string>;
+
+/** Un item de la fiche : contrôlé ou non, sa remarque, son constat. */
+export interface ItemPoi { controle?: boolean; remarque?: string; ecart?: EcartPoi | null }
+
+/** Un inspecteur : du référentiel du portail, ou retenu dans l'équipe. */
+export interface InspecteurPoi {
+  id?: string | undefined; nom?: string | undefined; prenom?: string | undefined; numero?: string | undefined;
+  specialite?: string | undefined; niveau?: string | undefined;
+}
+
+/** Un commentaire de validation : le champ qu'il vise, et son texte. */
+export interface CommentairePoi { cible?: string; texte?: string }
+
+/** Une version des commentaires : ouverte, ou close par une décision. */
+export interface VersionCommentaires {
+  version?: number; issue?: string; entrees?: CommentairePoi[];
+  close_le?: string; close_par?: string; close_par_nom?: string;
+}
+
+/** Une communication écrite consignée, partie ou non. */
+export interface CommunicationPoi {
+  cible?: string; envoye?: unknown; envoye_le?: string; envoye_par?: string; envoye_par_nom?: string;
+  destinataire?: string; copie?: string; copie_cachee?: string; objet?: string; message?: string;
+}
+
+/** Une pièce jointe à la fiche. */
+export interface PiecePoi {
+  id?: string; intitule?: string; commentaire?: string; depose_par?: string; depose_le?: string;
+  nom_origine?: string; taille?: number;
+}
+
+/** Une fiche telle que la liste la sert : son résumé. */
+export interface LignePoi {
+  id?: string; reference?: string; statut?: string; entete?: EntetePoi; inspecteurs?: string;
+  controles?: number; ecarts?: number; transmis_le?: string; pieces?: number; items?: Record<string, ItemPoi>;
+}
+
+/** Un élément codé du paramétrage : groupe, item, catégorie, action, référentiel. */
+export interface CodeLibelle { code?: string; label?: string; description?: string; groupe?: string }
+
+/** L'autorité de surveillance d'un État, telle que le sous-menu « Pays » la connaît. */
+export interface AutoritePoi { pays?: string; aac?: string; site?: string; emails?: string[] }
+
+/** Le paramétrage qui alimente le formulaire POI. */
+export interface ContextePoi {
+  groupes: CodeLibelle[]; items: CodeLibelle[]; categories: CodeLibelle[]; actions: CodeLibelle[];
+  standards: CodeLibelle[]; statuts: string[]; exploitants: string[]; types_exploitation: string[];
+  types_inspection: string[]; configurations: string[]; etats_inspection: string[]; pays: string[];
+  aeroports: Aeroport[]; aeronefs: string[];
+  // Absents du contexte de repli : l'ancien les lisait quand même, sans garde
+  // pour les inspecteurs.
+  inspecteurs?: InspecteurPoi[]; autorites?: AutoritePoi[]; etat_impose?: string;
+}
+
+/** L'écran « Inspection » : la liste des fiches, et le paramétrage du formulaire. */
+export interface EcranPoi {
+  chargement: boolean; demande: boolean; liste: LignePoi[]; contexte: ContextePoi | null;
+  peutSaisir: boolean; filtres: Record<string, string>;
+}
+
+/** Le sélecteur d'aéronef de la fiche. */
+export interface SelecteurAeronef { recherche?: string; resultat?: PageAeronefs | null; chargement?: boolean }
 
 /** Ce qu'une transmission a déjà mis à disposition, et de quels États. */
 export interface PartageFait {
@@ -159,6 +247,18 @@ export interface EtatRamp {
   aeroportEnCours: Aeroport | null;
   aeronefs: EcranAeronefs;
   aeronefEnCours: Aeronef | null;
+  // La fiche POI (n° 5.f.149) : `ramp-app.js` les pose eux aussi au départ.
+  poi: EcranPoi;
+  poiGroupesReplies: Record<string, boolean>;
+  poiSaisieLibre: Record<string, boolean>;
+  poiVue: string;
+  selecteurAeronef: SelecteurAeronef | null;
+  poiClasseManuelle: boolean;
+  poiCommentairesSaisie: CommentairePoi[];
+  poiVersionsOuvertes: Record<string, boolean>;
+  poiVoletsTransmission: Record<string, boolean>;
+  poiCommentairesReplies: boolean;
+  pieceEnCours: PiecePoi | null;
 }
 
 /** Une inspection, telle que les statistiques la lisent (n° 5.f.147). */

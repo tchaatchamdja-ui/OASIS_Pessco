@@ -77,8 +77,7 @@
   <script src="/modules/ramp/js/ramp-apercu.js"></script>
   <script src="/modules/ramp/app/ramp-stats.js"></script>
   <script src="/modules/ramp/app/ramp-parametres.js"></script>
-  <script src="/modules/ramp/js/ramp-poi.js"></script>
-  <script src="/modules/ramp/js/ramp-poi-actions.js"></script>
+  <script src="/modules/ramp/app/ramp-poi.js"></script>
   <!-- Partage d'une transmission avec d'autres États membres. -->
   <script src="/modules/ramp/app/ramp-poi-partage.js"></script>
   <script src="/modules/ramp/app/ramp-pac.js"></script>
@@ -105,7 +104,7 @@
         // l'écran ne s'ouvre pas. On vérifie donc que chaque écran est bien là,
         // et on charge ce qui manque avant de démarrer.
         await Promise.all([
-          ['rampRenderPoi', '/modules/ramp/js/ramp-poi.js'],
+          ['rampRenderPoi', '/modules/ramp/app/ramp-poi.js'],
           ['rampPoiOuvrirPartage', '/modules/ramp/app/ramp-poi-partage.js'],
           ['rampToast', '/modules/ramp/app/ramp-notif.js'],
           ['rampOuvrirPac', '/modules/ramp/app/ramp-pac.js'],

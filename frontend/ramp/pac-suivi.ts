@@ -11,12 +11,13 @@
 import {
   type EcartSuivi, type EvaluationPac, type PreuvePac, arg, attr, confirmer, dateCourte, esc, estAdmin,
   estRegional, horodatage, icones, loadData, memoriserDefilement, messageErreur, peutContribuer,
-  pieceTailleMax, rampAfficherModal, rampAfficherSlider, rampApi, rampApiRacine, rampEtat,
+  rampAfficherModal, rampAfficherSlider, rampApi, rampApiRacine, rampEtat,
   rampFermerModal, rampToast, rt, taille,
 } from './partage';
 import {
   rampEcartDe, rampPacPreuves, rampPacReperes, rampPacSoumis, rampVoletPac, messageDe,
 } from './pac';
+import { RAMP_PIECE_TAILLE_MAX } from './poi-pieces';
 
 // ══════════════════════════════════════
 //  Évaluation et suivi (réservé à l'AAC)
@@ -397,7 +398,7 @@ export async function rampEnvoyerPreuve(): Promise<void> {
   const fichier = ((document.getElementById('rampPreuveFichier') || {}) as { files?: FileList }).files
     ? (document.getElementById('rampPreuveFichier') as HTMLInputElement).files![0] : null;
   if (!fichier) { err.textContent = 'Choisissez un fichier'; return; }
-  if (fichier.size > pieceTailleMax()) {
+  if (fichier.size > RAMP_PIECE_TAILLE_MAX) {
     err.textContent = `Fichier trop volumineux : ${taille(fichier.size)} pour 25 Mo au plus`;
     return;
   }

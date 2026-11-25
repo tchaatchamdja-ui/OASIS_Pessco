@@ -17131,3 +17131,107 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            | Relevé des gestes | **209 sur 209**, refigé : seuls cinquante numéros de ligne bougent, ceux des gestes situés sous une définition retirée (`utilisateurs.ts` 16, `pac.ts` 17, `communication.ts` 11, `poi-partage.ts` 6) ; noms, évènements et sources sont identiques |
            | Suites | `taille`, `unitaires`, `frontend`, `traductions`, `ramp`, `ramp-gestes`, et `ramp-navigateur` par la campagne — toutes vertes |
            | Campagne | n° 70 : **1 918 contrôles, aucun rouge** |
+
+       5.f.152 [x] **SURV en TypeScript : le plan — vingt-trois fichiers,
+           une portée partagée, et des libellés chargés à la demande** — fait
+           le 25 novembre 2026. SURV est le dernier écran en JavaScript :
+           `public/modules/execution/js/`, **23 fichiers, 23 978 lignes**,
+           518 occurrences de gestes relevées. Avant d'en convertir un seul,
+           on a mesuré ce qui les lie. Le compilateur installé (TypeScript 7)
+           n'a plus d'API JavaScript ; la mesure reprend donc l'analyseur
+           lexical écrit pour RAMP (n° 5.f.150) : déclarations de premier
+           niveau, identifiants du code hors propriétés, noms appelés dans les
+           gabarits.
+
+           ── Ce qui lie les fichiers ──
+
+           Les vingt et un scripts que la page charge partagent **une seule
+           portée globale**. Un `function` de premier niveau y est aussi sur
+           `window` ; un `const` ou un `let` n'y est pas, mais se lit par son
+           nom nu d'un fichier à l'autre. Les deux volets étrangers,
+           `exec-i18n-en.js` et `exec-i18n-pt.js`, ne déclarent rien : ils
+           complètent `EXEC_TR`, un `const` de `exec-i18n.js`, par son nom nu.
+
+           | Fichier | Lignes | Lu par | Noms lus ailleurs | Gestes |
+           |---|---|---|---|---|
+           | `exec-boot.js` | 203 | 18 fichiers | 6 | 2 |
+           | `exec-i18n.js` | 1 303 | 22 | 3 (`te`, `et`, `execVolet`) | 0 |
+           | `exec-app.js` | 1 614 | 20 | 41 | 31 |
+           | `exec-adapters.js` | 192 | 18 | 2 | 4 |
+           | `exec-processus.js` | 1 926 | 13 | 12 | 31 |
+           | `exec-activites.js` | 1 673 | 8 | 10 | 67 |
+           | `exec-parametres.js` | 1 377 | 6 | 5 | 61 |
+           | `exec-etats.js` | 1 381 | 5 | 10 | 34 |
+           | `exec-notifications.js` | 1 159 | 4 | 6 | 36 |
+           | `exec-rapports.js` | 847 | 4 | 2 | 6 |
+           | `exec-pac-suivi.js` | 1 242 | 3 | 14 | 11 |
+           | `exec-constatations.js` | 1 768 | 3 | 3 | 64 |
+           | `exec-plans.js` | 558 | 3 | 3 | 10 |
+           | `exec-dashboard.js` | 1 761 | 2 | 3 | 29 |
+           | `exec-pac.js` | 1 226 | 2 | 4 | 52 |
+           | `exec-dossier-actions.js` | 800 | 2 | 3 | 18 |
+           | `exec-fiche.js` | 364 | 2 | 2 | 11 |
+           | `exec-prestataires.js` | 324 | 1 | 1 | 8 |
+           | `exec-utilisateurs.js` | 325 | 1 | 2 | 10 |
+           | `exec-processus-config.js` | 470 | 1 | 2 | 17 |
+           | `exec-checklists-saisie.js` | 981 | 0 | 0 | 16 |
+           | `exec-i18n-en.js`, `exec-i18n-pt.js` | 1 242 chacun | — | — | 0 |
+
+           « Noms lus ailleurs » ne compte que les lectures du code. Un nom
+           appelé seulement depuis un `onclick` de gabarit n'y figure pas, et
+           il doit pourtant rester sur `window` : chaque sas posera donc
+           **tous** les `function` et `var` de premier niveau de son fichier,
+           et en plus les `const` et `let` qu'un autre fichier lit. Le retrait
+           de ce qui ne sert pas viendra après, par façades, comme pour les
+           autres écrans.
+
+           Vingt-quatre noms sont **déclarés deux fois**. Ce sont tous une
+           déclaration suivie d'une pose explicite sur `window`, dans le même
+           fichier ou dans un autre (`exec-processus.js` repose `execSetTheme`,
+           `execSetLang` et les quatre fonctions du volet de `exec-app.js` ;
+           `exec-adapters.js` pose `EXEC_STATE`). Il n'y a pas deux définitions
+           concurrentes d'une même fonction.
+
+           ── L'ordre ──
+
+           1. **Les libellés d'abord** : `exec-i18n.js`, `exec-i18n-en.js` et
+              `exec-i18n-pt.js` (n° 5.f.153). La suite `traductions` lit
+              `frontend/execution/` **dès que ce répertoire existe** : le
+              premier fichier converti, quel qu'il soit, lui ferait perdre la
+              table s'il n'était pas celui-là. C'est l'ordre suivi par CARE,
+              PR et RAMP.
+           2. **Les feuilles ensuite**, du plus petit au plus grand, chacune
+              lue par peu d'autres : `exec-prestataires.js`,
+              `exec-utilisateurs.js`, `exec-fiche.js`,
+              `exec-processus-config.js`, `exec-plans.js`,
+              `exec-dossier-actions.js`, `exec-rapports.js`,
+              `exec-checklists-saisie.js`, `exec-notifications.js`,
+              `exec-pac.js`, `exec-pac-suivi.js`, `exec-parametres.js`,
+              `exec-etats.js`, `exec-activites.js`, `exec-dashboard.js`,
+              `exec-constatations.js`, `exec-processus.js`.
+           3. **La coquille en dernier** : `exec-boot.js`, `exec-adapters.js` et
+              `exec-app.js`, lus par dix-huit à vingt fichiers. Ils portent
+              l'état (`EXEC_STATE`), les requêtes, la navigation et le volet.
+              Les suites `surv` lisent la navigation dans `exec-app.js`, et
+              leur lecture changera avec lui, comme celle de `ramp-navigateur`
+              a changé au n° 5.f.150.
+
+           Chaque fichier converti passe par la même chaîne que RAMP :
+           transcription mécanique, typage strict, comparateur entre l'ancien
+           et le nouveau paquet, mutants qui doivent mordre, relevé refigé,
+           suites, et une campagne sans aucun rouge avant le commit. Un fichier
+           de plus de 600 lignes est coupé en parts, à des frontières de
+           section.
+
+           ── Les volets étrangers restent chargés à la demande ──
+
+           `execVolet()` ne charge l'anglais et le portugais qu'au besoin :
+           soixante-dix kilooctets chacun, dont un agent n'emploie jamais
+           qu'un. CARE, PR et RAMP embarquent leurs trois volets dans un seul
+           paquet ; SURV ne le fera pas, parce que ce serait défaire une
+           décision mesurée et non la convertir. Chaque volet devient donc
+           son propre paquet, `app/exec-i18n-en.js` et `app/exec-i18n-pt.js`,
+           que `execVolet()` charge au même moment qu'avant. La construction,
+           qui refuse un paquet qu'aucune balise ne charge, doit apprendre
+           qu'un paquet peut aussi être chargé par le code : c'est le seul
+           changement qu'elle reçoit.

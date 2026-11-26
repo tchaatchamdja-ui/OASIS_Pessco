@@ -22,7 +22,9 @@
 // | Nom | Défini par |
 // |---|---|
 // | `_esc`, `_formatDate`, `_execStatusBadge`, `_execIsAdmin`, `_execToast`, `execRefreshDynamic`, `execRenderPage`, `_execRenderFilterBar` | `exec-app.js`, des `function` du premier niveau |
+// | `_execIsPrestataire`, `_escAttr` | `exec-app.js` (n° 5.f.155) |
 // | `api` | `exec-boot.js`, une `function` du premier niveau |
+// | `shellShowModal`, `shellCloseModal`, `shellShowToast` | `exec-boot.js`, la fenêtre et les annonces de la coquille (n° 5.f.155) |
 // | `oasisConfirmer` | le socle (`oasis-toast`) ; `exec-processus.js` le **remplace un instant** sur `window`, d'où la lecture à l'appel |
 // | `te` | le sas `exec-i18n` (n° 5.f.153) |
 //
@@ -120,6 +122,13 @@ declare global {
     execRefreshDynamic?: () => Promise<unknown>;
     execRenderPage?: () => void;
     _execRenderFilterBar?: (onchangeFunc: string, opts?: Record<string, unknown>) => string;
+    _execIsPrestataire?: () => boolean;
+    // `exec-boot.js` : la fenêtre et les annonces de la coquille.
+    shellShowModal?: (title: string, bodyHtml: string, footerHtml?: string) => void;
+    shellCloseModal?: () => void;
+    shellShowToast?: (message: unknown, type?: string) => unknown;
+    // `_escAttr` est déclaré par PLAN (`planification/globales/pl-actions.ts`),
+    // sous la même forme.
     // `api` (que `exec-boot.js` définit, et qui recouvre celui du socle) et
     // `oasisConfirmer` sont déclarés par le socle (`socle/globales/oasis-utils.ts`,
     // `socle/toast.ts`).
@@ -175,6 +184,28 @@ export function dessinerPage(): void {
 export function barreFiltres(...args: [onchangeFunc: string, opts?: Record<string, unknown>]): string {
   return requis('_execRenderFilterBar')(...args);
 }
+/** Le compte est-il celui d'un organisme surveillé (`_execIsPrestataire`) ? */
+export function estPrestataire(): boolean {
+  return requis('_execIsPrestataire')();
+}
+/** Une valeur échappée pour un attribut (`_escAttr`). */
+export function escAttr(...args: [v: unknown]): string {
+  return requis('_escAttr')(...args);
+}
+/** La fenêtre de la coquille, ouverte (`shellShowModal`). */
+export function ouvrirFenetre(...args: [title: string, bodyHtml: string, footerHtml?: string]): void {
+  requis('shellShowModal')(...args);
+}
+/** La fenêtre de la coquille, fermée (`shellCloseModal`). */
+export function fermerFenetre(): void {
+  requis('shellCloseModal')();
+}
+/** Une annonce de la coquille (`shellShowToast`). */
+export function annoncer(...args: [message: unknown, type?: string]): unknown {
+  return requis('shellShowToast')(...args);
+}
+/** Le message d'une erreur levée : lu sans garde, comme l'ancien lisait `e.message` (la règle de RAMP). */
+export const messageDe = (e: unknown): string | undefined => (e as { message?: string }).message;
 /** Une requête (`api`, `exec-boot.js`). */
 export function api(...args: [path: string, options?: RequestInit]): Promise<unknown> {
   return requis('api')(...args);

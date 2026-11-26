@@ -1,31 +1,68 @@
-/* Module « Exécution de la Surveillance » — fiche officielle de notification.
-   Le portage PESSCO produisait une fiche sans en-tête institutionnel ni mise
-   en page d'impression. Cet écran la remplace : mêmes données, présentation
-   de document officiel, prête à imprimer sur papier.
+// OASIS — « Exécution de la Surveillance » (SURV) : la fiche officielle de
+// notification, son export, et l'aperçu d'un rapport (ADR-003, 5.c — n° 5.f.156).
+//
+// Converti de `public/modules/execution/js/exec-fiche.js`, à la lettre : mêmes
+// chaînes, mêmes replis, mêmes appels, dans le même ordre. Les noms des autres
+// fichiers de l'écran sont lus par `partage.ts`, au moment de l'appel.
+//
+// Le portage PESSCO produisait une fiche sans en-tête institutionnel ni mise
+// en page d'impression. Cet écran la remplace : mêmes données, présentation
+// de document officiel, prête à imprimer sur papier.
+//
+// ── Document imprimé : français seulement, et c'est une décision ──
+//
+// Les libellés de ce document ne passent pas par la table de traduction, et
+// n'ont pas à y passer : **la maîtrise d'ouvrage a tranché le 3 octobre 2026 —
+// les documents eux-mêmes ne sont pas à traduire.** Un acte de surveillance
+// d'une AAC de l'UEMOA est rédigé en français ; l'écran qui le compose est
+// trilingue, le document qu'il produit ne l'est pas.
+//
+// Ce n'est donc pas un oubli à rattraper. Le garde-fou des traductions ne
+// couvre que les écrans, et il n'a pas à être élargi ici.
+//
+// Les cinq `const` du premier niveau (`_fVal`, `_fDate`, `_fLigne`,
+// `_fSection`, `_FICHE_FEUILLES`) étaient des globales lexicales qu'aucun autre
+// fichier ni aucune suite ne lit (mesuré) : elles deviennent propres au module.
+import type { FicheNotification } from './partage';
+import {
+  api, badgeStatut, basculerVolet, dateLisible, documentRapport, esc, escAttr, execApiRacine, execEtat, icones,
+  jour, messageDe, ouvrirVolet, peutValider, te, toast,
+} from './partage';
 
-   ── Document imprimé : français seulement, et c'est une décision ──
+/** Un membre de l'équipe, quand il est décrit. */
+interface MembreEquipe {
+  nom?: string;
+  role?: string;
+  fonction?: string;
+}
 
-   Les libellés de ce document ne passent pas par la table de traduction, et
-   n'ont pas à y passer : **la maîtrise d'ouvrage a tranché le 3 octobre 2026 —
-   les documents eux-mêmes ne sont pas à traduire.** Un acte de surveillance
-   d'une AAC de l'UEMOA est rédigé en français ; l'écran qui le compose est
-   trilingue, le document qu'il produit ne l'est pas.
+/** Une ligne du programme de travail. */
+interface LigneProgramme {
+  date?: string;
+  horaire?: string;
+  actions?: string;
+  correspondant?: string;
+}
 
-   Ce n'est donc pas un oubli à rattraper. Le garde-fou des traductions ne
-   couvre que les écrans, et il n'a pas à être élargi ici.
-   ─────────────────────────────────────────────────────────────────────── */
+/** Un rapport, tel que son aperçu le lit. */
+interface RapportApercu {
+  reference?: string;
+  version?: number;
+  statut?: string;
+  commentaires_apercu?: string;
+}
 
 // Valeur affichable : un champ vide se lit « — », jamais un blanc.
-const _fVal = (v) => (v === 0 || v ? _esc(String(v)) : '—');
-const _fDate = (d) => (d ? _formatDate(d) : '—');
+const _fVal = (v: unknown): string => (v === 0 || v ? esc(String(v)) : '—');
+const _fDate = (d: unknown): string => (d ? dateLisible(d) : '—');
 
 // Ligne d'un tableau d'identification.
-const _fLigne = (libelle, valeur) =>
-  `<tr><th>${_esc(libelle)}</th><td>${valeur}</td></tr>`;
+const _fLigne = (libelle: string, valeur: string): string =>
+  `<tr><th>${esc(libelle)}</th><td>${valeur}</td></tr>`;
 
-const _fSection = (numero, titre, contenu) => `
+const _fSection = (numero: number, titre: string, contenu: string): string => `
   <section class="fiche-section">
-    <h2><span class="fiche-num">${numero}</span>${_esc(titre)}</h2>
+    <h2><span class="fiche-num">${numero}</span>${esc(titre)}</h2>
     ${contenu}
   </section>`;
 
@@ -44,11 +81,12 @@ const _fSection = (numero, titre, contenu) => `
 // Le troisième paramètre est celui qu'`execDownloadRapport` porte déjà, pour
 // exactement la même raison — « le même document sert à l'aperçu intégré : on
 // le renvoie sur demande ». (ADR-003, n° 5.f.74)
-function _showNotificationPreview(data, fromForm, retournerCorps) {
+export function _showNotificationPreview(data: FicheNotification, fromForm?: unknown, retournerCorps?: unknown): string {
+  const EXEC_STATE = execEtat();
   const prest = (EXEC_STATE.data.prestataires || []).find((p) => p.id === data.prestataire_id) || {};
   const aac = EXEC_STATE.data.aac || {};
-  const programme = data.programme || [];
-  const equipe = data.equipe || [];
+  const programme = (data.programme || []) as LigneProgramme[];
+  const equipe = (data.equipe || []) as (MembreEquipe | string)[];
   const ref = data.reference || (EXEC_STATE.selectedNotification || {}).reference || '';
   // Les lignes saisies commencent souvent par un tiret : la puce de la liste
   // en tient lieu, on ne garde pas les deux.
@@ -58,16 +96,16 @@ function _showNotificationPreview(data, fromForm, retournerCorps) {
   const entete = `
     <header class="fiche-entete">
       <div class="fiche-emetteur">
-        ${aac.logo ? `<img class="fiche-logo" src="${_escAttr(aac.logo)}" alt="">` : ''}
+        ${aac.logo ? `<img class="fiche-logo" src="${escAttr(aac.logo)}" alt="">` : ''}
         <div>
-          <div class="fiche-etat">${_esc(aac.pays || aac.etat || '')}</div>
-          <div class="fiche-aac">${_esc(aac.nom || aac.sigle || '')}</div>
-          ${aac.sigle && aac.nom ? `<div class="fiche-sigle">${_esc(aac.sigle)}</div>` : ''}
+          <div class="fiche-etat">${esc(aac.pays || aac.etat || '')}</div>
+          <div class="fiche-aac">${esc(aac.nom || aac.sigle || '')}</div>
+          ${aac.sigle && aac.nom ? `<div class="fiche-sigle">${esc(aac.sigle)}</div>` : ''}
         </div>
       </div>
       <div class="fiche-identite">
         <div class="fiche-ref"><span>Référence</span><strong>${_fVal(ref)}</strong></div>
-        <div class="fiche-ref"><span>Édité le</span><strong>${_formatDate(oasisJour())}</strong></div>
+        <div class="fiche-ref"><span>Édité le</span><strong>${dateLisible(jour())}</strong></div>
       </div>
     </header>
     <h1 class="fiche-titre">Fiche de notification d'activité de surveillance</h1>
@@ -91,8 +129,8 @@ function _showNotificationPreview(data, fromForm, retournerCorps) {
       <thead><tr><th style="width:2.5rem;">#</th><th>Nom et prénoms</th><th>Rôle</th></tr></thead>
       <tbody>
         ${equipe.map((m, i) => {
-          const nom = typeof m === 'object' ? (m.nom || '') : m;
-          const role = typeof m === 'object' ? (m.role || m.fonction || '') : '';
+          const nom = typeof m === 'object' ? ((m as MembreEquipe).nom || '') : m;
+          const role = typeof m === 'object' ? ((m as MembreEquipe).role || (m as MembreEquipe).fonction || '') : '';
           return `<tr><td>${i + 1}</td><td>${_fVal(nom)}</td><td>${_fVal(role)}</td></tr>`;
         }).join('')}
       </tbody>
@@ -107,7 +145,7 @@ function _showNotificationPreview(data, fromForm, retournerCorps) {
     </table>
     <div class="fiche-sous-titre">Périmètre couvert</div>
     ${perimetre.length
-      ? `<ul class="fiche-liste">${perimetre.map((l) => `<li>${_esc(l)}</li>`).join('')}</ul>`
+      ? `<ul class="fiche-liste">${perimetre.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`
       : '<p class="fiche-vide">Périmètre non précisé.</p>'}`);
 
   const programmeSection = _fSection(4, 'Programme de travail', programme.length ? `
@@ -118,7 +156,7 @@ function _showNotificationPreview(data, fromForm, retournerCorps) {
       </tr></thead>
       <tbody>
         ${programme.map((p) => `<tr>
-          <td>${p.date ? _formatDate(p.date) : '—'}</td>
+          <td>${p.date ? dateLisible(p.date) : '—'}</td>
           <td>${_fVal(p.horaire)}</td>
           <td>${_fVal(p.actions)}</td>
           <td>${_fVal(p.correspondant)}</td>
@@ -147,7 +185,7 @@ function _showNotificationPreview(data, fromForm, retournerCorps) {
   // Le pied ferme la page : il vient après l'accusé quand il y en a un.
   const pied = `
     <footer class="fiche-pied">
-      ${_esc(aac.sigle || aac.nom || '')}${ref ? ` · ${_esc(ref)}` : ''} · Document établi par OASIS
+      ${esc(aac.sigle || aac.nom || '')}${ref ? ` · ${esc(ref)}` : ''} · Document établi par OASIS
     </footer>`;
 
   // Accusé de réception du prestataire, en pied de fiche. Dates et périmètre
@@ -186,51 +224,48 @@ function _showNotificationPreview(data, fromForm, retournerCorps) {
 
   const footerHtml = fromForm
     ? `<button class="btn btn-outline" onclick="execOpenNotificationForm(EXEC_STATE.selectedNotification)">
-         ${EXEC_ICONS.back} ${te('retour_formulaire')}
+         ${icones().back} ${te('retour_formulaire')}
        </button>
        <button class="btn btn-primary" onclick="execSubmitNotificationForValidation()">
-         ${EXEC_ICONS.send} ${te('soumettre_validation')}
+         ${icones().send} ${te('soumettre_validation')}
        </button>`
     : `<button class="btn btn-outline" onclick="execCloseSlider()">${te('close')}</button>
-       ${_execCanValidate() && data.statut === 'soumis' ? `
+       ${peutValider() && data.statut === 'soumis' ? `
          <button class="btn btn-success" onclick="execValidateNotification('${data.id}')">${te('valider')}</button>
          <button class="btn btn-danger" onclick="execRejectNotification('${data.id}')">${te('rejeter')}</button>` : ''}`;
 
   if (retournerCorps) return bodyHtml;
-  execSwitchSlider(`${EXEC_ICONS.eye} ${te('apercu_fiche')}`, bodyHtml, footerHtml, 'xl');
+  basculerVolet(`${icones().eye} ${te('apercu_fiche')}`, bodyHtml, footerHtml, 'xl');
   return bodyHtml;
 }
 
-window._showNotificationPreview = _showNotificationPreview;
-
-/* ── « Exporter PDF » de la fiche : un document, comme pour le rapport ────────
-
-   Ce module n'a **jamais** produit de PDF au serveur, et n'en produit nulle
-   part : sa convention est de composer un document HTML dans le client,
-   de l'ouvrir en fenêtre, et que ce document porte lui-même son impression —
-   c'est ce que fait `execDownloadRapport` pour le rapport d'activité, et ce que
-   la ronde de SURV éprouve déjà sur le produit de ce geste.
-
-   Le bouton de la fiche était le seul à ne pas suivre cette convention. Il
-   appelait `GET …/notifications/:id/pdf`, route qui n'existe pas — aucune n'est
-   montée sous ce chemin —, de sorte qu'il rendait toujours 404 et tombait
-   toujours dans son repli : l'aperçu, et « imprimez avec Ctrl-P ». Son libellé
-   promettait donc ce qu'il ne faisait pas.
-
-   ── Les feuilles de style vont par `<link>`, et non recopiées ici ──
-
-   Les classes du document vivent dans les feuilles du module — `.official-doc-*`
-   dans `exec-documents.css`, les `.fiche-*` dans `exec-processus.css`, et les
-   règles d'impression dans `exec-impression.css`. Les recopier dans une chaîne
-   JavaScript en ferait une **seconde** source, qui divergerait au premier
-   ajustement de la fiche : le défaut que ce dépôt a rencontré le plus souvent.
-   La fenêtre ouverte hérite de l'origine de celle qui l'ouvre, et une adresse
-   absolue y suffit.
-
-   Un PDF au serveur aurait par ailleurs exigé Chromium, que `DEPLOYMENT.md`
-   déclare hors de portée du plan gratuit — « le rendu PDF exige le plan
-   Starter ». Le document du client ne coûte rien de cela.
-   ─────────────────────────────────────────────────────────────────────── */
+// ── « Exporter PDF » de la fiche : un document, comme pour le rapport ────────
+//
+// Ce module n'a **jamais** produit de PDF au serveur, et n'en produit nulle
+// part : sa convention est de composer un document HTML dans le client,
+// de l'ouvrir en fenêtre, et que ce document porte lui-même son impression —
+// c'est ce que fait `execDownloadRapport` pour le rapport d'activité, et ce que
+// la ronde de SURV éprouve déjà sur le produit de ce geste.
+//
+// Le bouton de la fiche était le seul à ne pas suivre cette convention. Il
+// appelait `GET …/notifications/:id/pdf`, route qui n'existe pas — aucune n'est
+// montée sous ce chemin —, de sorte qu'il rendait toujours 404 et tombait
+// toujours dans son repli : l'aperçu, et « imprimez avec Ctrl-P ». Son libellé
+// promettait donc ce qu'il ne faisait pas.
+//
+// ── Les feuilles de style vont par `<link>`, et non recopiées ici ──
+//
+// Les classes du document vivent dans les feuilles du module — `.official-doc-*`
+// dans `exec-documents.css`, les `.fiche-*` dans `exec-processus.css`, et les
+// règles d'impression dans `exec-impression.css`. Les recopier dans une chaîne
+// JavaScript en ferait une **seconde** source, qui divergerait au premier
+// ajustement de la fiche : le défaut que ce dépôt a rencontré le plus souvent.
+// La fenêtre ouverte hérite de l'origine de celle qui l'ouvre, et une adresse
+// absolue y suffit.
+//
+// Un PDF au serveur aurait par ailleurs exigé Chromium, que `DEPLOYMENT.md`
+// déclare hors de portée du plan gratuit — « le rendu PDF exige le plan
+// Starter ». Le document du client ne coûte rien de cela.
 const _FICHE_FEUILLES = [
   '/shared/css/oasis-module.css',
   '/modules/execution/css/exec-base.css',
@@ -242,10 +277,10 @@ const _FICHE_FEUILLES = [
 // La barre du document : elle ne s'imprime pas, et elle porte l'impression.
 // Même forme que celle du rapport, et les mêmes clés de traduction — aucune
 // nouvelle n'a été nécessaire.
-function _execFicheBarre(ref) {
+export function _execFicheBarre(ref: unknown): string {
   return `<div class="no-print preview-toolbar">
     <span class="preview-toolbar-title">${te('apercu_puce')}</span>
-    <span class="preview-toolbar-ref">${_esc(ref || 'Fiche de notification')}</span>
+    <span class="preview-toolbar-ref">${esc(ref || 'Fiche de notification')}</span>
     <button class="preview-btn preview-btn-success" onclick="window.print()" title="${te('astuce_enregistrer_pdf')}">
       ${te('telecharger_pdf')}
     </button>
@@ -254,27 +289,27 @@ function _execFicheBarre(ref) {
   <div class="no-print page-offset"></div>`;
 }
 
-window.execExportFicheNotification = async function (notifId, autoPrint, retournerHtml) {
+export async function execExportFicheNotification(notifId: unknown, autoPrint?: unknown, retournerHtml?: unknown): Promise<string | null> {
   // La notification peut déjà être celle que le volet porte ; sinon on la lit
   // au serveur, pour que le geste vaille aussi depuis la table des dossiers.
-  let data = EXEC_STATE.selectedNotification;
+  let data = execEtat().selectedNotification;
   if (!data || data.id !== notifId) {
     try {
-      data = await api(`${EXEC_MODULE_API}/notifications/${notifId}`);
+      data = await api(`${execApiRacine()}/notifications/${notifId}`) as FicheNotification | null;
     } catch (e) {
-      _execToast((e && e.message) || te('err_chargement'), 'error');
+      toast((e && messageDe(e)) || te('err_chargement'), 'error');
       return null;
     }
   }
   if (!data) {
-    _execToast(te('err_chargement'), 'error');
+    toast(te('err_chargement'), 'error');
     return null;
   }
   const corps = _showNotificationPreview(data, false, true);
   const ref = data.reference || '';
   const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${_esc(ref || 'Fiche de notification')}</title>
+<title>${esc(ref || 'Fiche de notification')}</title>
 ${_FICHE_FEUILLES.map((f) => `<link rel="stylesheet" href="${f}">`).join('\n')}
 </head><body class="exec-document-autonome">
 ${_execFicheBarre(ref)}
@@ -293,36 +328,38 @@ ${autoPrint ? `window.addEventListener('load', () => { setTimeout(() => { try { 
   if (retournerHtml) return html;
   const w = window.open('', '_blank');
   if (w) { w.document.write(html); w.document.close(); }
-  _execToast(te('telecharger'), 'success');
+  toast(te('telecharger'), 'success');
   return html;
-};
+}
 
-/* ── Aperçu d'un rapport ──────────────────────────────────────────────────
-   L'aperçu reprend le document final lui-même (celui produit à l'impression :
-   en-tête de l'Autorité, encadré Prestataire / Activité, rubriques, annexes),
-   affiché tel quel dans un cadre. La page se partage en deux : un quart pour
-   les commentaires du validateur, trois quarts pour la prévisualisation.
-   ─────────────────────────────────────────────────────────────────────── */
-async function execPreviewRapport(rapportId) {
-  let rapport;
+// ── Aperçu d'un rapport ──────────────────────────────────────────────────
+// L'aperçu reprend le document final lui-même (celui produit à l'impression :
+// en-tête de l'Autorité, encadré Prestataire / Activité, rubriques, annexes),
+// affiché tel quel dans un cadre. La page se partage en deux : un quart pour
+// les commentaires du validateur, trois quarts pour la prévisualisation.
+export async function execPreviewRapport(rapportId: unknown): Promise<void> {
+  let rapport: RapportApercu | null;
   try {
-    rapport = await api(`${EXEC_MODULE_API}/rapports/${rapportId}`);
+    rapport = await api(`${execApiRacine()}/rapports/${rapportId}`) as RapportApercu | null;
   } catch (e) {
-    _execToast((e && e.message) || te('err_chargement_rapport'), 'error');
+    toast((e && messageDe(e)) || te('err_chargement_rapport'), 'error');
     return;
   }
   if (!rapport) return;
+  // L'état se lit ici, et non en tête : l'ancien ne le touchait qu'après la
+  // lecture du rapport.
+  const EXEC_STATE = execEtat();
   EXEC_STATE.selectedRapport = rapport;
 
   const dossierId = (EXEC_STATE.selectedDossier || {}).id || '';
-  const peutCommenter = _execCanValidate() && rapport.statut === 'soumis';
+  const peutCommenter = peutValider() && rapport.statut === 'soumis';
   const commentaires = rapport.commentaires_apercu || '';
 
   // Document final, rendu dans un cadre isolé : ses styles d'impression ne
   // débordent pas sur l'application.
   let document_ = '';
   try {
-    document_ = await execDownloadRapport(rapportId, false, true);
+    document_ = await documentRapport(rapportId, false, true);
     // La barre d'outils de la fenêtre d'impression n'a pas cours ici : le
     // volet porte déjà ses propres actions.
     document_ = document_.replace('</head>',
@@ -336,29 +373,27 @@ async function execPreviewRapport(rapportId) {
       <aside class="exec-apercu-commentaires">
         <h4>Commentaires sur le rapport</h4>
         <p class="exec-apercu-meta">
-          <strong>${_esc(rapport.reference || '')}</strong> (v${rapport.version || 1})
-          ${_execStatusBadge(rapport.statut)}
+          <strong>${esc(rapport.reference || '')}</strong> (v${rapport.version || 1})
+          ${badgeStatut(rapport.statut)}
         </p>
         <textarea id="apercu_commentaires" class="form-input" rows="16"
           placeholder="${peutCommenter ? 'Saisir vos observations…' : ''}"
-          ${peutCommenter ? '' : 'readonly'}>${_esc(commentaires)}</textarea>
+          ${peutCommenter ? '' : 'readonly'}>${esc(commentaires)}</textarea>
         ${peutCommenter ? `<button class="btn btn-primary btn-sm" onclick="execSaveApercuComments('${rapportId}')">
-          ${EXEC_ICONS.clipboard} Enregistrer les observations</button>` : ''}
+          ${icones().clipboard} Enregistrer les observations</button>` : ''}
       </aside>
       <section class="exec-apercu-document">
         <h4>Prévisualisation</h4>
         ${document_
-          ? `<iframe class="exec-apercu-cadre" title="Rapport ${_escAttr(rapport.reference || '')}"
+          ? `<iframe class="exec-apercu-cadre" title="Rapport ${escAttr(rapport.reference || '')}"
                srcdoc="${document_.replace(/"/g, '&quot;')}"></iframe>`
           : '<p class="exec-proc-vide">Document indisponible.</p>'}
       </section>
     </div>`;
 
   const footerHtml = `
-    <button class="btn btn-outline" onclick="execBackToValidation('${dossierId}')">${EXEC_ICONS.back} Retour</button>
-    <button class="btn btn-primary btn-sm" onclick="execDownloadRapport('${rapportId}', true)">${EXEC_ICONS.pdf} Exporter PDF</button>`;
+    <button class="btn btn-outline" onclick="execBackToValidation('${dossierId}')">${icones().back} Retour</button>
+    <button class="btn btn-primary btn-sm" onclick="execDownloadRapport('${rapportId}', true)">${icones().pdf} Exporter PDF</button>`;
 
-  execShowSlider(`${EXEC_ICONS.rapports} ${te('apercu')}`, bodyHtml, footerHtml, 'max');
+  ouvrirVolet(`${icones().rapports} ${te('apercu')}`, bodyHtml, footerHtml, 'max');
 }
-
-window.execPreviewRapport = execPreviewRapport;

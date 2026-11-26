@@ -23,6 +23,9 @@
 // |---|---|
 // | `_esc`, `_formatDate`, `_execStatusBadge`, `_execIsAdmin`, `_execToast`, `execRefreshDynamic`, `execRenderPage`, `_execRenderFilterBar` | `exec-app.js`, des `function` du premier niveau |
 // | `_execIsPrestataire`, `_escAttr` | `exec-app.js` (n° 5.f.155) |
+// | `_execCanValidate`, `execShowSlider`, `execSwitchSlider` | `exec-app.js` (n° 5.f.156) |
+// | `execDownloadRapport` | `exec-rapports.js` (n° 5.f.156) |
+// | `oasisJour` | le socle (`oasis-dates`) |
 // | `api` | `exec-boot.js`, une `function` du premier niveau |
 // | `shellShowModal`, `shellCloseModal`, `shellShowToast` | `exec-boot.js`, la fenêtre et les annonces de la coquille (n° 5.f.155) |
 // | `oasisConfirmer` | le socle (`oasis-toast`) ; `exec-processus.js` le **remplace un instant** sur `window`, d'où la lecture à l'appel |
@@ -40,6 +43,20 @@ export interface Prestataire {
   code?: string;
   domaine_id?: string;
   secteur_id?: string;
+  dirigeant?: string;
+  fonction_responsable?: string;
+  point_focal?: string;
+  fonction_point_focal?: string;
+  email_point_focal?: string;
+}
+
+/** L'Autorité qui émet les documents (`EXEC_STATE.data.aac`). */
+export interface AacExec {
+  logo?: string;
+  pays?: string;
+  etat?: string;
+  nom?: string;
+  sigle?: string;
 }
 
 /** Un domaine de rattachement. */
@@ -53,6 +70,11 @@ export interface NotificationExec {
   id?: string;
   reference?: string;
   objet_activite?: string;
+}
+
+/** Une notification telle que sa fiche la lit : tout champ peut manquer. */
+export interface FicheNotification extends NotificationExec {
+  [champ: string]: unknown;
 }
 
 /** Un dossier de surveillance. */
@@ -92,7 +114,11 @@ export interface EtatExec {
     domaines?: Domaine[];
     dossiers?: Dossier[];
     notifications?: NotificationExec[];
+    aac?: AacExec;
   };
+  selectedNotification?: FicheNotification | null;
+  selectedRapport?: unknown;
+  selectedDossier?: { id?: string } | null;
   filters: FiltresExec;
   dossierPageTab?: string;
   dossierEnCoursSort?: TriExec;
@@ -123,6 +149,11 @@ declare global {
     execRenderPage?: () => void;
     _execRenderFilterBar?: (onchangeFunc: string, opts?: Record<string, unknown>) => string;
     _execIsPrestataire?: () => boolean;
+    _execCanValidate?: () => boolean;
+    execShowSlider?: (title: string, bodyHtml: string, footerHtml: string, size?: string) => void;
+    execSwitchSlider?: (title: string, bodyHtml: string, footerHtml: string, size?: string) => void;
+    // `exec-rapports.js` : le document du rapport, rendu sur demande.
+    execDownloadRapport?: (rapportId: unknown, autoPrint?: boolean, retourner?: boolean) => Promise<string>;
     // `exec-boot.js` : la fenêtre et les annonces de la coquille.
     shellShowModal?: (title: string, bodyHtml: string, footerHtml?: string) => void;
     shellCloseModal?: () => void;
@@ -206,6 +237,26 @@ export function annoncer(...args: [message: unknown, type?: string]): unknown {
 }
 /** Le message d'une erreur levée : lu sans garde, comme l'ancien lisait `e.message` (la règle de RAMP). */
 export const messageDe = (e: unknown): string | undefined => (e as { message?: string }).message;
+/** Le compte valide-t-il (`_execCanValidate`) ? */
+export function peutValider(): boolean {
+  return requis('_execCanValidate')();
+}
+/** Le jour, en `AAAA-MM-JJ` (`oasisJour`, le socle). */
+export function jour(): string {
+  return requis('oasisJour')();
+}
+/** Le volet, ouvert (`execShowSlider`). */
+export function ouvrirVolet(...args: [title: string, bodyHtml: string, footerHtml: string, size?: string]): void {
+  requis('execShowSlider')(...args);
+}
+/** Le volet, remplacé sur place (`execSwitchSlider`). */
+export function basculerVolet(...args: [title: string, bodyHtml: string, footerHtml: string, size?: string]): void {
+  requis('execSwitchSlider')(...args);
+}
+/** Le document d'un rapport (`execDownloadRapport`, `exec-rapports.js`). */
+export function documentRapport(...args: [rapportId: unknown, autoPrint?: boolean, retourner?: boolean]): Promise<string> {
+  return requis('execDownloadRapport')(...args);
+}
 /** Une requête (`api`, `exec-boot.js`). */
 export function api(...args: [path: string, options?: RequestInit]): Promise<unknown> {
   return requis('api')(...args);

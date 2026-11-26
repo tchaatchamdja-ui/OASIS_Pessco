@@ -2410,106 +2410,6 @@
    "exerce": true
   },
   {
-   "fichier": "public/modules/execution/js/exec-fiche.js",
-   "ligne": 188,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenNotificationForm(EXEC_STATE.selectedNotification)",
-   "nom": "execOpenNotificationForm",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-fiche.js",
-   "ligne": 191,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSubmitNotificationForValidation()",
-   "nom": "execSubmitNotificationForValidation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-fiche.js",
-   "ligne": 194,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseSlider()",
-   "nom": "execCloseSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-fiche.js",
-   "ligne": 196,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execValidateNotification('${data.id}')",
-   "nom": "execValidateNotification",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-fiche.js",
-   "ligne": 197,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execRejectNotification('${data.id}')",
-   "nom": "execRejectNotification",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-fiche.js",
-   "ligne": 249,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "window.print()",
-   "nom": "window.print",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-fiche.js",
-   "ligne": 252,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "window.close()",
-   "nom": "window.close",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-fiche.js",
-   "ligne": 345,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSaveApercuComments('${rapportId}')",
-   "nom": "execSaveApercuComments",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-fiche.js",
-   "ligne": 358,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execBackToValidation('${dossierId}')",
-   "nom": "execBackToValidation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-fiche.js",
-   "ligne": 359,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execDownloadRapport('${rapportId}', true)",
-   "nom": "execDownloadRapport",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-fiche.js",
-   "ligne": 288,
-   "forme": "écouteur",
-   "evenement": "load",
-   "nom": "window:load",
-   "source": "${autoPrint ? `window.addEventListener('load', () => { setTimeout(() => { try { window.focus(); window.print(); } catch ",
-   "id": null,
-   "exerce": true
-  },
-  {
    "fichier": "public/modules/execution/js/exec-notifications.js",
    "ligne": 71,
    "forme": "en ligne",
@@ -4537,6 +4437,106 @@
    "evenement": "load",
    "nom": "window:load",
    "source": "window.addEventListener('load', () => { setTimeout(() => { try { window.focus(); window.print(); } catch (e) {} }, 600);",
+   "id": null,
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/fiche.ts",
+   "ligne": 226,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenNotificationForm(EXEC_STATE.selectedNotification)",
+   "nom": "execOpenNotificationForm",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/fiche.ts",
+   "ligne": 229,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSubmitNotificationForValidation()",
+   "nom": "execSubmitNotificationForValidation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/fiche.ts",
+   "ligne": 232,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseSlider()",
+   "nom": "execCloseSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/fiche.ts",
+   "ligne": 234,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execValidateNotification('${data.id}')",
+   "nom": "execValidateNotification",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/fiche.ts",
+   "ligne": 235,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execRejectNotification('${data.id}')",
+   "nom": "execRejectNotification",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/fiche.ts",
+   "ligne": 284,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "window.print()",
+   "nom": "window.print",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/fiche.ts",
+   "ligne": 287,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "window.close()",
+   "nom": "window.close",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/fiche.ts",
+   "ligne": 382,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSaveApercuComments('${rapportId}')",
+   "nom": "execSaveApercuComments",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/fiche.ts",
+   "ligne": 395,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execBackToValidation('${dossierId}')",
+   "nom": "execBackToValidation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/fiche.ts",
+   "ligne": 396,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execDownloadRapport('${rapportId}', true)",
+   "nom": "execDownloadRapport",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/fiche.ts",
+   "ligne": 323,
+   "forme": "écouteur",
+   "evenement": "load",
+   "nom": "window:load",
+   "source": "${autoPrint ? `window.addEventListener('load', () => { setTimeout(() => { try { window.focus(); window.print(); } catch ",
    "id": null,
    "exerce": true
   },

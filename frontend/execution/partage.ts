@@ -25,6 +25,10 @@
 // | `_execIsPrestataire`, `_escAttr` | `exec-app.js` (n° 5.f.155) |
 // | `_execCanValidate`, `execShowSlider`, `execSwitchSlider` | `exec-app.js` (n° 5.f.156) |
 // | `execDownloadRapport` | `exec-rapports.js` (n° 5.f.156) |
+// | `_execGouverneModule`, `_execAdministreParc` | `exec-app.js` (n° 5.f.157) |
+// | `_execRolesEquipe` | `exec-parametres.js` (n° 5.f.157) |
+// | `execCloseSlider` | `exec-app.js`, que `exec-processus.js` **remplace** sur `window` — d'où la lecture à l'appel (n° 5.f.157) |
+// | `execProcConfirmer` | `exec-processus.js` (n° 5.f.157) |
 // | `oasisJour` | le socle (`oasis-dates`) |
 // | `api` | `exec-boot.js`, une `function` du premier niveau |
 // | `shellShowModal`, `shellCloseModal`, `shellShowToast` | `exec-boot.js`, la fenêtre et les annonces de la coquille (n° 5.f.155) |
@@ -62,7 +66,31 @@ export interface AacExec {
 /** Un domaine de rattachement. */
 export interface Domaine {
   id?: string;
+  code?: string;
   nom?: string;
+}
+
+/** Un secteur d'activité. */
+export interface Secteur {
+  id?: string;
+  code?: string;
+  nom?: string;
+}
+
+/** Un poste de l'organigramme du portail. */
+export interface Poste {
+  id?: string;
+  poste?: string;
+  libelle?: string;
+  sigle?: string;
+  ordre?: number;
+}
+
+/** Un inspecteur, tel que les listes de choix le lisent. */
+export interface Inspecteur {
+  id?: string;
+  nom?: string;
+  prenom?: string;
 }
 
 /** Une notification d'activité. */
@@ -115,6 +143,9 @@ export interface EtatExec {
     dossiers?: Dossier[];
     notifications?: NotificationExec[];
     aac?: AacExec;
+    secteurs?: Secteur[];
+    organisation?: Poste[];
+    inspecteurs?: Inspecteur[];
   };
   selectedNotification?: FicheNotification | null;
   selectedRapport?: unknown;
@@ -152,6 +183,13 @@ declare global {
     _execCanValidate?: () => boolean;
     execShowSlider?: (title: string, bodyHtml: string, footerHtml: string, size?: string) => void;
     execSwitchSlider?: (title: string, bodyHtml: string, footerHtml: string, size?: string) => void;
+    _execGouverneModule?: () => boolean;
+    _execAdministreParc?: () => boolean;
+    execCloseSlider?: (immediate?: boolean) => void;
+    // `exec-parametres.js` : les rôles de l'équipe d'audit.
+    _execRolesEquipe?: () => string[];
+    // `exec-processus.js` : la boîte de confirmation du circuit.
+    execProcConfirmer?: (o: { titre: string; message: string; libelle: string }) => Promise<unknown>;
     // `exec-rapports.js` : le document du rapport, rendu sur demande.
     execDownloadRapport?: (rapportId: unknown, autoPrint?: boolean, retourner?: boolean) => Promise<string>;
     // `exec-boot.js` : la fenêtre et les annonces de la coquille.
@@ -264,4 +302,24 @@ export function api(...args: [path: string, options?: RequestInit]): Promise<unk
 /** Une confirmation (`oasisConfirmer`, lue à l'appel). */
 export function confirmer(...args: [message: string]): Promise<boolean> {
   return requis('oasisConfirmer')(...args);
+}
+/** Le compte gouverne-t-il le module (`_execGouverneModule`) ? */
+export function gouverneModule(): boolean {
+  return requis('_execGouverneModule')();
+}
+/** Le compte administre-t-il le parc (`_execAdministreParc`) ? */
+export function administreParc(): boolean {
+  return requis('_execAdministreParc')();
+}
+/** Le volet, fermé (`execCloseSlider`, lu à l'appel). */
+export function fermerVolet(...args: [immediate?: boolean]): void {
+  requis('execCloseSlider')(...args);
+}
+/** Les rôles de l'équipe d'audit (`_execRolesEquipe`, `exec-parametres.js`). */
+export function rolesEquipe(): string[] {
+  return requis('_execRolesEquipe')();
+}
+/** La confirmation du circuit (`execProcConfirmer`, `exec-processus.js`). */
+export function confirmerProcessus(...args: [o: { titre: string; message: string; libelle: string }]): Promise<unknown> {
+  return requis('execProcConfirmer')(...args);
 }

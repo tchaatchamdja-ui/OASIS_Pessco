@@ -3951,159 +3951,6 @@
    "exerce": true
   },
   {
-   "fichier": "public/modules/execution/js/exec-processus-config.js",
-   "ligne": 137,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "if(!event.target.closest('button'))execProcCfgEditer('${p.id}')",
-   "nom": "execProcCfgEditer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus-config.js",
-   "ligne": 145,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcCfgEditer('${p.id}')",
-   "nom": "execProcCfgEditer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus-config.js",
-   "ligne": 147,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcCfgDupliquer('${p.id}')",
-   "nom": "execProcCfgDupliquer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus-config.js",
-   "ligne": 150,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcCfgSupprimer('${p.id}')",
-   "nom": "execProcCfgSupprimer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus-config.js",
-   "ligne": 161,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcCfgEditer('')",
-   "nom": "execProcCfgEditer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus-config.js",
-   "ligne": 168,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "EXEC_PROC_CFG.filtre.type=this.value;execRenderPage()",
-   "nom": "EXEC_PROC_CFG.filtre.type",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus-config.js",
-   "ligne": 174,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "EXEC_PROC_CFG.filtre.secteur=this.value;execRenderPage()",
-   "nom": "EXEC_PROC_CFG.filtre.secteur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus-config.js",
-   "ligne": 216,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execProcCfgTypeChange()",
-   "nom": "execProcCfgTypeChange",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus-config.js",
-   "ligne": 244,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseSlider()",
-   "nom": "execCloseSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus-config.js",
-   "ligne": 245,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcCfgDupliquer('${courant.id}')",
-   "nom": "execProcCfgDupliquer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus-config.js",
-   "ligne": 247,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcCfgEnregistrer()",
-   "nom": "execProcCfgEnregistrer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus-config.js",
-   "ligne": 251,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseSlider()",
-   "nom": "execCloseSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus-config.js",
-   "ligne": 278,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcCfgAjouterActeur('${_escAttr(cle)}')",
-   "nom": "execProcCfgAjouterActeur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus-config.js",
-   "ligne": 314,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execProcCfgRoleChange(this)",
-   "nom": "execProcCfgRoleChange",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus-config.js",
-   "ligne": 321,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcCfgRetirerActeur(this)",
-   "nom": "execProcCfgRetirerActeur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus-config.js",
-   "ligne": 427,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseSlider()",
-   "nom": "execCloseSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus-config.js",
-   "ligne": 428,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcCfgDupliquerValider('${id}')",
-   "nom": "execProcCfgDupliquerValider",
-   "exerce": true
-  },
-  {
    "fichier": "public/modules/execution/js/exec-processus.js",
    "ligne": 88,
    "forme": "en ligne",
@@ -4610,6 +4457,159 @@
    "evenement": "click",
    "source": "execOpenDossierSlider('${d.id}','notification')",
    "nom": "execOpenDossierSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-config.ts",
+   "ligne": 194,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "if(!event.target.closest('button'))execProcCfgEditer('${p.id}')",
+   "nom": "execProcCfgEditer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-config.ts",
+   "ligne": 202,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcCfgEditer('${p.id}')",
+   "nom": "execProcCfgEditer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-config.ts",
+   "ligne": 204,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcCfgDupliquer('${p.id}')",
+   "nom": "execProcCfgDupliquer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-config.ts",
+   "ligne": 207,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcCfgSupprimer('${p.id}')",
+   "nom": "execProcCfgSupprimer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-config.ts",
+   "ligne": 218,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcCfgEditer('')",
+   "nom": "execProcCfgEditer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-config.ts",
+   "ligne": 225,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "EXEC_PROC_CFG.filtre.type=this.value;execRenderPage()",
+   "nom": "EXEC_PROC_CFG.filtre.type",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-config.ts",
+   "ligne": 231,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "EXEC_PROC_CFG.filtre.secteur=this.value;execRenderPage()",
+   "nom": "EXEC_PROC_CFG.filtre.secteur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-config.ts",
+   "ligne": 273,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execProcCfgTypeChange()",
+   "nom": "execProcCfgTypeChange",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-config.ts",
+   "ligne": 301,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseSlider()",
+   "nom": "execCloseSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-config.ts",
+   "ligne": 302,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcCfgDupliquer('${courant.id}')",
+   "nom": "execProcCfgDupliquer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-config.ts",
+   "ligne": 304,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcCfgEnregistrer()",
+   "nom": "execProcCfgEnregistrer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-config.ts",
+   "ligne": 308,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseSlider()",
+   "nom": "execCloseSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-config.ts",
+   "ligne": 335,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcCfgAjouterActeur('${escAttr(cle)}')",
+   "nom": "execProcCfgAjouterActeur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-config.ts",
+   "ligne": 371,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execProcCfgRoleChange(this)",
+   "nom": "execProcCfgRoleChange",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-config.ts",
+   "ligne": 378,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcCfgRetirerActeur(this)",
+   "nom": "execProcCfgRetirerActeur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-config.ts",
+   "ligne": 484,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseSlider()",
+   "nom": "execCloseSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-config.ts",
+   "ligne": 485,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcCfgDupliquerValider('${id}')",
+   "nom": "execProcCfgDupliquerValider",
    "exerce": true
   },
   {

@@ -62,8 +62,8 @@ declare global {
       sharedData?: Partial<Record<'domaines' | 'secteurs' | 'sousActivites' | 'prestataires' | 'aac', unknown>>;
     };
     /**
-     * Les libellés partagés du portail, que `pt()` de PLAN et `exec-i18n.js`
-     * cherchent. **Aucun fichier du dépôt ne les définit** — mesuré le
+     * Les libellés partagés du portail, que `pt()` de PLAN et `et()` de SURV
+     * (`execution/traductions.ts`) cherchent. **Aucun fichier du dépôt ne les définit** — mesuré le
      * 14 novembre 2026 : la lecture rend toujours la clé. Déclarés ici, avec
      * les autres noms sans propriétaire, plutôt que par un transtypage qui
      * aurait tu la question (ADR-003, n° 5.f.101).

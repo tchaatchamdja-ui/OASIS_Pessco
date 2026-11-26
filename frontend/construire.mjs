@@ -101,6 +101,8 @@ const SORTIE_SAS = {
   profil_risque: join('modules', 'profil_risque', 'app'),
   // RAMP, de même, à partir du 23 novembre 2026 (ADR-003, n° 5.f.140).
   ramp: join('modules', 'ramp', 'app'),
+  // SURV, de même, à partir du 25 novembre 2026 (ADR-003, n° 5.f.153).
+  execution: join('modules', 'execution', 'app'),
 };
 
 const ensembles = readdirSync(ICI, { withFileTypes: true })
@@ -203,6 +205,29 @@ function graphe(entree) {
 }
 
 const servies = pagesServies();
+
+// ── Et les paquets que le code charge, non une balise ──
+//
+// SURV ne charge ses volets anglais et portugais qu'au besoin : `execVolet()`
+// les demande par `oasisCharger`, et aucune balise ne les nomme. Pour la règle
+// ci-dessus, ce seraient des orphelins. Ils ne le sont pas, et la liste le dit
+// — avec, pour chacun, le fichier qui le charge et le motif qu'on doit y lire.
+// Le motif est vérifié : une liste qui survivrait au code qui la justifie
+// rouvrirait la porte que le refus ferme (ADR-003, n° 5.f.153).
+const CHARGES_PAR_LE_CODE = [
+  { chemin: '/modules/execution/app/exec-i18n-en.js', par: 'frontend/execution/traductions.ts', motif: '/modules/execution/app/exec-i18n-${lang}.js' },
+  { chemin: '/modules/execution/app/exec-i18n-pt.js', par: 'frontend/execution/traductions.ts', motif: '/modules/execution/app/exec-i18n-${lang}.js' },
+];
+const chargesSansMotif = CHARGES_PAR_LE_CODE
+  .filter(({ par, motif }) => !existsSync(join(RACINE, par)) || !readFileSync(join(RACINE, par), 'utf8').includes(motif));
+if (chargesSansMotif.length) {
+  console.error('construction interrompue : '
+    + `${chargesSansMotif.length} paquet(s) déclaré(s) « chargé par le code » que le code ne charge plus :`);
+  chargesSansMotif.forEach(({ chemin, par, motif }) => console.error(`  · ${chemin} — « ${motif} » absent de ${par}`));
+  console.error('Retirer la déclaration de CHARGES_PAR_LE_CODE, ou rétablir le chargement.');
+  process.exit(1);
+}
+CHARGES_PAR_LE_CODE.forEach(({ chemin }) => servies.add(chemin));
 const cheminSas = ({ ensemble, nom }) => `/${SORTIE_SAS[ensemble].split(sep).join('/')}/${nom}.js`;
 const sourceSas = ({ ensemble, sorte, nom }) => join(ICI, ensemble, sorte, `${nom}.ts`);
 

@@ -869,7 +869,7 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            | CARE (`mesures`) | 6 422 | **89 gestes nommés, 86 exercés** — le plafond : aucun reste non exercé —, 3 indécidables — idem, 4 novembre 2026, repris le 16 novembre et mesuré par **deux** suites, `mesures-navigateur` et `mesures-gestes` (n° 5.f.114, 5.f.115) ; **converti** — 9 fichiers sur 9 : les libellés, les instances, les Paramètres, les états et leur page, le suivi, le traitement, la qualification, la coquille (n° 5.f.116 à 5.f.124) ; plus aucun fichier en JavaScript, la frontière `restant.d.ts` retirée ; la façade retirée — 73 noms posés pour personne, 160 gardés, chacun avec un lecteur (n° 5.f.125) ; l'état et les formes de l'API déclarés une fois, sans signature d'index (n° 5.f.126) |
            | PR (`profil_risque`) | 7 154 | **88 gestes nommés, 85 exercés** — le plafond : les trois restants sont des écouteurs indécidables, exercés par `pr-gestes` —, 3 indécidables — relevé du 5 novembre 2026 (n° 5.f.69 et 5.f.70), repris le 19 novembre et mesuré par **deux** suites, `profil-risque-navigateur` et `pr-gestes` (n° 5.f.127) ; **converti** — 9 fichiers sur 9 : les libellés et les indices, l'instance regardée, la bibliothèque, le tableau de bord, les Paramètres, les évaluations, les profils et les statistiques, la fiche d'évaluation, la coquille (n° 5.f.128 à 5.f.136) ; plus aucun fichier en JavaScript, la frontière `restant.d.ts` retirée ; la façade retirée — 76 noms posés pour personne, 96 gardés (n° 5.f.137) ; l'état déclaré en un seul endroit (n° 5.f.138) |
            | RAMP | 12 489 | **209 gestes nommés, 209 exercés** — mesurés par deux suites, `ramp-navigateur` et `ramp-gestes` (n° 5.f.139) ; **converti** — 13 fichiers sur 13 : les libellés, le retour d'action, la barre supérieure, le partage d'une transmission, les comptes de l'organisme, le suivi d'un écart, le menu « Partages », les statistiques et l'importation, le dépôt, les contacts et les paramètres, la fiche d'inspection, la coquille (n° 5.f.140 à 5.f.150) |
-           | SURV (`execution`) | 24 162 | **323 gestes nommés, 320 exercés** (99 %) — tous les décidables —, 512 occurrences sur 518 dont 6 indécidables — mesuré par **treize** suites depuis le 13 novembre 2026, `surv`, `surv-pieces`, `surv-parametres`, `surv-coquille`, `surv-circuit`, `surv-plans`, `surv-processus`, `surv-documents`, `surv-dossiers`, `surv-barre`, `surv-constatations`, `surv-prestataire` et `surv-fenetres`, dont le relevé réunit les journaux (n° 5.f.81, 5.f.82, 5.f.84 à 5.f.98) ; le plus gros écran. Plus aucune de ses pages n'est sans chemin ; les comptes de l'organisme, le **plan d'actions correctives** et les **notifications** sont exercés en entier — 10 sur 10, 47 sur 47, 33 sur 33 —, la **coquille et sa barre de filtres** à 29 occurrences sur 30, le **paramétrage des checklists** à 60 sur 61 dont le seul reste est indécidable, le **remplisseur de checklist** en entier — 16 sur 16, ses quatre échanges de fichier compris —, les constatations à 59 sur 60, les activités à 66 sur 67 — leurs restes indécidables —, et le **formulaire de constatation** en entier — 18 occurrences sur 18, son tiroir, ses références, sa date due et sa preuve comprises. Plus aucun téléchargement de cet écran n’est sans ronde. **Plus aucun nom décidable n'est sans ronde.** `execViewFNC` et `execAccuserReception`, qu'on disait ici hors de portée — offerts au seul compte qui ne gouverne pas —, le sont en vue Prestataire, que la barre offre au super-administrateur (n° 5.f.97, qui corrige cette phrase). `exec-etats.js` est entier, 34 sur 34 — ses six occurrences d'hier étaient des indécidables, que le relevé sait désormais rapporter à leur geste (n° 5.f.89, qui corrige ce que le n° 5.f.88 en avait dit). La **page des plans** est entière à son tour, `exec-plans.js` 10 sur 10 — export, historique, réinitialisation et archivage (n° 5.f.90). La **configuration des processus** l'est aussi, `exec-processus-config.js` 17 sur 17 — ses deux filtres et le retrait d'un acteur (n° 5.f.91). Les **documents imprimables** sont éprouvés dans leur vraie fenêtre, le mouchard posé dedans — `exec-rapports.js` 6 sur 6, `exec-fiche.js` 10 sur 11 (n° 5.f.92). Les **tris des dossiers** en cours et archivés sont mesurés à deux lignes, `exec-prestataires.js` 8 sur 8 (n° 5.f.93). « Soumettre pour validation » depuis l'aperçu est exercé, `exec-fiche.js` 11 sur 11 — et un dossier supprimé que l'écran redemandait est corrigé (n° 5.f.94). La **barre du socle** est entière, `exec-adapters.js` 4 sur 4 — l'instance regardée et le renvoi vers la gestion des droits —, et un bouton des droits qui manquait quand le compte arrivait le dernier est corrigé (n° 5.f.95). La remise d'une constatation directe, l'œil des statistiques et le fond de la fenêtre de commentaire sont exercés, `exec-dashboard.js` 29 sur 29 (n° 5.f.96) ; l'accusé de réception et la consultation d'une constatation, du côté de l'organisme, le sont aussi — et le dernier « non exercé », `e`, était un paramètre que le relevé lisait comme un nom (n° 5.f.97). Les fonctions fléchées posées en propriété, que le relevé laissait dehors — seize, et non sept —, sont nommées par leur texte des deux côtés ; les cinq renoncements qu'aucune suite ne pressait le sont par `surv-fenetres` (n° 5.f.98). |
+           | SURV (`execution`) | 24 162 | **323 gestes nommés, 320 exercés** (99 %) — tous les décidables —, 512 occurrences sur 518 dont 6 indécidables — mesuré par **treize** suites depuis le 13 novembre 2026, `surv`, `surv-pieces`, `surv-parametres`, `surv-coquille`, `surv-circuit`, `surv-plans`, `surv-processus`, `surv-documents`, `surv-dossiers`, `surv-barre`, `surv-constatations`, `surv-prestataire` et `surv-fenetres`, dont le relevé réunit les journaux (n° 5.f.81, 5.f.82, 5.f.84 à 5.f.98) ; le plus gros écran. Plus aucune de ses pages n'est sans chemin ; les comptes de l'organisme, le **plan d'actions correctives** et les **notifications** sont exercés en entier — 10 sur 10, 47 sur 47, 33 sur 33 —, la **coquille et sa barre de filtres** à 29 occurrences sur 30, le **paramétrage des checklists** à 60 sur 61 dont le seul reste est indécidable, le **remplisseur de checklist** en entier — 16 sur 16, ses quatre échanges de fichier compris —, les constatations à 59 sur 60, les activités à 66 sur 67 — leurs restes indécidables —, et le **formulaire de constatation** en entier — 18 occurrences sur 18, son tiroir, ses références, sa date due et sa preuve comprises. Plus aucun téléchargement de cet écran n’est sans ronde. **Plus aucun nom décidable n'est sans ronde.** `execViewFNC` et `execAccuserReception`, qu'on disait ici hors de portée — offerts au seul compte qui ne gouverne pas —, le sont en vue Prestataire, que la barre offre au super-administrateur (n° 5.f.97, qui corrige cette phrase). `exec-etats.js` est entier, 34 sur 34 — ses six occurrences d'hier étaient des indécidables, que le relevé sait désormais rapporter à leur geste (n° 5.f.89, qui corrige ce que le n° 5.f.88 en avait dit). La **page des plans** est entière à son tour, `exec-plans.js` 10 sur 10 — export, historique, réinitialisation et archivage (n° 5.f.90). La **configuration des processus** l'est aussi, `exec-processus-config.js` 17 sur 17 — ses deux filtres et le retrait d'un acteur (n° 5.f.91). Les **documents imprimables** sont éprouvés dans leur vraie fenêtre, le mouchard posé dedans — `exec-rapports.js` 6 sur 6, `exec-fiche.js` 10 sur 11 (n° 5.f.92). Les **tris des dossiers** en cours et archivés sont mesurés à deux lignes, `exec-prestataires.js` 8 sur 8 (n° 5.f.93). « Soumettre pour validation » depuis l'aperçu est exercé, `exec-fiche.js` 11 sur 11 — et un dossier supprimé que l'écran redemandait est corrigé (n° 5.f.94). La **barre du socle** est entière, `exec-adapters.js` 4 sur 4 — l'instance regardée et le renvoi vers la gestion des droits —, et un bouton des droits qui manquait quand le compte arrivait le dernier est corrigé (n° 5.f.95). La remise d'une constatation directe, l'œil des statistiques et le fond de la fenêtre de commentaire sont exercés, `exec-dashboard.js` 29 sur 29 (n° 5.f.96) ; l'accusé de réception et la consultation d'une constatation, du côté de l'organisme, le sont aussi — et le dernier « non exercé », `e`, était un paramètre que le relevé lisait comme un nom (n° 5.f.97). Les fonctions fléchées posées en propriété, que le relevé laissait dehors — seize, et non sept —, sont nommées par leur texte des deux côtés ; les cinq renoncements qu'aucune suite ne pressait le sont par `surv-fenetres` (n° 5.f.98). ; **conversion engagée** — 3 fichiers sur 23 : les libellés et leurs deux volets (n° 5.f.153) |
 
            ── Ce tableau a dit « non mesuré » pendant un mois de trop ──
 
@@ -17235,3 +17235,73 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            qui refuse un paquet qu'aucune balise ne charge, doit apprendre
            qu'un paquet peut aussi être chargé par le code : c'est le seul
            changement qu'elle reçoit.
+
+
+       5.f.153 [x] **SURV en TypeScript, premier, deuxième et troisième
+           fichiers : les libellés — et deux volets qu'aucune balise ne
+           charge** — fait le 25 novembre 2026. `exec-i18n.js` (1 303
+           lignes), `exec-i18n-en.js` et `exec-i18n-pt.js` (1 242 lignes
+           chacun) : la table des libellés de SURV, `te`, `et`, et
+           `execVolet`, qui charge à la demande le volet étranger d'un agent.
+
+           ── Neuf volets et une lecture ──
+
+           | Fichier | Lignes | Ce qu'il porte |
+           |---|---|---|
+           | `traductions.fr.ts` | 559 | le volet français, première partie — il **définit** les clés |
+           | `traductions-rapports.fr.ts` | 375 | deuxième partie, de « Rapports » aux libellés communs |
+           | `traductions-comptes.fr.ts` | 369 | troisième partie, des comptes de l'organisme au menu « Processus » |
+           | `traductions.en.ts`, `-rapports`, `-comptes` | 520, 365, 381 | le volet anglais, coupé aux mêmes clés |
+           | `traductions.pt.ts`, `-rapports`, `-comptes` | 520, 365, 381 | le volet portugais, de même |
+           | `traductions.ts` | 79 | `EXEC_TR`, `te`, `et`, `execVolet` |
+           | `globales/exec-i18n.ts` | 46 | le sas : pose les quatre noms |
+           | `globales/exec-i18n-en.ts`, `-pt.ts` | 24 chacun | les volets chargés à la demande |
+
+           Les 1 228 clés de chaque volet sont transportées telles quelles,
+           commentaires compris, l'indentation seule ramenée de huit à quatre
+           espaces. Le volet tient en 1 255 lignes : il est coupé à deux
+           frontières de section, et les deux suites sont étalées à la fin, sous
+           le même nom de constante, pour que `taille` et `traductions` les
+           lisent — la règle de RAMP (n° 5.f.140).
+
+           **L'anglais et le portugais ne rangent pas leurs clés comme le
+           français**, et ne les rangeaient pas : dix-neuf segments, une
+           trentaine de clés déplacées en fin de volet. Les couper aux mêmes
+           ensembles de clés que le français était impossible sans réordonner.
+           Chaque volet garde donc son ordre, coupé aux mêmes clés de tête ; et
+           ce n'est plus chaque moitié qui est typée, mais le volet entier, par
+           le sas qui le pose : `Record<Cle, string>` exige chaque clé du
+           français, et `Record<Exclude<keyof typeof EN, Cle>, never>` refuse
+           toute clé qu'il ne porte pas. Une clé oubliée, ou mal orthographiée,
+           ne construit pas.
+
+           ── Deux paquets chargés par le code ──
+
+           Les volets étrangers restent chargés à la demande (n° 5.f.152) :
+           `execVolet('en')` demande désormais `app/exec-i18n-en.js`, au même
+           moment et à la même condition qu'avant. Aucune balise ne les nomme ;
+           la construction, qui refuse un sas qu'aucune balise ne charge, les
+           aurait refusés. Elle reçoit une liste, `CHARGES_PAR_LE_CODE`, et
+           pour chaque entrée le fichier qui la charge et le motif qu'on doit y
+           lire. **Le motif est vérifié** : le mutant qui ramenait le chemin à
+           `js/` a été refusé par la construction, avant toute comparaison.
+
+           ── Un nom gagne `window`, et c'est le seul ──
+
+           `EXEC_TR` était un `const` : il se lisait par son nom nu dans la
+           portée partagée, et c'est ainsi que les deux volets le complétaient.
+           Converti, il est posé sur `window`, où le nom nu le trouve encore.
+           Le comparateur relève cette différence quand on la lui demande, et
+           c'est la seule. `te`, `et` et `execVolet` étaient sur `window` comme
+           `function`, et y restent. La langue vient toujours de `EXEC_STATE`,
+           globale lexicale de `exec-app.js`, lue par son nom comme l'ancien.
+
+           ── Ce qu'on a mesuré ──
+
+           | | |
+           |---|---|
+           | Comparaison | **300 474 scénarios, 0 écart**, l'ancien code contre les paquets de développement et de production : chaque clé des trois volets et neuf pièges (`constructor`, `__proto__`, `toString`…), dans douze langues dont six inconnues ou piégées, avant et après chaque chargement, avec onze jeux d'arguments (`$&`, une fonction, `undefined`, un objet…) ; `execVolet` sous cinq chargeurs (réel, refus, sans volet, une chaîne, aucun), deux fois de suite ; `et` sous quatre libellés de portail et quatre états du portail ; l'état absent ; un volet chargé sans la table. Les noms de variables minifiés dans les messages d'erreur sont masqués |
+           | Mutations | **17, toutes détectées** : quinze par le comparateur, de 1 à 74 240 écarts, et deux refusées par la construction — `replaceAll`, que la cible de typage ne connaît pas (sa variante `split`/`join` en rend 2 112), et le chemin ramené à `js/`, que `CHARGES_PAR_LE_CODE` a refusé. Une survivait au premier passage : retirer `lang === 'fr' ||` de `execVolet` ne change rien tant que `EXEC_TR.fr` existe. Or l'ancien `EXEC_TR` se laissait atteindre par son nom ; le scénario d'un volet français retiré l'a fait mordre. Trois contre-essais de typage — une clé retirée de l'anglais, une renommée en portugais, une en trop — tous refusés par `tsc` |
+           | Relevé des gestes | **323 gestes nommés, 320 exercés**, 518 occurrences, 3 indécidables — inchangé : refigé, seule la date bouge ; aucun des trois fichiers ne porte de geste |
+           | Suites | `taille`, `traductions`, `unitaires`, `frontend`, et les treize suites `surv` et les suites `navigateur` par la campagne — toutes vertes |
+           | Campagne | n° 71 : **1 918 contrôles, aucun rouge** |

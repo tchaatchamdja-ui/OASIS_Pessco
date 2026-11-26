@@ -44,3 +44,5 @@ public/modules/mesures/app/
 public/modules/profil_risque/app/
 # RAMP de même depuis le 23 novembre 2026 (n° 5.f.140).
 public/modules/ramp/app/
+# SURV de même depuis le 25 novembre 2026 (n° 5.f.153).
+public/modules/execution/app/

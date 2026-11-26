@@ -2370,7 +2370,8 @@ module.exports = async function tailleSmoke() {
     };
     // Un écran : sa table, son répertoire, et les noms de sa fonction.
     const ECRANS = [
-      { nom: 'SURV', table: 'EXEC_TR', dir: 'public/modules/execution/js', fn: ['te'] },
+      // SURV de même depuis le 25 novembre 2026 (n° 5.f.153).
+      { nom: 'SURV', table: 'EXEC_TR', dir: 'public/modules/execution/js', ts: 'frontend/execution', fn: ['te'] },
       // PLAN se convertit fichier par fichier : sa table vit dans `frontend/`
       // depuis le 14 novembre 2026, et ses appels encore dans `public/`. Les
       // deux répertoires sont lus — ne lire que l'un aurait déclaré orphelines

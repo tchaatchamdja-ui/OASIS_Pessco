@@ -1,5 +1,5 @@
 {
- "releve": "2026-11-25",
+ "releve": "2026-11-26",
  "gestesNommes": 323,
  "occurrences": 518,
  "exerces": 320,
@@ -4051,78 +4051,6 @@
    "exerce": true
   },
   {
-   "fichier": "public/modules/execution/js/exec-prestataires.js",
-   "ligne": 74,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "EXEC_STATE.dossierPageTab='${t.id}';execRenderPage()",
-   "nom": "EXEC_STATE.dossierPageTab",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-prestataires.js",
-   "ligne": 122,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSortDossiersEnCours('${col}')",
-   "nom": "execSortDossiersEnCours",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-prestataires.js",
-   "ligne": 145,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenDossierSlider('${d.id}','realisation')",
-   "nom": "execOpenDossierSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-prestataires.js",
-   "ligne": 196,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSortDossiersClotures('${col}')",
-   "nom": "execSortDossiersClotures",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-prestataires.js",
-   "ligne": 222,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenDossierSlider('${d.id}','notification')",
-   "nom": "execOpenDossierSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-prestataires.js",
-   "ligne": 223,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execArchiveDossier('${d.id}')",
-   "nom": "execArchiveDossier",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-prestataires.js",
-   "ligne": 258,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSortDossiersArchives('${col}')",
-   "nom": "execSortDossiersArchives",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-prestataires.js",
-   "ligne": 279,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenDossierSlider('${d.id}','notification')",
-   "nom": "execOpenDossierSlider",
-   "exerce": true
-  },
-  {
    "fichier": "public/modules/execution/js/exec-processus-config.js",
    "ligne": 137,
    "forme": "en ligne",
@@ -4700,6 +4628,78 @@
    "evenement": "click",
    "source": "execDoRevealMesUserPassword('${userId}')",
    "nom": "execDoRevealMesUserPassword",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/prestataires.ts",
+   "ligne": 79,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "EXEC_STATE.dossierPageTab='${t.id}';execRenderPage()",
+   "nom": "EXEC_STATE.dossierPageTab",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/prestataires.ts",
+   "ligne": 143,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSortDossiersEnCours('${col}')",
+   "nom": "execSortDossiersEnCours",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/prestataires.ts",
+   "ligne": 166,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenDossierSlider('${d.id}','realisation')",
+   "nom": "execOpenDossierSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/prestataires.ts",
+   "ligne": 215,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSortDossiersClotures('${col}')",
+   "nom": "execSortDossiersClotures",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/prestataires.ts",
+   "ligne": 241,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenDossierSlider('${d.id}','notification')",
+   "nom": "execOpenDossierSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/prestataires.ts",
+   "ligne": 242,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execArchiveDossier('${d.id}')",
+   "nom": "execArchiveDossier",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/prestataires.ts",
+   "ligne": 274,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSortDossiersArchives('${col}')",
+   "nom": "execSortDossiersArchives",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/prestataires.ts",
+   "ligne": 295,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenDossierSlider('${d.id}','notification')",
+   "nom": "execOpenDossierSlider",
    "exerce": true
   }
  ]

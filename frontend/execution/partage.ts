@@ -1,0 +1,185 @@
+// OASIS — « Exécution de la Surveillance » (SURV) : ce que les paquets de SURV
+// partagent, lu sur la page et non importé (ADR-003, 5.c — n° 5.f.154).
+//
+// Chaque sas de SURV est un **paquet séparé**, chargé à la position du fichier
+// qu'il remplace. Un paquet qui importerait `traductions.ts` emporterait sa
+// propre copie du volet français : la leçon de PLAN, de CARE, de PR et de RAMP
+// (n° 5.f.104, 5.f.117, 5.f.129, 5.f.142). Seul le sas `exec-i18n` importe sa
+// source, et la publie. Les autres la lisent ici, sur `window`, **au moment de
+// l'appel**, comme les fichiers en JavaScript la lisaient par son nom.
+//
+// ── L'état, les icônes, la racine de l'API ──
+//
+// `EXEC_STATE`, `EXEC_ICONS` et `EXEC_MODULE_API` sont des `const` du premier
+// niveau de `exec-app.js`, encore en JavaScript : des globales lexicales, que
+// les fichiers de SURV lisent par leur nom. On les lit de même — esbuild
+// laisse intact un nom qu'il ne connaît pas, et la page le résout dans la
+// portée globale des scripts classiques. On ne les importe pas : l'état
+// cesserait d'être un. Absentes, elles lèvent `ReferenceError`, comme l'ancien.
+//
+// ── Les fonctions des autres fichiers ──
+//
+// | Nom | Défini par |
+// |---|---|
+// | `_esc`, `_formatDate`, `_execStatusBadge`, `_execIsAdmin`, `_execToast`, `execRefreshDynamic`, `execRenderPage`, `_execRenderFilterBar` | `exec-app.js`, des `function` du premier niveau |
+// | `api` | `exec-boot.js`, une `function` du premier niveau |
+// | `oasisConfirmer` | le socle (`oasis-toast`) ; `exec-processus.js` le **remplace un instant** sur `window`, d'où la lecture à l'appel |
+// | `te` | le sas `exec-i18n` (n° 5.f.153) |
+//
+// Une `function` du premier niveau d'un script classique **est** une propriété
+// de `window` : la lire sur `window` au moment de l'appel, c'est lire ce que
+// le nom nu aurait trouvé. Les relais transmettent **les arguments reçus, et
+// eux seuls** (la leçon de RAMP, n° 5.f.143).
+
+/** Un organisme surveillé, tel que les écrans le lisent. */
+export interface Prestataire {
+  id?: string;
+  nom?: string;
+  code?: string;
+  domaine_id?: string;
+  secteur_id?: string;
+}
+
+/** Un domaine de rattachement. */
+export interface Domaine {
+  id?: string;
+  nom?: string;
+}
+
+/** Une notification d'activité. */
+export interface NotificationExec {
+  id?: string;
+  reference?: string;
+  objet_activite?: string;
+}
+
+/** Un dossier de surveillance. */
+export interface Dossier {
+  id?: string;
+  reference?: string;
+  prestataire_id?: string;
+  prestataire_nom?: string;
+  notification_id?: string;
+  notification_objet?: string;
+  objet_activite?: string;
+  statut?: string;
+  archive?: unknown;
+  date_creation?: string;
+  date_debut_execution?: string;
+  date_fin_execution?: string;
+}
+
+/** Un tri de table : la colonne et le sens. */
+export interface TriExec {
+  col: string;
+  dir: string;
+}
+
+/** Les filtres de la barre. */
+export interface FiltresExec {
+  domaine?: string;
+  secteur?: string;
+  prestataire?: string;
+  search?: string;
+}
+
+/** L'état de l'écran, pour ce que les fichiers convertis en lisent. */
+export interface EtatExec {
+  data: {
+    prestataires?: Prestataire[];
+    domaines?: Domaine[];
+    dossiers?: Dossier[];
+    notifications?: NotificationExec[];
+  };
+  filters: FiltresExec;
+  dossierPageTab?: string;
+  dossierEnCoursSort?: TriExec;
+  dossierCloturesSort?: TriExec;
+  dossierArchivesSort?: TriExec;
+}
+
+declare const EXEC_STATE: EtatExec;
+declare const EXEC_ICONS: Record<string, string>;
+declare const EXEC_MODULE_API: string;
+
+/** L'état de l'écran, lu au moment de l'appel. */
+export const execEtat = (): EtatExec => EXEC_STATE;
+/** Les icônes du module (`EXEC_ICONS`). */
+export const icones = (): Record<string, string> => EXEC_ICONS;
+/** La racine de l'API du module (`EXEC_MODULE_API`). */
+export const execApiRacine = (): string => EXEC_MODULE_API;
+
+declare global {
+  interface Window {
+    // `exec-app.js` : des `function` du premier niveau, donc sur `window`.
+    _esc?: (v: unknown) => string;
+    _formatDate?: (d: unknown) => string;
+    _execStatusBadge?: (status: unknown) => string;
+    _execIsAdmin?: () => boolean;
+    _execToast?: (message: unknown, type?: string) => unknown;
+    execRefreshDynamic?: () => Promise<unknown>;
+    execRenderPage?: () => void;
+    _execRenderFilterBar?: (onchangeFunc: string, opts?: Record<string, unknown>) => string;
+    // `api` (que `exec-boot.js` définit, et qui recouvre celui du socle) et
+    // `oasisConfirmer` sont déclarés par le socle (`socle/globales/oasis-utils.ts`,
+    // `socle/toast.ts`).
+  }
+}
+
+/**
+ * Un nom qu'un autre script de la page publie, exigé au moment de l'appel.
+ * L'ancien code le lisait par son nom nu, et levait `ReferenceError` s'il
+ * manquait ; celui-ci lève une erreur qui dit lequel.
+ */
+export function requis<K extends keyof Window>(nom: K): NonNullable<Window[K]> {
+  const v = window[nom];
+  if (v === undefined || v === null) {
+    throw new Error(`SURV : « ${String(nom)} » manque — le fichier qui le définit n’est pas chargé.`);
+  }
+  return v as NonNullable<Window[K]>;
+}
+
+/** Un libellé de SURV (`te`, sas `exec-i18n`). */
+export function te(...args: [cle: string, ...valeurs: unknown[]]): string {
+  return requis('te')(...args);
+}
+/** Une valeur échappée pour le texte (`_esc`). */
+export function esc(...args: [v: unknown]): string {
+  return requis('_esc')(...args);
+}
+/** Une date, lisible (`_formatDate`). */
+export function dateLisible(...args: [d: unknown]): string {
+  return requis('_formatDate')(...args);
+}
+/** Le badge d'un statut (`_execStatusBadge`). */
+export function badgeStatut(...args: [status: unknown]): string {
+  return requis('_execStatusBadge')(...args);
+}
+/** Le compte gouverne-t-il le module (`_execIsAdmin`) ? */
+export function estAdmin(): boolean {
+  return requis('_execIsAdmin')();
+}
+/** Un retour d'action (`_execToast`). */
+export function toast(...args: [message: unknown, type?: string]): unknown {
+  return requis('_execToast')(...args);
+}
+/** Les données dynamiques, relues (`execRefreshDynamic`). */
+export function rafraichir(): Promise<unknown> {
+  return requis('execRefreshDynamic')();
+}
+/** La page courante, redessinée (`execRenderPage`). */
+export function dessinerPage(): void {
+  requis('execRenderPage')();
+}
+/** La barre de filtres (`_execRenderFilterBar`). */
+export function barreFiltres(...args: [onchangeFunc: string, opts?: Record<string, unknown>]): string {
+  return requis('_execRenderFilterBar')(...args);
+}
+/** Une requête (`api`, `exec-boot.js`). */
+export function api(...args: [path: string, options?: RequestInit]): Promise<unknown> {
+  return requis('api')(...args);
+}
+/** Une confirmation (`oasisConfirmer`, lue à l'appel). */
+export function confirmer(...args: [message: string]): Promise<boolean> {
+  return requis('oasisConfirmer')(...args);
+}

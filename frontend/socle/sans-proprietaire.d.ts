@@ -59,7 +59,9 @@ declare global {
       lang?: string;
       user?: unknown;
       theme?: string;
-      sharedData?: Partial<Record<'domaines' | 'secteurs' | 'sousActivites' | 'prestataires' | 'aac', unknown>>;
+      sharedData?: Partial<Record<'domaines' | 'secteurs' | 'sousActivites' | 'prestataires' | 'aac' | 'themesSupervision' | 'exigences', unknown>>;
+      /** La barre du portail, repliée par la saisie des checklists de SURV et rendue à sa fermeture (n° 5.f.162). */
+      portalSidebarCollapsed?: boolean;
     };
     /**
      * Les libellés partagés du portail, que `pt()` de PLAN et `et()` de SURV

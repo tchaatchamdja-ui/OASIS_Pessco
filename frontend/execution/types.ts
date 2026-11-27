@@ -140,10 +140,13 @@ export interface Dossier {
   date_debut_execution?: string;
   date_fin_execution?: string;
   constatations?: ConstatationExec[];
+  realisation_checklists?: string;
+  checklists_validees?: string;
 }
 
 /** Une exigence réglementaire du référentiel. */
 export interface Exigence {
+  id?: string;
   reference?: string;
   libelle?: string;
   statut?: string;
@@ -179,6 +182,26 @@ export interface ConstatationExec {
   prestataire_nom?: string;
   date_creation?: string;
   titre?: string;
+  dossier_id?: string;
+  checklist_item_id?: string;
+}
+
+/** Une checklist du référentiel. */
+export interface ChecklistExec {
+  id?: string; reference?: string; nom?: string; description?: string; secteurs_ids?: string;
+}
+/** Un item d'une checklist. */
+export interface ItemChecklist {
+  id?: string; checklist_id?: string; ordre?: number; theme_id?: string; sous_theme_id?: string;
+  ref_item?: string; ref_reglement?: string; description?: string; directives?: string;
+}
+/** Un statut de réponse configuré. */
+export interface StatutChecklist {
+  id?: string; libelle?: string; alias?: string; couleur?: string; ordre?: number;
+}
+/** Un sous-thème d'une checklist. */
+export interface SousThemeChecklist {
+  id?: string; checklist_id?: string; libelle?: string;
 }
 
 /** Un rapport, tel que la liste et le document le lisent. */
@@ -228,6 +251,10 @@ export interface EtatExec {
     exigences?: Exigence[];
     rapports?: RapportExec[];
     constatations?: ConstatationExec[];
+    checklists?: ChecklistExec[];
+    checklistItems?: ItemChecklist[];
+    checklistStatuts?: StatutChecklist[];
+    checklistSousThemes?: SousThemeChecklist[];
   };
   user?: { nom?: string };
   selectedNotification?: FicheNotification | null;

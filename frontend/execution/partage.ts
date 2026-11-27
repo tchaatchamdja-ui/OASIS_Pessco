@@ -42,7 +42,10 @@
 // | `_execIntituleRapport` | `exec-activites.js` (n° 5.f.160) |
 // | `_execDocEntete`, `_execStatutLisible`, `_execDocStyles` | `exec-pac-suivi.js`, des `function` du premier niveau (n° 5.f.160) |
 // | `_execDocJour`, `_execDocChamp`, `_execDocSection`, `_execDocTexte` | `exec-pac-suivi.js`, des **`const`** : des globales lexicales, que `exportations.ts` appelle par leur nom nu — absentes, elles lèvent `ReferenceError` avant d'évaluer leurs arguments, comme l'ancien (n° 5.f.160) |
+// | `execRefreshChecklists` | `exec-parametres.js` (n° 5.f.162) |
 // | `oasisJour` | le socle (`oasis-dates`) |
+// | `oasisHorodatage` | le socle (`oasis-dates`, n° 5.f.162) |
+// | `oasisEsc`, `oasisTelecharger`, `oasisMessageErreur` | le socle (`commun`, n° 5.f.162) ; `oasisEsc` est lu **comme valeur** en tête de cinq fonctions — `escSocle()` la rend, au même endroit |
 // | `oasisToast`, `oasisSaisir` | le socle (`oasis-toast`) ; `exec-processus.js` **remplace un instant** `oasisSaisir` sur `window` (n° 5.f.159) |
 // | `api` | `exec-boot.js`, une `function` du premier niveau |
 // | `shellShowModal`, `shellCloseModal`, `shellShowToast` | `exec-boot.js`, la fenêtre et les annonces de la coquille (n° 5.f.155) |
@@ -85,6 +88,8 @@ declare global {
     _execIsAdmin?: () => boolean;
     _execToast?: (message: unknown, type?: string) => unknown;
     execRefreshDynamic?: () => Promise<unknown>;
+    // `exec-parametres.js` : les checklists, relues (n° 5.f.162).
+    execRefreshChecklists?: () => Promise<unknown>;
     execRenderPage?: () => void;
     _execRenderFilterBar?: (onchangeFunc: string, opts?: Record<string, unknown>) => string;
     _execIsPrestataire?: () => boolean;
@@ -344,4 +349,25 @@ export function statutLisible(...args: [statut: unknown]): string {
 export function docStyles(): string {
   return requis('_execDocStyles')();
 }
-
+/** L'échappement du socle (`oasisEsc`), **la fonction elle-même** : l'ancien la
+ * lisait comme valeur (`const _esc2 = oasisEsc`) en tête de fonction — absente,
+ * elle lève là, avant tout le reste. */
+export function escSocle(): NonNullable<Window['oasisEsc']> {
+  return requis('oasisEsc');
+}
+/** L'horodatage du socle (`oasisHorodatage`). */
+export function horodatage(): string {
+  return requis('oasisHorodatage')();
+}
+/** Un téléchargement par navigation (`oasisTelecharger`, le socle). */
+export function telecharger(...args: [url: string]): void {
+  requis('oasisTelecharger')(...args);
+}
+/** Le message d'une erreur du serveur (`oasisMessageErreur`, le socle). */
+export function messageErreur(...args: Parameters<Window['oasisMessageErreur']>): string {
+  return requis('oasisMessageErreur')(...args);
+}
+/** Les checklists, relues (`execRefreshChecklists`, `exec-parametres.js`). */
+export function rafraichirChecklists(): Promise<unknown> {
+  return requis('execRefreshChecklists')();
+}

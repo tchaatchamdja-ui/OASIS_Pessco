@@ -1,5 +1,5 @@
 {
- "releve": "2026-11-26",
+ "releve": "2026-11-27",
  "gestesNommes": 323,
  "occurrences": 518,
  "exerces": 320,
@@ -3861,96 +3861,6 @@
    "exerce": true
   },
   {
-   "fichier": "public/modules/execution/js/exec-plans.js",
-   "ligne": 26,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcNouvelleActivite()",
-   "nom": "execProcNouvelleActivite",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-plans.js",
-   "ligne": 29,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execExportPlansPdf()",
-   "nom": "execExportPlansPdf",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-plans.js",
-   "ligne": 150,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "EXEC_STATE.filters.annee='';execRenderPage();",
-   "nom": "EXEC_STATE.filters.annee",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-plans.js",
-   "ligne": 152,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "EXEC_STATE.filters.annee='${a}';execRenderPage();",
-   "nom": "EXEC_STATE.filters.annee",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-plans.js",
-   "ligne": 292,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.classList.toggle('expanded')",
-   "nom": "this.parentElement.classList.toggle",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-plans.js",
-   "ligne": 296,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-plans.js",
-   "ligne": 298,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execArchiverPlan('${plan.id}')",
-   "nom": "execArchiverPlan",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-plans.js",
-   "ligne": 381,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "if(!event.target.closest('button'))execOpenActiviteProcessus('${plan.id}','${a.id}')",
-   "nom": "execOpenActiviteProcessus",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-plans.js",
-   "ligne": 399,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execReinitialiserActivite('${a.id}')",
-   "nom": "execReinitialiserActivite",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-plans.js",
-   "ligne": 402,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execShowActiviteHistorique('${a.id}','${plan.id}')",
-   "nom": "execShowActiviteHistorique",
-   "exerce": true
-  },
-  {
    "fichier": "public/modules/execution/js/exec-processus.js",
    "ligne": 88,
    "forme": "en ligne",
@@ -4385,6 +4295,96 @@
    "nom": "window:load",
    "source": "${autoPrint ? `window.addEventListener('load', () => { setTimeout(() => { try { window.focus(); window.print(); } catch ",
    "id": null,
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/plans.ts",
+   "ligne": 42,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcNouvelleActivite()",
+   "nom": "execProcNouvelleActivite",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/plans.ts",
+   "ligne": 45,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execExportPlansPdf()",
+   "nom": "execExportPlansPdf",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/plans.ts",
+   "ligne": 166,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "EXEC_STATE.filters.annee='';execRenderPage();",
+   "nom": "EXEC_STATE.filters.annee",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/plans.ts",
+   "ligne": 168,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "EXEC_STATE.filters.annee='${a}';execRenderPage();",
+   "nom": "EXEC_STATE.filters.annee",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/plans.ts",
+   "ligne": 316,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.classList.toggle('expanded')",
+   "nom": "this.parentElement.classList.toggle",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/plans.ts",
+   "ligne": 320,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/plans.ts",
+   "ligne": 322,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execArchiverPlan('${plan.id}')",
+   "nom": "execArchiverPlan",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/plans.ts",
+   "ligne": 406,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "if(!event.target.closest('button'))execOpenActiviteProcessus('${plan.id}','${a.id}')",
+   "nom": "execOpenActiviteProcessus",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/plans.ts",
+   "ligne": 424,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execReinitialiserActivite('${a.id}')",
+   "nom": "execReinitialiserActivite",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/plans.ts",
+   "ligne": 427,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execShowActiviteHistorique('${a.id}','${plan.id}')",
+   "nom": "execShowActiviteHistorique",
    "exerce": true
   },
   {

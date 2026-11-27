@@ -29,6 +29,11 @@
 // | `_execRolesEquipe` | `exec-parametres.js` (n° 5.f.157) |
 // | `execCloseSlider` | `exec-app.js`, que `exec-processus.js` **remplace** sur `window` — d'où la lecture à l'appel (n° 5.f.157) |
 // | `execProcConfirmer` | `exec-processus.js` (n° 5.f.157) |
+// | `_execCanContribute`, `execRacineActivite` | `exec-app.js` (n° 5.f.158) |
+// | `execAvancement` | `exec-etats.js` (n° 5.f.158) |
+// | `_dossierStepLabel`, `execOpenDossierSlider` | `exec-activites.js` (n° 5.f.158) |
+// | `execOpenNotificationForm` | `exec-notifications.js` (n° 5.f.158) |
+// | `execProcGroupeHorsPlan`, `execProcStatutBadge` (`exec-processus.js`), `execAvancementBadge` (`exec-etats.js`) | lus **sous garde** `typeof … === 'function'`, sur `window`, par `plans.ts` (n° 5.f.158) |
 // | `oasisJour` | le socle (`oasis-dates`) |
 // | `api` | `exec-boot.js`, une `function` du premier niveau |
 // | `shellShowModal`, `shellCloseModal`, `shellShowToast` | `exec-boot.js`, la fenêtre et les annonces de la coquille (n° 5.f.155) |
@@ -67,6 +72,7 @@ export interface AacExec {
 export interface Domaine {
   id?: string;
   code?: string;
+  sigle?: string;
   nom?: string;
 }
 
@@ -74,7 +80,9 @@ export interface Domaine {
 export interface Secteur {
   id?: string;
   code?: string;
+  sigle?: string;
   nom?: string;
+  domaine_id?: string;
 }
 
 /** Un poste de l'organigramme du portail. */
@@ -98,6 +106,47 @@ export interface NotificationExec {
   id?: string;
   reference?: string;
   objet_activite?: string;
+  activite_id?: string;
+  statut?: string;
+  hors_plan?: unknown;
+  archive?: unknown;
+  annee?: unknown;
+}
+
+/** Une activité d'un plan validé, telle que la Planification la rend. */
+export interface ActivitePlan {
+  id?: string;
+  domaine_id?: string;
+  secteur_id?: string;
+  prestataire_id?: string;
+  prestataire_nom?: string;
+  type_supervision_id?: string;
+  mode_supervision_id?: string;
+  type_supervision?: string;
+  objet?: string;
+  description?: string;
+  date_debut?: string;
+  date_fin?: string;
+  responsable_id?: string;
+  inspecteurs?: unknown;
+  sous_activite_ids?: string;
+  sous_activite_id?: string;
+  themes_couverts?: string;
+  perimetre?: string;
+  lieu_activite?: string;
+}
+
+/** Un plan de surveillance validé, et ses activités. */
+export interface PlanExec {
+  id?: string;
+  titre?: string;
+  reference?: string;
+  annee?: unknown;
+  domaine_id?: string;
+  secteur_id?: string;
+  version?: unknown;
+  version_plan?: unknown;
+  activites?: ActivitePlan[];
 }
 
 /** Une notification telle que sa fiche la lit : tout champ peut manquer. */
@@ -133,6 +182,10 @@ export interface FiltresExec {
   secteur?: string;
   prestataire?: string;
   search?: string;
+  annee?: string;
+  type_supervision?: string;
+  mode_supervision?: string;
+  avancement?: string;
 }
 
 /** L'état de l'écran, pour ce que les fichiers convertis en lisent. */
@@ -146,6 +199,12 @@ export interface EtatExec {
     secteurs?: Secteur[];
     organisation?: Poste[];
     inspecteurs?: Inspecteur[];
+    users?: Inspecteur[];
+    plansValidesPlanif?: PlanExec[];
+    plansValides?: PlanExec[];
+    sousActivites?: { id?: string; nom?: string }[];
+    themesSupervision?: { id?: string; sous_activite_id?: string; libelle?: string; nom?: string }[];
+    typesSupervision?: { id?: string; type_supervision?: string }[];
   };
   selectedNotification?: FicheNotification | null;
   selectedRapport?: unknown;
@@ -186,6 +245,19 @@ declare global {
     _execGouverneModule?: () => boolean;
     _execAdministreParc?: () => boolean;
     execCloseSlider?: (immediate?: boolean) => void;
+    _execCanContribute?: () => boolean;
+    execRacineActivite?: (activite: unknown) => string;
+    // `exec-etats.js` : l'avancement d'une activité, et son badge.
+    execAvancement?: (notif: unknown, dossier: unknown) => string;
+    execAvancementBadge?: (notif: unknown, dossier: unknown) => string;
+    // `exec-activites.js` : l'étape d'un dossier, et son volet.
+    _dossierStepLabel?: (dossier: unknown) => string;
+    execOpenDossierSlider?: (dossierId: unknown, activeTab?: string) => Promise<unknown>;
+    // `exec-notifications.js` : le formulaire d'une notification.
+    execOpenNotificationForm?: (data: Record<string, unknown>) => void;
+    // `exec-processus.js` : la section hors plan, et le statut dans le circuit.
+    execProcGroupeHorsPlan?: (F: FiltresExec) => string;
+    execProcStatutBadge?: (notif: unknown, dossier: unknown) => string;
     // `exec-parametres.js` : les rôles de l'équipe d'audit.
     _execRolesEquipe?: () => string[];
     // `exec-processus.js` : la boîte de confirmation du circuit.
@@ -322,4 +394,28 @@ export function rolesEquipe(): string[] {
 /** La confirmation du circuit (`execProcConfirmer`, `exec-processus.js`). */
 export function confirmerProcessus(...args: [o: { titre: string; message: string; libelle: string }]): Promise<unknown> {
   return requis('execProcConfirmer')(...args);
+}
+/** Le compte contribue-t-il (`_execCanContribute`) ? */
+export function peutContribuer(): boolean {
+  return requis('_execCanContribute')();
+}
+/** La lignée d'une activité (`execRacineActivite`). */
+export function racineActivite(...args: [activite: unknown]): string {
+  return requis('execRacineActivite')(...args);
+}
+/** Le niveau d'avancement d'une activité (`execAvancement`, `exec-etats.js`). */
+export function avancement(...args: [notif: unknown, dossier: unknown]): string {
+  return requis('execAvancement')(...args);
+}
+/** L'étape d'un dossier, en clair (`_dossierStepLabel`, `exec-activites.js`). */
+export function etapeDossier(...args: [dossier: unknown]): string {
+  return requis('_dossierStepLabel')(...args);
+}
+/** Le volet d'un dossier (`execOpenDossierSlider`, `exec-activites.js`). */
+export function ouvrirDossier(...args: [dossierId: unknown, activeTab?: string]): Promise<unknown> {
+  return requis('execOpenDossierSlider')(...args);
+}
+/** Le formulaire d'une notification (`execOpenNotificationForm`, `exec-notifications.js`). */
+export function ouvrirFormulaireNotification(...args: [data: Record<string, unknown>]): void {
+  requis('execOpenNotificationForm')(...args);
 }

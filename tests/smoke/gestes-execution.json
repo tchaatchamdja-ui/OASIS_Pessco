@@ -3981,61 +3981,6 @@
    "exerce": null
   },
   {
-   "fichier": "public/modules/execution/js/exec-rapports.js",
-   "ligne": 111,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execDownloadRapport('${r.id}')",
-   "nom": "execDownloadRapport",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-rapports.js",
-   "ligne": 115,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execDownloadRapport('${r.id}', true)",
-   "nom": "execDownloadRapport",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-rapports.js",
-   "ligne": 313,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "window.print()",
-   "nom": "window.print",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-rapports.js",
-   "ligne": 317,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "window.close()",
-   "nom": "window.close",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-rapports.js",
-   "ligne": 322,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.style.display='none'",
-   "nom": "this.parentElement.style.display",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-rapports.js",
-   "ligne": 166,
-   "forme": "écouteur",
-   "evenement": "load",
-   "nom": "window:load",
-   "source": "window.addEventListener('load', () => { setTimeout(() => { try { window.focus(); window.print(); } catch (e) {} }, 600);",
-   "id": null,
-   "exerce": true
-  },
-  {
    "fichier": "frontend/execution/constatation.ts",
    "ligne": 70,
    "forme": "en ligne",
@@ -4610,6 +4555,61 @@
    "evenement": "click",
    "source": "execProcCfgDupliquerValider('${id}')",
    "nom": "execProcCfgDupliquerValider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/rapports.ts",
+   "ligne": 117,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execDownloadRapport('${r.id}')",
+   "nom": "execDownloadRapport",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/rapports.ts",
+   "ligne": 121,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execDownloadRapport('${r.id}', true)",
+   "nom": "execDownloadRapport",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/rapports.ts",
+   "ligne": 319,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "window.print()",
+   "nom": "window.print",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/rapports.ts",
+   "ligne": 323,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "window.close()",
+   "nom": "window.close",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/rapports.ts",
+   "ligne": 328,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.style.display='none'",
+   "nom": "this.parentElement.style.display",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/rapports.ts",
+   "ligne": 172,
+   "forme": "écouteur",
+   "evenement": "load",
+   "nom": "window:load",
+   "source": "window.addEventListener('load', () => { setTimeout(() => { try { window.focus(); window.print(); } catch (e) {} }, 600);",
+   "id": null,
    "exerce": true
   },
   {

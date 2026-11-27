@@ -24,7 +24,7 @@
 // | `_esc`, `_formatDate`, `_execStatusBadge`, `_execIsAdmin`, `_execToast`, `execRefreshDynamic`, `execRenderPage`, `_execRenderFilterBar` | `exec-app.js`, des `function` du premier niveau |
 // | `_execIsPrestataire`, `_escAttr` | `exec-app.js` (n° 5.f.155) |
 // | `_execCanValidate`, `execShowSlider`, `execSwitchSlider` | `exec-app.js` (n° 5.f.156) |
-// | `execDownloadRapport` | `exec-rapports.js` (n° 5.f.156) |
+// | `execDownloadRapport` | le sas `exec-rapports` (n° 5.f.160), lu par `fiche.ts` (n° 5.f.156) |
 // | `_execGouverneModule`, `_execAdministreParc` | `exec-app.js` (n° 5.f.157) |
 // | `_execRolesEquipe` | `exec-parametres.js` (n° 5.f.157) |
 // | `execCloseSlider` | `exec-app.js`, que `exec-processus.js` **remplace** sur `window` — d'où la lecture à l'appel (n° 5.f.157) |
@@ -39,6 +39,9 @@
 // | `_execFadeSliderContent` | `exec-app.js`, que `exec-processus.js` **remplace** sur `window` — d'où la lecture à l'appel (n° 5.f.159) |
 // | `execExportFicheNotification` | le sas `exec-fiche` (n° 5.f.156), lu **sur `window`, en toutes lettres**, par `dossier-actions.ts`, comme l'ancien (n° 5.f.159) |
 // | `execSwitchRedactionSubtab` | `exec-activites.js`, lu **sous garde** `typeof … === 'function'`, sur `window`, par `dossier-actions.ts` (n° 5.f.159) |
+// | `_execIntituleRapport` | `exec-activites.js` (n° 5.f.160) |
+// | `_execDocEntete`, `_execStatutLisible`, `_execDocStyles` | `exec-pac-suivi.js`, des `function` du premier niveau (n° 5.f.160) |
+// | `_execDocJour`, `_execDocChamp`, `_execDocSection`, `_execDocTexte` | `exec-pac-suivi.js`, des **`const`** : des globales lexicales, que `exportations.ts` appelle par leur nom nu — absentes, elles lèvent `ReferenceError` avant d'évaluer leurs arguments, comme l'ancien (n° 5.f.160) |
 // | `oasisJour` | le socle (`oasis-dates`) |
 // | `oasisToast`, `oasisSaisir` | le socle (`oasis-toast`) ; `exec-processus.js` **remplace un instant** `oasisSaisir` sur `window` (n° 5.f.159) |
 // | `api` | `exec-boot.js`, une `function` du premier niveau |
@@ -68,6 +71,9 @@ export interface Prestataire {
 /** L'Autorité qui émet les documents (`EXEC_STATE.data.aac`). */
 export interface AacExec {
   logo?: string;
+  logo_data?: string;
+  ville?: string;
+  designation?: string;
   pays?: string;
   etat?: string;
   nom?: string;
@@ -180,6 +186,7 @@ export interface Dossier {
   date_creation?: string;
   date_debut_execution?: string;
   date_fin_execution?: string;
+  constatations?: ConstatationExec[];
 }
 
 /** Une exigence réglementaire du référentiel. */
@@ -215,6 +222,18 @@ export interface ConstatationExec {
   date_due?: string;
   recommandation?: string;
   preuves_constatation?: unknown[];
+  prestataire_id?: string;
+  prestataire_nom?: string;
+  date_creation?: string;
+  titre?: string;
+}
+
+/** Un rapport, tel que la liste et le document le lisent. */
+export interface RapportExec {
+  id?: string; reference?: string; titre?: string; statut?: string; dossier_id?: string;
+  prestataire_id?: string; prestataire_nom?: string; prestataire_code?: string;
+  prestataire_domaine_id?: string; prestataire_domaine_nom?: string; prestataire_domaine_code?: string;
+  notification_ref?: string; date_transmission?: string; date_creation?: string;
 }
 
 /** Un tri de table : la colonne et le sens. */
@@ -230,6 +249,7 @@ export interface FiltresExec {
   prestataire?: string;
   search?: string;
   annee?: string;
+  trimestre?: string;
   type_supervision?: string;
   mode_supervision?: string;
   avancement?: string;
@@ -253,6 +273,8 @@ export interface EtatExec {
     themesSupervision?: { id?: string; sous_activite_id?: string; libelle?: string; nom?: string }[];
     typesSupervision?: { id?: string; type_supervision?: string }[];
     exigences?: Exigence[];
+    rapports?: RapportExec[];
+    constatations?: ConstatationExec[];
   };
   user?: { nom?: string };
   selectedNotification?: FicheNotification | null;
@@ -320,8 +342,14 @@ declare global {
     _execRolesEquipe?: () => string[];
     // `exec-processus.js` : la boîte de confirmation du circuit.
     execProcConfirmer?: (o: { titre: string; message: string; libelle: string; saisie?: { label: string; placeholder: string } }) => Promise<unknown>;
-    // `exec-rapports.js` : le document du rapport, rendu sur demande.
-    execDownloadRapport?: (rapportId: unknown, autoPrint?: boolean, retourner?: boolean) => Promise<string>;
+    // le sas `exec-rapports` : le document du rapport, rendu sur demande.
+    execDownloadRapport?: (rapportId: unknown, autoPrint?: unknown, retournerHtml?: unknown) => Promise<string | undefined>;
+    // `exec-activites.js` : l'intitulé du rapport choisi au dossier.
+    _execIntituleRapport?: (dossier: unknown, defaut: string) => string;
+    // `exec-pac-suivi.js` : l'en-tête, le statut lisible et la feuille des fiches.
+    _execDocEntete?: (titre: string, reference: string, statut: string) => string;
+    _execStatutLisible?: (statut: unknown) => string;
+    _execDocStyles?: () => string;
     // `exec-boot.js` : la fenêtre et les annonces de la coquille.
     shellShowModal?: (title: string, bodyHtml: string, footerHtml?: string) => void;
     shellCloseModal?: () => void;
@@ -413,8 +441,8 @@ export function peutValider(): boolean {
   return requis('_execCanValidate')();
 }
 /** Le jour, en `AAAA-MM-JJ` (`oasisJour`, le socle). */
-export function jour(): string {
-  return requis('oasisJour')();
+export function jour(...args: [d?: Date]): string {
+  return requis('oasisJour')(...args);
 }
 /** Le volet, ouvert (`execShowSlider`). */
 export function ouvrirVolet(...args: [title: string, bodyHtml: string, footerHtml: string, size?: string]): void {
@@ -424,9 +452,11 @@ export function ouvrirVolet(...args: [title: string, bodyHtml: string, footerHtm
 export function basculerVolet(...args: [title: string, bodyHtml: string, footerHtml: string, size?: string]): void {
   requis('execSwitchSlider')(...args);
 }
-/** Le document d'un rapport (`execDownloadRapport`, `exec-rapports.js`). */
+/** Le document d'un rapport (`execDownloadRapport`, le sas `exec-rapports`). */
 export function documentRapport(...args: [rapportId: unknown, autoPrint?: boolean, retourner?: boolean]): Promise<string> {
-  return requis('execDownloadRapport')(...args);
+  // Il rend `undefined` quand le rapport manque : `fiche.ts` le lit dans un
+  // `try`, où le `replace` qui suit lève — comme l'ancien.
+  return requis('execDownloadRapport')(...args) as Promise<string>;
 }
 /** Une requête (`api`, `exec-boot.js`). */
 export function api(...args: [path: string, options?: RequestInit]): Promise<unknown> {
@@ -520,3 +550,22 @@ export function lienPiece(...args: [p: unknown]): string {
 export function fondreVolet(...args: [title: string, bodyHtml: string, footerHtml: string, size?: string]): void {
   requis('_execFadeSliderContent')(...args);
 }
+/** L'intitulé du rapport choisi au dossier (`_execIntituleRapport`, `exec-activites.js`). */
+export function intituleDuRapport(...args: [dossier: unknown, defaut: string]): string {
+  return requis('_execIntituleRapport')(...args);
+}
+/** L'en-tête d'autorité des fiches (`_execDocEntete`, `exec-pac-suivi.js`) : la fonction
+ * elle-même, **résolue avant ses arguments** comme le nom nu — l'un d'eux appelle
+ * une autre fonction de la page (le banc l'a vu). */
+export function docEntete(): NonNullable<Window['_execDocEntete']> {
+  return requis('_execDocEntete');
+}
+/** Le libellé lisible d'un statut (`_execStatutLisible`, `exec-pac-suivi.js`). */
+export function statutLisible(...args: [statut: unknown]): string {
+  return requis('_execStatutLisible')(...args);
+}
+/** La feuille de style des fiches (`_execDocStyles`, `exec-pac-suivi.js`). */
+export function docStyles(): string {
+  return requis('_execDocStyles')();
+}
+

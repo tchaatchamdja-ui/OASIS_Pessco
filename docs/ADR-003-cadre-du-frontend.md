@@ -17665,3 +17665,28 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            | Relevé des gestes | refigé : les six occurrences du fichier passent à `frontend/execution/rapports.ts`, rien d'autre (comparaison normalisée, l'ordre des entrées mis à part) |
            | Suites | `taille`, `traductions`, `unitaires`, `frontend`, et les treize suites `surv` et les suites `navigateur` par la campagne — toutes vertes |
            | Campagne | n° 80 : **1 918 contrôles, aucun rouge** |
+
+       5.f.161 [x] **SURV en TypeScript : `partage.ts` découpé — les formes
+           d'un côté, les relais de l'autre** — fait le 27 novembre 2026. Le dixième
+           fichier l'avait porté à 571 lignes ; le onzième, les checklists, le
+           mènerait à 624, au-delà de la règle. Avant de convertir, on coupe.
+
+           ── Deux fichiers ──
+
+           | Fichier | Lignes | Ce qu'il porte |
+           |---|---|---|
+           | `types.ts` | 243 | les dix-sept formes que les fichiers convertis lisent — l'organisme, l'Autorité, le domaine, le secteur, le poste, l'inspecteur, la notification, l'activité, le plan, la fiche, le dossier, l'exigence, la constatation, le rapport, le tri, les filtres, l'état de l'écran |
+           | `partage.ts` | 347 (− 224) | l'état, les icônes, la racine de l'API, `requis`, les déclarations sur `window` et les relais — et la réexportation des dix-sept formes |
+
+           **Rien ne change pour qui importe.** `partage.ts` réexporte les
+           formes (`export type { … } from './types'`) : les sept fichiers qui
+           les importent d'ici n'ont pas bougé. Les fichiers nouveaux les
+           prendront dans `types.ts`.
+
+           ── Ce qu'on a mesuré ──
+
+           | | |
+           |---|---|
+           | Paquets | les dix paquets que le dépôt sert, construits avant et après : **identiques octet pour octet**. Sur une copie, les dix de SURV construits avant et après, construits en développement et en production : **identiques** en développement, les chemins des commentaires mis à part ; en production, sept diffèrent — par les seuls noms courts que le minifieur choisit (`m` devient `_`), la taille restant la même. Construits sans renommage des identifiants, les dix sont **identiques octet pour octet** |
+           | Suites | `taille` (77), `traductions` (24), `unitaires` (182), `frontend` (13) — celles qui lisent les sources — : vertes |
+           | Campagne | **non relancée, et c'est mesuré** : les paquets servis sont ceux de la campagne n° 80, octet pour octet — ce que le navigateur exécute n'a pas changé. Les suites qui lisent les sources ont été relancées |

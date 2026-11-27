@@ -34,7 +34,13 @@
 // | `_dossierStepLabel`, `execOpenDossierSlider` | `exec-activites.js` (n° 5.f.158) |
 // | `execOpenNotificationForm` | `exec-notifications.js` (n° 5.f.158) |
 // | `execProcGroupeHorsPlan`, `execProcStatutBadge` (`exec-processus.js`), `execAvancementBadge` (`exec-etats.js`) | lus **sous garde** `typeof … === 'function'`, sur `window`, par `plans.ts` (n° 5.f.158) |
+// | `execClesDePortee`, `execDeposerPiece` | `exec-boot.js` (n° 5.f.159) |
+// | `_execFormSection`, `_execCriticiteOptions`, `_execTypeCasOptions`, `_execCriticiteDelai`, `_execDl` | `exec-app.js` (n° 5.f.159) |
+// | `_execFadeSliderContent` | `exec-app.js`, que `exec-processus.js` **remplace** sur `window` — d'où la lecture à l'appel (n° 5.f.159) |
+// | `execExportFicheNotification` | le sas `exec-fiche` (n° 5.f.156), lu **sur `window`, en toutes lettres**, par `dossier-actions.ts`, comme l'ancien (n° 5.f.159) |
+// | `execSwitchRedactionSubtab` | `exec-activites.js`, lu **sous garde** `typeof … === 'function'`, sur `window`, par `dossier-actions.ts` (n° 5.f.159) |
 // | `oasisJour` | le socle (`oasis-dates`) |
+// | `oasisToast`, `oasisSaisir` | le socle (`oasis-toast`) ; `exec-processus.js` **remplace un instant** `oasisSaisir` sur `window` (n° 5.f.159) |
 // | `api` | `exec-boot.js`, une `function` du premier niveau |
 // | `shellShowModal`, `shellCloseModal`, `shellShowToast` | `exec-boot.js`, la fenêtre et les annonces de la coquille (n° 5.f.155) |
 // | `oasisConfirmer` | le socle (`oasis-toast`) ; `exec-processus.js` le **remplace un instant** sur `window`, d'où la lecture à l'appel |
@@ -111,6 +117,10 @@ export interface NotificationExec {
   hors_plan?: unknown;
   archive?: unknown;
   annee?: unknown;
+  date_debut_effective?: string;
+  prestataire_id?: string;
+  equipe_chef?: string;
+  prestataire_interlocuteur?: string;
 }
 
 /** Une activité d'un plan validé, telle que la Planification la rend. */
@@ -161,13 +171,50 @@ export interface Dossier {
   prestataire_id?: string;
   prestataire_nom?: string;
   notification_id?: string;
+  notification_ref?: string;
   notification_objet?: string;
+  activite_id?: string;
   objet_activite?: string;
   statut?: string;
   archive?: unknown;
   date_creation?: string;
   date_debut_execution?: string;
   date_fin_execution?: string;
+}
+
+/** Une exigence réglementaire du référentiel. */
+export interface Exigence {
+  reference?: string;
+  libelle?: string;
+  statut?: string;
+  secteur_id?: string;
+}
+
+/** Une constatation, telle que son formulaire et sa lecture la lisent. */
+export interface ConstatationExec {
+  id?: string;
+  reference?: string;
+  statut?: string;
+  secteur_id?: string;
+  domaine_id?: string;
+  domaine?: string;
+  emis_par?: string;
+  adresse_a?: string;
+  date_ouverture?: string;
+  source?: string;
+  ref_reglementaires?: string;
+  exigence_ref?: string;
+  description?: string;
+  criticite?: string;
+  gravite?: string;
+  cas_type?: string;
+  cas?: string;
+  delai_solde?: string;
+  delai_correction?: string;
+  date_due_cloture?: string;
+  date_due?: string;
+  recommandation?: string;
+  preuves_constatation?: unknown[];
 }
 
 /** Un tri de table : la colonne et le sens. */
@@ -205,10 +252,14 @@ export interface EtatExec {
     sousActivites?: { id?: string; nom?: string }[];
     themesSupervision?: { id?: string; sous_activite_id?: string; libelle?: string; nom?: string }[];
     typesSupervision?: { id?: string; type_supervision?: string }[];
+    exigences?: Exigence[];
   };
+  user?: { nom?: string };
   selectedNotification?: FicheNotification | null;
   selectedRapport?: unknown;
-  selectedDossier?: { id?: string } | null;
+  selectedDossier?: Dossier | null;
+  dossierStep?: string;
+  dossierTab?: string;
   filters: FiltresExec;
   dossierPageTab?: string;
   dossierEnCoursSort?: TriExec;
@@ -247,12 +298,19 @@ declare global {
     execCloseSlider?: (immediate?: boolean) => void;
     _execCanContribute?: () => boolean;
     execRacineActivite?: (activite: unknown) => string;
+    _execFormSection?: (letter: string, titleKey: string, bodyHtml: string, expanded?: unknown, badge?: unknown, aide?: unknown) => string;
+    _execCriticiteOptions?: (selected: unknown) => string;
+    _execTypeCasOptions?: (selected: unknown, includeEmpty?: unknown) => string;
+    _execCriticiteDelai?: (criticiteValue: unknown) => string;
+    _execDl?: (p: unknown) => string;
+    _execFadeSliderContent?: (title: string, bodyHtml: string, footerHtml: string, size?: string) => void;
     // `exec-etats.js` : l'avancement d'une activité, et son badge.
     execAvancement?: (notif: unknown, dossier: unknown) => string;
     execAvancementBadge?: (notif: unknown, dossier: unknown) => string;
     // `exec-activites.js` : l'étape d'un dossier, et son volet.
     _dossierStepLabel?: (dossier: unknown) => string;
     execOpenDossierSlider?: (dossierId: unknown, activeTab?: string) => Promise<unknown>;
+    execSwitchRedactionSubtab?: (dossierId: unknown, subtabId: string) => void;
     // `exec-notifications.js` : le formulaire d'une notification.
     execOpenNotificationForm?: (data: Record<string, unknown>) => void;
     // `exec-processus.js` : la section hors plan, et le statut dans le circuit.
@@ -261,13 +319,16 @@ declare global {
     // `exec-parametres.js` : les rôles de l'équipe d'audit.
     _execRolesEquipe?: () => string[];
     // `exec-processus.js` : la boîte de confirmation du circuit.
-    execProcConfirmer?: (o: { titre: string; message: string; libelle: string }) => Promise<unknown>;
+    execProcConfirmer?: (o: { titre: string; message: string; libelle: string; saisie?: { label: string; placeholder: string } }) => Promise<unknown>;
     // `exec-rapports.js` : le document du rapport, rendu sur demande.
     execDownloadRapport?: (rapportId: unknown, autoPrint?: boolean, retourner?: boolean) => Promise<string>;
     // `exec-boot.js` : la fenêtre et les annonces de la coquille.
     shellShowModal?: (title: string, bodyHtml: string, footerHtml?: string) => void;
     shellCloseModal?: () => void;
     shellShowToast?: (message: unknown, type?: string) => unknown;
+    // `exec-boot.js` : les clés de portée, et le dépôt d'une pièce.
+    execClesDePortee?: (ids: unknown, source?: unknown) => Set<string>;
+    execDeposerPiece?: (fichier: unknown, intitule?: unknown) => Promise<{ filename?: string; path?: string }>;
     // `_escAttr` est déclaré par PLAN (`planification/globales/pl-actions.ts`),
     // sous la même forme.
     // `api` (que `exec-boot.js` définit, et qui recouvre celui du socle) et
@@ -392,7 +453,7 @@ export function rolesEquipe(): string[] {
   return requis('_execRolesEquipe')();
 }
 /** La confirmation du circuit (`execProcConfirmer`, `exec-processus.js`). */
-export function confirmerProcessus(...args: [o: { titre: string; message: string; libelle: string }]): Promise<unknown> {
+export function confirmerProcessus(...args: [o: { titre: string; message: string; libelle: string; saisie?: { label: string; placeholder: string } }]): Promise<unknown> {
   return requis('execProcConfirmer')(...args);
 }
 /** Le compte contribue-t-il (`_execCanContribute`) ? */
@@ -418,4 +479,44 @@ export function ouvrirDossier(...args: [dossierId: unknown, activeTab?: string])
 /** Le formulaire d'une notification (`execOpenNotificationForm`, `exec-notifications.js`). */
 export function ouvrirFormulaireNotification(...args: [data: Record<string, unknown>]): void {
   requis('execOpenNotificationForm')(...args);
+}
+/** Une saisie (`oasisSaisir`, le socle, lue à l'appel). */
+export function saisir(...args: Parameters<NonNullable<Window['oasisSaisir']>>): Promise<string | null> {
+  return requis('oasisSaisir')(...args);
+}
+/** Une annonce du socle (`oasisToast`). */
+export function annonceSocle(...args: [message: unknown, type?: string]): unknown {
+  return requis('oasisToast')(...args);
+}
+/** Les clés de portée d'identifiants (`execClesDePortee`, `exec-boot.js`). */
+export function clesDePortee(...args: [ids: unknown, source?: unknown]): Set<string> {
+  return requis('execClesDePortee')(...args);
+}
+/** Une pièce déposée (`execDeposerPiece`, `exec-boot.js`). */
+export function deposerPiece(...args: [fichier: unknown, intitule?: unknown]): Promise<{ filename?: string; path?: string }> {
+  return requis('execDeposerPiece')(...args);
+}
+/** Une section lettrée de formulaire (`_execFormSection`). */
+export function sectionFormulaire(...args: [letter: string, titleKey: string, bodyHtml: string, expanded?: unknown, badge?: unknown, aide?: unknown]): string {
+  return requis('_execFormSection')(...args);
+}
+/** Les options de criticité (`_execCriticiteOptions`). */
+export function optionsCriticite(...args: [selected: unknown]): string {
+  return requis('_execCriticiteOptions')(...args);
+}
+/** Les options de type de cas (`_execTypeCasOptions`). */
+export function optionsTypeCas(...args: [selected: unknown, includeEmpty?: unknown]): string {
+  return requis('_execTypeCasOptions')(...args);
+}
+/** Le délai de clôture d'une criticité (`_execCriticiteDelai`). */
+export function delaiCriticite(...args: [criticiteValue: unknown]): string {
+  return requis('_execCriticiteDelai')(...args);
+}
+/** Le lien de téléchargement d'une pièce (`_execDl`). */
+export function lienPiece(...args: [p: unknown]): string {
+  return requis('_execDl')(...args);
+}
+/** Le contenu du volet, remplacé en fondu (`_execFadeSliderContent`, lu à l'appel). */
+export function fondreVolet(...args: [title: string, bodyHtml: string, footerHtml: string, size?: string]): void {
+  requis('_execFadeSliderContent')(...args);
 }

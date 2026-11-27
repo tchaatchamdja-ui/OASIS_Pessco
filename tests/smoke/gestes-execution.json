@@ -1936,168 +1936,6 @@
    "exerce": true
   },
   {
-   "fichier": "public/modules/execution/js/exec-dossier-actions.js",
-   "ligne": 262,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.remove()",
-   "nom": "this.parentElement.remove",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dossier-actions.js",
-   "ligne": 278,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execFermerFncTiroir()",
-   "nom": "execFermerFncTiroir",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dossier-actions.js",
-   "ligne": 370,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execValidateDateOuverture()",
-   "nom": "execValidateDateOuverture",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dossier-actions.js",
-   "ligne": 393,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execFncOnSecteurChange()",
-   "nom": "execFncOnSecteurChange",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dossier-actions.js",
-   "ligne": 405,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "document.getElementById('fnc_ref_input').focus()",
-   "nom": "document.getElementById",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dossier-actions.js",
-   "ligne": 408,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.remove()",
-   "nom": "this.parentElement.remove",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dossier-actions.js",
-   "ligne": 413,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execFncAddRef(this.value);this.value='';",
-   "nom": "execFncAddRef",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dossier-actions.js",
-   "ligne": 414,
-   "forme": "en ligne",
-   "evenement": "keydown",
-   "source": "if(event.key==='Enter'){event.preventDefault();execFncAddRef(this.value);this.value='';}",
-   "nom": "execFncAddRef",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dossier-actions.js",
-   "ligne": 431,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execApplyCriticiteDelai('fnc_gravite','fnc_delai','execCalcDateDue')",
-   "nom": "execApplyCriticiteDelai",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dossier-actions.js",
-   "ligne": 443,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execCalcDateDue()",
-   "nom": "execCalcDateDue",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dossier-actions.js",
-   "ligne": 443,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "execCalcDateDue()",
-   "nom": "execCalcDateDue",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dossier-actions.js",
-   "ligne": 466,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.remove()",
-   "nom": "this.parentElement.remove",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dossier-actions.js",
-   "ligne": 469,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "document.getElementById('fnc_proof_input').click()",
-   "nom": "document.getElementById",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dossier-actions.js",
-   "ligne": 471,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execUploadFNCProof(this.files)",
-   "nom": "execUploadFNCProof",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dossier-actions.js",
-   "ligne": 478,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execFermerFncTiroir()",
-   "nom": "execFermerFncTiroir",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dossier-actions.js",
-   "ligne": 479,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSaveFNC('${dossierId}', '${fnc.id || ''}')",
-   "nom": "execSaveFNC",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dossier-actions.js",
-   "ligne": 580,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenDossierSlider('${dossierId}','constatations')",
-   "nom": "execOpenDossierSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dossier-actions.js",
-   "ligne": 620,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.remove()",
-   "nom": "this.parentElement.remove",
-   "exerce": true
-  },
-  {
    "fichier": "public/modules/execution/js/exec-etats.js",
    "ligne": 447,
    "forme": "en ligne",
@@ -4195,6 +4033,168 @@
    "nom": "window:load",
    "source": "window.addEventListener('load', () => { setTimeout(() => { try { window.focus(); window.print(); } catch (e) {} }, 600);",
    "id": null,
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatation.ts",
+   "ligne": 70,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.remove()",
+   "nom": "this.parentElement.remove",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatation.ts",
+   "ligne": 84,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execFermerFncTiroir()",
+   "nom": "execFermerFncTiroir",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatation.ts",
+   "ligne": 174,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execValidateDateOuverture()",
+   "nom": "execValidateDateOuverture",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatation.ts",
+   "ligne": 197,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execFncOnSecteurChange()",
+   "nom": "execFncOnSecteurChange",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatation.ts",
+   "ligne": 209,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "document.getElementById('fnc_ref_input').focus()",
+   "nom": "document.getElementById",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatation.ts",
+   "ligne": 212,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.remove()",
+   "nom": "this.parentElement.remove",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatation.ts",
+   "ligne": 217,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execFncAddRef(this.value);this.value='';",
+   "nom": "execFncAddRef",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatation.ts",
+   "ligne": 218,
+   "forme": "en ligne",
+   "evenement": "keydown",
+   "source": "if(event.key==='Enter'){event.preventDefault();execFncAddRef(this.value);this.value='';}",
+   "nom": "execFncAddRef",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatation.ts",
+   "ligne": 235,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execApplyCriticiteDelai('fnc_gravite','fnc_delai','execCalcDateDue')",
+   "nom": "execApplyCriticiteDelai",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatation.ts",
+   "ligne": 247,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execCalcDateDue()",
+   "nom": "execCalcDateDue",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatation.ts",
+   "ligne": 247,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "execCalcDateDue()",
+   "nom": "execCalcDateDue",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatation.ts",
+   "ligne": 270,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.remove()",
+   "nom": "this.parentElement.remove",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatation.ts",
+   "ligne": 273,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "document.getElementById('fnc_proof_input').click()",
+   "nom": "document.getElementById",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatation.ts",
+   "ligne": 275,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execUploadFNCProof(this.files)",
+   "nom": "execUploadFNCProof",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatation.ts",
+   "ligne": 282,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execFermerFncTiroir()",
+   "nom": "execFermerFncTiroir",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatation.ts",
+   "ligne": 283,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSaveFNC('${dossierId}', '${fnc.id || ''}')",
+   "nom": "execSaveFNC",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatation.ts",
+   "ligne": 384,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenDossierSlider('${dossierId}','constatations')",
+   "nom": "execOpenDossierSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatation.ts",
+   "ligne": 425,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.remove()",
+   "nom": "this.parentElement.remove",
    "exerce": true
   },
   {

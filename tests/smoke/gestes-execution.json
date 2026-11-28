@@ -1,5 +1,5 @@
 {
- "releve": "2026-11-27",
+ "releve": "2026-11-28",
  "gestesNommes": 323,
  "occurrences": 518,
  "exerces": 320,
@@ -2103,333 +2103,6 @@
    "exerce": true
   },
   {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 71,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "EXEC_STATE.triggerTab='${t}';execRenderPage();",
-   "nom": "EXEC_STATE.triggerTab",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 104,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execShowContacts('${a.prestataire_id || ''}')",
-   "nom": "execShowContacts",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 105,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execStartNotification('${a.plan_id}', '${a.id}')",
-   "nom": "execStartNotification",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 139,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execEditNotification('${n.id}')",
-   "nom": "execEditNotification",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 142,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSubmitBrouillon('${n.id}')",
-   "nom": "execSubmitBrouillon",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 145,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execDeleteBrouillon('${n.id}')",
-   "nom": "execDeleteBrouillon",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 176,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execPreviewNotification('${n.id}')",
-   "nom": "execPreviewNotification",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 180,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execValidateNotification('${n.id}')",
-   "nom": "execValidateNotification",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 181,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execRejectNotification('${n.id}')",
-   "nom": "execRejectNotification",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 184,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSendNotification('${n.id}')",
-   "nom": "execSendNotification",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 187,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCancelNotification('${n.id}', 'soumis')",
-   "nom": "execCancelNotification",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 226,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execToggleEnvoiPanel('${n.id}', this)",
-   "nom": "execToggleEnvoiPanel",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 229,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenExchangeSlider('${n.id}')",
-   "nom": "execOpenExchangeSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 233,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execValidateAccordRow('${n.id}')",
-   "nom": "execValidateAccordRow",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 236,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCancelNotification('${n.id}', 'envoyes')",
-   "nom": "execCancelNotification",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 302,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execUpdatePrestataireFields()",
-   "nom": "execUpdatePrestataireFields",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 351,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.remove()",
-   "nom": "this.parentElement.remove",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 355,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execAddEquipeMember()",
-   "nom": "execAddEquipeMember",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 427,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.closest('tr').remove()",
-   "nom": "this.closest",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 431,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execAddProgrammeLine()",
-   "nom": "execAddProgrammeLine",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 455,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseSlider()",
-   "nom": "execCloseSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 456,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSaveNotificationDraft()",
-   "nom": "execSaveNotificationDraft",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 459,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execPreviewNotificationFromForm()",
-   "nom": "execPreviewNotificationFromForm",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 510,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.remove()",
-   "nom": "this.parentElement.remove",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 526,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.closest('tr').remove()",
-   "nom": "this.closest",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 895,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.remove()",
-   "nom": "this.parentElement.remove",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 899,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execAddContactRow()",
-   "nom": "execAddContactRow",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 904,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseSlider()",
-   "nom": "execCloseSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 905,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSaveContactChanges('${prestataireId}')",
-   "nom": "execSaveContactChanges",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 921,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.remove()",
-   "nom": "this.parentElement.remove",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 1061,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "this.style.height='auto';this.style.height=this.scrollHeight+'px';",
-   "nom": "this.style.height",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 1062,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSendExchangeMessage('${notifId}')",
-   "nom": "execSendExchangeMessage",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 1087,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseSlider()",
-   "nom": "execCloseSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 810,
-   "forme": "propriété",
-   "evenement": "click",
-   "source": "() => overlay.remove()",
-   "id": null,
-   "nom": "(() => overlay.remove())",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 811,
-   "forme": "propriété",
-   "evenement": "click",
-   "source": "(e) => { if (e.target === overlay) overlay.remove(); }",
-   "id": null,
-   "nom": "((e) => { if (e.target === overlay) overlay.remove(); })",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-notifications.js",
-   "ligne": 812,
-   "forme": "propriété",
-   "evenement": "click",
-   "source": "() => {\n            const sel = document.getElementById('validator_picker_select')?.value || '';\n            if (!sel) {",
-   "id": null,
-   "nom": "(() => { const sel = document.getElementById(\"validator_picker_select\")?.value || \"\"; if (!sel) { oasisToast(te(\"selectionner_validateur\"), \"warning\"); return; } overlay.remove(); onConfirm(sel); })",
-   "exerce": true
-  },
-  {
    "fichier": "public/modules/execution/js/exec-pac-suivi.js",
    "ligne": 332,
    "forme": "en ligne",
@@ -4240,6 +3913,333 @@
    "nom": "window:load",
    "source": "${autoPrint ? `window.addEventListener('load', () => { setTimeout(() => { try { window.focus(); window.print(); } catch ",
    "id": null,
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-circuit.ts",
+   "ligne": 185,
+   "forme": "propriété",
+   "evenement": "click",
+   "source": "() => overlay.remove()",
+   "id": null,
+   "nom": "(() => overlay.remove())",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-circuit.ts",
+   "ligne": 186,
+   "forme": "propriété",
+   "evenement": "click",
+   "source": "(e) => { if (e.target === overlay) overlay.remove(); }",
+   "id": null,
+   "nom": "((e) => { if (e.target === overlay) overlay.remove(); })",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-circuit.ts",
+   "ligne": 187,
+   "forme": "propriété",
+   "evenement": "click",
+   "source": "() => {\n            const sel = (document.getElementById('validator_picker_select') as HTMLSelectElement | null)?.value ",
+   "id": null,
+   "nom": "(() => { const sel = document.getElementById(\"validator_picker_select\")?.value || \"\"; if (!sel) { annonceSocle(te(\"selectionner_validateur\"), \"warning\"); return; } overlay.remove(); onConfirm(sel); })",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-echanges.ts",
+   "ligne": 54,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.remove()",
+   "nom": "this.parentElement.remove",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-echanges.ts",
+   "ligne": 58,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execAddContactRow()",
+   "nom": "execAddContactRow",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-echanges.ts",
+   "ligne": 63,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseSlider()",
+   "nom": "execCloseSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-echanges.ts",
+   "ligne": 64,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSaveContactChanges('${prestataireId}')",
+   "nom": "execSaveContactChanges",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-echanges.ts",
+   "ligne": 80,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.remove()",
+   "nom": "this.parentElement.remove",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-echanges.ts",
+   "ligne": 221,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "this.style.height='auto';this.style.height=this.scrollHeight+'px';",
+   "nom": "this.style.height",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-echanges.ts",
+   "ligne": 222,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSendExchangeMessage('${notifId}')",
+   "nom": "execSendExchangeMessage",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-echanges.ts",
+   "ligne": 247,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseSlider()",
+   "nom": "execCloseSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-formulaire.ts",
+   "ligne": 50,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execUpdatePrestataireFields()",
+   "nom": "execUpdatePrestataireFields",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-formulaire.ts",
+   "ligne": 99,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.remove()",
+   "nom": "this.parentElement.remove",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-formulaire.ts",
+   "ligne": 103,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execAddEquipeMember()",
+   "nom": "execAddEquipeMember",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-formulaire.ts",
+   "ligne": 175,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.closest('tr').remove()",
+   "nom": "this.closest",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-formulaire.ts",
+   "ligne": 179,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execAddProgrammeLine()",
+   "nom": "execAddProgrammeLine",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-formulaire.ts",
+   "ligne": 203,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseSlider()",
+   "nom": "execCloseSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-formulaire.ts",
+   "ligne": 204,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSaveNotificationDraft()",
+   "nom": "execSaveNotificationDraft",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-formulaire.ts",
+   "ligne": 207,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execPreviewNotificationFromForm()",
+   "nom": "execPreviewNotificationFromForm",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-formulaire.ts",
+   "ligne": 258,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.remove()",
+   "nom": "this.parentElement.remove",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-formulaire.ts",
+   "ligne": 274,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.closest('tr').remove()",
+   "nom": "this.closest",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-liste.ts",
+   "ligne": 67,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "EXEC_STATE.triggerTab='${t}';execRenderPage();",
+   "nom": "EXEC_STATE.triggerTab",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-liste.ts",
+   "ligne": 100,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execShowContacts('${a.prestataire_id || ''}')",
+   "nom": "execShowContacts",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-liste.ts",
+   "ligne": 101,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execStartNotification('${a.plan_id}', '${a.id}')",
+   "nom": "execStartNotification",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-liste.ts",
+   "ligne": 135,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execEditNotification('${n.id}')",
+   "nom": "execEditNotification",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-liste.ts",
+   "ligne": 138,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSubmitBrouillon('${n.id}')",
+   "nom": "execSubmitBrouillon",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-liste.ts",
+   "ligne": 141,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execDeleteBrouillon('${n.id}')",
+   "nom": "execDeleteBrouillon",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-liste.ts",
+   "ligne": 172,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execPreviewNotification('${n.id}')",
+   "nom": "execPreviewNotification",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-liste.ts",
+   "ligne": 176,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execValidateNotification('${n.id}')",
+   "nom": "execValidateNotification",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-liste.ts",
+   "ligne": 177,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execRejectNotification('${n.id}')",
+   "nom": "execRejectNotification",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-liste.ts",
+   "ligne": 180,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSendNotification('${n.id}')",
+   "nom": "execSendNotification",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-liste.ts",
+   "ligne": 183,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCancelNotification('${n.id}', 'soumis')",
+   "nom": "execCancelNotification",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-liste.ts",
+   "ligne": 222,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execToggleEnvoiPanel('${n.id}', this)",
+   "nom": "execToggleEnvoiPanel",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-liste.ts",
+   "ligne": 225,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenExchangeSlider('${n.id}')",
+   "nom": "execOpenExchangeSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-liste.ts",
+   "ligne": 229,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execValidateAccordRow('${n.id}')",
+   "nom": "execValidateAccordRow",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/notifications-liste.ts",
+   "ligne": 232,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCancelNotification('${n.id}', 'envoyes')",
+   "nom": "execCancelNotification",
    "exerce": true
   },
   {

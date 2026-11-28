@@ -256,11 +256,12 @@ export interface EtatExec {
     checklistStatuts?: StatutChecklist[];
     checklistSousThemes?: SousThemeChecklist[];
   };
-  user?: { nom?: string };
+  user?: { nom?: string; id?: string };
   selectedNotification?: FicheNotification | null;
   selectedRapport?: unknown;
   selectedDossier?: Dossier | null;
   dossierStep?: string;
+  triggerTab?: string;
   dossierTab?: string;
   filters: FiltresExec;
   dossierPageTab?: string;

@@ -70,6 +70,13 @@ declare global {
      * les autres noms sans propriétaire, plutôt que par un transtypage qui
      * aurait tu la question (ADR-003, n° 5.f.101).
      */
+    /**
+     * Une annonce que les notifications de SURV appellent **sous garde**
+     * `typeof … === 'function'`. **Aucun fichier du dépôt ne la définit** —
+     * mesuré le 27 novembre 2026 : les quatre gardes ne s'ouvrent pas
+     * (n° 5.f.163).
+     */
+    showNotification?: (message: string, type?: string) => void;
     PORTAL_TRANSLATIONS?: Record<string, Record<string, string | undefined> | undefined>;
   }
 }

@@ -32,7 +32,7 @@
 // | `_execCanContribute`, `execRacineActivite` | `exec-app.js` (n° 5.f.158) |
 // | `execAvancement` | `exec-etats.js` (n° 5.f.158) |
 // | `_dossierStepLabel`, `execOpenDossierSlider` | `exec-activites.js` (n° 5.f.158) |
-// | `execOpenNotificationForm` | `exec-notifications.js` (n° 5.f.158) |
+// | `execOpenNotificationForm` | le sas `exec-notifications`, qui le déclare (n° 5.f.158, 5.f.163) |
 // | `execProcGroupeHorsPlan`, `execProcStatutBadge` (`exec-processus.js`), `execAvancementBadge` (`exec-etats.js`) | lus **sous garde** `typeof … === 'function'`, sur `window`, par `plans.ts` (n° 5.f.158) |
 // | `execClesDePortee`, `execDeposerPiece` | `exec-boot.js` (n° 5.f.159) |
 // | `_execFormSection`, `_execCriticiteOptions`, `_execTypeCasOptions`, `_execCriticiteDelai`, `_execDl` | `exec-app.js` (n° 5.f.159) |
@@ -43,7 +43,11 @@
 // | `_execDocEntete`, `_execStatutLisible`, `_execDocStyles` | `exec-pac-suivi.js`, des `function` du premier niveau (n° 5.f.160) |
 // | `_execDocJour`, `_execDocChamp`, `_execDocSection`, `_execDocTexte` | `exec-pac-suivi.js`, des **`const`** : des globales lexicales, que `exportations.ts` appelle par leur nom nu — absentes, elles lèvent `ReferenceError` avant d'évaluer leurs arguments, comme l'ancien (n° 5.f.160) |
 // | `execRefreshChecklists` | `exec-parametres.js` (n° 5.f.162) |
+// | `_daysUntil`, `_daysUntilBadge`, `_formatDatetime` | `exec-app.js` (n° 5.f.163) |
+// | `execProcLigne` | `exec-processus.js`, un **`const`** : une globale lexicale, que `notifications-echanges.ts` appelle par son nom nu, comme l'ancien (n° 5.f.163) |
+// | `_showNotificationPreview` | le sas `exec-fiche` (n° 5.f.156), lu par les notifications (n° 5.f.163) |
 // | `oasisJour` | le socle (`oasis-dates`) |
+// | `oasisDatesLier`, `oasisDatesValider` | le socle (`oasis-dates`, n° 5.f.163) |
 // | `oasisHorodatage` | le socle (`oasis-dates`, n° 5.f.162) |
 // | `oasisEsc`, `oasisTelecharger`, `oasisMessageErreur` | le socle (`commun`, n° 5.f.162) ; `oasisEsc` est lu **comme valeur** en tête de cinq fonctions — `escSocle()` la rend, au même endroit |
 // | `oasisToast`, `oasisSaisir` | le socle (`oasis-toast`) ; `exec-processus.js` **remplace un instant** `oasisSaisir` sur `window` (n° 5.f.159) |
@@ -88,6 +92,10 @@ declare global {
     _execIsAdmin?: () => boolean;
     _execToast?: (message: unknown, type?: string) => unknown;
     execRefreshDynamic?: () => Promise<unknown>;
+    // `exec-app.js` : le délai avant une date, son badge, une date et son heure (n° 5.f.163).
+    _daysUntil?: (d: unknown) => number | null;
+    _daysUntilBadge?: (d: unknown) => string;
+    _formatDatetime?: (d: unknown) => string;
     // `exec-parametres.js` : les checklists, relues (n° 5.f.162).
     execRefreshChecklists?: () => Promise<unknown>;
     execRenderPage?: () => void;
@@ -114,8 +122,6 @@ declare global {
     _dossierStepLabel?: (dossier: unknown) => string;
     execOpenDossierSlider?: (dossierId: unknown, activeTab?: string) => Promise<unknown>;
     execSwitchRedactionSubtab?: (dossierId: unknown, subtabId: string) => void;
-    // `exec-notifications.js` : le formulaire d'une notification.
-    execOpenNotificationForm?: (data: Record<string, unknown>) => void;
     // `exec-processus.js` : la section hors plan, et le statut dans le circuit.
     execProcGroupeHorsPlan?: (F: FiltresExec) => string;
     execProcStatutBadge?: (notif: unknown, dossier: unknown) => string;
@@ -287,7 +293,7 @@ export function etapeDossier(...args: [dossier: unknown]): string {
 export function ouvrirDossier(...args: [dossierId: unknown, activeTab?: string]): Promise<unknown> {
   return requis('execOpenDossierSlider')(...args);
 }
-/** Le formulaire d'une notification (`execOpenNotificationForm`, `exec-notifications.js`). */
+/** Le formulaire d'une notification (`execOpenNotificationForm`, sas `exec-notifications`). */
 export function ouvrirFormulaireNotification(...args: [data: Record<string, unknown>]): void {
   requis('execOpenNotificationForm')(...args);
 }
@@ -370,4 +376,36 @@ export function messageErreur(...args: Parameters<Window['oasisMessageErreur']>)
 /** Les checklists, relues (`execRefreshChecklists`, `exec-parametres.js`). */
 export function rafraichirChecklists(): Promise<unknown> {
   return requis('execRefreshChecklists')();
+}
+/** La section d'un formulaire (`_execFormSection`), **la fonction elle-même** :
+ * résolue avant ses arguments, comme le nom nu — ils appellent d'autres
+ * fonctions de la page (n° 5.f.163). */
+export function sectionDe(): NonNullable<Window['_execFormSection']> {
+  return requis('_execFormSection');
+}
+/** Les règles communes des dates, posées sur deux champs (`oasisDatesLier`). */
+export function datesLier(...args: Parameters<Window['oasisDatesLier']>): void {
+  requis('oasisDatesLier')(...args);
+}
+/** Les règles communes des dates, vérifiées (`oasisDatesValider`), **la
+ * fonction elle-même** : résolue avant ses arguments, comme le nom nu — le
+ * brouillon y lit l'état de la page. */
+export function datesValider(): NonNullable<Window['oasisDatesValider']> {
+  return requis('oasisDatesValider');
+}
+/** L'aperçu de la fiche de notification (`_showNotificationPreview`, sas `exec-fiche`). */
+export function apercuNotification(...args: Parameters<NonNullable<Window['_showNotificationPreview']>>): string {
+  return requis('_showNotificationPreview')(...args);
+}
+/** Les jours avant une date (`_daysUntil`). */
+export function joursAvant(...args: [d: unknown]): number | null {
+  return requis('_daysUntil')(...args);
+}
+/** Le badge du délai avant une date (`_daysUntilBadge`). */
+export function badgeJours(...args: [d: unknown]): string {
+  return requis('_daysUntilBadge')(...args);
+}
+/** Une date et son heure, lisibles (`_formatDatetime`). */
+export function dateHeureLisible(...args: [d: unknown]): string {
+  return requis('_formatDatetime')(...args);
 }

@@ -46,6 +46,9 @@
 // | `_daysUntil`, `_daysUntilBadge`, `_formatDatetime` | `exec-app.js` (n° 5.f.163) |
 // | `execProcLigne` | `exec-processus.js`, un **`const`** : une globale lexicale, que `notifications-echanges.ts` appelle par son nom nu, comme l'ancien (n° 5.f.163) |
 // | `_showNotificationPreview` | le sas `exec-fiche` (n° 5.f.156), lu par les notifications (n° 5.f.163) |
+// | `_execIsAAC`, `_execGraviteBadge`, `execPrendreRetour` | `exec-app.js` (n° 5.f.164) |
+// | `_execCommentaireSuiviHtml`, `_execSuiviHtml`, `_execPacInstallerDiscussions`, `execPacTeinteResultats` | `exec-pac-suivi.js`, des `function` du premier niveau (n° 5.f.164) |
+// | `EXEC_PAC_ITEMS_COMMENTABLES` | `exec-pac-suivi.js`, un **`const`** : une globale lexicale, que `pac-sections.ts` lit par son nom nu, comme l'ancien (n° 5.f.164) |
 // | `oasisJour` | le socle (`oasis-dates`) |
 // | `oasisDatesLier`, `oasisDatesValider` | le socle (`oasis-dates`, n° 5.f.163) |
 // | `oasisHorodatage` | le socle (`oasis-dates`, n° 5.f.162) |
@@ -144,6 +147,15 @@ declare global {
     // `exec-boot.js` : les clés de portée, et le dépôt d'une pièce.
     execClesDePortee?: (ids: unknown, source?: unknown) => Set<string>;
     execDeposerPiece?: (fichier: unknown, intitule?: unknown) => Promise<{ filename?: string; path?: string }>;
+    // `exec-app.js` : l'Autorité, le badge de gravité, la provenance du volet (n° 5.f.164).
+    _execIsAAC?: () => boolean;
+    _execGraviteBadge?: (gravite: unknown) => string;
+    execPrendreRetour?: (cle: unknown) => void;
+    // `exec-pac-suivi.js` : le fil de suivi, les suivis, les discussions, la teinte (n° 5.f.164).
+    _execCommentaireSuiviHtml?: (c: unknown, editable: unknown, rang: number, dernier: boolean) => string;
+    _execSuiviHtml?: (s: unknown, editable: unknown) => string;
+    _execPacInstallerDiscussions?: (fncId: unknown, echanges: unknown, soldee: unknown) => void;
+    execPacTeinteResultats?: () => void;
     // `_escAttr` est déclaré par PLAN (`planification/globales/pl-actions.ts`),
     // sous la même forme.
     // `api` (que `exec-boot.js` définit, et qui recouvre celui du socle) et
@@ -408,4 +420,32 @@ export function badgeJours(...args: [d: unknown]): string {
 /** Une date et son heure, lisibles (`_formatDatetime`). */
 export function dateHeureLisible(...args: [d: unknown]): string {
   return requis('_formatDatetime')(...args);
+}
+/** Le compte est-il celui de l'Autorité (`_execIsAAC`) ? */
+export function estAAC(): boolean {
+  return requis('_execIsAAC')();
+}
+/** Le badge d'une gravité (`_execGraviteBadge`). */
+export function badgeGravite(...args: [gravite: unknown]): string {
+  return requis('_execGraviteBadge')(...args);
+}
+/** La provenance du volet, armée (`execPrendreRetour`). */
+export function prendreRetour(...args: [cle: unknown]): void {
+  requis('execPrendreRetour')(...args);
+}
+/** Un commentaire du fil de suivi (`_execCommentaireSuiviHtml`, `exec-pac-suivi.js`). */
+export function commentaireSuiviHtml(...args: [c: unknown, editable: unknown, rang: number, dernier: boolean]): string {
+  return requis('_execCommentaireSuiviHtml')(...args);
+}
+/** Un suivi des résultats (`_execSuiviHtml`, `exec-pac-suivi.js`). */
+export function suiviHtml(...args: [s: unknown, editable: unknown]): string {
+  return requis('_execSuiviHtml')(...args);
+}
+/** L'accès aux discussions du PAC, dans le bandeau (`_execPacInstallerDiscussions`, `exec-pac-suivi.js`). */
+export function installerDiscussions(...args: [fncId: unknown, echanges: unknown, soldee: unknown]): void {
+  requis('_execPacInstallerDiscussions')(...args);
+}
+/** La teinte des résultats du suivi (`execPacTeinteResultats`, `exec-pac-suivi.js`). */
+export function teinteResultats(): void {
+  requis('execPacTeinteResultats')();
 }

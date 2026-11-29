@@ -2203,479 +2203,6 @@
    "exerce": true
   },
   {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 123,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execPacMotifChange('${champ.cle}')",
-   "nom": "execPacMotifChange",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 223,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();execAjustOuvrir('${fnc.id}','${portee}')",
-   "nom": "execAjustOuvrir",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 225,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 241,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSuiviCommToggle(this)",
-   "nom": "execSuiviCommToggle",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 269,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execAjustVoletToggle()",
-   "nom": "execAjustVoletToggle",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 276,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execAjustVoletToggle()",
-   "nom": "execAjustVoletToggle",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 311,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "execAjustEcheance()",
-   "nom": "execAjustEcheance",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 322,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execAjustEcheance()",
-   "nom": "execAjustEcheance",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 362,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execAjustRetour('${fncId}')",
-   "nom": "execAjustRetour",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 363,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execAjustAppliquer('${fncId}','${portee}')",
-   "nom": "execAjustAppliquer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 368,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execAjustRetour('${fncId}')",
-   "nom": "execAjustRetour",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 569,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "execPacSurveillerChamp('${cle}')",
-   "nom": "execPacSurveillerChamp",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 569,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execPacSurveillerChamp('${cle}')",
-   "nom": "execPacSurveillerChamp",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 584,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execUploadPACProof('${prefix}')",
-   "nom": "execUploadPACProof",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 586,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execHandlePACProofUpload(this.files, '${listId}')",
-   "nom": "execHandlePACProofUpload",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 596,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execPacBlocToggle(this)",
-   "nom": "execPacBlocToggle",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 612,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execPacBlocToggle(this)",
-   "nom": "execPacBlocToggle",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 639,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSubmitPAC('${fncId}')",
-   "nom": "execSubmitPAC",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 648,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execPacModeEdition('${fncId}', '${mode}')",
-   "nom": "execPacModeEdition",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 652,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSoumettreMiseEnOeuvre('${fncId}', '${modeSoumission}')",
-   "nom": "execSoumettreMiseEnOeuvre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 656,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execReturnPACtoPostulant('${fncId}')",
-   "nom": "execReturnPACtoPostulant",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 660,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execPreuvesNonAcceptables('${fncId}')",
-   "nom": "execPreuvesNonAcceptables",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 661,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execAccepterPreuves('${fncId}')",
-   "nom": "execAccepterPreuves",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 665,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execRenvoyerMiseEnOeuvre('${fncId}')",
-   "nom": "execRenvoyerMiseEnOeuvre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 666,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseFNC('${fncId}')",
-   "nom": "execCloseFNC",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 671,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execAccepterPAC('${fncId}', false)",
-   "nom": "execAccepterPAC",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 672,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execAccepterPAC('${fncId}', true)",
-   "nom": "execAccepterPAC",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 727,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.classList.toggle('expanded')",
-   "nom": "this.parentElement.classList.toggle",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 787,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.classList.toggle('expanded')",
-   "nom": "this.parentElement.classList.toggle",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 849,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execPacVoletToggle()",
-   "nom": "execPacVoletToggle",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 856,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execPacVoletToggle()",
-   "nom": "execPacVoletToggle",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 878,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execSuiviItemsChange(this)",
-   "nom": "execSuiviItemsChange",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 881,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execSuiviItemsChange(this)",
-   "nom": "execSuiviItemsChange",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 890,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execAjouterCommentaireSuivi()",
-   "nom": "execAjouterCommentaireSuivi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 895,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.nextElementSibling.click()",
-   "nom": "this.nextElementSibling.click",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 899,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execSuiviJoindreFichiers(this)",
-   "nom": "execSuiviJoindreFichiers",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 918,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.classList.toggle('expanded')",
-   "nom": "this.parentElement.classList.toggle",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 931,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execPacTeinteResultats()",
-   "nom": "execPacTeinteResultats",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 951,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execAjouterSuivi()",
-   "nom": "execAjouterSuivi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 954,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execPacTeinteResultats()",
-   "nom": "execPacTeinteResultats",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 972,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execPacTeinteResultats()",
-   "nom": "execPacTeinteResultats",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 1029,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execAnnulerSaisiePAC('${fncId}')",
-   "nom": "execAnnulerSaisiePAC",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 1033,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSaveDraftPAC('${fncId}')",
-   "nom": "execSaveDraftPAC",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 1040,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execExporterFncPdf('${fncId}')",
-   "nom": "execExporterFncPdf",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 1045,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execRetourVolet()",
-   "nom": "execRetourVolet",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 1101,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execPreuveModifier(this)",
-   "nom": "execPreuveModifier",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 1103,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execPreuveSupprimer(this)",
-   "nom": "execPreuveSupprimer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 140,
-   "forme": "propriété",
-   "evenement": "input",
-   "source": "() => txt.classList.toggle('exec-pac-manquant', !txt.value.trim())",
-   "id": null,
-   "nom": "(() => txt.classList.toggle(\"exec-pac-manquant\", !txt.value.trim()))",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 1165,
-   "forme": "propriété",
-   "evenement": "click",
-   "source": "(e) => { if (e.target === el) fermer(null); }",
-   "id": null,
-   "nom": "((e) => { if (e.target === el) fermer(null); })",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 1186,
-   "forme": "propriété",
-   "evenement": "click",
-   "source": "() => fermer(null)",
-   "id": null,
-   "nom": "(() => fermer(null))",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 1187,
-   "forme": "propriété",
-   "evenement": "click",
-   "source": "() => {\n            const intitule = (champ.value || '').trim();\n            if (!intitule) { _execToast(te('preuve_inti",
-   "id": null,
-   "nom": "(() => { const intitule = (champ.value || \"\").trim(); if (!intitule) { _execToast(te(\"preuve_intitule_requis\"), \"warning\"); champ.focus(); return; } fermer({ intitule, commentaire: (el.querySelector(\"#exec_preuve_commentaire\").value || \"\").trim() }); })",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac.js",
-   "ligne": 1192,
-   "forme": "propriété",
-   "evenement": "keydown",
-   "source": "(e) => { if (e.key === 'Enter') el.querySelector('#exec_preuve_ok').click(); }",
-   "id": null,
-   "nom": "((e) => { if (e.key === \"Enter\") el.querySelector(\"#exec_preuve_ok\").click(); })",
-   "exerce": true
-  },
-  {
    "fichier": "public/modules/execution/js/exec-parametres.js",
    "ligne": 32,
    "forme": "en ligne",
@@ -4240,6 +3767,479 @@
    "evenement": "click",
    "source": "execCancelNotification('${n.id}', 'envoyes')",
    "nom": "execCancelNotification",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-ajustement.ts",
+   "ligne": 42,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();execAjustOuvrir('${fnc.id}','${portee}')",
+   "nom": "execAjustOuvrir",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-ajustement.ts",
+   "ligne": 44,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-ajustement.ts",
+   "ligne": 60,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSuiviCommToggle(this)",
+   "nom": "execSuiviCommToggle",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-ajustement.ts",
+   "ligne": 88,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execAjustVoletToggle()",
+   "nom": "execAjustVoletToggle",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-ajustement.ts",
+   "ligne": 95,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execAjustVoletToggle()",
+   "nom": "execAjustVoletToggle",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-ajustement.ts",
+   "ligne": 130,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "execAjustEcheance()",
+   "nom": "execAjustEcheance",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-ajustement.ts",
+   "ligne": 141,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execAjustEcheance()",
+   "nom": "execAjustEcheance",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-ajustement.ts",
+   "ligne": 181,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execAjustRetour('${fncId}')",
+   "nom": "execAjustRetour",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-ajustement.ts",
+   "ligne": 182,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execAjustAppliquer('${fncId}','${portee}')",
+   "nom": "execAjustAppliquer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-ajustement.ts",
+   "ligne": 187,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execAjustRetour('${fncId}')",
+   "nom": "execAjustRetour",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-contexte.ts",
+   "ligne": 163,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "execPacSurveillerChamp('${cle}')",
+   "nom": "execPacSurveillerChamp",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-contexte.ts",
+   "ligne": 163,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execPacSurveillerChamp('${cle}')",
+   "nom": "execPacSurveillerChamp",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-contexte.ts",
+   "ligne": 178,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execUploadPACProof('${prefix}')",
+   "nom": "execUploadPACProof",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-contexte.ts",
+   "ligne": 180,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execHandlePACProofUpload(this.files, '${listId}')",
+   "nom": "execHandlePACProofUpload",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-contexte.ts",
+   "ligne": 190,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execPacBlocToggle(this)",
+   "nom": "execPacBlocToggle",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-contexte.ts",
+   "ligne": 206,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execPacBlocToggle(this)",
+   "nom": "execPacBlocToggle",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-contexte.ts",
+   "ligne": 237,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSubmitPAC('${fncId}')",
+   "nom": "execSubmitPAC",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-contexte.ts",
+   "ligne": 246,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execPacModeEdition('${fncId}', '${mode}')",
+   "nom": "execPacModeEdition",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-contexte.ts",
+   "ligne": 250,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSoumettreMiseEnOeuvre('${fncId}', '${modeSoumission}')",
+   "nom": "execSoumettreMiseEnOeuvre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-contexte.ts",
+   "ligne": 254,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execReturnPACtoPostulant('${fncId}')",
+   "nom": "execReturnPACtoPostulant",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-contexte.ts",
+   "ligne": 258,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execPreuvesNonAcceptables('${fncId}')",
+   "nom": "execPreuvesNonAcceptables",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-contexte.ts",
+   "ligne": 259,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execAccepterPreuves('${fncId}')",
+   "nom": "execAccepterPreuves",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-contexte.ts",
+   "ligne": 263,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execRenvoyerMiseEnOeuvre('${fncId}')",
+   "nom": "execRenvoyerMiseEnOeuvre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-contexte.ts",
+   "ligne": 264,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseFNC('${fncId}')",
+   "nom": "execCloseFNC",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-contexte.ts",
+   "ligne": 269,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execAccepterPAC('${fncId}', false)",
+   "nom": "execAccepterPAC",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-contexte.ts",
+   "ligne": 270,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execAccepterPAC('${fncId}', true)",
+   "nom": "execAccepterPAC",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-fil.ts",
+   "ligne": 141,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execPacMotifChange('${champ.cle}')",
+   "nom": "execPacMotifChange",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-fil.ts",
+   "ligne": 158,
+   "forme": "propriété",
+   "evenement": "input",
+   "source": "() => txt.classList.toggle('exec-pac-manquant', !txt.value.trim())",
+   "id": null,
+   "nom": "(() => txt.classList.toggle(\"exec-pac-manquant\", !txt.value.trim()))",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-preuves.ts",
+   "ligne": 50,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execPreuveModifier(this)",
+   "nom": "execPreuveModifier",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-preuves.ts",
+   "ligne": 52,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execPreuveSupprimer(this)",
+   "nom": "execPreuveSupprimer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-preuves.ts",
+   "ligne": 128,
+   "forme": "propriété",
+   "evenement": "click",
+   "source": "(e) => { if (e.target === el) fermer(null); }",
+   "id": null,
+   "nom": "((e) => { if (e.target === el) fermer(null); })",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-preuves.ts",
+   "ligne": 149,
+   "forme": "propriété",
+   "evenement": "click",
+   "source": "() => fermer(null)",
+   "id": null,
+   "nom": "(() => fermer(null))",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-preuves.ts",
+   "ligne": 150,
+   "forme": "propriété",
+   "evenement": "click",
+   "source": "() => {\n      const intitule = (champ.value || '').trim();\n      if (!intitule) { toast(te('preuve_intitule_requis'), 'w",
+   "id": null,
+   "nom": "(() => { const intitule = (champ.value || \"\").trim(); if (!intitule) { toast(te(\"preuve_intitule_requis\"), \"warning\"); champ.focus(); return; } fermer({ intitule, commentaire: (el.querySelector(\"#exec_preuve_commentaire\").value || \"\").trim() }); })",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-preuves.ts",
+   "ligne": 155,
+   "forme": "propriété",
+   "evenement": "keydown",
+   "source": "(e) => { if (e.key === 'Enter') (el.querySelector('#exec_preuve_ok') as HTMLElement).click(); }",
+   "id": null,
+   "nom": "((e) => { if (e.key === \"Enter\") el.querySelector(\"#exec_preuve_ok\").click(); })",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-sections.ts",
+   "ligne": 69,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.classList.toggle('expanded')",
+   "nom": "this.parentElement.classList.toggle",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-sections.ts",
+   "ligne": 129,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.classList.toggle('expanded')",
+   "nom": "this.parentElement.classList.toggle",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-sections.ts",
+   "ligne": 191,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execPacVoletToggle()",
+   "nom": "execPacVoletToggle",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-sections.ts",
+   "ligne": 198,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execPacVoletToggle()",
+   "nom": "execPacVoletToggle",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-sections.ts",
+   "ligne": 220,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execSuiviItemsChange(this)",
+   "nom": "execSuiviItemsChange",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-sections.ts",
+   "ligne": 223,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execSuiviItemsChange(this)",
+   "nom": "execSuiviItemsChange",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-sections.ts",
+   "ligne": 232,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execAjouterCommentaireSuivi()",
+   "nom": "execAjouterCommentaireSuivi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-sections.ts",
+   "ligne": 237,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.nextElementSibling.click()",
+   "nom": "this.nextElementSibling.click",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-sections.ts",
+   "ligne": 241,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execSuiviJoindreFichiers(this)",
+   "nom": "execSuiviJoindreFichiers",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-sections.ts",
+   "ligne": 260,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.classList.toggle('expanded')",
+   "nom": "this.parentElement.classList.toggle",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-sections.ts",
+   "ligne": 273,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execPacTeinteResultats()",
+   "nom": "execPacTeinteResultats",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-sections.ts",
+   "ligne": 293,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execAjouterSuivi()",
+   "nom": "execAjouterSuivi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-sections.ts",
+   "ligne": 296,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execPacTeinteResultats()",
+   "nom": "execPacTeinteResultats",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-sections.ts",
+   "ligne": 314,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execPacTeinteResultats()",
+   "nom": "execPacTeinteResultats",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-volet.ts",
+   "ligne": 94,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execAnnulerSaisiePAC('${fncId}')",
+   "nom": "execAnnulerSaisiePAC",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-volet.ts",
+   "ligne": 98,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSaveDraftPAC('${fncId}')",
+   "nom": "execSaveDraftPAC",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-volet.ts",
+   "ligne": 105,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execExporterFncPdf('${fncId}')",
+   "nom": "execExporterFncPdf",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/pac-volet.ts",
+   "ligne": 110,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execRetourVolet()",
+   "nom": "execRetourVolet",
    "exerce": true
   },
   {

@@ -256,7 +256,13 @@ export interface EtatExec {
     checklistStatuts?: StatutChecklist[];
     checklistSousThemes?: SousThemeChecklist[];
   };
-  user?: { nom?: string; id?: string };
+  user?: { nom?: string; id?: string; role?: string };
+  /** La constatation dont le volet de suivi est ouvert (n° 5.f.164). */
+  selectedConstatation?: import('./pac-types').ConstatationPac | null;
+  /** Les modes d'écriture du prestataire à l'étape Mise en oeuvre (n° 5.f.164). */
+  pacMode?: { fncId?: unknown; modes?: string[] } | null;
+  /** Le volet à rejouer après un geste (n° 5.f.164). */
+  voletRejouer?: (() => unknown) | null;
   selectedNotification?: FicheNotification | null;
   selectedRapport?: unknown;
   selectedDossier?: Dossier | null;

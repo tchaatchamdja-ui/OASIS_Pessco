@@ -1,5 +1,5 @@
 {
- "releve": "2026-11-28",
+ "releve": "2026-11-29",
  "gestesNommes": 323,
  "occurrences": 518,
  "exerces": 320,
@@ -2100,106 +2100,6 @@
    "evenement": "click",
    "source": "execRefsDefaut()",
    "nom": "execRefsDefaut",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac-suivi.js",
-   "ligne": 332,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "this.style.height='auto';this.style.height=this.scrollHeight+'px';",
-   "nom": "this.style.height",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac-suivi.js",
-   "ligne": 333,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execEnvoyerEchangePac('${fncId}')",
-   "nom": "execEnvoyerEchangePac",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac-suivi.js",
-   "ligne": 379,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execPacDiscussionsFermer()",
-   "nom": "execPacDiscussionsFermer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac-suivi.js",
-   "ligne": 451,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSuiviCommToggle(this)",
-   "nom": "execSuiviCommToggle",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac-suivi.js",
-   "ligne": 459,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();execModifierCommentaireSuivi(this)",
-   "nom": "execModifierCommentaireSuivi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac-suivi.js",
-   "ligne": 461,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();execSupprimerCommentaireSuivi(this)",
-   "nom": "execSupprimerCommentaireSuivi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac-suivi.js",
-   "ligne": 505,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.remove()",
-   "nom": "this.parentElement.remove",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac-suivi.js",
-   "ligne": 662,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.remove()",
-   "nom": "this.parentElement.remove",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac-suivi.js",
-   "ligne": 695,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execModifierSuivi(this)",
-   "nom": "execModifierSuivi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac-suivi.js",
-   "ligne": 697,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSupprimerSuivi(this)",
-   "nom": "execSupprimerSuivi",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-pac-suivi.js",
-   "ligne": 369,
-   "forme": "propriété",
-   "evenement": "click",
-   "source": "() => execPacDiscussionsOuvrir(fncId)",
-   "id": null,
-   "nom": "(() => execPacDiscussionsOuvrir(fncId))",
    "exerce": true
   },
   {
@@ -4610,6 +4510,106 @@
    "nom": "window:load",
    "source": "window.addEventListener('load', () => { setTimeout(() => { try { window.focus(); window.print(); } catch (e) {} }, 600);",
    "id": null,
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/suivi-commentaires.ts",
+   "ligne": 32,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSuiviCommToggle(this)",
+   "nom": "execSuiviCommToggle",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/suivi-commentaires.ts",
+   "ligne": 40,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();execModifierCommentaireSuivi(this)",
+   "nom": "execModifierCommentaireSuivi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/suivi-commentaires.ts",
+   "ligne": 42,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();execSupprimerCommentaireSuivi(this)",
+   "nom": "execSupprimerCommentaireSuivi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/suivi-commentaires.ts",
+   "ligne": 86,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.remove()",
+   "nom": "this.parentElement.remove",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/suivi-commentaires.ts",
+   "ligne": 243,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.remove()",
+   "nom": "this.parentElement.remove",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/suivi-commentaires.ts",
+   "ligne": 276,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execModifierSuivi(this)",
+   "nom": "execModifierSuivi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/suivi-commentaires.ts",
+   "ligne": 278,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSupprimerSuivi(this)",
+   "nom": "execSupprimerSuivi",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/suivi-echanges.ts",
+   "ligne": 46,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "this.style.height='auto';this.style.height=this.scrollHeight+'px';",
+   "nom": "this.style.height",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/suivi-echanges.ts",
+   "ligne": 47,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execEnvoyerEchangePac('${fncId}')",
+   "nom": "execEnvoyerEchangePac",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/suivi-echanges.ts",
+   "ligne": 93,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execPacDiscussionsFermer()",
+   "nom": "execPacDiscussionsFermer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/suivi-echanges.ts",
+   "ligne": 83,
+   "forme": "propriété",
+   "evenement": "click",
+   "source": "() => execPacDiscussionsOuvrir(fncId)",
+   "id": null,
+   "nom": "(() => execPacDiscussionsOuvrir(fncId))",
    "exerce": true
   },
   {

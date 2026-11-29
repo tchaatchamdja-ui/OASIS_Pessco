@@ -41,14 +41,16 @@
 // | `execSwitchRedactionSubtab` | `exec-activites.js`, lu **sous garde** `typeof … === 'function'`, sur `window`, par `dossier-actions.ts` (n° 5.f.159) |
 // | `_execIntituleRapport` | `exec-activites.js` (n° 5.f.160) |
 // | `_execDocEntete`, `_execStatutLisible`, `_execDocStyles` | `exec-pac-suivi.js`, des `function` du premier niveau (n° 5.f.160) |
-// | `_execDocJour`, `_execDocChamp`, `_execDocSection`, `_execDocTexte` | `exec-pac-suivi.js`, des **`const`** : des globales lexicales, que `exportations.ts` appelle par leur nom nu — absentes, elles lèvent `ReferenceError` avant d'évaluer leurs arguments, comme l'ancien (n° 5.f.160) |
+// | `_execDocJour`, `_execDocChamp`, `_execDocSection`, `_execDocTexte` | `exec-pac-suivi.js`, des **`const`** : des globales lexicales, que `exportations.ts` appelle par leur nom nu — absentes, elles lèvent `ReferenceError` avant d'évaluer leurs arguments, comme l'ancien (n° 5.f.160) — posées sur `window` par le sas `exec-pac-suivi`, où ce nom les trouve (n° 5.f.165) |
 // | `execRefreshChecklists` | `exec-parametres.js` (n° 5.f.162) |
 // | `_daysUntil`, `_daysUntilBadge`, `_formatDatetime` | `exec-app.js` (n° 5.f.163) |
 // | `execProcLigne` | `exec-processus.js`, un **`const`** : une globale lexicale, que `notifications-echanges.ts` appelle par son nom nu, comme l'ancien (n° 5.f.163) |
 // | `_showNotificationPreview` | le sas `exec-fiche` (n° 5.f.156), lu par les notifications (n° 5.f.163) |
 // | `_execIsAAC`, `_execGraviteBadge`, `execPrendreRetour` | `exec-app.js` (n° 5.f.164) |
 // | `_execCommentaireSuiviHtml`, `_execSuiviHtml`, `_execPacInstallerDiscussions`, `execPacTeinteResultats` | `exec-pac-suivi.js`, des `function` du premier niveau (n° 5.f.164) |
-// | `EXEC_PAC_ITEMS_COMMENTABLES` | `exec-pac-suivi.js`, un **`const`** : une globale lexicale, que `pac-sections.ts` lit par son nom nu, comme l'ancien (n° 5.f.164) |
+// | `EXEC_PAC_ITEMS_COMMENTABLES` | `exec-pac-suivi.js`, un **`const`** : une globale lexicale, que `pac-sections.ts` lit par son nom nu, comme l'ancien (n° 5.f.164) — posé sur `window` par le sas `exec-pac-suivi`, où ce nom le trouve (n° 5.f.165) |
+// | `_execCommentModal` | `exec-constatations.js`, lu par le suivi du PAC (n° 5.f.165) |
+// | `_execPacMotifs`, `_collectProofsFromContainer`, `execOpenPACSlider` | le sas `exec-pac` (n° 5.f.164), lus par le suivi du PAC (n° 5.f.165) |
 // | `oasisJour` | le socle (`oasis-dates`) |
 // | `oasisDatesLier`, `oasisDatesValider` | le socle (`oasis-dates`, n° 5.f.163) |
 // | `oasisHorodatage` | le socle (`oasis-dates`, n° 5.f.162) |
@@ -156,6 +158,8 @@ declare global {
     _execSuiviHtml?: (s: unknown, editable: unknown) => string;
     _execPacInstallerDiscussions?: (fncId: unknown, echanges: unknown, soldee: unknown) => void;
     execPacTeinteResultats?: () => void;
+    // `exec-constatations.js` : la fenêtre du motif (n° 5.f.165).
+    _execCommentModal?: (titre: string, couleur: string, siConfirme: (motif: string) => unknown) => void;
     // `_escAttr` est déclaré par PLAN (`planification/globales/pl-actions.ts`),
     // sous la même forme.
     // `api` (que `exec-boot.js` définit, et qui recouvre celui du socle) et
@@ -448,4 +452,38 @@ export function installerDiscussions(...args: [fncId: unknown, echanges: unknown
 /** La teinte des résultats du suivi (`execPacTeinteResultats`, `exec-pac-suivi.js`). */
 export function teinteResultats(): void {
   requis('execPacTeinteResultats')();
+}
+/** L'échappement de la page (`_esc`), rendu **lui-même** : l'ancien le passait
+ * comme valeur (`.map(_esc)`), lu avant l'itération — absent, il levait là,
+ * même sur une liste vide (n° 5.f.165). */
+export function escFonction(): NonNullable<Window['_esc']> {
+  return requis('_esc');
+}
+/** La fenêtre qui demande un motif (`_execCommentModal`, `exec-constatations.js`),
+ * **la fonction elle-même** : résolue avant ses arguments, comme le nom nu —
+ * son titre se traduit (n° 5.f.165). */
+export function fenetreCommentaireDe(): NonNullable<Window['_execCommentModal']> {
+  return requis('_execCommentModal');
+}
+/** Le retour d'action (`_execToast`), **la fonction elle-même** : résolue avant
+ * ses arguments, comme le nom nu — ils traduisent, et le banc l'a vu (n° 5.f.165). */
+export function toastDe(): NonNullable<Window['_execToast']> {
+  return requis('_execToast');
+}
+/** La confirmation (`oasisConfirmer`), **la fonction elle-même** : lue avant que
+ * la question soit composée, comme le nom nu (n° 5.f.165). */
+export function confirmerDe(): NonNullable<Window['oasisConfirmer']> {
+  return requis('oasisConfirmer');
+}
+/** Les motifs d'amendement saisis (`_execPacMotifs`, le sas `exec-pac`). */
+export function motifsPac(): ReturnType<NonNullable<Window['_execPacMotifs']>> {
+  return requis('_execPacMotifs')();
+}
+/** Les pièces d'un conteneur (`_collectProofsFromContainer`, le sas `exec-pac`). */
+export function collecterPreuves(...args: [containerId: unknown]): ReturnType<NonNullable<Window['_collectProofsFromContainer']>> {
+  return requis('_collectProofsFromContainer')(...args);
+}
+/** Le volet de suivi du PAC (`execOpenPACSlider`, le sas `exec-pac`). */
+export function ouvrirPac(...args: [fncId: unknown]): Promise<void> {
+  return requis('execOpenPACSlider')(...args);
 }

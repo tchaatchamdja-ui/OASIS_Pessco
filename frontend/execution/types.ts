@@ -256,7 +256,7 @@ export interface EtatExec {
     checklistStatuts?: StatutChecklist[];
     checklistSousThemes?: SousThemeChecklist[];
   };
-  user?: { nom?: string; id?: string; role?: string };
+  user?: { nom?: string; id?: string; role?: string; prenom?: string; email?: string; username?: string };
   /** La constatation dont le volet de suivi est ouvert (n° 5.f.164). */
   selectedConstatation?: import('./pac-types').ConstatationPac | null;
   /** Les modes d'écriture du prestataire à l'étape Mise en oeuvre (n° 5.f.164). */

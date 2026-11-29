@@ -31,7 +31,7 @@ export interface ActionPac {
   corrective_date_prevue?: string;
   curative_preuves?: (PreuvePac | string)[];
   corrective_preuves?: (PreuvePac | string)[];
-  motifs_amendement?: Record<string, MotifPac>;
+  motifs_amendement?: Record<string, MotifPac> | null;
   [cle: string]: unknown;
 }
 

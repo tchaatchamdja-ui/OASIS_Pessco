@@ -1,5 +1,5 @@
 {
- "releve": "2026-11-29",
+ "releve": "2026-11-30",
  "gestesNommes": 323,
  "occurrences": 518,
  "exerces": 320,
@@ -2103,557 +2103,6 @@
    "exerce": true
   },
   {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 32,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execBasculerBarreParam()",
-   "nom": "execBasculerBarreParam",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 39,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "window._execParamSub='${o.id}';execRenderPage();",
-   "nom": "window._execParamSub",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 104,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenRoleEquipeModal('${r.id}')",
-   "nom": "execOpenRoleEquipeModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 105,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execDeleteRoleEquipe('${r.id}')",
-   "nom": "execDeleteRoleEquipe",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 114,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenRoleEquipeModal()",
-   "nom": "execOpenRoleEquipeModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 144,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseSlider()",
-   "nom": "execCloseSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 145,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSaveRoleEquipe('${id || ''}')",
-   "nom": "execSaveRoleEquipe",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 198,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "${onclick}",
-   "nom": "${}",
-   "indecidable": true,
-   "raison": "sans nom",
-   "exerce": null
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 213,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenCriticiteModal('${c.id}')",
-   "nom": "execOpenCriticiteModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 214,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execDeleteCriticite('${c.id}')",
-   "nom": "execDeleteCriticite",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 228,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenTypeCasModal('${t.id}')",
-   "nom": "execOpenTypeCasModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 229,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execDeleteTypeCas('${t.id}')",
-   "nom": "execDeleteTypeCas",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 331,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenChecklistEditor('${c.id}')",
-   "nom": "execOpenChecklistEditor",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 333,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenChecklistModal('${c.id}')",
-   "nom": "execOpenChecklistModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 335,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execDeleteChecklist('${c.id}')",
-   "nom": "execDeleteChecklist",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 374,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "execClRechercher(this.value)",
-   "nom": "execClRechercher",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 376,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenStatutsManager()",
-   "nom": "execOpenStatutsManager",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 378,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenChecklistModal()",
-   "nom": "execOpenChecklistModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 425,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "_clCocherPortee('${classe}',true,'${suite}');return false;",
-   "nom": "_clCocherPortee",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 426,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "_clCocherPortee('${classe}',false,'${suite}');return false;",
-   "nom": "_clCocherPortee",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 479,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "_clRefreshSecteurs()",
-   "nom": "_clRefreshSecteurs",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 486,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "_clRefreshSousActivites()",
-   "nom": "_clRefreshSousActivites",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 494,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "shellCloseModal()",
-   "nom": "shellCloseModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 495,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSaveChecklist('${clId || ''}')",
-   "nom": "execSaveChecklist",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 593,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenStatutModal('${s.id}')",
-   "nom": "execOpenStatutModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 594,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execDeleteStatut('${s.id}')",
-   "nom": "execDeleteStatut",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 599,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenStatutModal()",
-   "nom": "execOpenStatutModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 606,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "shellCloseModal()",
-   "nom": "shellCloseModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 633,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenStatutsManager()",
-   "nom": "execOpenStatutsManager",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 634,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSaveStatut('${sId || ''}')",
-   "nom": "execSaveStatut",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 681,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseChecklistEditor()",
-   "nom": "execCloseChecklistEditor",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 685,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseChecklistEditor()",
-   "nom": "execCloseChecklistEditor",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 698,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execChecklistExportXlsx('${clId}')",
-   "nom": "execChecklistExportXlsx",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 701,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "document.getElementById('execCliImportFile').click()",
-   "nom": "document.getElementById",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 702,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execChecklistImportXlsx('${clId}', event)",
-   "nom": "execChecklistImportXlsx",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 703,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenSousThemesManager('${clId}')",
-   "nom": "execOpenSousThemesManager",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 705,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execAddChecklistRow('${clId}')",
-   "nom": "execAddChecklistRow",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 820,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "_execCliAutosave('${it.id}','ordre',parseInt(this.value)||0)",
-   "nom": "_execCliAutosave",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 821,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "_execCliAutosave('${it.id}','ref_item',this.value)",
-   "nom": "_execCliAutosave",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 822,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "_execCliAutosave('${it.id}','theme_id',this.value);_execCliRowThemeChanged('${clId}','${it.id}')",
-   "nom": "_execCliAutosave",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 826,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "_execCliAutosave('${it.id}','sous_theme_id',this.value)",
-   "nom": "_execCliAutosave",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 831,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "_execCliAutosave('${it.id}','description',this.value)",
-   "nom": "_execCliAutosave",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 832,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "_execCliAutosave('${it.id}','directives',this.value)",
-   "nom": "_execCliAutosave",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 834,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execDeleteChecklistItemInline('${it.id}','${clId}')",
-   "nom": "execDeleteChecklistItemInline",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 939,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenRefReglementPicker('${it.id}','${clId}')",
-   "nom": "execOpenRefReglementPicker",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 964,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "_execCliRefRegFilter()",
-   "nom": "_execCliRefRegFilter",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 975,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "shellCloseModal()",
-   "nom": "shellCloseModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 976,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "_execCliRefRegSave('${itId}','${clId}')",
-   "nom": "_execCliRefRegSave",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 1086,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenSousThemeModal('${clId}','${s.id}')",
-   "nom": "execOpenSousThemeModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 1087,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execDeleteSousTheme('${s.id}','${clId}')",
-   "nom": "execDeleteSousTheme",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 1093,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSousThemesExportXlsx('${clId}')",
-   "nom": "execSousThemesExportXlsx",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 1094,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "document.getElementById('execSousThemesImportFile').click()",
-   "nom": "document.getElementById",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 1095,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execSousThemesImportXlsx('${clId}',event)",
-   "nom": "execSousThemesImportXlsx",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 1096,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenSousThemeModal('${clId}')",
-   "nom": "execOpenSousThemeModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 1102,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "shellCloseModal();execOpenChecklistEditor('${clId}')",
-   "nom": "shellCloseModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 1158,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenSousThemesManager('${clId}')",
-   "nom": "execOpenSousThemesManager",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 1159,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSaveSousTheme('${clId}','${stId || ''}')",
-   "nom": "execSaveSousTheme",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 1260,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "shellCloseModal()",
-   "nom": "shellCloseModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 1261,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSaveCriticite('${critId || ''}')",
-   "nom": "execSaveCriticite",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 1322,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "shellCloseModal()",
-   "nom": "shellCloseModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-parametres.js",
-   "ligne": 1323,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSaveTypeCas('${tcId || ''}')",
-   "nom": "execSaveTypeCas",
-   "exerce": true
-  },
-  {
    "fichier": "public/modules/execution/js/exec-processus.js",
    "ligne": 88,
    "forme": "en ligne",
@@ -4140,6 +3589,557 @@
    "evenement": "click",
    "source": "execRetourVolet()",
    "nom": "execRetourVolet",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-checklists.ts",
+   "ligne": 84,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenChecklistEditor('${c.id}')",
+   "nom": "execOpenChecklistEditor",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-checklists.ts",
+   "ligne": 86,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenChecklistModal('${c.id}')",
+   "nom": "execOpenChecklistModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-checklists.ts",
+   "ligne": 88,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execDeleteChecklist('${c.id}')",
+   "nom": "execDeleteChecklist",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-checklists.ts",
+   "ligne": 127,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "execClRechercher(this.value)",
+   "nom": "execClRechercher",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-checklists.ts",
+   "ligne": 129,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenStatutsManager()",
+   "nom": "execOpenStatutsManager",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-checklists.ts",
+   "ligne": 131,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenChecklistModal()",
+   "nom": "execOpenChecklistModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-checklists.ts",
+   "ligne": 177,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "_clCocherPortee('${classe}',true,'${suite}');return false;",
+   "nom": "_clCocherPortee",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-checklists.ts",
+   "ligne": 178,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "_clCocherPortee('${classe}',false,'${suite}');return false;",
+   "nom": "_clCocherPortee",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-checklists.ts",
+   "ligne": 232,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "_clRefreshSecteurs()",
+   "nom": "_clRefreshSecteurs",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-checklists.ts",
+   "ligne": 239,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "_clRefreshSousActivites()",
+   "nom": "_clRefreshSousActivites",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-checklists.ts",
+   "ligne": 247,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "shellCloseModal()",
+   "nom": "shellCloseModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-checklists.ts",
+   "ligne": 248,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSaveChecklist('${clId || ''}')",
+   "nom": "execSaveChecklist",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-checklists.ts",
+   "ligne": 352,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenStatutModal('${s.id}')",
+   "nom": "execOpenStatutModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-checklists.ts",
+   "ligne": 353,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execDeleteStatut('${s.id}')",
+   "nom": "execDeleteStatut",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-checklists.ts",
+   "ligne": 358,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenStatutModal()",
+   "nom": "execOpenStatutModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-checklists.ts",
+   "ligne": 365,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "shellCloseModal()",
+   "nom": "shellCloseModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-checklists.ts",
+   "ligne": 392,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenStatutsManager()",
+   "nom": "execOpenStatutsManager",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-checklists.ts",
+   "ligne": 393,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSaveStatut('${sId || ''}')",
+   "nom": "execSaveStatut",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-constatations.ts",
+   "ligne": 18,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "${onclick}",
+   "nom": "${}",
+   "indecidable": true,
+   "raison": "sans nom",
+   "exerce": null
+  },
+  {
+   "fichier": "frontend/execution/parametres-constatations.ts",
+   "ligne": 33,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenCriticiteModal('${c.id}')",
+   "nom": "execOpenCriticiteModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-constatations.ts",
+   "ligne": 34,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execDeleteCriticite('${c.id}')",
+   "nom": "execDeleteCriticite",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-constatations.ts",
+   "ligne": 48,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenTypeCasModal('${t.id}')",
+   "nom": "execOpenTypeCasModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-constatations.ts",
+   "ligne": 49,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execDeleteTypeCas('${t.id}')",
+   "nom": "execDeleteTypeCas",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-constatations.ts",
+   "ligne": 153,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "shellCloseModal()",
+   "nom": "shellCloseModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-constatations.ts",
+   "ligne": 154,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSaveCriticite('${critId || ''}')",
+   "nom": "execSaveCriticite",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-constatations.ts",
+   "ligne": 218,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "shellCloseModal()",
+   "nom": "shellCloseModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-constatations.ts",
+   "ligne": 219,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSaveTypeCas('${tcId || ''}')",
+   "nom": "execSaveTypeCas",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-items.ts",
+   "ligne": 44,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseChecklistEditor()",
+   "nom": "execCloseChecklistEditor",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-items.ts",
+   "ligne": 48,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseChecklistEditor()",
+   "nom": "execCloseChecklistEditor",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-items.ts",
+   "ligne": 61,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execChecklistExportXlsx('${clId}')",
+   "nom": "execChecklistExportXlsx",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-items.ts",
+   "ligne": 64,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "document.getElementById('execCliImportFile').click()",
+   "nom": "document.getElementById",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-items.ts",
+   "ligne": 65,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execChecklistImportXlsx('${clId}', event)",
+   "nom": "execChecklistImportXlsx",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-items.ts",
+   "ligne": 66,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenSousThemesManager('${clId}')",
+   "nom": "execOpenSousThemesManager",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-items.ts",
+   "ligne": 68,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execAddChecklistRow('${clId}')",
+   "nom": "execAddChecklistRow",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-items.ts",
+   "ligne": 183,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "_execCliAutosave('${it.id}','ordre',parseInt(this.value)||0)",
+   "nom": "_execCliAutosave",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-items.ts",
+   "ligne": 184,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "_execCliAutosave('${it.id}','ref_item',this.value)",
+   "nom": "_execCliAutosave",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-items.ts",
+   "ligne": 185,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "_execCliAutosave('${it.id}','theme_id',this.value);_execCliRowThemeChanged('${clId}','${it.id}')",
+   "nom": "_execCliAutosave",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-items.ts",
+   "ligne": 189,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "_execCliAutosave('${it.id}','sous_theme_id',this.value)",
+   "nom": "_execCliAutosave",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-items.ts",
+   "ligne": 194,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "_execCliAutosave('${it.id}','description',this.value)",
+   "nom": "_execCliAutosave",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-items.ts",
+   "ligne": 195,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "_execCliAutosave('${it.id}','directives',this.value)",
+   "nom": "_execCliAutosave",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-items.ts",
+   "ligne": 197,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execDeleteChecklistItemInline('${it.id}','${clId}')",
+   "nom": "execDeleteChecklistItemInline",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-items.ts",
+   "ligne": 308,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenRefReglementPicker('${it.id}','${clId}')",
+   "nom": "execOpenRefReglementPicker",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-items.ts",
+   "ligne": 333,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "_execCliRefRegFilter()",
+   "nom": "_execCliRefRegFilter",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-items.ts",
+   "ligne": 344,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "shellCloseModal()",
+   "nom": "shellCloseModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-items.ts",
+   "ligne": 345,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "_execCliRefRegSave('${itId}','${clId}')",
+   "nom": "_execCliRefRegSave",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-page.ts",
+   "ligne": 46,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execBasculerBarreParam()",
+   "nom": "execBasculerBarreParam",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-page.ts",
+   "ligne": 53,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "window._execParamSub='${o.id}';execRenderPage();",
+   "nom": "window._execParamSub",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-page.ts",
+   "ligne": 118,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenRoleEquipeModal('${r.id}')",
+   "nom": "execOpenRoleEquipeModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-page.ts",
+   "ligne": 119,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execDeleteRoleEquipe('${r.id}')",
+   "nom": "execDeleteRoleEquipe",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-page.ts",
+   "ligne": 128,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenRoleEquipeModal()",
+   "nom": "execOpenRoleEquipeModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-page.ts",
+   "ligne": 158,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseSlider()",
+   "nom": "execCloseSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-page.ts",
+   "ligne": 159,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSaveRoleEquipe('${id || ''}')",
+   "nom": "execSaveRoleEquipe",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-sous-themes.ts",
+   "ligne": 34,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenSousThemeModal('${clId}','${s.id}')",
+   "nom": "execOpenSousThemeModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-sous-themes.ts",
+   "ligne": 35,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execDeleteSousTheme('${s.id}','${clId}')",
+   "nom": "execDeleteSousTheme",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-sous-themes.ts",
+   "ligne": 41,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSousThemesExportXlsx('${clId}')",
+   "nom": "execSousThemesExportXlsx",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-sous-themes.ts",
+   "ligne": 42,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "document.getElementById('execSousThemesImportFile').click()",
+   "nom": "document.getElementById",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-sous-themes.ts",
+   "ligne": 43,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execSousThemesImportXlsx('${clId}',event)",
+   "nom": "execSousThemesImportXlsx",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-sous-themes.ts",
+   "ligne": 44,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenSousThemeModal('${clId}')",
+   "nom": "execOpenSousThemeModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-sous-themes.ts",
+   "ligne": 50,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "shellCloseModal();execOpenChecklistEditor('${clId}')",
+   "nom": "shellCloseModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-sous-themes.ts",
+   "ligne": 106,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenSousThemesManager('${clId}')",
+   "nom": "execOpenSousThemesManager",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/parametres-sous-themes.ts",
+   "ligne": 107,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSaveSousTheme('${clId}','${stId || ''}')",
+   "nom": "execSaveSousTheme",
    "exerce": true
   },
   {

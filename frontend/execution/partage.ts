@@ -26,7 +26,7 @@
 // | `_execCanValidate`, `execShowSlider`, `execSwitchSlider` | `exec-app.js` (n° 5.f.156) |
 // | `execDownloadRapport` | le sas `exec-rapports` (n° 5.f.160), lu par `fiche.ts` (n° 5.f.156) |
 // | `_execGouverneModule`, `_execAdministreParc` | `exec-app.js` (n° 5.f.157) |
-// | `_execRolesEquipe` | `exec-parametres.js` (n° 5.f.157) |
+// | `_execRolesEquipe` | `exec-parametres.js` (n° 5.f.157) — posé sur `window` par le sas `exec-parametres` (n° 5.f.166) |
 // | `execCloseSlider` | `exec-app.js`, que `exec-processus.js` **remplace** sur `window` — d'où la lecture à l'appel (n° 5.f.157) |
 // | `execProcConfirmer` | `exec-processus.js` (n° 5.f.157) |
 // | `_execCanContribute`, `execRacineActivite` | `exec-app.js` (n° 5.f.158) |
@@ -42,7 +42,7 @@
 // | `_execIntituleRapport` | `exec-activites.js` (n° 5.f.160) |
 // | `_execDocEntete`, `_execStatutLisible`, `_execDocStyles` | `exec-pac-suivi.js`, des `function` du premier niveau (n° 5.f.160) |
 // | `_execDocJour`, `_execDocChamp`, `_execDocSection`, `_execDocTexte` | `exec-pac-suivi.js`, des **`const`** : des globales lexicales, que `exportations.ts` appelle par leur nom nu — absentes, elles lèvent `ReferenceError` avant d'évaluer leurs arguments, comme l'ancien (n° 5.f.160) — posées sur `window` par le sas `exec-pac-suivi`, où ce nom les trouve (n° 5.f.165) |
-// | `execRefreshChecklists` | `exec-parametres.js` (n° 5.f.162) |
+// | `execRefreshChecklists` | `exec-parametres.js` (n° 5.f.162) — posé sur `window` par le sas `exec-parametres` (n° 5.f.166) |
 // | `_daysUntil`, `_daysUntilBadge`, `_formatDatetime` | `exec-app.js` (n° 5.f.163) |
 // | `execProcLigne` | `exec-processus.js`, un **`const`** : une globale lexicale, que `notifications-echanges.ts` appelle par son nom nu, comme l'ancien (n° 5.f.163) |
 // | `_showNotificationPreview` | le sas `exec-fiche` (n° 5.f.156), lu par les notifications (n° 5.f.163) |
@@ -51,6 +51,8 @@
 // | `EXEC_PAC_ITEMS_COMMENTABLES` | `exec-pac-suivi.js`, un **`const`** : une globale lexicale, que `pac-sections.ts` lit par son nom nu, comme l'ancien (n° 5.f.164) — posé sur `window` par le sas `exec-pac-suivi`, où ce nom le trouve (n° 5.f.165) |
 // | `_execCommentModal` | `exec-constatations.js`, lu par le suivi du PAC (n° 5.f.165) |
 // | `_execPacMotifs`, `_collectProofsFromContainer`, `execOpenPACSlider` | le sas `exec-pac` (n° 5.f.164), lus par le suivi du PAC (n° 5.f.165) |
+// | `_execNorm` | `exec-app.js`, lu par les paramètres (n° 5.f.166) |
+// | `execRenderDelaisTab`, `execRenderAutresParametresTab` | `exec-etats.js`, lus par la page des paramètres (n° 5.f.166) |
 // | `oasisJour` | le socle (`oasis-dates`) |
 // | `oasisDatesLier`, `oasisDatesValider` | le socle (`oasis-dates`, n° 5.f.163) |
 // | `oasisHorodatage` | le socle (`oasis-dates`, n° 5.f.162) |
@@ -160,6 +162,11 @@ declare global {
     execPacTeinteResultats?: () => void;
     // `exec-constatations.js` : la fenêtre du motif (n° 5.f.165).
     _execCommentModal?: (titre: string, couleur: string, siConfirme: (motif: string) => unknown) => void;
+    // `exec-app.js` : une valeur ramenée à sa forme comparable (n° 5.f.166).
+    _execNorm?: (v: unknown) => string;
+    // `exec-etats.js` : les onglets Délais et Autres paramètres (n° 5.f.166).
+    execRenderDelaisTab?: () => string;
+    execRenderAutresParametresTab?: () => string;
     // `_escAttr` est déclaré par PLAN (`planification/globales/pl-actions.ts`),
     // sous la même forme.
     // `api` (que `exec-boot.js` définit, et qui recouvre celui du socle) et
@@ -486,4 +493,38 @@ export function collecterPreuves(...args: [containerId: unknown]): ReturnType<No
 /** Le volet de suivi du PAC (`execOpenPACSlider`, le sas `exec-pac`). */
 export function ouvrirPac(...args: [fncId: unknown]): Promise<void> {
   return requis('execOpenPACSlider')(...args);
+}
+/** La fenêtre de la coquille (`shellShowModal`), **la fonction elle-même** :
+ * résolue avant ses arguments, comme le nom nu — ils traduisent et échappent
+ * (n° 5.f.166). */
+export function fenetreDe(): NonNullable<Window['shellShowModal']> {
+  return requis('shellShowModal');
+}
+/** L'annonce de la coquille (`shellShowToast`), **la fonction elle-même** :
+ * résolue avant ses arguments, comme le nom nu — ils traduisent (n° 5.f.166). */
+export function annoncerDe(): NonNullable<Window['shellShowToast']> {
+  return requis('shellShowToast');
+}
+/** Le volet (`execShowSlider`), **la fonction elle-même** : résolu avant ses
+ * arguments, comme le nom nu — ils traduisent (n° 5.f.166). */
+export function voletDe(): NonNullable<Window['execShowSlider']> {
+  return requis('execShowSlider');
+}
+/** La confirmation du circuit (`execProcConfirmer`, `exec-processus.js`), **la
+ * fonction elle-même** : résolue avant que la question soit composée, comme le
+ * nom nu (n° 5.f.166). */
+export function confirmerProcessusDe(): NonNullable<Window['execProcConfirmer']> {
+  return requis('execProcConfirmer');
+}
+/** Une valeur ramenée à sa forme comparable — minuscules, sans accents (`_execNorm`). */
+export function normaliserTexte(...args: [v: unknown]): string {
+  return requis('_execNorm')(...args);
+}
+/** L'onglet des délais des paramètres (`execRenderDelaisTab`, `exec-etats.js`). */
+export function ongletDelais(): string {
+  return requis('execRenderDelaisTab')();
+}
+/** L'onglet des autres paramètres (`execRenderAutresParametresTab`, `exec-etats.js`). */
+export function ongletAutresParametres(): string {
+  return requis('execRenderAutresParametresTab')();
 }

@@ -189,6 +189,8 @@ export interface ConstatationExec {
 /** Une checklist du référentiel. */
 export interface ChecklistExec {
   id?: string; reference?: string; nom?: string; description?: string; secteurs_ids?: string;
+  /** La portée par domaines et par sous-activités, lue par les paramètres (n° 5.f.166). */
+  domaines_ids?: string; sous_activites_ids?: string;
 }
 /** Un item d'une checklist. */
 export interface ItemChecklist {
@@ -202,6 +204,8 @@ export interface StatutChecklist {
 /** Un sous-thème d'une checklist. */
 export interface SousThemeChecklist {
   id?: string; checklist_id?: string; libelle?: string;
+  /** Le thème et le rang, lus par les paramètres (n° 5.f.166). */
+  theme_id?: string; ordre?: number;
 }
 
 /** Un rapport, tel que la liste et le document le lisent. */
@@ -255,8 +259,12 @@ export interface EtatExec {
     checklistItems?: ItemChecklist[];
     checklistStatuts?: StatutChecklist[];
     checklistSousThemes?: SousThemeChecklist[];
+    /** Les paramètres de la constatation et l'équipe d'audit (n° 5.f.166). */
+    criticites?: import('./parametres-types').CriticiteExec[];
+    typesCas?: import('./parametres-types').TypeCasExec[];
+    rolesEquipe?: import('./parametres-types').RoleEquipe[];
   };
-  user?: { nom?: string; id?: string; role?: string; prenom?: string; email?: string; username?: string };
+  user?: { nom?: string; id?: string; role?: string; prenom?: string; email?: string; username?: string; role_m3?: string };
   /** La constatation dont le volet de suivi est ouvert (n° 5.f.164). */
   selectedConstatation?: import('./pac-types').ConstatationPac | null;
   /** Les modes d'écriture du prestataire à l'étape Mise en oeuvre (n° 5.f.164). */

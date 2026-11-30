@@ -1791,318 +1791,6 @@
    "exerce": true
   },
   {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 447,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "if(!event.target.closest('button'))${execEtatsOuvrir(l)}",
-   "nom": "execOpenActiviteProcessus",
-   "interpole": true,
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 455,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execEtatsRappel('${l.planId}','${l.activiteId}')",
-   "nom": "execEtatsRappel",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 496,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "if(!event.target.closest('button'))${execEtatsOuvrir(l)}",
-   "nom": "execOpenActiviteProcessus",
-   "interpole": true,
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 503,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execEtatsRappel('${l.planId}','${l.activiteId}','${_escAttr(te(s.titre))}')",
-   "nom": "execEtatsRappel",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 554,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "if(!event.target.closest('button'))${execEtatsOuvrir(l)}",
-   "nom": "execOpenActiviteProcessus",
-   "interpole": true,
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 563,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "${execEtatsOuvrir(l)}",
-   "nom": "execOpenActiviteProcessus",
-   "interpole": true,
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 565,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcHistorique('${l.planId}','${l.activiteId}')",
-   "nom": "execProcHistorique",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 568,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execEtatsReprendre('${n.id}')",
-   "nom": "execEtatsReprendre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 570,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execEtatsArchiverActivite('${n.id}',true)",
-   "nom": "execEtatsArchiverActivite",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 572,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execEtatsArreter('${n.id}')",
-   "nom": "execEtatsArreter",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 574,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execEtatsSupprimer('${n.id}')",
-   "nom": "execEtatsSupprimer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 610,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "if(!event.target.closest('button'))${execEtatsOuvrir(l)}",
-   "nom": "execOpenActiviteProcessus",
-   "interpole": true,
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 620,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "${execEtatsOuvrir(l)}",
-   "nom": "execOpenActiviteProcessus",
-   "interpole": true,
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 622,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execPreviewRapport('${rapport.id}')",
-   "nom": "execPreviewRapport",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 624,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcHistorique('${l.planId}','${l.activiteId}')",
-   "nom": "execProcHistorique",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 627,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execEtatsArchiver('${d.id}',${archivees ? 'false' : 'true'})",
-   "nom": "execEtatsArchiver",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 631,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execEtatsDesarchiverActivite('${l.activiteId}',${l.planArchive ? 'true' : 'false'})",
-   "nom": "execEtatsDesarchiverActivite",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 683,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execEtatsGroupeToggle(this)",
-   "nom": "execEtatsGroupeToggle",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 690,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();execEtatsDesarchiverPlan('${cle}')",
-   "nom": "execEtatsDesarchiverPlan",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 739,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "EXEC_ETATS.sub='${o.cle}';execRenderPage();",
-   "nom": "EXEC_ETATS.sub",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 846,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseSlider()",
-   "nom": "execCloseSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 847,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execEtatsEnvoyerRappel('${planId}','${activiteId}','${_escAttr(motif || '')}')",
-   "nom": "execEtatsEnvoyerRappel",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 1095,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execEtatsEnregistrerDelais()",
-   "nom": "execEtatsEnregistrerDelais",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 1098,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execEtatsDelaisDefaut()",
-   "nom": "execEtatsDelaisDefaut",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 1211,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execRefsMajSegment('${objet}',${index},'type',this.value)",
-   "nom": "execRefsMajSegment",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 1215,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "execRefsSaisir('${objet}',${index},'valeur',this)",
-   "nom": "execRefsSaisir",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 1218,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "execRefsSaisir('${objet}',${index},'longueur',this)",
-   "nom": "execRefsSaisir",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 1224,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execRefsDeplacer('${objet}',${index},-1)",
-   "nom": "execRefsDeplacer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 1226,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execRefsDeplacer('${objet}',${index},1)",
-   "nom": "execRefsDeplacer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 1228,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execRefsRetirer('${objet}',${index})",
-   "nom": "execRefsRetirer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 1262,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execRefsAjouter('${o.cle}')",
-   "nom": "execRefsAjouter",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 1267,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "execRefsMajSeparateur('${o.cle}',this.value)",
-   "nom": "execRefsMajSeparateur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 1286,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execRefsEnregistrer()",
-   "nom": "execRefsEnregistrer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-etats.js",
-   "ligne": 1289,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execRefsDefaut()",
-   "nom": "execRefsDefaut",
-   "exerce": true
-  },
-  {
    "fichier": "public/modules/execution/js/exec-processus.js",
    "ligne": 88,
    "forme": "en ligne",
@@ -2689,6 +2377,318 @@
    "evenement": "click",
    "source": "this.parentElement.remove()",
    "nom": "this.parentElement.remove",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-actions.ts",
+   "ligne": 93,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseSlider()",
+   "nom": "execCloseSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-actions.ts",
+   "ligne": 94,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execEtatsEnvoyerRappel('${planId}','${activiteId}','${escAttr(motif || '')}')",
+   "nom": "execEtatsEnvoyerRappel",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-delais.ts",
+   "ligne": 286,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execEtatsEnregistrerDelais()",
+   "nom": "execEtatsEnregistrerDelais",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-delais.ts",
+   "ligne": 289,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execEtatsDelaisDefaut()",
+   "nom": "execEtatsDelaisDefaut",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-references.ts",
+   "ligne": 88,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execRefsMajSegment('${objet}',${index},'type',this.value)",
+   "nom": "execRefsMajSegment",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-references.ts",
+   "ligne": 92,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "execRefsSaisir('${objet}',${index},'valeur',this)",
+   "nom": "execRefsSaisir",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-references.ts",
+   "ligne": 95,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "execRefsSaisir('${objet}',${index},'longueur',this)",
+   "nom": "execRefsSaisir",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-references.ts",
+   "ligne": 101,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execRefsDeplacer('${objet}',${index},-1)",
+   "nom": "execRefsDeplacer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-references.ts",
+   "ligne": 103,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execRefsDeplacer('${objet}',${index},1)",
+   "nom": "execRefsDeplacer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-references.ts",
+   "ligne": 105,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execRefsRetirer('${objet}',${index})",
+   "nom": "execRefsRetirer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-references.ts",
+   "ligne": 139,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execRefsAjouter('${o.cle}')",
+   "nom": "execRefsAjouter",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-references.ts",
+   "ligne": 144,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "execRefsMajSeparateur('${o.cle}',this.value)",
+   "nom": "execRefsMajSeparateur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-references.ts",
+   "ligne": 163,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execRefsEnregistrer()",
+   "nom": "execRefsEnregistrer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-references.ts",
+   "ligne": 166,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execRefsDefaut()",
+   "nom": "execRefsDefaut",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 47,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "if(!event.target.closest('button'))${execEtatsOuvrir(l)}",
+   "nom": "execOpenActiviteProcessus",
+   "interpole": true,
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 55,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execEtatsRappel('${l.planId}','${l.activiteId}')",
+   "nom": "execEtatsRappel",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 96,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "if(!event.target.closest('button'))${execEtatsOuvrir(l)}",
+   "nom": "execOpenActiviteProcessus",
+   "interpole": true,
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 103,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execEtatsRappel('${l.planId}','${l.activiteId}','${escAttrDe()(te(s.titre))}')",
+   "nom": "execEtatsRappel",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 154,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "if(!event.target.closest('button'))${execEtatsOuvrir(l)}",
+   "nom": "execOpenActiviteProcessus",
+   "interpole": true,
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 163,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "${execEtatsOuvrir(l)}",
+   "nom": "execOpenActiviteProcessus",
+   "interpole": true,
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 165,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcHistorique('${l.planId}','${l.activiteId}')",
+   "nom": "execProcHistorique",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 168,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execEtatsReprendre('${n.id}')",
+   "nom": "execEtatsReprendre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 170,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execEtatsArchiverActivite('${n.id}',true)",
+   "nom": "execEtatsArchiverActivite",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 172,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execEtatsArreter('${n.id}')",
+   "nom": "execEtatsArreter",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 174,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execEtatsSupprimer('${n.id}')",
+   "nom": "execEtatsSupprimer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 210,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "if(!event.target.closest('button'))${execEtatsOuvrir(l)}",
+   "nom": "execOpenActiviteProcessus",
+   "interpole": true,
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 220,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "${execEtatsOuvrir(l)}",
+   "nom": "execOpenActiviteProcessus",
+   "interpole": true,
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 222,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execPreviewRapport('${rapport.id}')",
+   "nom": "execPreviewRapport",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 224,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcHistorique('${l.planId}','${l.activiteId}')",
+   "nom": "execProcHistorique",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 227,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execEtatsArchiver('${d.id}',${archivees ? 'false' : 'true'})",
+   "nom": "execEtatsArchiver",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 231,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execEtatsDesarchiverActivite('${l.activiteId}',${l.planArchive ? 'true' : 'false'})",
+   "nom": "execEtatsDesarchiverActivite",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 283,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execEtatsGroupeToggle(this)",
+   "nom": "execEtatsGroupeToggle",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 290,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();execEtatsDesarchiverPlan('${cle}')",
+   "nom": "execEtatsDesarchiverPlan",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/etats-rendu.ts",
+   "ligne": 339,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "EXEC_ETATS.sub='${o.cle}';execRenderPage();",
+   "nom": "EXEC_ETATS.sub",
    "exerce": true
   },
   {

@@ -53,6 +53,9 @@
 // | `_execPacMotifs`, `_collectProofsFromContainer`, `execOpenPACSlider` | le sas `exec-pac` (n° 5.f.164), lus par le suivi du PAC (n° 5.f.165) |
 // | `_execNorm` | `exec-app.js`, lu par les paramètres (n° 5.f.166) |
 // | `execRenderDelaisTab`, `execRenderAutresParametresTab` | `exec-etats.js`, lus par la page des paramètres (n° 5.f.166) |
+// | `execNotifDeActivite`, `execLoadData` | `exec-app.js`, lus par les états (n° 5.f.167) |
+// | `execProcStatutBadge` | `exec-processus.js`, lu **sans garde** par les états (n° 5.f.167) |
+// | `execRenderRolesEquipeTab` | le sas `exec-parametres` (n° 5.f.166), lu par l'onglet des autres paramètres (n° 5.f.167) |
 // | `oasisJour` | le socle (`oasis-dates`) |
 // | `oasisDatesLier`, `oasisDatesValider` | le socle (`oasis-dates`, n° 5.f.163) |
 // | `oasisHorodatage` | le socle (`oasis-dates`, n° 5.f.162) |
@@ -167,6 +170,10 @@ declare global {
     // `exec-etats.js` : les onglets Délais et Autres paramètres (n° 5.f.166).
     execRenderDelaisTab?: () => string;
     execRenderAutresParametresTab?: () => string;
+    // `exec-app.js` : la notification d'une activité, par sa lignée, et le
+    // chargement complet des données (n° 5.f.167).
+    execNotifDeActivite?: (activite: unknown, notifications: unknown) => unknown;
+    execLoadData?: () => Promise<unknown>;
     // `_escAttr` est déclaré par PLAN (`planification/globales/pl-actions.ts`),
     // sous la même forme.
     // `api` (que `exec-boot.js` définit, et qui recouvre celui du socle) et
@@ -527,4 +534,36 @@ export function ongletDelais(): string {
 /** L'onglet des autres paramètres (`execRenderAutresParametresTab`, `exec-etats.js`). */
 export function ongletAutresParametres(): string {
   return requis('execRenderAutresParametresTab')();
+}
+/** La notification d'une activité, par sa lignée (`execNotifDeActivite`, `exec-app.js`). */
+export function notifDeActivite(...args: [activite: unknown, notifications: unknown]): unknown {
+  return requis('execNotifDeActivite')(...args);
+}
+/** Toutes les données, rechargées (`execLoadData`, `exec-app.js`). */
+export function chargerDonnees(): Promise<unknown> {
+  return requis('execLoadData')();
+}
+/** Le statut d'une activité dans le circuit (`execProcStatutBadge`, `exec-processus.js`). */
+export function statutProcessus(...args: [notif: unknown, dossier: unknown]): string {
+  return requis('execProcStatutBadge')(...args);
+}
+/** L'onglet de l'équipe d'audit (`execRenderRolesEquipeTab`, le sas `exec-parametres`). */
+export function ongletRolesEquipe(): string {
+  return requis('execRenderRolesEquipeTab')();
+}
+/** Un libellé de SURV (`te`), **la fonction elle-même** : résolue avant ses
+ * arguments, comme le nom nu — ils appellent d'autres fonctions de la page
+ * (n° 5.f.167). */
+export function traduireDe(): NonNullable<Window['te']> {
+  return requis('te');
+}
+/** L'échappement pour un attribut (`_escAttr`), **la fonction elle-même** :
+ * résolue avant ses arguments, comme le nom nu — ils traduisent (n° 5.f.167). */
+export function escAttrDe(): NonNullable<Window['_escAttr']> {
+  return requis('_escAttr');
+}
+/** Une date lisible (`_formatDate`), **la fonction elle-même** : résolue avant
+ * ses arguments, comme le nom nu — ils appellent le socle (n° 5.f.167). */
+export function dateLisibleDe(): NonNullable<Window['_formatDate']> {
+  return requis('_formatDate');
 }

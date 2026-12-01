@@ -56,6 +56,8 @@
 // | `execNotifDeActivite`, `execLoadData` | `exec-app.js`, lus par les états (n° 5.f.167) |
 // | `execProcStatutBadge` | `exec-processus.js`, lu **sans garde** par les états (n° 5.f.167) |
 // | `execRenderRolesEquipeTab` | le sas `exec-parametres` (n° 5.f.166), lu par l'onglet des autres paramètres (n° 5.f.167) |
+// | `execSaveDossier` | le sas `exec-dossier-actions` (n° 5.f.159), lu par la soumission du dossier (n° 5.f.168) |
+// | `execProcRecharger` | `exec-processus.js`, une `function` du premier niveau, lue **sous garde** `typeof … === 'function'`, sur `window`, par la transmission (n° 5.f.168) |
 // | `oasisJour` | le socle (`oasis-dates`) |
 // | `oasisDatesLier`, `oasisDatesValider` | le socle (`oasis-dates`, n° 5.f.163) |
 // | `oasisHorodatage` | le socle (`oasis-dates`, n° 5.f.162) |
@@ -153,7 +155,7 @@ declare global {
     shellShowToast?: (message: unknown, type?: string) => unknown;
     // `exec-boot.js` : les clés de portée, et le dépôt d'une pièce.
     execClesDePortee?: (ids: unknown, source?: unknown) => Set<string>;
-    execDeposerPiece?: (fichier: unknown, intitule?: unknown) => Promise<{ filename?: string; path?: string }>;
+    execDeposerPiece?: (fichier: unknown, intitule?: unknown) => Promise<{ filename?: string; path?: string; size?: number }>;
     // `exec-app.js` : l'Autorité, le badge de gravité, la provenance du volet (n° 5.f.164).
     _execIsAAC?: () => boolean;
     _execGraviteBadge?: (gravite: unknown) => string;
@@ -174,6 +176,8 @@ declare global {
     // chargement complet des données (n° 5.f.167).
     execNotifDeActivite?: (activite: unknown, notifications: unknown) => unknown;
     execLoadData?: () => Promise<unknown>;
+    // `exec-processus.js` : le volet du processus, relu sur une étape (n° 5.f.168).
+    execProcRecharger?: (etape?: string) => Promise<unknown>;
     // `_escAttr` est déclaré par PLAN (`planification/globales/pl-actions.ts`),
     // sous la même forme.
     // `api` (que `exec-boot.js` définit, et qui recouvre celui du socle) et
@@ -340,7 +344,7 @@ export function clesDePortee(...args: [ids: unknown, source?: unknown]): Set<str
   return requis('execClesDePortee')(...args);
 }
 /** Une pièce déposée (`execDeposerPiece`, `exec-boot.js`). */
-export function deposerPiece(...args: [fichier: unknown, intitule?: unknown]): Promise<{ filename?: string; path?: string }> {
+export function deposerPiece(...args: [fichier: unknown, intitule?: unknown]): Promise<{ filename?: string; path?: string; size?: number }> {
   return requis('execDeposerPiece')(...args);
 }
 /** Une section lettrée de formulaire (`_execFormSection`). */
@@ -566,4 +570,8 @@ export function escAttrDe(): NonNullable<Window['_escAttr']> {
  * ses arguments, comme le nom nu — ils appellent le socle (n° 5.f.167). */
 export function dateLisibleDe(): NonNullable<Window['_formatDate']> {
   return requis('_formatDate');
+}
+/** Le brouillon du dossier, enregistré (`execSaveDossier`, le sas `exec-dossier-actions`). */
+export function enregistrerDossier(...args: [dossierId: unknown, silent?: unknown]): Promise<void> {
+  return requis('execSaveDossier')(...args);
 }

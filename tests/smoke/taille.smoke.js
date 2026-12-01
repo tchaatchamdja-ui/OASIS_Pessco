@@ -1558,12 +1558,15 @@ module.exports = async function tailleSmoke() {
   // Les deux listes se lisent dans la source, et doivent coïncider. Le contrôle
   // refuse si l'une des deux ne se lit plus : une liste vide et un écran sans
   // sections se ressemblent.
+  //
+  // Depuis le portage en TypeScript (ADR-003, n° 5.f.168), la table est dans
+  // `activites-etapes.ts` et l'aiguillage dans `activites-redaction.ts` : le
+  // contrôle lit les deux, et l'annotation de type de la table est admise.
   {
-    const src = fs.readFileSync(path.join(RACINE, 'public', 'modules', 'execution',
-      'js', 'exec-activites.js'), 'utf8');
-    const bloc = /const REDACTION_SUBTABS = \[([\s\S]*?)\n\];/.exec(src);
+    const lire = (f) => fs.readFileSync(path.join(RACINE, 'frontend', 'execution', f), 'utf8');
+    const bloc = /const REDACTION_SUBTABS(?::[^=\n]*)? = \[([\s\S]*?)\n\];/.exec(lire('activites-etapes.ts'));
     const declarees = bloc ? [...bloc[1].matchAll(/id: '(\w+)'/g)].map((m) => m[1]) : [];
-    const corps = /function _buildDossierTabContent\(([\s\S]*?)\n\}/.exec(src);
+    const corps = /function _buildDossierTabContent\(([\s\S]*?)\n\}/.exec(lire('activites-redaction.ts'));
     const aiguillees = corps ? [...corps[1].matchAll(/tab === '(\w+)'/g)].map((m) => m[1]) : [];
     const orphelines = aiguillees.filter((t) => !declarees.includes(t));
     const sansBranche = declarees.filter((t) => !aiguillees.includes(t));

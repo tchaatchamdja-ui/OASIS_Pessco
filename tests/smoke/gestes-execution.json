@@ -1,5 +1,5 @@
 {
- "releve": "2026-11-30",
+ "releve": "2026-12-01",
  "gestesNommes": 323,
  "occurrences": 518,
  "exerces": 320,
@@ -921,268 +921,6 @@
    "source": "async () => {\n        el.remove();\n        await action();\n    }",
    "id": null,
    "nom": "(async () => { el.remove(); await action(); })",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 38,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execStatsIndicateur('${s.cle}')",
-   "nom": "execStatsIndicateur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 851,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execGanttFiltrer('${groupe}', ${JSON.stringify(valeur).replace(/",
-   "nom": "execGanttFiltrer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 869,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execGanttBord(-1)",
-   "nom": "execGanttBord",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 871,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execGanttDefiler(-1)",
-   "nom": "execGanttDefiler",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 873,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execGanttAujourdhui()",
-   "nom": "execGanttAujourdhui",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 875,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execGanttDefiler(1)",
-   "nom": "execGanttDefiler",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 877,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execGanttBord(1)",
-   "nom": "execGanttBord",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1106,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execShowStatistiquesAdvanced()",
-   "nom": "execShowStatistiquesAdvanced",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1257,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execChronoDates()",
-   "nom": "execChronoDates",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1261,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execChronoDates()",
-   "nom": "execChronoDates",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1268,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execStatsPeriodeDerniers(${n})",
-   "nom": "execStatsPeriodeDerniers",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1269,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execStatsPeriode('','')",
-   "nom": "execStatsPeriode",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1283,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "execChronoGlisser()",
-   "nom": "execChronoGlisser",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1283,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execChronoAppliquer()",
-   "nom": "execChronoAppliquer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1287,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "execChronoGlisser()",
-   "nom": "execChronoGlisser",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1287,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execChronoAppliquer()",
-   "nom": "execChronoAppliquer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1369,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execStatsIndicateur('')",
-   "nom": "execStatsIndicateur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1396,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOuvrirConstatation('${c.id}')",
-   "nom": "execOuvrirConstatation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1457,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "EXEC_STATE.statsOnglet='${cle}';execShowStatistiquesAdvanced()",
-   "nom": "EXEC_STATE.statsOnglet",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1471,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execExportSituationGenerale('xlsx')",
-   "nom": "execExportSituationGenerale",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1474,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execExportSituationGenerale('pdf')",
-   "nom": "execExportSituationGenerale",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1485,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseSlider()",
-   "nom": "execCloseSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1681,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "EXEC_STATE.statsFilters.annee='';execShowStatistiquesAdvanced()",
-   "nom": "EXEC_STATE.statsFilters.annee",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1683,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "EXEC_STATE.statsFilters.annee='${y}';execShowStatistiquesAdvanced()",
-   "nom": "EXEC_STATE.statsFilters.annee",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1691,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "EXEC_STATE.statsFilters.domaine=this.value;EXEC_STATE.statsFilters.secteur='';execShowStatistiquesAdvanced()",
-   "nom": "EXEC_STATE.statsFilters.domaine",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1695,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "EXEC_STATE.statsFilters.secteur=this.value;execShowStatistiquesAdvanced()",
-   "nom": "EXEC_STATE.statsFilters.secteur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1699,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "EXEC_STATE.statsFilters.prestataire=this.value;execShowStatistiquesAdvanced()",
-   "nom": "EXEC_STATE.statsFilters.prestataire",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 1703,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "EXEC_STATE.statsFilters={domaine:'',secteur:'',prestataire:'',annee:'',trimestre:''};execShowStatistiquesAdvanced()",
-   "nom": "EXEC_STATE.statsFilters",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-dashboard.js",
-   "ligne": 949,
-   "forme": "écouteur",
-   "evenement": "resize",
-   "nom": "window:resize",
-   "source": "window.addEventListener('resize', () => execGanttNavEtat());",
-   "id": null,
    "exerce": true
   },
   {
@@ -4610,6 +4348,268 @@
    "source": "() => execPacDiscussionsOuvrir(fncId)",
    "id": null,
    "nom": "(() => execPacDiscussionsOuvrir(fncId))",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-accueil.ts",
+   "ligne": 115,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execShowStatistiquesAdvanced()",
+   "nom": "execShowStatistiquesAdvanced",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-chrono.ts",
+   "ligne": 99,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execChronoDates()",
+   "nom": "execChronoDates",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-chrono.ts",
+   "ligne": 103,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execChronoDates()",
+   "nom": "execChronoDates",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-chrono.ts",
+   "ligne": 110,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execStatsPeriodeDerniers(${n})",
+   "nom": "execStatsPeriodeDerniers",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-chrono.ts",
+   "ligne": 111,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execStatsPeriode('','')",
+   "nom": "execStatsPeriode",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-chrono.ts",
+   "ligne": 125,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "execChronoGlisser()",
+   "nom": "execChronoGlisser",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-chrono.ts",
+   "ligne": 125,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execChronoAppliquer()",
+   "nom": "execChronoAppliquer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-chrono.ts",
+   "ligne": 129,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "execChronoGlisser()",
+   "nom": "execChronoGlisser",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-chrono.ts",
+   "ligne": 129,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execChronoAppliquer()",
+   "nom": "execChronoAppliquer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-gantt.ts",
+   "ligne": 280,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execGanttFiltrer('${groupe}', ${JSON.stringify(valeur).replace(/",
+   "nom": "execGanttFiltrer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-gantt.ts",
+   "ligne": 298,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execGanttBord(-1)",
+   "nom": "execGanttBord",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-gantt.ts",
+   "ligne": 300,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execGanttDefiler(-1)",
+   "nom": "execGanttDefiler",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-gantt.ts",
+   "ligne": 302,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execGanttAujourdhui()",
+   "nom": "execGanttAujourdhui",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-gantt.ts",
+   "ligne": 304,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execGanttDefiler(1)",
+   "nom": "execGanttDefiler",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-gantt.ts",
+   "ligne": 306,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execGanttBord(1)",
+   "nom": "execGanttBord",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-gantt.ts",
+   "ligne": 379,
+   "forme": "écouteur",
+   "evenement": "resize",
+   "nom": "window:resize",
+   "source": "window.addEventListener('resize', () => execGanttNavEtat());",
+   "id": null,
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-stats.ts",
+   "ligne": 30,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execStatsIndicateur('')",
+   "nom": "execStatsIndicateur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-stats.ts",
+   "ligne": 57,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOuvrirConstatation('${c.id}')",
+   "nom": "execOuvrirConstatation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-stats.ts",
+   "ligne": 118,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "EXEC_STATE.statsOnglet='${cle}';execShowStatistiquesAdvanced()",
+   "nom": "EXEC_STATE.statsOnglet",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-stats.ts",
+   "ligne": 132,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execExportSituationGenerale('xlsx')",
+   "nom": "execExportSituationGenerale",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-stats.ts",
+   "ligne": 135,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execExportSituationGenerale('pdf')",
+   "nom": "execExportSituationGenerale",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-stats.ts",
+   "ligne": 146,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseSlider()",
+   "nom": "execCloseSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-stats.ts",
+   "ligne": 342,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "EXEC_STATE.statsFilters.annee='';execShowStatistiquesAdvanced()",
+   "nom": "EXEC_STATE.statsFilters.annee",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-stats.ts",
+   "ligne": 344,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "EXEC_STATE.statsFilters.annee='${y}';execShowStatistiquesAdvanced()",
+   "nom": "EXEC_STATE.statsFilters.annee",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-stats.ts",
+   "ligne": 352,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "EXEC_STATE.statsFilters.domaine=this.value;EXEC_STATE.statsFilters.secteur='';execShowStatistiquesAdvanced()",
+   "nom": "EXEC_STATE.statsFilters.domaine",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-stats.ts",
+   "ligne": 356,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "EXEC_STATE.statsFilters.secteur=this.value;execShowStatistiquesAdvanced()",
+   "nom": "EXEC_STATE.statsFilters.secteur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-stats.ts",
+   "ligne": 360,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "EXEC_STATE.statsFilters.prestataire=this.value;execShowStatistiquesAdvanced()",
+   "nom": "EXEC_STATE.statsFilters.prestataire",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-stats.ts",
+   "ligne": 364,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "EXEC_STATE.statsFilters={domaine:'',secteur:'',prestataire:'',annee:'',trimestre:''};execShowStatistiquesAdvanced()",
+   "nom": "EXEC_STATE.statsFilters",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/tableau-table.ts",
+   "ligne": 46,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execStatsIndicateur('${s.cle}')",
+   "nom": "execStatsIndicateur",
    "exerce": true
   },
   {

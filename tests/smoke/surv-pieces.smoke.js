@@ -974,10 +974,14 @@ module.exports = async function survPiecesSmoke(port) {
           // C'est un `let` de premier niveau dans un script classique : il vit
           // dans la portée lexicale globale, et n'est **pas** une propriété de
           // `window`. Seul `EXEC_STATE` y est publié (`exec-adapters.js`).
-          // `window.EXEC_PROC` rend donc `undefined` à tout instant — et la
+          // `window.EXEC_PROC` rendait donc `undefined` à tout instant — et la
           // ronde du circuit hors plan, plus haut, en avait tiré la conclusion
           // qu'« il n'est pas encore peuplé à cet instant ». La note était
           // fausse : il l'était, et c'est la lecture qui ne le voyait pas.
+          // Depuis le passage en TypeScript (ADR-003 n° 5.f.171), le sas pose
+          // sur `window` un accesseur qui suit la valeur courante : le nom nu
+          // se résout désormais par `window`, et la lecture ci-dessous, qui ne
+          // passe que par le nom, reste juste dans les deux cas.
           r.etapeCircuit = (typeof EXEC_PROC !== 'undefined' && EXEC_PROC) ? EXEC_PROC.etape : null;
           r.courriel = !!document.getElementById('exec_courriel_transmission');
           if (!r.courriel) return r;

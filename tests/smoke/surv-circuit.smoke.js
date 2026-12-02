@@ -202,7 +202,10 @@ module.exports = async function survCircuitSmoke(port) {
       // (`exec-adapters.js`). `window.EXEC_PROC` rend donc `undefined` à tout
       // instant, et l'explication donnée à ce `null` était une invention
       // plausible. *Un relevé qui explique son résultat sans le vérifier
-      // fabrique une cause.*
+      // fabrique une cause.* Depuis le passage en TypeScript (ADR-003
+      // n° 5.f.171), le sas pose sur `window` un accesseur qui suit la valeur
+      // courante : `window.EXEC_PROC` la rend aussi, et la lecture par le nom
+      // nu, ci-dessous, reste juste dans les deux cas.
       r.etat = (typeof EXEC_PROC !== 'undefined' && EXEC_PROC)
         ? { etape: EXEC_PROC.etape, notif: !!EXEC_PROC.notif } : null;
       r.gestesCircuit = [...new Set([...document.querySelectorAll('[onclick]')]

@@ -342,288 +342,6 @@
    "exerce": null
   },
   {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 88,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "${e.onClick}",
-   "nom": "${}",
-   "indecidable": true,
-   "raison": "sans nom",
-   "exerce": null
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 159,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "oasisDatesBorner(EXEC_PROC_DATES)",
-   "nom": "oasisDatesBorner",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 161,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "oasisDatesBorner(EXEC_PROC_DATES)",
-   "nom": "oasisDatesBorner",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 165,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcEnregistrerAccord()",
-   "nom": "execProcEnregistrerAccord",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 587,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcRetourListe()",
-   "nom": "execProcRetourListe",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 813,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcBasculerEdition()",
-   "nom": "execProcBasculerEdition",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 821,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcDeclencher()",
-   "nom": "execProcDeclencher",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 822,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcDeclencher()",
-   "nom": "execProcDeclencher",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 824,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcAction('submit','proc_msg_notif_soumise')",
-   "nom": "execProcAction",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 825,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcAction('validate','proc_msg_notif_validee')",
-   "nom": "execProcAction",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 826,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcRejeter()",
-   "nom": "execProcRejeter",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 827,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcAction('send','proc_msg_notif_transmise')",
-   "nom": "execProcAction",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 830,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcRenvoyerSoumission()",
-   "nom": "execProcRenvoyerSoumission",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 835,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcValiderAccord()",
-   "nom": "execProcValiderAccord",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 1276,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "execProcHpBornerDates()",
-   "nom": "execProcHpBornerDates",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 1280,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execProcHpSecteurs()",
-   "nom": "execProcHpSecteurs",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 1287,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execProcHpPrestataires()",
-   "nom": "execProcHpPrestataires",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 1319,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execProcHpBornerDates()",
-   "nom": "execProcHpBornerDates",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 1323,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execProcHpBornerDates()",
-   "nom": "execProcHpBornerDates",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 1356,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseSlider()",
-   "nom": "execCloseSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 1357,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcCreerHorsPlan(${n ? `'${n.id}'` : ''})",
-   "nom": "execProcCreerHorsPlan",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 1363,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseSlider()",
-   "nom": "execCloseSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 1464,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execProcHpCocherSousActivite(this)",
-   "nom": "execProcHpCocherSousActivite",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 1471,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execProcHpCocherTheme(this)",
-   "nom": "execProcHpCocherTheme",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 1809,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcNouvelleActivite('${n.id}')",
-   "nom": "execProcNouvelleActivite",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 1842,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "if(!event.target.closest('button'))execOpenActiviteProcessus('hors-plan','${n.id}')",
-   "nom": "execOpenActiviteProcessus",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 1853,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execProcHistorique('hors-plan','${n.id}')",
-   "nom": "execProcHistorique",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 1868,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.classList.toggle('expanded')",
-   "nom": "this.parentElement.classList.toggle",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 1872,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 1874,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execArchiverHorsPlan()",
-   "nom": "execArchiverHorsPlan",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-processus.js",
-   "ligne": 986,
-   "forme": "écouteur",
-   "evenement": "click",
-   "nom": "fond:click",
-   "source": "fond.addEventListener('click', (ev) => {",
-   "id": null,
-   "exerce": null
-  },
-  {
    "fichier": "frontend/execution/activites-liste.ts",
    "ligne": 89,
    "forme": "en ligne",
@@ -4043,6 +3761,43 @@
    "exerce": true
   },
   {
+   "fichier": "frontend/execution/processus-actions.ts",
+   "ligne": 55,
+   "forme": "écouteur",
+   "evenement": "click",
+   "nom": "fond:click",
+   "source": "fond.addEventListener('click', (ev) => {",
+   "id": null,
+   "exerce": null
+  },
+  {
+   "fichier": "frontend/execution/processus-coiffe.ts",
+   "ligne": 72,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "oasisDatesBorner(EXEC_PROC_DATES)",
+   "nom": "oasisDatesBorner",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-coiffe.ts",
+   "ligne": 74,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "oasisDatesBorner(EXEC_PROC_DATES)",
+   "nom": "oasisDatesBorner",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-coiffe.ts",
+   "ligne": 78,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcEnregistrerAccord()",
+   "nom": "execProcEnregistrerAccord",
+   "exerce": true
+  },
+  {
    "fichier": "frontend/execution/processus-config.ts",
    "ligne": 194,
    "forme": "en ligne",
@@ -4193,6 +3948,251 @@
    "evenement": "click",
    "source": "execProcCfgDupliquerValider('${id}')",
    "nom": "execProcCfgDupliquerValider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-etapes.ts",
+   "ligne": 134,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcBasculerEdition()",
+   "nom": "execProcBasculerEdition",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-etapes.ts",
+   "ligne": 142,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcDeclencher()",
+   "nom": "execProcDeclencher",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-etapes.ts",
+   "ligne": 143,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcDeclencher()",
+   "nom": "execProcDeclencher",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-etapes.ts",
+   "ligne": 145,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcAction('submit','proc_msg_notif_soumise')",
+   "nom": "execProcAction",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-etapes.ts",
+   "ligne": 146,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcAction('validate','proc_msg_notif_validee')",
+   "nom": "execProcAction",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-etapes.ts",
+   "ligne": 147,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcRejeter()",
+   "nom": "execProcRejeter",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-etapes.ts",
+   "ligne": 148,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcAction('send','proc_msg_notif_transmise')",
+   "nom": "execProcAction",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-etapes.ts",
+   "ligne": 151,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcRenvoyerSoumission()",
+   "nom": "execProcRenvoyerSoumission",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-etapes.ts",
+   "ligne": 156,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcValiderAccord()",
+   "nom": "execProcValiderAccord",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-etat.ts",
+   "ligne": 100,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "${e.onClick}",
+   "nom": "${}",
+   "indecidable": true,
+   "raison": "sans nom",
+   "exerce": null
+  },
+  {
+   "fichier": "frontend/execution/processus-historique.ts",
+   "ligne": 203,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcNouvelleActivite('${n.id}')",
+   "nom": "execProcNouvelleActivite",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-historique.ts",
+   "ligne": 236,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "if(!event.target.closest('button'))execOpenActiviteProcessus('hors-plan','${n.id}')",
+   "nom": "execOpenActiviteProcessus",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-historique.ts",
+   "ligne": 247,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcHistorique('hors-plan','${n.id}')",
+   "nom": "execProcHistorique",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-historique.ts",
+   "ligne": 262,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.classList.toggle('expanded')",
+   "nom": "this.parentElement.classList.toggle",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-historique.ts",
+   "ligne": 266,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-historique.ts",
+   "ligne": 268,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execArchiverHorsPlan()",
+   "nom": "execArchiverHorsPlan",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-hors-plan.ts",
+   "ligne": 42,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "execProcHpBornerDates()",
+   "nom": "execProcHpBornerDates",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-hors-plan.ts",
+   "ligne": 46,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execProcHpSecteurs()",
+   "nom": "execProcHpSecteurs",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-hors-plan.ts",
+   "ligne": 53,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execProcHpPrestataires()",
+   "nom": "execProcHpPrestataires",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-hors-plan.ts",
+   "ligne": 85,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execProcHpBornerDates()",
+   "nom": "execProcHpBornerDates",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-hors-plan.ts",
+   "ligne": 89,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execProcHpBornerDates()",
+   "nom": "execProcHpBornerDates",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-hors-plan.ts",
+   "ligne": 122,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseSlider()",
+   "nom": "execCloseSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-hors-plan.ts",
+   "ligne": 123,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcCreerHorsPlan(${n ? `'${n.id}'` : ''})",
+   "nom": "execProcCreerHorsPlan",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-hors-plan.ts",
+   "ligne": 129,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseSlider()",
+   "nom": "execCloseSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-hors-plan.ts",
+   "ligne": 231,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execProcHpCocherSousActivite(this)",
+   "nom": "execProcHpCocherSousActivite",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-hors-plan.ts",
+   "ligne": 238,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execProcHpCocherTheme(this)",
+   "nom": "execProcHpCocherTheme",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/processus-ouverture.ts",
+   "ligne": 82,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execProcRetourListe()",
+   "nom": "execProcRetourListe",
    "exerce": true
   },
   {

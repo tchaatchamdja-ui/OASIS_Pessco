@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-01",
+ "releve": "2026-12-02",
  "gestesNommes": 323,
  "occurrences": 518,
  "exerces": 320,
@@ -340,588 +340,6 @@
    "source": "div.addEventListener('click', (e) => { if (e.target === div) shellCloseModal(); });",
    "id": null,
    "exerce": null
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 28,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "EXEC_STATE.currentConstSub='suivi';execRenderPage();",
-   "nom": "EXEC_STATE.currentConstSub",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 31,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "EXEC_STATE.currentConstSub='terrain';execRenderPage();",
-   "nom": "EXEC_STATE.currentConstSub",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 34,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "EXEC_STATE.currentConstSub='list';execRenderPage();",
-   "nom": "EXEC_STATE.currentConstSub",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 106,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "${actionLigne}",
-   "nom": "${}",
-   "indecidable": true,
-   "raison": "sans nom",
-   "exerce": null
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 115,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();",
-   "nom": "event.stopPropagation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 121,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenConstatationDirecteFormById('${c.id}')",
-   "nom": "execOpenConstatationDirecteFormById",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 124,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenConstatationDirecteSlider('${c.id}')",
-   "nom": "execOpenConstatationDirecteSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 125,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenConstatationDirecteSlider('${c.id}')",
-   "nom": "execOpenConstatationDirecteSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 127,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenConstatationDirecteSlider('${c.id}')",
-   "nom": "execOpenConstatationDirecteSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 129,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenConstatationDirecteSlider('${c.id}')",
-   "nom": "execOpenConstatationDirecteSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 132,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenPACSlider('${c.id}')",
-   "nom": "execOpenPACSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 133,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenDossierSlider('${c.dossier_id}','constatations')",
-   "nom": "execOpenDossierSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 135,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execDeleteConstatation('${c.id}')",
-   "nom": "execDeleteConstatation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 175,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenConstatationDirecteForm()",
-   "nom": "execOpenConstatationDirecteForm",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 242,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execExporterConstatationsPdf()",
-   "nom": "execExporterConstatationsPdf",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 245,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execExporterConstatationsXlsx()",
-   "nom": "execExporterConstatationsXlsx",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 489,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execTerrainBasculer(${i})",
-   "nom": "execTerrainBasculer",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 497,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "event.stopPropagation();execOpenPACSlider('${c.id}')",
-   "nom": "execOpenPACSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 647,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.remove()",
-   "nom": "this.parentElement.remove",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 761,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.classList.toggle('expanded')",
-   "nom": "this.parentElement.classList.toggle",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 841,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCdBasculerCommentaires()",
-   "nom": "execCdBasculerCommentaires",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 846,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCdBasculerCommentaires()",
-   "nom": "execCdBasculerCommentaires",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 855,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execCdCommentaireChamp(${i}, 'cible', this.value)",
-   "nom": "execCdCommentaireChamp",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 862,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCdRetirerCommentaire(${i})",
-   "nom": "execCdRetirerCommentaire",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 865,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "execCdCommentaireChamp(${i}, 'texte', this.value)",
-   "nom": "execCdCommentaireChamp",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 879,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCdBasculerVersion(${v.version})",
-   "nom": "execCdBasculerVersion",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 903,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCdAjouterCommentaire()",
-   "nom": "execCdAjouterCommentaire",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 905,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCdEnregistrerCommentaires()",
-   "nom": "execCdEnregistrerCommentaires",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1020,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCdBasculerVersion('r${v.version}')",
-   "nom": "execCdBasculerVersion",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1066,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCdConsulter('${e.id}')",
-   "nom": "execCdConsulter",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1079,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execRetourVolet()",
-   "nom": "execRetourVolet",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1119,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSaveConstatationDirecte('${c.id || ''}', true)",
-   "nom": "execSaveConstatationDirecte",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1135,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execCdOnPrestataireChange()",
-   "nom": "execCdOnPrestataireChange",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1150,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execCdCalcDateDue()",
-   "nom": "execCdCalcDateDue",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1173,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execCdOnSecteurChange()",
-   "nom": "execCdOnSecteurChange",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1185,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "document.getElementById('cd_ref_input').focus()",
-   "nom": "document.getElementById",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1188,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.remove()",
-   "nom": "this.parentElement.remove",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1193,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execCdAddRef(this.value);this.value='';",
-   "nom": "execCdAddRef",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1194,
-   "forme": "en ligne",
-   "evenement": "keydown",
-   "source": "if(event.key==='Enter'){event.preventDefault();execCdAddRef(this.value);this.value='';}",
-   "nom": "execCdAddRef",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1217,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execApplyCriticiteDelai('cd_criticite','cd_delai','execCdCalcDateDue')",
-   "nom": "execApplyCriticiteDelai",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1229,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "execCdCalcDateDue()",
-   "nom": "execCdCalcDateDue",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1229,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execCdCalcDateDue()",
-   "nom": "execCdCalcDateDue",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1252,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.remove()",
-   "nom": "this.parentElement.remove",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1255,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "document.getElementById('cd_proof_input').click()",
-   "nom": "document.getElementById",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1257,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execCdUploadProof(this.files)",
-   "nom": "execCdUploadProof",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1265,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseSlider()",
-   "nom": "execCloseSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1266,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execFicheConstatPdf('${c.id}')",
-   "nom": "execFicheConstatPdf",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1267,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSaveConstatationDirecte('${c.id || ''}', false)",
-   "nom": "execSaveConstatationDirecte",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1302,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.remove()",
-   "nom": "this.parentElement.remove",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1425,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execRenvoyerConstatationModal('${fnc.id}')",
-   "nom": "execRenvoyerConstatationModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1426,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execRejeterConstatationModal('${fnc.id}')",
-   "nom": "execRejeterConstatationModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1427,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execValidateConstatationDirecte('${fnc.id}')",
-   "nom": "execValidateConstatationDirecte",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1514,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseSlider()",
-   "nom": "execCloseSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1515,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execFicheConstatPdf('${fnc.id}')",
-   "nom": "execFicheConstatPdf",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1517,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseSlider();execOpenConstatationDirecteForm(${JSON.stringify(fnc).replace(/",
-   "nom": "execCloseSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1597,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.nextElementSibling.click()",
-   "nom": "this.nextElementSibling.click",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1600,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "execCourrielAjouterFichiers(this)",
-   "nom": "execCourrielAjouterFichiers",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1605,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execTransmettreConstatation('${fnc.id}')",
-   "nom": "execTransmettreConstatation",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1675,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "document.getElementById('exec_comment_modal').remove()",
-   "nom": "document.getElementById",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1719,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "document.getElementById('${id}').remove()",
-   "nom": "document.getElementById",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1666,
-   "forme": "propriété",
-   "evenement": "click",
-   "source": "e => { if (e.target === el) el.remove(); }",
-   "id": null,
-   "nom": "((e) => { if (e.target === el) el.remove(); })",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1680,
-   "forme": "propriété",
-   "evenement": "click",
-   "source": "() => {\n        const txt = (document.getElementById('exec_comment_text')?.value || '').trim();\n        if (!txt) { _exe",
-   "id": null,
-   "nom": "(() => { const txt = (document.getElementById(\"exec_comment_text\")?.value || \"\").trim(); if (!txt) { _execToast(te(\"commentaire_obligatoire\"), \"warning\"); return; } el.remove(); onConfirm(txt); })",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1713,
-   "forme": "propriété",
-   "evenement": "click",
-   "source": "(ev) => { if (ev.target === el) el.remove(); }",
-   "id": null,
-   "nom": "((ev) => { if (ev.target === el) el.remove(); })",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-constatations.js",
-   "ligne": 1724,
-   "forme": "propriété",
-   "evenement": "click",
-   "source": "async () => {\n        el.remove();\n        await action();\n    }",
-   "id": null,
-   "nom": "(async () => { el.remove(); await action(); })",
-   "exerce": true
   },
   {
    "fichier": "public/modules/execution/js/exec-processus.js",
@@ -2115,6 +1533,588 @@
    "evenement": "click",
    "source": "this.parentElement.remove()",
    "nom": "this.parentElement.remove",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-commentaires.ts",
+   "ligne": 78,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCdBasculerCommentaires()",
+   "nom": "execCdBasculerCommentaires",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-commentaires.ts",
+   "ligne": 83,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCdBasculerCommentaires()",
+   "nom": "execCdBasculerCommentaires",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-commentaires.ts",
+   "ligne": 92,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execCdCommentaireChamp(${i}, 'cible', this.value)",
+   "nom": "execCdCommentaireChamp",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-commentaires.ts",
+   "ligne": 99,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCdRetirerCommentaire(${i})",
+   "nom": "execCdRetirerCommentaire",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-commentaires.ts",
+   "ligne": 102,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "execCdCommentaireChamp(${i}, 'texte', this.value)",
+   "nom": "execCdCommentaireChamp",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-commentaires.ts",
+   "ligne": 116,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCdBasculerVersion(${v.version})",
+   "nom": "execCdBasculerVersion",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-commentaires.ts",
+   "ligne": 140,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCdAjouterCommentaire()",
+   "nom": "execCdAjouterCommentaire",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-commentaires.ts",
+   "ligne": 142,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCdEnregistrerCommentaires()",
+   "nom": "execCdEnregistrerCommentaires",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-commentaires.ts",
+   "ligne": 258,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCdBasculerVersion('r${v.version}')",
+   "nom": "execCdBasculerVersion",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-decisions.ts",
+   "ligne": 27,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "document.getElementById('exec_comment_modal').remove()",
+   "nom": "document.getElementById",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-decisions.ts",
+   "ligne": 71,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "document.getElementById('${id}').remove()",
+   "nom": "document.getElementById",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-decisions.ts",
+   "ligne": 18,
+   "forme": "propriété",
+   "evenement": "click",
+   "source": "e => { if (e.target === el) el.remove(); }",
+   "id": null,
+   "nom": "((e) => { if (e.target === el) el.remove(); })",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-decisions.ts",
+   "ligne": 32,
+   "forme": "propriété",
+   "evenement": "click",
+   "source": "() => {\n        const txt = ((document.getElementById('exec_comment_text') as HTMLTextAreaElement | null)?.value || '').",
+   "id": null,
+   "nom": "(() => { const txt = (document.getElementById(\"exec_comment_text\")?.value || \"\").trim(); if (!txt) { toastDe()(te(\"commentaire_obligatoire\"), \"warning\"); return; } el.remove(); onConfirm(txt); })",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-decisions.ts",
+   "ligne": 65,
+   "forme": "propriété",
+   "evenement": "click",
+   "source": "(ev) => { if (ev.target === el) el.remove(); }",
+   "id": null,
+   "nom": "((ev) => { if (ev.target === el) el.remove(); })",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-decisions.ts",
+   "ligne": 76,
+   "forme": "propriété",
+   "evenement": "click",
+   "source": "async () => {\n        el.remove();\n        await action();\n    }",
+   "id": null,
+   "nom": "(async () => { el.remove(); await action(); })",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-etat.ts",
+   "ligne": 134,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.classList.toggle('expanded')",
+   "nom": "this.parentElement.classList.toggle",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-export.ts",
+   "ligne": 29,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execExporterConstatationsPdf()",
+   "nom": "execExporterConstatationsPdf",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-export.ts",
+   "ligne": 32,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execExporterConstatationsXlsx()",
+   "nom": "execExporterConstatationsXlsx",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 82,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.remove()",
+   "nom": "this.parentElement.remove",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 107,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCdConsulter('${e.id}')",
+   "nom": "execCdConsulter",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 120,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execRetourVolet()",
+   "nom": "execRetourVolet",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 160,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSaveConstatationDirecte('${c.id || ''}', true)",
+   "nom": "execSaveConstatationDirecte",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 176,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execCdOnPrestataireChange()",
+   "nom": "execCdOnPrestataireChange",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 191,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execCdCalcDateDue()",
+   "nom": "execCdCalcDateDue",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 214,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execCdOnSecteurChange()",
+   "nom": "execCdOnSecteurChange",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 226,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "document.getElementById('cd_ref_input').focus()",
+   "nom": "document.getElementById",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 229,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.remove()",
+   "nom": "this.parentElement.remove",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 234,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execCdAddRef(this.value);this.value='';",
+   "nom": "execCdAddRef",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 235,
+   "forme": "en ligne",
+   "evenement": "keydown",
+   "source": "if(event.key==='Enter'){event.preventDefault();execCdAddRef(this.value);this.value='';}",
+   "nom": "execCdAddRef",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 258,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execApplyCriticiteDelai('cd_criticite','cd_delai','execCdCalcDateDue')",
+   "nom": "execApplyCriticiteDelai",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 270,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "execCdCalcDateDue()",
+   "nom": "execCdCalcDateDue",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 270,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execCdCalcDateDue()",
+   "nom": "execCdCalcDateDue",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 293,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.remove()",
+   "nom": "this.parentElement.remove",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 296,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "document.getElementById('cd_proof_input').click()",
+   "nom": "document.getElementById",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 298,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execCdUploadProof(this.files)",
+   "nom": "execCdUploadProof",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 306,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseSlider()",
+   "nom": "execCloseSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 307,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execFicheConstatPdf('${c.id}')",
+   "nom": "execFicheConstatPdf",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 308,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSaveConstatationDirecte('${c.id || ''}', false)",
+   "nom": "execSaveConstatationDirecte",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-formulaire.ts",
+   "ligne": 343,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.remove()",
+   "nom": "this.parentElement.remove",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-liste.ts",
+   "ligne": 30,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "EXEC_STATE.currentConstSub='suivi';execRenderPage();",
+   "nom": "EXEC_STATE.currentConstSub",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-liste.ts",
+   "ligne": 33,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "EXEC_STATE.currentConstSub='terrain';execRenderPage();",
+   "nom": "EXEC_STATE.currentConstSub",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-liste.ts",
+   "ligne": 36,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "EXEC_STATE.currentConstSub='list';execRenderPage();",
+   "nom": "EXEC_STATE.currentConstSub",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-liste.ts",
+   "ligne": 109,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "${actionLigne}",
+   "nom": "${}",
+   "indecidable": true,
+   "raison": "sans nom",
+   "exerce": null
+  },
+  {
+   "fichier": "frontend/execution/constatations-liste.ts",
+   "ligne": 118,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();",
+   "nom": "event.stopPropagation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-liste.ts",
+   "ligne": 124,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenConstatationDirecteFormById('${c.id}')",
+   "nom": "execOpenConstatationDirecteFormById",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-liste.ts",
+   "ligne": 127,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenConstatationDirecteSlider('${c.id}')",
+   "nom": "execOpenConstatationDirecteSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-liste.ts",
+   "ligne": 128,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenConstatationDirecteSlider('${c.id}')",
+   "nom": "execOpenConstatationDirecteSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-liste.ts",
+   "ligne": 130,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenConstatationDirecteSlider('${c.id}')",
+   "nom": "execOpenConstatationDirecteSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-liste.ts",
+   "ligne": 132,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenConstatationDirecteSlider('${c.id}')",
+   "nom": "execOpenConstatationDirecteSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-liste.ts",
+   "ligne": 135,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenPACSlider('${c.id}')",
+   "nom": "execOpenPACSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-liste.ts",
+   "ligne": 136,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenDossierSlider('${c.dossier_id}','constatations')",
+   "nom": "execOpenDossierSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-liste.ts",
+   "ligne": 138,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execDeleteConstatation('${c.id}')",
+   "nom": "execDeleteConstatation",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-liste.ts",
+   "ligne": 202,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenConstatationDirecteForm()",
+   "nom": "execOpenConstatationDirecteForm",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-terrain.ts",
+   "ligne": 60,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execTerrainBasculer(${i})",
+   "nom": "execTerrainBasculer",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-terrain.ts",
+   "ligne": 68,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "event.stopPropagation();execOpenPACSlider('${c.id}')",
+   "nom": "execOpenPACSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-volet.ts",
+   "ligne": 68,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execRenvoyerConstatationModal('${f.id}')",
+   "nom": "execRenvoyerConstatationModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-volet.ts",
+   "ligne": 69,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execRejeterConstatationModal('${f.id}')",
+   "nom": "execRejeterConstatationModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-volet.ts",
+   "ligne": 70,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execValidateConstatationDirecte('${f.id}')",
+   "nom": "execValidateConstatationDirecte",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-volet.ts",
+   "ligne": 157,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseSlider()",
+   "nom": "execCloseSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-volet.ts",
+   "ligne": 158,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execFicheConstatPdf('${f.id}')",
+   "nom": "execFicheConstatPdf",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-volet.ts",
+   "ligne": 160,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseSlider();execOpenConstatationDirecteForm(${JSON.stringify(f).replace(/",
+   "nom": "execCloseSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-volet.ts",
+   "ligne": 240,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.nextElementSibling.click()",
+   "nom": "this.nextElementSibling.click",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-volet.ts",
+   "ligne": 243,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "execCourrielAjouterFichiers(this)",
+   "nom": "execCourrielAjouterFichiers",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/constatations-volet.ts",
+   "ligne": 248,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execTransmettreConstatation('${fnc.id}')",
+   "nom": "execTransmettreConstatation",
    "exerce": true
   },
   {

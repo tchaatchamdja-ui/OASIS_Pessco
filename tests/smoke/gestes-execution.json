@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-02",
+ "releve": "2026-12-03",
  "gestesNommes": 323,
  "occurrences": 518,
  "exerces": 320,
@@ -39,287 +39,6 @@
    "evenement": "click",
    "nom": "{ window.location.href = '/modules/droits/index.",
    "source": "() => { window.location.href = '/modules/droits/index.html?module=SURV'; }",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 840,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execNavigateTo('${key}')",
-   "nom": "execNavigateTo",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 851,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execNavigateTo('${key}')",
-   "nom": "execNavigateTo",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 870,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSetTheme('${th}')",
-   "nom": "execSetTheme",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 875,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execSetLang('${l.toLowerCase()}')",
-   "nom": "execSetLang",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 879,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execToggleSidebar()",
-   "nom": "execToggleSidebar",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 883,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execToggleMobileSidebar()",
-   "nom": "execToggleMobileSidebar",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 887,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execToggleMobileSidebar()",
-   "nom": "execToggleMobileSidebar",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 896,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execToggleNotifPanel()",
-   "nom": "execToggleNotifPanel",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1018,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execOpenExchangeSlider('${n.id}')",
-   "nom": "execOpenExchangeSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1023,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execAccuserReception('${n.id}')",
-   "nom": "execAccuserReception",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1029,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execPreviewNotification('${n.id}')",
-   "nom": "execPreviewNotification",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1188,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "document.getElementById('execNotifPanel')?.remove()",
-   "nom": "document.getElementById",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1285,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseSlider()",
-   "nom": "execCloseSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1359,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execCloseSlider()",
-   "nom": "execCloseSlider",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1486,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "EXEC_STATE.filters.domaine=this.value;EXEC_STATE.filters.secteur='';${onchangeFunc}",
-   "nom": "EXEC_STATE.filters.domaine",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1489,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "EXEC_STATE.filters.secteur=this.value;${onchangeFunc}",
-   "nom": "EXEC_STATE.filters.secteur",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1492,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "EXEC_STATE.filters.prestataire=this.value;${onchangeFunc}",
-   "nom": "EXEC_STATE.filters.prestataire",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1514,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "EXEC_STATE.filters.annee=this.value;${onchangeFunc}",
-   "nom": "EXEC_STATE.filters.annee",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1519,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "EXEC_STATE.filters.trimestre=this.value;${onchangeFunc}",
-   "nom": "EXEC_STATE.filters.trimestre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1535,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "EXEC_STATE.filters.criticite=this.value;${onchangeFunc}",
-   "nom": "EXEC_STATE.filters.criticite",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1543,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "EXEC_STATE.filters.type_supervision=this.value;${onchangeFunc}",
-   "nom": "EXEC_STATE.filters.type_supervision",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1551,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "EXEC_STATE.filters.mode_supervision=this.value;${onchangeFunc}",
-   "nom": "EXEC_STATE.filters.mode_supervision",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1560,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "EXEC_STATE.filters.avancement=this.value;${onchangeFunc}",
-   "nom": "EXEC_STATE.filters.avancement",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1568,
-   "forme": "en ligne",
-   "evenement": "change",
-   "source": "EXEC_STATE.filters.statut=this.value;${onchangeFunc}",
-   "nom": "EXEC_STATE.filters.statut",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1572,
-   "forme": "en ligne",
-   "evenement": "input",
-   "source": "_pesSearchInput(this, () => { EXEC_STATE.filters.search=document.getElementById('exec-filter-search').value; ${onchangeF",
-   "nom": "_pesSearchInput",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1577,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "execResetFilters()",
-   "nom": "execResetFilters",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1586,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "EXEC_STATE.filters.trimestre='';${onchangeFunc}",
-   "nom": "EXEC_STATE.filters.trimestre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1588,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "EXEC_STATE.filters.trimestre='${q}';${onchangeFunc}",
-   "nom": "EXEC_STATE.filters.trimestre",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1604,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "this.parentElement.classList.toggle('expanded')",
-   "nom": "this.parentElement.classList.toggle",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1276,
-   "forme": "propriété",
-   "evenement": "click",
-   "source": "() => execCloseSlider()",
-   "id": null,
-   "nom": "(() => execCloseSlider())",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-app.js",
-   "ligne": 1227,
-   "forme": "écouteur",
-   "evenement": "click",
-   "nom": "document:click",
-   "source": "document.addEventListener('click', handler);",
-   "id": null,
    "exerce": true
   },
   {
@@ -944,6 +663,287 @@
    "evenement": "click",
    "source": "execCloseDossier('${dossierId}')",
    "nom": "execCloseDossier",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-cloche.ts",
+   "ligne": 170,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "document.getElementById('execNotifPanel')?.remove()",
+   "nom": "document.getElementById",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-cloche.ts",
+   "ligne": 209,
+   "forme": "écouteur",
+   "evenement": "click",
+   "nom": "document:click",
+   "source": "document.addEventListener('click', handler);",
+   "id": null,
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-coquille.ts",
+   "ligne": 155,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execNavigateTo('${key}')",
+   "nom": "execNavigateTo",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-coquille.ts",
+   "ligne": 166,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execNavigateTo('${key}')",
+   "nom": "execNavigateTo",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-coquille.ts",
+   "ligne": 185,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSetTheme('${th}')",
+   "nom": "execSetTheme",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-coquille.ts",
+   "ligne": 190,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execSetLang('${l.toLowerCase()}')",
+   "nom": "execSetLang",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-coquille.ts",
+   "ligne": 194,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execToggleSidebar()",
+   "nom": "execToggleSidebar",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-coquille.ts",
+   "ligne": 198,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execToggleMobileSidebar()",
+   "nom": "execToggleMobileSidebar",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-coquille.ts",
+   "ligne": 202,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execToggleMobileSidebar()",
+   "nom": "execToggleMobileSidebar",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-coquille.ts",
+   "ligne": 211,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execToggleNotifPanel()",
+   "nom": "execToggleNotifPanel",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-coquille.ts",
+   "ligne": 333,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execOpenExchangeSlider('${n.id}')",
+   "nom": "execOpenExchangeSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-coquille.ts",
+   "ligne": 338,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execAccuserReception('${n.id}')",
+   "nom": "execAccuserReception",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-coquille.ts",
+   "ligne": 344,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execPreviewNotification('${n.id}')",
+   "nom": "execPreviewNotification",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-filtres.ts",
+   "ligne": 137,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "EXEC_STATE.filters.domaine=this.value;EXEC_STATE.filters.secteur='';${onchangeFunc}",
+   "nom": "EXEC_STATE.filters.domaine",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-filtres.ts",
+   "ligne": 140,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "EXEC_STATE.filters.secteur=this.value;${onchangeFunc}",
+   "nom": "EXEC_STATE.filters.secteur",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-filtres.ts",
+   "ligne": 143,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "EXEC_STATE.filters.prestataire=this.value;${onchangeFunc}",
+   "nom": "EXEC_STATE.filters.prestataire",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-filtres.ts",
+   "ligne": 165,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "EXEC_STATE.filters.annee=this.value;${onchangeFunc}",
+   "nom": "EXEC_STATE.filters.annee",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-filtres.ts",
+   "ligne": 170,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "EXEC_STATE.filters.trimestre=this.value;${onchangeFunc}",
+   "nom": "EXEC_STATE.filters.trimestre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-filtres.ts",
+   "ligne": 186,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "EXEC_STATE.filters.criticite=this.value;${onchangeFunc}",
+   "nom": "EXEC_STATE.filters.criticite",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-filtres.ts",
+   "ligne": 194,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "EXEC_STATE.filters.type_supervision=this.value;${onchangeFunc}",
+   "nom": "EXEC_STATE.filters.type_supervision",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-filtres.ts",
+   "ligne": 202,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "EXEC_STATE.filters.mode_supervision=this.value;${onchangeFunc}",
+   "nom": "EXEC_STATE.filters.mode_supervision",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-filtres.ts",
+   "ligne": 211,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "EXEC_STATE.filters.avancement=this.value;${onchangeFunc}",
+   "nom": "EXEC_STATE.filters.avancement",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-filtres.ts",
+   "ligne": 219,
+   "forme": "en ligne",
+   "evenement": "change",
+   "source": "EXEC_STATE.filters.statut=this.value;${onchangeFunc}",
+   "nom": "EXEC_STATE.filters.statut",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-filtres.ts",
+   "ligne": 223,
+   "forme": "en ligne",
+   "evenement": "input",
+   "source": "_pesSearchInput(this, () => { EXEC_STATE.filters.search=document.getElementById('exec-filter-search').value; ${onchangeF",
+   "nom": "_pesSearchInput",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-filtres.ts",
+   "ligne": 228,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execResetFilters()",
+   "nom": "execResetFilters",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-filtres.ts",
+   "ligne": 237,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "EXEC_STATE.filters.trimestre='';${onchangeFunc}",
+   "nom": "EXEC_STATE.filters.trimestre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-filtres.ts",
+   "ligne": 239,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "EXEC_STATE.filters.trimestre='${q}';${onchangeFunc}",
+   "nom": "EXEC_STATE.filters.trimestre",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-filtres.ts",
+   "ligne": 255,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "this.parentElement.classList.toggle('expanded')",
+   "nom": "this.parentElement.classList.toggle",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-volet.ts",
+   "ligne": 69,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseSlider()",
+   "nom": "execCloseSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-volet.ts",
+   "ligne": 143,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "execCloseSlider()",
+   "nom": "execCloseSlider",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/app-volet.ts",
+   "ligne": 60,
+   "forme": "propriété",
+   "evenement": "click",
+   "source": "() => requis('execCloseSlider')()",
+   "id": null,
+   "nom": "(() => requis(\"execCloseSlider\")())",
    "exerce": true
   },
   {

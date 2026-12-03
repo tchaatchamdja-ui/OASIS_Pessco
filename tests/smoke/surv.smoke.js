@@ -66,7 +66,14 @@ const { verifier } = require('./harness');
 // partagent (voir `surv-socle.js`).
 const { surSURV, M, MOT_DE_PASSE, RACINE } = require('./surv-socle');
 
-const SOURCE_NAV = path.join(RACINE, 'public', 'modules', 'execution', 'js', 'exec-app.js');
+// Les deux tables de navigation et l'aiguillage vivent dans la source TypeScript
+// de la coquille (n° 5.f.172) : le paquet servi est minifié, il ne se lit plus.
+const SOURCE_NAV = path.join(RACINE, 'frontend', 'execution', 'app-etat.ts');
+const SOURCE_AIG = path.join(RACINE, 'frontend', 'execution', 'app-coquille.ts');
+// Une table : `const NOM = {` ou `export const NOM: Record<…> = {`, refermée en colonne 0.
+const tableNav = (texte, nom) => new RegExp(`const ${nom}(?::[^=]*)? = \\{([\\s\\S]*?)\\n\\};`).exec(texte);
+// Ses clés, au premier niveau de la table : deux espaces dans la source TypeScript.
+const clesNav = (bloc) => [...bloc.matchAll(/^\s{2}(\w+):\s*\{/gm)].map((m) => m[1]);
 
 // ── Les pages que l'aiguillage sait rendre, et celles qu'un menu offre ──
 //
@@ -132,12 +139,12 @@ const PAGES_SANS_CHEMIN = {
 // pages se ressemblent, et seul le refus les distingue.
 function pagesDeclarees() {
   const texte = fs.readFileSync(SOURCE_NAV, 'utf8');
-  const bloc = /const EXEC_NAV = \{([\s\S]*?)\n\};/.exec(texte);
+  const bloc = tableNav(texte, 'EXEC_NAV');
   if (!bloc) {
-    throw new Error('refus : EXEC_NAV introuvable dans public/modules/execution/js/exec-app.js —'
+    throw new Error('refus : EXEC_NAV introuvable dans frontend/execution/app-etat.ts —'
       + ' le contrôle ne sait plus quelles pages l’écran déclare.');
   }
-  return [...bloc[1].matchAll(/^\s{4}(\w+):\s*\{/gm)].map((m) => m[1]);
+  return clesNav(bloc[1]);
 }
 
 // Les cas de l'aiguillage, et les clés des deux tables de navigation. Lus dans la
@@ -145,16 +152,18 @@ function pagesDeclarees() {
 // propre liste.
 function aiguillageEtMenus() {
   const texte = fs.readFileSync(SOURCE_NAV, 'utf8');
-  const rendues = [...texte.matchAll(/^\s*case '(\w+)': content = exec\w+\(\);/gm)].map((m) => m[1]);
+  // Un cas rend par la fonction nue, ou par son relais `requis('execRenderX')()`.
+  const rendues = [...fs.readFileSync(SOURCE_AIG, 'utf8')
+    .matchAll(/^\s*case '(\w+)': content = (?:requis\('exec\w+'\)|exec\w+)\(\);/gm)].map((m) => m[1]);
   const menus = new Set();
   for (const nom of ['EXEC_NAV', 'EXEC_NAV_PRESTATAIRE']) {
-    const bloc = new RegExp(`const ${nom} = \\{([\\s\\S]*?)\\n\\};`).exec(texte);
+    const bloc = tableNav(texte, nom);
     if (!bloc) continue;
-    for (const m of bloc[1].matchAll(/^\s{4}(\w+):\s*\{/gm)) menus.add(m[1]);
+    for (const k of clesNav(bloc[1])) menus.add(k);
   }
   if (!rendues.length || !menus.size) {
     throw new Error('refus : l’aiguillage de execRenderPage ou les tables de navigation ne se'
-      + ' lisent plus dans exec-app.js — le contrôle ne sait plus quelles pages existent.');
+      + ' lisent plus dans app-coquille.ts et app-etat.ts — le contrôle ne sait plus quelles pages existent.');
   }
   return { rendues, menus: [...menus] };
 }
@@ -396,9 +405,9 @@ module.exports = async function survSmoke(port) {
     // laissant l'autre intacte.
     jalon('circuit de la notification');
     // Le préfixe passe **en argument** de chaque évaluation, comme le reste de
-    // cette suite le fait. `EXEC_MODULE_API` est un `const` de premier niveau :
-    // une liaison du périmètre lexical, **absente de `window`** — à la
-    // différence de `EXEC_STATE`, que `exec-adapters.js` publie. Ma première
+    // cette suite le fait. `EXEC_MODULE_API` était un `const` de premier niveau :
+    // une liaison du périmètre lexical, **absente de `window`** — le sas de la
+    // coquille l'y pose depuis le n° 5.f.172, mais le préfixe reste ici. Ma première
     // rédaction lisait `window.EXEC_MODULE_API`, qui valait `undefined` :
     // l'adresse composée « undefined/notifications » rendait un 404, et
     // l'exception a emporté la suite.
@@ -3263,9 +3272,9 @@ module.exports = async function survSmoke(port) {
       let refusPrest = null;
       try {
         const texte = fs.readFileSync(SOURCE_NAV, 'utf8');
-        const bloc = /const EXEC_NAV_PRESTATAIRE = \{([\s\S]*?)\n\};/.exec(texte);
-        if (!bloc) throw new Error('EXEC_NAV_PRESTATAIRE introuvable dans exec-app.js');
-        prestDeclarees = [...bloc[1].matchAll(/^\s{4}(\w+):\s*\{/gm)].map((m) => m[1]);
+        const bloc = tableNav(texte, 'EXEC_NAV_PRESTATAIRE');
+        if (!bloc) throw new Error('EXEC_NAV_PRESTATAIRE introuvable dans app-etat.ts');
+        prestDeclarees = clesNav(bloc[1]);
       } catch (e) { refusPrest = e.message; }
       const prestManquantes = prestDeclarees.filter((p) => !(enPrestataire.pages || []).includes(p));
       const prestInattendues = (enPrestataire.pages || []).filter((p) => !prestDeclarees.includes(p));

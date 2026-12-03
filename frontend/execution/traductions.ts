@@ -21,10 +21,11 @@
 //
 // ── D'où viennent la langue et le chargeur ──
 //
-// `EXEC_STATE` est une globale **lexicale** de `exec-app.js`, resté en
-// JavaScript : on la lit par son nom, comme l'ancien, ce qu'un paquet IIFE
-// chargé par une balise classique résout dans la portée globale partagée des
-// scripts. Sans garde, comme l'ancien : `te` appelé avant `exec-app.js` lève.
+// `EXEC_STATE` était une globale **lexicale** de `exec-app.js` ; le sas
+// `exec-app` la pose sur `window` depuis le n° 5.f.172. On la lit par son nom,
+// comme l'ancien, ce qu'un paquet IIFE chargé par une balise classique résout
+// dans la portée globale. Sans garde, comme l'ancien : `te` appelé avant le
+// paquet `exec-app.js` lève.
 // `oasisCharger` et `PORTAL_TRANSLATIONS` sont lus par leur nom sous `typeof`,
 // comme l'ancien.
 //

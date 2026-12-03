@@ -10,9 +10,10 @@
 //
 // ── L'état, les icônes, la racine de l'API ──
 //
-// `EXEC_STATE`, `EXEC_ICONS` et `EXEC_MODULE_API` sont des `const` du premier
-// niveau de `exec-app.js`, encore en JavaScript : des globales lexicales, que
-// les fichiers de SURV lisent par leur nom. On les lit de même — esbuild
+// `EXEC_STATE`, `EXEC_ICONS` et `EXEC_MODULE_API` étaient des `const` du premier
+// niveau de `exec-app.js` : des globales lexicales, que les fichiers de SURV
+// lisent par leur nom. Le sas `exec-app` les pose désormais sur `window`, au
+// même rang (n° 5.f.172), où ce nom les trouve. On les lit de même — esbuild
 // laisse intact un nom qu'il ne connaît pas, et la page le résout dans la
 // portée globale des scripts classiques. On ne les importe pas : l'état
 // cesserait d'être un. Absentes, elles lèvent `ReferenceError`, comme l'ancien.
@@ -67,6 +68,9 @@
 // | `shellShowModal`, `shellCloseModal`, `shellShowToast` | `exec-boot.js`, la fenêtre et les annonces de la coquille (n° 5.f.155) |
 // | `oasisConfirmer` | le socle (`oasis-toast`) ; `exec-processus.js` le **remplace un instant** sur `window`, d'où la lecture à l'appel |
 // | `te` | le sas `exec-i18n` (n° 5.f.153) |
+//
+// Ce que la table attribue à `exec-app.js`, le sas `exec-app` le pose sur
+// `window` depuis le n° 5.f.172, sous les mêmes noms et au même rang.
 //
 // Une `function` du premier niveau d'un script classique **est** une propriété
 // de `window` : la lire sur `window` au moment de l'appel, c'est lire ce que

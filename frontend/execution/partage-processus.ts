@@ -13,6 +13,7 @@
 // | `EXEC_STATE` | `exec-app.js`, un `const` du premier niveau, lu par son nom nu — ici sous la forme que le processus en lit |
 // | `_formatDatetime` | `exec-app.js`, une `function` du premier niveau — lue **comme valeur**, par son nom nu : l'historique n'appelle la date et l'heure que si le nom en porte une |
 // | `execNavigateTo`, `execSetLang`, `execSetTheme` | `exec-app.js`, des `function` du premier niveau ; les deux dernières sont **enveloppées** ici |
+// | (les trois lignes ci-dessus) | posés sur `window` par le sas `exec-app` depuis le n° 5.f.172, sous les mêmes noms et au même rang |
 // | `execPreviewNotification`, `execEditNotification`, `execOpenExchangeSlider` | le sas `exec-notifications` (n° 5.f.163) |
 // | `execStartNotification` | le sas `exec-plans` (n° 5.f.158) |
 // | `oasisDatesBorner`, `oasisDatesControler` | le socle (`oasis-dates`) |

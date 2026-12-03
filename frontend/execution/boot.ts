@@ -1,18 +1,23 @@
-/* Module « Exécution de la Surveillance » — pont de compatibilité PESSCO.
-   Le code applicatif (exec-app.js) est repris intégralement de PESSCO : il
-   attend les utilitaires que fournissait la coquille PESSCO (api, modales et
-   toasts « shell », libellés du portail). On les rétablit ici, à l'identique,
-   sans toucher au module lui-même.
-   Le socle OASIS (/shared/app/oasis-utils.js) n'est pas chargé sur cette page :
-   son `api()` ne gère ni FormData ni les réponses non-JSON (PDF, export XLSX)
-   dont ce module a besoin.
-   ─────────────────────────────────────────────────────────────────────── */
+// OASIS — « Exécution de la Surveillance » (SURV) : le pont de compatibilité
+// PESSCO — la traduction des routes, l'appel à l'API, le dépôt d'une pièce,
+// les clés d'un niveau de portée, la fenêtre et les annonces de la coquille
+// (ADR-003, 5.c — n° 5.f.173).
+//
+// Le code applicatif du module, repris de PESSCO, attend les utilitaires que
+// fournissait la coquille PESSCO. On les rétablit ici, à l'identique. Le socle
+// OASIS (`/shared/app/oasis-utils.js`) n'est pas chargé sur cette page : son
+// `api()` ne gère ni `FormData` ni les réponses non JSON (PDF, export XLSX)
+// dont ce module a besoin.
+//
+// L'indentation est celle d'`exec-boot.js` : le gabarit de la fenêtre porte
+// ses blancs dans le HTML qu'il rend.
+import { execApiRacine, messageErreur, requis, te } from './partage';
 
 // ── Correspondance des routes transverses PESSCO → socle OASIS ──
 // Le module appelle les API générales de PESSCO (utilisateurs, référentiels,
 // configuration AAC). OASIS les expose sous d'autres chemins ; la traduction
-// se fait ici, ce qui laisse exec-app.js identique à l'original.
-const EXEC_ROUTES_SOCLE = {
+// se fait ici, ce qui laisse la coquille du module identique à l'original.
+const EXEC_ROUTES_SOCLE: Record<string, string | undefined> = {
     '/api/auth/me': '/api/m/execution/moi',
     '/api/users': '/api/m/execution/utilisateurs',
     '/api/aac': '/api/m/execution/aac',
@@ -31,9 +36,10 @@ const EXEC_ROUTES_SOCLE = {
 // Dans OASIS elles appartiennent au module et vivent sous son préfixe.
 const EXEC_PREFIXE_CRUD = '/api/exec-';
 
-function execRoute(path) {
-    const [chemin, requete] = String(path).split('?');
-    let cible = EXEC_ROUTES_SOCLE[chemin];
+export function execRoute(path: string): string {
+    // `split` rend toujours au moins un morceau : le chemin est là.
+    const [chemin, requete] = String(path).split('?') as [string, ...string[]];
+    let cible: string | undefined = EXEC_ROUTES_SOCLE[chemin];
     // La table traduit une racine, pas une seule adresse : « /api/prestataires »
     // vaut aussi pour « /api/prestataires/{id} ». Sans cela, l'appel qui porte
     // un identifiant passait sans traduction et se perdait sur une route que le
@@ -51,23 +57,23 @@ function execRoute(path) {
 }
 
 // ── Appel API (version PESSCO : FormData et réponses binaires supportées) ──
-async function api(path, options = {}) {
+export async function api(path: string, options: RequestInit = {}): Promise<unknown> {
     path = execRoute(path);
-    const headers = { 'X-OASIS-Request': '1', ...(options.headers || {}) };
+    const headers: Record<string, string> = { 'X-OASIS-Request': '1', ...((options.headers || {}) as Record<string, string>) };
     if (!(options.body instanceof FormData)) headers['Content-Type'] = 'application/json';
     const res = await fetch(path, { ...options, headers, credentials: 'same-origin' });
     if (res.status === 401) {
         // Session perdue : le socle ramène la fenêtre entière à la connexion.
         // Le module vit en cadre — s'y rendre lui-même y aurait ouvert la page
         // de connexion, entourée de la coquille du portail.
-        oasisSessionPerdue();
-        throw new Error(oasisMessageErreur({ error: 'unauthenticated' }, res.status));
+        requis('oasisSessionPerdue')();
+        throw new Error(messageErreur({ error: 'unauthenticated' }, res.status));
     }
     if (!res.ok) {
         const err = await res.json().catch(() => ({}));
         // Le code suit le message : un appelant qui doit distinguer « n'existe
         // plus » d'une panne passagère le lit, au lieu de deviner.
-        const e = new Error(oasisMessageErreur(err, res.status));
+        const e: Error & { statut?: number } = new Error(messageErreur(err, res.status));
         e.statut = res.status;
         throw e;
     }
@@ -101,13 +107,13 @@ async function api(path, options = {}) {
 //
 // Elle passe par `api()`, qui relève le refus et le traduit : l'appelant n'a
 // plus qu'à le dire, et il doit le dire.
-async function execDeposerPiece(fichier, intitule) {
+export async function execDeposerPiece(fichier: unknown, intitule?: unknown): Promise<{ filename?: string; path?: string; size?: number }> {
     const fd = new FormData();
-    fd.append('file', fichier);
+    fd.append('file', fichier as Blob);
     // L'intitulé nomme la pièce quand l'écran en demande un ; à défaut, le nom
     // du fichier choisi sur le poste.
-    fd.append('nom', String(intitule || (fichier && fichier.name) || ''));
-    return api(`${EXEC_MODULE_API}/upload`, { method: 'POST', body: fd });
+    fd.append('nom', String(intitule || (fichier && (fichier as File).name) || ''));
+    return api(`${execApiRacine()}/upload`, { method: 'POST', body: fd }) as Promise<{ filename?: string; path?: string; size?: number }>;
 }
 
 // ── Un niveau de portée se nomme par son identifiant, ou par son code ──
@@ -140,12 +146,12 @@ async function execDeposerPiece(fichier, intitule) {
 // part et d'autre. Normaliser le référentiel aurait été l'autre voie — c'est
 // une migration de données, et elle casserait l'import d'un classeur où une AAC
 // écrit naturellement des codes.
-function execClesDePortee(ids, source) {
-    const cles = new Set();
+export function execClesDePortee(ids: unknown, source?: unknown): Set<string> {
+    const cles = new Set<string>();
     (Array.isArray(ids) ? ids : [ids]).filter(Boolean).forEach((brut) => {
         const cle = String(brut);
         cles.add(cle);
-        const x = (source || []).find((s) => String(s.id) === cle || String(s.code) === cle);
+        const x = ((source || []) as { id?: unknown; code?: unknown }[]).find((s) => String(s.id) === cle || String(s.code) === cle);
         if (x) {
             if (x.id) cles.add(String(x.id));
             if (x.code) cles.add(String(x.code));
@@ -159,7 +165,7 @@ const SHELL_ICONS = {
     close: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
 };
 
-function shellShowModal(title, bodyHtml, footerHtml = '') {
+export function shellShowModal(title: string, bodyHtml: string, footerHtml = ''): void {
     const existing = document.getElementById('shellModal');
     if (existing) existing.remove();
     const div = document.createElement('div');
@@ -174,12 +180,12 @@ function shellShowModal(title, bodyHtml, footerHtml = '') {
     div.addEventListener('click', (e) => { if (e.target === div) shellCloseModal(); });
 }
 
-function shellCloseModal() {
+export function shellCloseModal(): void {
     const modal = document.getElementById('shellModal');
     if (modal) modal.remove();
 }
 
-function shellShowToast(message, type = 'success') {
+export function shellShowToast(message: unknown, type = 'success'): unknown {
     if (typeof window.oasisToast !== 'function') { console.warn('[toast]', type, message); return null; }
     return window.oasisToast(message, type);
 }

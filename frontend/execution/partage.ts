@@ -70,7 +70,8 @@
 // | `te` | le sas `exec-i18n` (n° 5.f.153) |
 //
 // Ce que la table attribue à `exec-app.js`, le sas `exec-app` le pose sur
-// `window` depuis le n° 5.f.172, sous les mêmes noms et au même rang.
+// `window` depuis le n° 5.f.172, sous les mêmes noms et au même rang ; ce
+// qu'elle attribue à `exec-boot.js`, le sas `exec-boot` depuis le n° 5.f.173.
 //
 // Une `function` du premier niveau d'un script classique **est** une propriété
 // de `window` : la lire sur `window` au moment de l'appel, c'est lire ce que

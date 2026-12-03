@@ -15,7 +15,7 @@
 // | `_execPieceLien`, `_execCourrielFichiers` | le sas `exec-activites` (n° 5.f.168) |
 // | `_execDocHtml`, `_execFicheConstatCorps` | le sas `exec-pac-suivi` (n° 5.f.165) |
 // | `_execCommentaireSuiviHtml` | le sas `exec-pac-suivi` — appelé ici **avec deux arguments**, comme l'ancien |
-// | `api` | `exec-boot.js`, une `function` du premier niveau |
+// | `api` | `exec-boot.js`, une `function` du premier niveau — posée sur `window` par le sas `exec-boot` depuis le n° 5.f.173 |
 // | `oasisTelecharger` | le socle (`commun`) |
 import { requis } from './partage';
 import type { EtatCd } from './constatations-types';

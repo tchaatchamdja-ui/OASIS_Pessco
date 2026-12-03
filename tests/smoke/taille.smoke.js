@@ -1442,7 +1442,9 @@ module.exports = async function tailleSmoke() {
   // second ne casse personne.
   //
   // Un écran qui **déclare lui-même** le nom est hors de cause : SURV définit
-  // son propre `api`, qui traduit ses routes.
+  // son propre `api`, qui traduit ses routes. Depuis sa conversion (ADR-003,
+  // n° 5.f.173), c'est un sas de `frontend/<module>/globales/` qui le pose
+  // sur `window` : ses sas comptent comme l'écran lui-même.
   const SURFACE = JSON.parse(fs.readFileSync(path.join(__dirname, 'surface-socle.json'), 'utf8'));
   const poseParLeSocle = new Map();
   Object.entries(SURFACE).forEach(([fichier, noms]) => {
@@ -1457,12 +1459,16 @@ module.exports = async function tailleSmoke() {
       .matchAll(/\/shared\/(?:app|js)\/([\w-]+)\.js/g)].map((m) => m[1]));
     const scripts = fs.readdirSync(dossierJs).filter((f) => f.endsWith('.js'));
     const sources = scripts.map((f) => fs.readFileSync(path.join(dossierJs, f), 'utf8'));
+    const dossierSas = path.join(RACINE, 'frontend', path.basename(path.dirname(rel)), 'globales');
+    const sas = fs.existsSync(dossierSas)
+      ? fs.readdirSync(dossierSas).filter((f) => f.endsWith('.ts')).map((f) => fs.readFileSync(path.join(dossierSas, f), 'utf8'))
+      : [];
     poseParLeSocle.forEach((fichier, nom) => {
       if (charges.has(fichier)) return;
       // Déclaré par l'écran lui-même : le nom lui appartient.
       const sien = new RegExp(`(?:function\\s+${nom}\\b|window\\.${nom}\\s*=`
         + `|(?:const|let|var)\\s+${nom}\\b)`);
-      if (sources.some((s) => sien.test(s))) return;
+      if (sources.concat(sas).some((s) => sien.test(s))) return;
       // Les commentaires ne comptent pas : ils citent souvent le nom.
       const appel = new RegExp(`(?<![\\w$.])${nom}\\s*[([.]`);
       const coupables = scripts.filter((f, i) => appel.test(sources[i]

@@ -42,25 +42,6 @@
    "exerce": true
   },
   {
-   "fichier": "public/modules/execution/js/exec-boot.js",
-   "ligne": 169,
-   "forme": "en ligne",
-   "evenement": "click",
-   "source": "shellCloseModal()",
-   "nom": "shellCloseModal",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-boot.js",
-   "ligne": 174,
-   "forme": "écouteur",
-   "evenement": "click",
-   "nom": "div:click",
-   "source": "div.addEventListener('click', (e) => { if (e.target === div) shellCloseModal(); });",
-   "id": null,
-   "exerce": null
-  },
-  {
    "fichier": "frontend/execution/activites-liste.ts",
    "ligne": 89,
    "forme": "en ligne",
@@ -945,6 +926,25 @@
    "id": null,
    "nom": "(() => requis(\"execCloseSlider\")())",
    "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/boot.ts",
+   "ligne": 175,
+   "forme": "en ligne",
+   "evenement": "click",
+   "source": "shellCloseModal()",
+   "nom": "shellCloseModal",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/boot.ts",
+   "ligne": 180,
+   "forme": "écouteur",
+   "evenement": "click",
+   "nom": "div:click",
+   "source": "div.addEventListener('click', (e) => { if (e.target === div) shellCloseModal(); });",
+   "id": null,
+   "exerce": null
   },
   {
    "fichier": "frontend/execution/checklists-rendu.ts",

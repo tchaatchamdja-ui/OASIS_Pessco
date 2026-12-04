@@ -18334,7 +18334,14 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            qu'un prestataire ou un domaine est choisi, ni jamais pour un
            compte prestataire — les cartes « Activités en retard » et « À
            planifier » y valent 0. Le portage le garde à la lettre ; la
-           correction est une suite à part.
+           correction est une suite à part. *Faite le 4 décembre 2026* :
+           `execEtatsLignes` porte l'identifiant de l'organisme et le
+           secteur, et `surv-prestataire` mesure les deux cartes — en vue
+           Autorité, sans filtre puis par organisme, domaine et secteur ; en
+           vue Prestataire, à l'écran (10 sur 12 sans la correction, 12 sur 12
+           avec). Le type local `LigneADeclencher` et sa conversion
+           disparaissent de `tableau-situation.ts` : les lignes portent
+           désormais elles-mêmes ce qu'il ajoutait.
 
            **Des trous du banc, que les mutantes ont montrés.** La première
            passe — 954 mutantes, 2 000 scénarios chacune — en a laissé 140 en

@@ -8,6 +8,10 @@
 //   · `execViewFNC` — l'œil « Consulter » d'une constatation, dans le volet d'un
 //     dossier clôturé : l'organisme la lit sans pouvoir la modifier.
 //
+// Elle mesure aussi, en tête, les cartes « Activités en retard » et « À
+// planifier » du tableau de bord : en vue Prestataire, et en vue Autorité
+// filtrée par organisme, par domaine ou par secteur, elles restaient à zéro.
+//
 // ── Ils n'exigent pas une seconde session ──
 //
 // L'ADR les disait « hors de portée des suites » : offerts au seul compte qui
@@ -70,8 +74,100 @@ module.exports = async function survPrestataireSmoke(port) {
         return r.statut;
       };
 
+      // ── Les cartes « Activités en retard » et « À planifier » ──
+      // Elles comptent les activités qui attendent d'être déclenchées, prises
+      // dans la répartition du menu « États » et retenues par organisme et
+      // par secteur. Les lignes de cette répartition ne portaient que le *nom*
+      // de l'organisme : un compte prestataire, un filtre d'organisme ou de
+      // domaine n'en retenait aucune, et les deux cartes restaient à zéro.
+      // L'organisme attendu se lit ici sur l'activité du plan — non sur la
+      // ligne mesurée.
+      const mesurerCartes = (filtres) => page.evaluate(async (F) => {
+        const attendre = (ms) => new Promise((ok) => setTimeout(ok, ms));
+        const prestDe = {};
+        const secteurDe = {};
+        [...(EXEC_STATE.data.plansValidesPlanif || EXEC_STATE.data.plansValides || []),
+          ...(EXEC_STATE.data.plansArchivesPlanif || [])]
+          .forEach((p) => (p.activites || []).forEach((a) => {
+            prestDe[a.id] = a.prestataire_id || '';
+            secteurDe[a.id] = a.secteur_id || '';
+          }));
+        const organisme = {};
+        (EXEC_STATE.data.prestataires || []).forEach((p) => { organisme[p.id] = p; });
+        const domaineDe = (pId) => {
+          const p = organisme[pId] || {};
+          const s = (EXEC_STATE.data.secteurs || []).find((x) => x.id === p.secteur_id) || {};
+          return p.domaine_id || s.domaine_id || '';
+        };
+        const lignes = execEtatsRepartir().aDeclencher;
+        const r = { etats: lignes.length, role: (EXEC_STATE.user || {}).role_m3 };
+        // L'organisme le plus représenté parmi les activités à déclencher.
+        const parOrg = {};
+        lignes.forEach((l) => { const p = prestDe[l.activiteId]; if (p) parOrg[p] = (parOrg[p] || 0) + 1; });
+        r.organisme = Object.keys(parOrg).sort((a, b) => parOrg[b] - parOrg[a])[0] || '';
+        const total = (S) => S.actEnRetard + S.aDeclencher.length;
+        const compte = (garde) => lignes.filter((l) => {
+          const d = String(l.debut || '');
+          if (F.annee && d.slice(0, 4) !== String(F.annee)) return false;
+          if (F.trimestre && String(Math.ceil(parseInt(d.slice(5, 7), 10) / 3)) !== String(F.trimestre)) return false;
+          return garde(prestDe[l.activiteId] || '', l);
+        }).length;
+        const mesPrest = _execPortePrestataire(F.prestataire);
+        if (mesPrest) {
+          // Compte prestataire : sa portée, et les cartes que l'écran affiche.
+          r.portee = mesPrest;
+          r.attendu = compte((p) => mesPrest.includes(p));
+          r.calcule = total(_execSituationGenerale(F));
+          document.querySelector('.nav-btn[data-page="dashboard"]')?.click();
+          await attendre(2000);
+          const carte = (cle) => [...document.querySelectorAll('.oasis-kpi-tete')]
+            .find((t) => t.textContent.trim() === te(cle))
+            ?.closest('[style*="--kpi-color"]')?.querySelector('.oasis-kpi-value');
+          r.affiche = Number(carte('act_en_retard')?.textContent) + Number(carte('a_planifier')?.textContent);
+          return r;
+        }
+        // Autorité : sans filtre, les cartes reprennent les chiffres des États ;
+        // puis l'organisme, son domaine et son secteur au filtre.
+        const P = r.organisme;
+        const D = domaineDe(P);
+        // Le secteur d'une de ses activités : celui de l'activité d'abord,
+        // celui de l'organisme à défaut — comme le tableau de bord le lit.
+        const l0 = lignes.find((l) => prestDe[l.activiteId] === P) || {};
+        const S = secteurDe[l0.activiteId] || (organisme[P] || {}).secteur_id || '';
+        r.sansFiltre = { attendu: compte(() => true), calcule: total(_execSituationGenerale({ ...F })) };
+        r.prestataire = { attendu: compte((p) => p === P), calcule: total(_execSituationGenerale({ ...F, prestataire: P })) };
+        r.domaine = { id: D, attendu: compte((p) => domaineDe(p) === D), calcule: total(_execSituationGenerale({ ...F, domaine: D })) };
+        r.secteur = {
+          id: S,
+          attendu: compte((p, l) => (secteurDe[l.activiteId] || (organisme[p] || {}).secteur_id || '') === S),
+          calcule: total(_execSituationGenerale({ ...F, secteur: S })),
+        };
+        return r;
+      }, filtres || {});
+
       const ch = {};
       try {
+        // ── 0. Les activités à déclencher, au tableau de bord ──
+        jalon('prestataire : les cartes des activités à déclencher');
+        const aac = await mesurerCartes({});
+        const egal = (m) => !!m && m.attendu > 0 && m.calcule === m.attendu;
+        verifier('en vue Autorité, les cartes « en retard » et « à planifier » reprennent les chiffres des États',
+          aac.etats > 0 && egal(aac.sansFiltre) && aac.sansFiltre.attendu === aac.etats,
+          JSON.stringify({ etats: aac.etats, sansFiltre: aac.sansFiltre }));
+        verifier('filtrées par organisme, par domaine ou par secteur, elles comptent ses activités à déclencher',
+          !!aac.organisme && egal(aac.prestataire) && !!aac.domaine.id && egal(aac.domaine)
+          && !!aac.secteur.id && egal(aac.secteur),
+          JSON.stringify(aac));
+        if (aac.organisme) {
+          ch.cartesVue = await vue('prestataire', aac.organisme);
+          const prest = await mesurerCartes(await page.evaluate(() => ({ ...(EXEC_STATE.filters || {}) })));
+          ch.cartesRetour = await vue('aac');
+          verifier('en vue Prestataire, les cartes comptent les activités à déclencher de l’organisme, à l’écran',
+            ch.cartesVue === 200 && prest.role === 'M3_Prestataire'
+            && prest.attendu > 0 && prest.calcule === prest.attendu && prest.affiche === prest.attendu,
+            JSON.stringify(prest));
+        }
+
         // ── 1. La notification envoyée, côté Autorité ──
         jalon('prestataire : la notification envoyée');
         Object.assign(ch, await page.evaluate(async (api) => {

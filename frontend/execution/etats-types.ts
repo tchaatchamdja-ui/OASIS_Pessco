@@ -10,6 +10,7 @@ import type { ActivitePlan, Dossier, Inspecteur, NotificationExec, PlanExec, Rap
 /** Une notification, telle que les états la lisent. */
 export interface NotifEtat extends NotificationExec {
   prestataire_nom?: string;
+  secteur_id?: string;
   date_activite?: string;
   date_fin_effective?: string;
   date_soumission?: string;
@@ -55,6 +56,8 @@ export interface LigneEtat {
   planArchiveLe?: string | undefined;
   objet?: string | undefined;
   prestataire?: string | undefined;
+  prestataire_id?: string | undefined;
+  secteur_id?: string | undefined;
   debut?: string | undefined;
   fin?: string | undefined;
   responsable_id?: string | undefined;

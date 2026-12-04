@@ -38,6 +38,13 @@ export function execEtatsLignes(): LigneEtat[] {
         planArchive, planArchiveLe: planArchive ? (plan.archiver_le || '') : '',
         objet: a.objet || a.description || '',
         prestataire: a.prestataire_nom || '',
+        // Le nom s'affiche ; l'identifiant filtre. Le tableau de bord retient
+        // les lignes par organisme et par secteur : sans eux, un compte
+        // prestataire ou un filtre d'organisme, de domaine ou de secteur
+        // n'en retenait aucune, et ses cartes « Activités en retard » et
+        // « À planifier » restaient à zéro.
+        prestataire_id: a.prestataire_id || '',
+        secteur_id: a.secteur_id || '',
         debut: a.date_debut || '', fin: a.date_fin || '',
         responsable_id: a.responsable_id || '',
         responsable: nomResp(a.responsable_id) || '',
@@ -59,6 +66,8 @@ export function execEtatsLignes(): LigneEtat[] {
       planArchiveLe: Number(n.archive) === 1 ? (n.date_archivage || '') : '',
       objet: n.objet_activite || '',
       prestataire: n.prestataire_nom || '',
+      prestataire_id: n.prestataire_id || '',
+      secteur_id: n.secteur_id || '',
       debut: n.date_activite || '', fin: n.date_fin_effective || '',
       responsable_id: '', responsable: '',
       notif: n, dossier,

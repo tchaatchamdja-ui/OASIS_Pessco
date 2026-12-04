@@ -20,9 +20,6 @@ declare const EXEC_ETATS: EtatEtats;
 /** L'état de l'écran, lu au moment de l'appel. */
 export const etat = (): EtatTableau => EXEC_STATE;
 
-/** Une ligne « à déclencher » des États, telle que le tableau de bord la filtre. */
-type LigneADeclencher = LigneEtat & { prestataire_id?: string; secteur_id?: string };
-
 // ── Ce qu'une constatation pèse dans les indicateurs ─────────────
 // Elle compte dès qu'elle est notifiée au prestataire, quelle que soit son
 // origine : relevée pendant une activité de surveillance, ou émise hors
@@ -284,7 +281,9 @@ export function _execSgRattachements(secteurs: { id?: string; domaine_id?: strin
 // mêmes chiffres d'un écran à l'autre.
 export function _execSgADeclencher(F: FiltresExec, mesPrest: string[] | null, prestDomaineLookup: Record<string, Rattachement>) {
     const etats = typeof window.execEtatsRepartir === 'function' ? window.execEtatsRepartir() : null;
-    const ligneRetenue = (l: LigneADeclencher): boolean => {
+    // Les lignes des États portent l'organisme et le secteur depuis la correction
+    // des cartes « Activités en retard » et « À planifier » (`execEtatsLignes`).
+    const ligneRetenue = (l: LigneEtat): boolean => {
         const pId = l.prestataire_id || '';
         if (mesPrest && !mesPrest.includes(pId)) return false;
         if (F.prestataire && pId !== F.prestataire) return false;
@@ -301,7 +300,7 @@ export function _execSgADeclencher(F: FiltresExec, mesPrest: string[] | null, pr
     // Les activités qui attendent d'être déclenchées se partagent en deux :
     // celles dont la date de début est passée — en retard — et celles qui
     // restent à planifier dans l'horizon.
-    const attente = etats ? (etats.aDeclencher as LigneADeclencher[]).filter(ligneRetenue) : [];
+    const attente = etats ? etats.aDeclencher.filter(ligneRetenue) : [];
     const aujourdhuiIso = jour();
     const actEnRetard = attente.filter((l) => String(l.debut || '') < aujourdhuiIso).length;
     const aDeclencher = attente.filter((l) => String(l.debut || '') >= aujourdhuiIso);

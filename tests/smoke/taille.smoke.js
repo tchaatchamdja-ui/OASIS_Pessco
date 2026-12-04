@@ -1445,6 +1445,13 @@ module.exports = async function tailleSmoke() {
   // son propre `api`, qui traduit ses routes. Depuis sa conversion (ADR-003,
   // n° 5.f.173), c'est un sas de `frontend/<module>/globales/` qui le pose
   // sur `window` : ses sas comptent comme l'écran lui-même.
+  //
+  // Les appels se cherchent aussi dans le TypeScript du module (n° 5.f.174).
+  // Le contrôle ne lisait que `js/`, et sautait l'écran qui n'en avait plus :
+  // RAMP, PLAN, PR, CARE et DROITS en étaient sortis l'un après l'autre sans
+  // bruit, et il ne lisait plus que le dernier fichier de SURV. Les appels des
+  // fichiers convertis — `requis('…')`, `window.<nom>(…)` — n'avaient jamais
+  // été lus ; lus, ils ne montrent aucun nom non chargé (mesuré).
   const SURFACE = JSON.parse(fs.readFileSync(path.join(__dirname, 'surface-socle.json'), 'utf8'));
   const poseParLeSocle = new Map();
   Object.entries(SURFACE).forEach(([fichier, noms]) => {
@@ -1454,11 +1461,21 @@ module.exports = async function tailleSmoke() {
   PAGES.forEach((rel) => {
     const page = path.join(RACINE, rel);
     const dossierJs = path.join(path.dirname(page), 'js');
-    if (!fs.existsSync(page) || !fs.existsSync(dossierJs)) return;
+    const dossierTs = path.join(RACINE, 'frontend', path.basename(path.dirname(rel)));
+    if (!fs.existsSync(page) || (!fs.existsSync(dossierJs) && !fs.existsSync(dossierTs))) return;
     const charges = new Set([...fs.readFileSync(page, 'utf8')
       .matchAll(/\/shared\/(?:app|js)\/([\w-]+)\.js/g)].map((m) => m[1]));
-    const scripts = fs.readdirSync(dossierJs).filter((f) => f.endsWith('.js'));
-    const sources = scripts.map((f) => fs.readFileSync(path.join(dossierJs, f), 'utf8'));
+    const scripts = fs.existsSync(dossierJs)
+      ? fs.readdirSync(dossierJs).filter((f) => f.endsWith('.js')).map((f) => path.join(dossierJs, f)) : [];
+    (function parcourir(d) {
+      if (!fs.existsSync(d)) return;
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const c = path.join(d, e.name);
+        if (e.isDirectory()) parcourir(c);
+        else if (/\.tsx?$/.test(e.name) && !e.name.endsWith('.d.ts')) scripts.push(c);
+      }
+    }(dossierTs));
+    const sources = scripts.map((f) => fs.readFileSync(f, 'utf8'));
     const dossierSas = path.join(RACINE, 'frontend', path.basename(path.dirname(rel)), 'globales');
     const sas = fs.existsSync(dossierSas)
       ? fs.readdirSync(dossierSas).filter((f) => f.endsWith('.ts')).map((f) => fs.readFileSync(path.join(dossierSas, f), 'utf8'))
@@ -1466,16 +1483,17 @@ module.exports = async function tailleSmoke() {
     poseParLeSocle.forEach((fichier, nom) => {
       if (charges.has(fichier)) return;
       // Déclaré par l'écran lui-même : le nom lui appartient.
-      const sien = new RegExp(`(?:function\\s+${nom}\\b|window\\.${nom}\\s*=`
+      const sien = new RegExp(`(?:function\\s+${nom}\\b|window\\.${nom}\\s*=(?!=)`
         + `|(?:const|let|var)\\s+${nom}\\b)`);
       if (sources.concat(sas).some((s) => sien.test(s))) return;
       // Les commentaires ne comptent pas : ils citent souvent le nom.
-      const appel = new RegExp(`(?<![\\w$.])${nom}\\s*[([.]`);
+      // Et, dans le TypeScript, la lecture sur `window` ou par `requis`.
+      const appel = new RegExp(`(?<![\\w$.])${nom}\\s*[([.]|window\\.${nom}\\b(?!\\s*=(?!=))|requis\\(\\s*'${nom}'`);
       const coupables = scripts.filter((f, i) => appel.test(sources[i]
         .replace(/\/\/[^\n]*/g, '').replace(/\/\*[\s\S]*?\*\//g, '')));
       if (coupables.length) {
         nonCharges.push(`${path.basename(path.dirname(rel))} : ${nom} `
-          + `(${fichier}.js) ← ${coupables.join(', ')}`);
+          + `(${fichier}.js) ← ${coupables.map((f) => path.basename(f)).join(', ')}`);
       }
     });
   });

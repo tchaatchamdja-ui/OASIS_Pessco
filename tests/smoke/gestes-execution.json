@@ -1,46 +1,10 @@
 {
- "releve": "2026-12-03",
+ "releve": "2026-12-04",
  "gestesNommes": 323,
  "occurrences": 518,
  "exerces": 320,
  "indecidables": 3,
  "gestes": [
-  {
-   "fichier": "public/modules/execution/js/exec-adapters.js",
-   "ligne": 115,
-   "forme": "action de barre",
-   "evenement": "click",
-   "nom": "execAppliquerVue",
-   "source": "(k) => execAppliquerVue(k)",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-adapters.js",
-   "ligne": 127,
-   "forme": "action de barre",
-   "evenement": "change",
-   "nom": "execAppliquerVue",
-   "source": "(id) => execAppliquerVue('prestataire', id)",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-adapters.js",
-   "ligne": 138,
-   "forme": "action de barre",
-   "evenement": "change",
-   "nom": "execAppliquerInstance",
-   "source": "(v) => execAppliquerInstance(v)",
-   "exerce": true
-  },
-  {
-   "fichier": "public/modules/execution/js/exec-adapters.js",
-   "ligne": 144,
-   "forme": "action de barre",
-   "evenement": "click",
-   "nom": "{ window.location.href = '/modules/droits/index.",
-   "source": "() => { window.location.href = '/modules/droits/index.html?module=SURV'; }",
-   "exerce": true
-  },
   {
    "fichier": "frontend/execution/activites-liste.ts",
    "ligne": 89,
@@ -644,6 +608,42 @@
    "evenement": "click",
    "source": "execCloseDossier('${dossierId}')",
    "nom": "execCloseDossier",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/adaptateurs.ts",
+   "ligne": 115,
+   "forme": "action de barre",
+   "evenement": "click",
+   "nom": "execAppliquerVue",
+   "source": "(k) => execAppliquerVue(k)",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/adaptateurs.ts",
+   "ligne": 127,
+   "forme": "action de barre",
+   "evenement": "change",
+   "nom": "execAppliquerVue",
+   "source": "(id) => execAppliquerVue('prestataire', id)",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/adaptateurs.ts",
+   "ligne": 138,
+   "forme": "action de barre",
+   "evenement": "change",
+   "nom": "execAppliquerInstance",
+   "source": "(v) => execAppliquerInstance(v)",
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/execution/adaptateurs.ts",
+   "ligne": 144,
+   "forme": "action de barre",
+   "evenement": "click",
+   "nom": "{ window.location.href = '/modules/droits/index.",
+   "source": "() => { window.location.href = '/modules/droits/index.html?module=SURV'; }",
    "exerce": true
   },
   {

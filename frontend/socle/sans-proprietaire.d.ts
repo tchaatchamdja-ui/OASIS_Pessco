@@ -56,9 +56,11 @@ declare global {
      * (`planification/coquille.ts`).
      */
     PESSCO?: {
-      lang?: string;
+      // SURV les rend par des accesseurs branchés sur son état, qui peuvent
+      // rendre `undefined` (`execution/adaptateurs.ts`, n° 5.f.174).
+      lang?: string | undefined;
       user?: unknown;
-      theme?: string;
+      theme?: string | undefined;
       sharedData?: Partial<Record<'domaines' | 'secteurs' | 'sousActivites' | 'prestataires' | 'aac' | 'themesSupervision' | 'exigences', unknown>>;
       /** La barre du portail, repliée par la saisie des checklists de SURV et rendue à sa fermeture (n° 5.f.162). */
       portalSidebarCollapsed?: boolean;

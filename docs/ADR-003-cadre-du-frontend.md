@@ -869,7 +869,7 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            | CARE (`mesures`) | 6 422 | **89 gestes nommés, 86 exercés** — le plafond : aucun reste non exercé —, 3 indécidables — idem, 4 novembre 2026, repris le 16 novembre et mesuré par **deux** suites, `mesures-navigateur` et `mesures-gestes` (n° 5.f.114, 5.f.115) ; **converti** — 9 fichiers sur 9 : les libellés, les instances, les Paramètres, les états et leur page, le suivi, le traitement, la qualification, la coquille (n° 5.f.116 à 5.f.124) ; plus aucun fichier en JavaScript, la frontière `restant.d.ts` retirée ; la façade retirée — 73 noms posés pour personne, 160 gardés, chacun avec un lecteur (n° 5.f.125) ; l'état et les formes de l'API déclarés une fois, sans signature d'index (n° 5.f.126) |
            | PR (`profil_risque`) | 7 154 | **88 gestes nommés, 85 exercés** — le plafond : les trois restants sont des écouteurs indécidables, exercés par `pr-gestes` —, 3 indécidables — relevé du 5 novembre 2026 (n° 5.f.69 et 5.f.70), repris le 19 novembre et mesuré par **deux** suites, `profil-risque-navigateur` et `pr-gestes` (n° 5.f.127) ; **converti** — 9 fichiers sur 9 : les libellés et les indices, l'instance regardée, la bibliothèque, le tableau de bord, les Paramètres, les évaluations, les profils et les statistiques, la fiche d'évaluation, la coquille (n° 5.f.128 à 5.f.136) ; plus aucun fichier en JavaScript, la frontière `restant.d.ts` retirée ; la façade retirée — 76 noms posés pour personne, 96 gardés (n° 5.f.137) ; l'état déclaré en un seul endroit (n° 5.f.138) |
            | RAMP | 12 489 | **209 gestes nommés, 209 exercés** — mesurés par deux suites, `ramp-navigateur` et `ramp-gestes` (n° 5.f.139) ; **converti** — 13 fichiers sur 13 : les libellés, le retour d'action, la barre supérieure, le partage d'une transmission, les comptes de l'organisme, le suivi d'un écart, le menu « Partages », les statistiques et l'importation, le dépôt, les contacts et les paramètres, la fiche d'inspection, la coquille (n° 5.f.140 à 5.f.150) |
-           | SURV (`execution`) | 24 162 | **323 gestes nommés, 320 exercés** (99 %) — tous les décidables —, 512 occurrences sur 518 dont 6 indécidables — mesuré par **treize** suites depuis le 13 novembre 2026, `surv`, `surv-pieces`, `surv-parametres`, `surv-coquille`, `surv-circuit`, `surv-plans`, `surv-processus`, `surv-documents`, `surv-dossiers`, `surv-barre`, `surv-constatations`, `surv-prestataire` et `surv-fenetres`, dont le relevé réunit les journaux (n° 5.f.81, 5.f.82, 5.f.84 à 5.f.98) ; le plus gros écran. Plus aucune de ses pages n'est sans chemin ; les comptes de l'organisme, le **plan d'actions correctives** et les **notifications** sont exercés en entier — 10 sur 10, 47 sur 47, 33 sur 33 —, la **coquille et sa barre de filtres** à 29 occurrences sur 30, le **paramétrage des checklists** à 60 sur 61 dont le seul reste est indécidable, le **remplisseur de checklist** en entier — 16 sur 16, ses quatre échanges de fichier compris —, les constatations à 59 sur 60, les activités à 66 sur 67 — leurs restes indécidables —, et le **formulaire de constatation** en entier — 18 occurrences sur 18, son tiroir, ses références, sa date due et sa preuve comprises. Plus aucun téléchargement de cet écran n’est sans ronde. **Plus aucun nom décidable n'est sans ronde.** `execViewFNC` et `execAccuserReception`, qu'on disait ici hors de portée — offerts au seul compte qui ne gouverne pas —, le sont en vue Prestataire, que la barre offre au super-administrateur (n° 5.f.97, qui corrige cette phrase). `exec-etats.js` est entier, 34 sur 34 — ses six occurrences d'hier étaient des indécidables, que le relevé sait désormais rapporter à leur geste (n° 5.f.89, qui corrige ce que le n° 5.f.88 en avait dit). La **page des plans** est entière à son tour, `exec-plans.js` 10 sur 10 — export, historique, réinitialisation et archivage (n° 5.f.90). La **configuration des processus** l'est aussi, `exec-processus-config.js` 17 sur 17 — ses deux filtres et le retrait d'un acteur (n° 5.f.91). Les **documents imprimables** sont éprouvés dans leur vraie fenêtre, le mouchard posé dedans — `exec-rapports.js` 6 sur 6, `exec-fiche.js` 10 sur 11 (n° 5.f.92). Les **tris des dossiers** en cours et archivés sont mesurés à deux lignes, `exec-prestataires.js` 8 sur 8 (n° 5.f.93). « Soumettre pour validation » depuis l'aperçu est exercé, `exec-fiche.js` 11 sur 11 — et un dossier supprimé que l'écran redemandait est corrigé (n° 5.f.94). La **barre du socle** est entière, `exec-adapters.js` 4 sur 4 — l'instance regardée et le renvoi vers la gestion des droits —, et un bouton des droits qui manquait quand le compte arrivait le dernier est corrigé (n° 5.f.95). La remise d'une constatation directe, l'œil des statistiques et le fond de la fenêtre de commentaire sont exercés, `exec-dashboard.js` 29 sur 29 (n° 5.f.96) ; l'accusé de réception et la consultation d'une constatation, du côté de l'organisme, le sont aussi — et le dernier « non exercé », `e`, était un paramètre que le relevé lisait comme un nom (n° 5.f.97). Les fonctions fléchées posées en propriété, que le relevé laissait dehors — seize, et non sept —, sont nommées par leur texte des deux côtés ; les cinq renoncements qu'aucune suite ne pressait le sont par `surv-fenetres` (n° 5.f.98). ; **conversion engagée** — 22 fichiers sur 23 : les libellés et leurs deux volets, les dossiers par organisme, les comptes de l'organisme, la fiche de notification, le menu Processus, les plans de surveillance, les gestes sur le dossier et le formulaire de constatation, les rapports et leurs exports, les checklists du dossier, le déclenchement et les notifications, le suivi du PAC et sa suite, les paramètres du module, les états, les activités, le tableau de bord, les constatations, le processus d'une activité, la coquille du module, le pont de compatibilité PESSCO (n° 5.f.153 à 5.f.173) |
+           | SURV (`execution`) | 24 162 | **323 gestes nommés, 320 exercés** (99 %) — tous les décidables —, 512 occurrences sur 518 dont 6 indécidables — mesuré par **treize** suites depuis le 13 novembre 2026, `surv`, `surv-pieces`, `surv-parametres`, `surv-coquille`, `surv-circuit`, `surv-plans`, `surv-processus`, `surv-documents`, `surv-dossiers`, `surv-barre`, `surv-constatations`, `surv-prestataire` et `surv-fenetres`, dont le relevé réunit les journaux (n° 5.f.81, 5.f.82, 5.f.84 à 5.f.98) ; le plus gros écran. Plus aucune de ses pages n'est sans chemin ; les comptes de l'organisme, le **plan d'actions correctives** et les **notifications** sont exercés en entier — 10 sur 10, 47 sur 47, 33 sur 33 —, la **coquille et sa barre de filtres** à 29 occurrences sur 30, le **paramétrage des checklists** à 60 sur 61 dont le seul reste est indécidable, le **remplisseur de checklist** en entier — 16 sur 16, ses quatre échanges de fichier compris —, les constatations à 59 sur 60, les activités à 66 sur 67 — leurs restes indécidables —, et le **formulaire de constatation** en entier — 18 occurrences sur 18, son tiroir, ses références, sa date due et sa preuve comprises. Plus aucun téléchargement de cet écran n’est sans ronde. **Plus aucun nom décidable n'est sans ronde.** `execViewFNC` et `execAccuserReception`, qu'on disait ici hors de portée — offerts au seul compte qui ne gouverne pas —, le sont en vue Prestataire, que la barre offre au super-administrateur (n° 5.f.97, qui corrige cette phrase). `exec-etats.js` est entier, 34 sur 34 — ses six occurrences d'hier étaient des indécidables, que le relevé sait désormais rapporter à leur geste (n° 5.f.89, qui corrige ce que le n° 5.f.88 en avait dit). La **page des plans** est entière à son tour, `exec-plans.js` 10 sur 10 — export, historique, réinitialisation et archivage (n° 5.f.90). La **configuration des processus** l'est aussi, `exec-processus-config.js` 17 sur 17 — ses deux filtres et le retrait d'un acteur (n° 5.f.91). Les **documents imprimables** sont éprouvés dans leur vraie fenêtre, le mouchard posé dedans — `exec-rapports.js` 6 sur 6, `exec-fiche.js` 10 sur 11 (n° 5.f.92). Les **tris des dossiers** en cours et archivés sont mesurés à deux lignes, `exec-prestataires.js` 8 sur 8 (n° 5.f.93). « Soumettre pour validation » depuis l'aperçu est exercé, `exec-fiche.js` 11 sur 11 — et un dossier supprimé que l'écran redemandait est corrigé (n° 5.f.94). La **barre du socle** est entière, `exec-adapters.js` 4 sur 4 — l'instance regardée et le renvoi vers la gestion des droits —, et un bouton des droits qui manquait quand le compte arrivait le dernier est corrigé (n° 5.f.95). La remise d'une constatation directe, l'œil des statistiques et le fond de la fenêtre de commentaire sont exercés, `exec-dashboard.js` 29 sur 29 (n° 5.f.96) ; l'accusé de réception et la consultation d'une constatation, du côté de l'organisme, le sont aussi — et le dernier « non exercé », `e`, était un paramètre que le relevé lisait comme un nom (n° 5.f.97). Les fonctions fléchées posées en propriété, que le relevé laissait dehors — seize, et non sept —, sont nommées par leur texte des deux côtés ; les cinq renoncements qu'aucune suite ne pressait le sont par `surv-fenetres` (n° 5.f.98). ; **converti** — 23 fichiers sur 23 : les libellés et leurs deux volets, les dossiers par organisme, les comptes de l'organisme, la fiche de notification, le menu Processus, les plans de surveillance, les gestes sur le dossier et le formulaire de constatation, les rapports et leurs exports, les checklists du dossier, le déclenchement et les notifications, le suivi du PAC et sa suite, les paramètres du module, les états, les activités, le tableau de bord, les constatations, le processus d'une activité, la coquille du module, le pont de compatibilité PESSCO, les adaptations au socle (n° 5.f.153 à 5.f.174) ; le module n'a plus de `js/` |
 
            ── Ce tableau a dit « non mesuré » pendant un mois de trop ──
 
@@ -18696,3 +18696,73 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            | Relevé des gestes | refigé : les deux occurrences du fichier — la fenêtre fermée par son bouton et par son fond — passent à `boot.ts` ; **aucune entrée ne change de texte** ; 323 gestes nommés, 518 occurrences, 320 exercés, 3 indécidables, comme avant |
            | Suites | `taille` 77 sur 77, `unitaires` 182 sur 182, `traductions` 24 sur 24, `frontend` 13 sur 13, `surv` 229 sur 229 et les douze autres suites `surv` — 156 contrôles — avant la campagne |
            | Campagne | n° 95 : **36 suites, 1 918 contrôles, aucun rouge**. |
+
+       5.f.174 [x] **SURV en TypeScript, vingt-troisième et dernier fichier :
+           les adaptations au socle — six noms, un état qui doit précéder,
+           et un garde-fou qui ne lisait plus rien** — fait le 4 décembre 2026.
+           `exec-adapters.js` (192 lignes) : la coquille `window.PESSCO`
+           rebranchée sur l'état de l'écran, le rapport imprimable, la bascule
+           Vue AAC / Vue Prestataire, l'instance regardée, la gestion des
+           droits du module et la barre qui les porte. **SURV n'a plus de
+           `js/` : le module est converti.**
+
+           ── Un module et un sas ──
+
+           | Fichier | Lignes | Ce qu'il porte |
+           |---|---|---|
+           | `adaptateurs.ts` | 234 | les deux bascules, la barre, la mention, le rapport ; `installer()`, qui fait ce que l'ancien faisait en se chargeant, dans le même ordre |
+           | `globales/exec-adapters.ts` | 49 | le sas : pose les cinq fonctions, puis appelle `installer()` |
+
+           **Ce qui change de portée, mesuré.** Les cinq `function` du premier
+           niveau restent sur `window`, ainsi que `execDownloadRapportFile`,
+           `EXEC_STATE` et `PESSCO`. `EXEC_VUES`, `EXEC_VUE_REGIONALE`,
+           `EXEC_DROITS_ICON`, `execPeutGererDroits`, `execVueActive` et
+           `execInstanceActive` n'étaient lus par personne d'autre : ils
+           deviennent locaux. Aucun des noms posés n'est remplacé ni enveloppé
+           ailleurs (mesuré) : les appels internes vont droit à la fonction.
+           `api`, `_execToast`, `te`, `oasisModuleActions`,
+           `oasisModuleMention`, `_execIsPrestataire` et `execDownloadRapport`
+           se lisent au moment de l'appel, sans receveur, comme l'ancien les
+           appelait par leur nom nu. `PESSCO.lang` et `PESSCO.theme` sont des
+           accesseurs qui peuvent rendre `undefined` : `sans-proprietaire.d.ts`
+           le dit désormais.
+
+           **Un état qui doit précéder.** Sans `EXEC_STATE` au chargement,
+           l'ancien levait à sa première ligne et laissait ses `const` et ses
+           `let` en zone morte : tout appel ultérieur levait à son tour. Le
+           paquet, lui, les a déjà initialisés. L'écart est réel, mais il
+           n'existe que si `exec-app` n'a pas chargé — la page est alors déjà
+           cassée. Le banc pose donc `EXEC_STATE` avant le script, comme le
+           sas `exec-app` sur la page, et ne compare, quand il l'ôte, que
+           l'erreur du chargement.
+
+           **Un garde-fou qui ne lisait plus rien.** `taille` vérifie qu'aucun
+           écran n'appelle un nom du socle sans charger le fichier qui le pose.
+           Il ne lisait que `js/`, et sautait l'écran qui n'en avait plus :
+           RAMP, PLAN, PR, CARE et DROITS en étaient sortis l'un après l'autre
+           sans bruit, et il ne lisait plus que ce dernier fichier de SURV ; le
+           retirer l'aurait éteint tout à fait. Il lit désormais le TypeScript
+           des modules — `requis('…')`, `window.<nom>(…)` compris. Lu, il ne
+           montre aucun nom non chargé ; contre-essayé, retirer `oasis-kpi.js`
+           de la page de SURV le fait échouer sur `partage-tableau.ts`
+           (mesuré), ce que l'ancien contrôle n'aurait pas vu.
+
+           **Un filtre qui écartait des mutantes.** Le script des mutantes
+           écarte celles qui tombent dans un commentaire ; pour un motif qui
+           commence par un saut de ligne, il regardait la ligne d'avant — un
+           commentaire suffisait à écarter la mutante. Corrigé, il en ajoute
+           quatre aux étapes précédentes, rejouées : `Dretour5`, `Kretour1`
+           et `Kretour8` d'`exec-app` (n° 5.f.172 : **687 mutantes, 674
+           tuées**), `Cretour10` du processus (n° 5.f.171) — toutes tuées,
+           `Kretour1` par la série ciblée C2. Les autres scripts n'en écartaient
+           aucune.
+
+           ── Ce qu'on a mesuré ──
+
+           | | |
+           |---|---|
+           | Comparaison | **5 001 entrées, 0 écart**, en développement comme en production et sur le paquet construit depuis le dépôt — la surface, 3 000 scénarios tirés, 2 000 ciblés —, aucun lot interrompu ; le paquet servi est celui du dépôt octet pour octet. Toutes les combinaisons de la barre y passent — vues, choix du prestataire, instance, droits —, les écritures de vue et d'instance, leurs refus, les rechargements et le départ vers les droits (réécrits par le banc à l'identique dans les deux versions), la mention, les accesseurs de `PESSCO`, `DOMContentLoaded`, et chaque nom lu sur la page absent à son tour, `api` compris après le chargement |
+           | Mutations | **134 mutantes, 132 tuées** — 131 par le banc, 1 refusée par les types. Les deux équivalentes : `!!` retiré devant une valeur qui ne se lit qu'en booléen. La première passe en laissait trois de plus, montrées au banc : un prestataire sans nom ni trigramme, et `api` retiré après le chargement |
+           | Relevé des gestes | refigé : les quatre occurrences du fichier passent à `adaptateurs.ts` ; **aucune entrée ne change de texte** ; 323 gestes nommés, 518 occurrences, 320 exercés, 3 indécidables, comme avant |
+           | Suites | `taille` 77 sur 77, `unitaires` 182 sur 182, `traductions` 24 sur 24, `frontend` 13 sur 13 avant la campagne |
+           | Campagne | n° 96 : **36 suites, 1 918 contrôles, aucun rouge**. |

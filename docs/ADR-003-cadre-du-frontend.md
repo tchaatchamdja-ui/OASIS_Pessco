@@ -362,7 +362,7 @@ Ce que l'ingénierie peut dire, et qui a été dit :
        et **le typage n'est défait nulle part** — ni `any`, ni `as unknown as`. Ce dernier a
        d'abord dénoncé un commentaire qui disait qu'on ne le fait pas ; il écarte désormais
        les commentaires.
-5. [ ] Les sept modules restants. **L'ordre par volume était le mauvais critère**, et
+5. [x] Les sept modules restants — *clos le 4 décembre 2026, voir 5.f.* **L'ordre par volume était le mauvais critère**, et
        la mesure l'a dit le 3 octobre 2026 :
 
        | | Chargé par |
@@ -855,8 +855,9 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            fichier le jour de sa conversion**, sans rien dire — c'est ce qui est
            arrivé au garde-fou des magasins de module quand la fabrique a pris des
            options.
-       5.c [~] Puis les écrans, en commençant par les feuilles : portail, PLAN, CARE,
-           PR, RAMP, SURV.
+       5.c [x] Puis les écrans, en commençant par les feuilles : portail, PLAN, CARE,
+           PR, RAMP, SURV. *Clos le 4 décembre 2026 : tous sont convertis (tableau
+           ci-dessous).*
 
            **L'état, au 6 octobre 2026.** Le volume dit ce qui reste, et il ne dit que cela :
            la suite n° 0 et la n° 5.c.0 ont montré deux fois que ce n'est pas lui qui ordonne.
@@ -4203,9 +4204,18 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            rouge, et la première où c'est la *charge de la machine* qui le révèle. Un
            contrôle lancé seul n'est pas un contrôle éprouvé.
 
-   5.f [~] **Les cinq écrans de module.** 55 893 lignes de JavaScript, par poids : SURV
+   5.f [x] **Les cinq écrans de module.** 55 893 lignes de JavaScript, par poids : SURV
        (23 731), RAMP (12 470), PR (7 315), CARE (6 428), PLAN (5 949). Chacun commence par
        sa **suite n° 0** : *mesurer avant de réécrire*, la règle qui a tenu tout le portail.
+
+       **Clos le 4 décembre 2026** (n° 5.f.174) : les cinq sont convertis, et aucun
+       `public/modules/<nom>/js/` ne reste. Le seul JavaScript servi qui ne sort pas
+       d'une construction est `public/sw.js`, le service worker — un script que le
+       navigateur charge seul, à la racine, hors de toute page ; il ne nomme aucun
+       chemin `js/` (mesuré). Ce qui reste n'est plus une conversion : les écrans
+       convertis parlent encore entre eux par les globales que posent leurs sas
+       (`frontend/<module>/globales/`), et les retirer — imports typés à la place,
+       ou React comme DROITS — est un chantier à décider, non une suite de celui-ci.
 
        Trois temps par écran, et l'ordre compte : **0.a** relever ses gestes et figer le
        dénominateur ; **0.b** l'ouvrir dans un navigateur et mesurer ce que cela couvre ;

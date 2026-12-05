@@ -77,7 +77,7 @@ indépendant avant recette** — non réalisé.
 
 | Couche | Prescrit par la fiche | Réalisé | État |
 |---|---|---|---|
-| Frontend | PWA **React + TypeScript** | **PWA : ✓** — manifeste, icônes, service worker, mode dégradé éprouvé *(vague 3)*. **React + TypeScript : ◐ en cours, mesuré** — **12 431 lignes** de TypeScript en 79 fichiers ; **55 893** encore en JavaScript. Le socle commun est converti en entier (12/12), DROITS aussi, et du portail : libellés, icônes, état, schémas, CRUD des référentiels, exigences, organigramme, personnel, taxinomie, paramètres de l'instance et le cycle de rendu de la configuration — `app-config.js` est supprimé ; **le portail est converti en entier** — `public/js/` n'existe plus, et sa surface globale est passée de 135 noms à 61, le pont de cohabitation déposé (5.e.5) et les dettes de `window` rendues (5.e.9) ; restent les cinq écrans de module. Détail et ordre : [ADR-003](ADR-003-cadre-du-frontend.md) § 5 | ◐ |
+| Frontend | PWA **React + TypeScript** | **PWA : ✓** — manifeste, icônes, service worker, mode dégradé éprouvé *(vague 3)*. **TypeScript : ✓, mesuré le 5 décembre 2026** — **81 026 lignes** en 375 fichiers ; il ne reste **aucun JavaScript de front** hors construction, sinon le service worker (`public/sw.js`, 141 lignes), que le navigateur charge seul. Le socle, le portail, DROITS et les cinq écrans de module (PLAN, CARE, PR, RAMP, SURV) sont convertis, et plus aucun `public/modules/<nom>/js/` n'existe. **React : ◐** — DROITS seul (7 fichiers `.tsx`) ; les autres écrans sont en TypeScript sans cadre, et se parlent encore par les globales que posent leurs sas. Les passer en React est un chantier à décider. Détail : [ADR-003](ADR-003-cadre-du-frontend.md) § 5 | ◐ |
 | Backend applicatif | API REST **Java 21 / Spring Boot** | **Node 20 / Express 4**, CommonJS, 386 routes | ✗ |
 | Identité et accès | **Keycloak** (OpenID Connect) | `src/auth.js` écrit à la main ; sessions en mémoire | ✗ |
 | Moteur de workflow | **Flowable ou Camunda** (BPMN 2.0) | moteur de processus écrit à la main (`routes-processus.js`) | ✗ |
@@ -200,12 +200,13 @@ grep -rli 'keycloak\|openid\|oidc' src server.js | wc -l      # Keycloak
 grep -rli 'bpmn\|flowable\|camunda' src public | wc -l         # moteur BPMN
 grep -rli 'prometheus\|grafana\|/metrics' src server.js | wc -l # supervision
 find public -name 'manifest*.json' -o -name 'sw.js' | wc -l    # PWA
-find frontend -name '*.ts' -o -name '*.tsx' | wc -l            # TypeScript : 79 fichiers
+find frontend -name '*.ts' -o -name '*.tsx' | wc -l            # TypeScript : 375 fichiers
+find frontend -name '*.tsx' | wc -l                            # React : 7 fichiers, DROITS seul
 # Et le JavaScript qu'il reste à convertir, qui est l'autre moitié de la mesure.
 # Cherchée dans `public/`, la première ligne rendait 0 sur un dépôt qui porte
 # 4 932 lignes de TypeScript au 6 octobre : le TypeScript vit dans `frontend/`,
-# et c'est `public/` qui reçoit ce qu'esbuild en construit.
-cat public/modules/*/js/*.js | wc -l            # JS front : 55 893
+# et c'est `public/` qui reçoit ce qu'esbuild en construit (ses `app/`).
+find public -name '*.js' -not -path '*/app/*'   # JS front hors construction : public/sw.js seul
 grep -rn 'aes-256\|createCipher' src | wc -l                   # chiffrement au repos
 
 # Journalisation : aucun verbe de consultation

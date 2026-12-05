@@ -7945,7 +7945,7 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            il a été écrit : *une couverture déclarée qui ne suit pas la mesure
            est un mensonge qui dort.* Corrigé, campagne reprise à 1 361.
 
-6. [~] Mettre à jour [CONFORMITE-FICHE-TECHNIQUE.md](CONFORMITE-FICHE-TECHNIQUE.md)
+6. [x] Mettre à jour [CONFORMITE-FICHE-TECHNIQUE.md](CONFORMITE-FICHE-TECHNIQUE.md)
        module par module, et non d'un seul trait à la fin.
 
        **Premier passage le 6 octobre 2026**, pour le socle et DROITS. La ligne « Frontend »
@@ -7971,6 +7971,17 @@ Ce que l'ingénierie peut dire, et qui a été dit :
 
        Les cinq écrans restants mettront cette ligne à jour chacun à son tour. Le jalon reste
        ouvert jusqu'au dernier.
+
+       **Clos le 5 décembre 2026 — et la promesse n'avait pas été tenue.** La ligne était
+       restée au 14 octobre : « ◐ en cours », **55 893** lignes encore en JavaScript, quand
+       PLAN, CARE, PR et RAMP étaient convertis depuis des semaines. « Chacun à son tour »
+       n'avait rien qui l'oblige. Mise à jour d'un trait, donc, avec la mesure : **81 026
+       lignes** de TypeScript en 375 fichiers, **aucun** JavaScript de front hors
+       construction sinon le service worker. La note passe en deux : **TypeScript ✓**,
+       **React ◐** — DROITS seul ; la ligne garde son ◐, parce que la fiche prescrit les
+       deux. `SPECIFICATIONS-TECHNIQUES.md` portait le même retard (7 672 lignes de
+       TypeScript, 58 515 de JavaScript) et une commande de vérification qui **échouait**
+       désormais, ses répertoires n'existant plus : corrigés de même.
 
        5.f.45 [x] **PLAN — la saisie d'une activité, et deux instruments qui
            accusaient à tort** — fait le 1er novembre 2026.

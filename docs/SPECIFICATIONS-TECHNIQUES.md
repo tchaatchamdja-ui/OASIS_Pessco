@@ -56,7 +56,7 @@ fiche prescrit l'inverse, et l'écart est assumé et documenté.
 | Exécution serveur | Node.js | `>= 20` déclaré ; **22** dans l'image |
 | Cadre serveur | Express | 4.19.2, modules CommonJS |
 | Magasin | PostgreSQL *ou* fichiers JSON | `pg` 8.23 — PostgreSQL **16** éprouvé |
-| Frontend | React + TypeScript, **en cours de reprise** | React 19.3, TypeScript strict |
+| Frontend | TypeScript, **converti** ; React pour DROITS | React 19.3, TypeScript strict |
 | Construction du frontend | esbuild | sans fichier de configuration |
 | Socle secondaire | Java / Spring Boot | **Java 21**, Maven, monodépôt |
 | Rendu PDF | Puppeteer (Chromium) | 25.8 |
@@ -74,8 +74,8 @@ application d'autorité dont la chaîne d'approvisionnement est lisible par une 
 | Serveur — `src/` (33 fichiers) | 5 682 |
 | Modules métier — `src/modules/` | 14 142 |
 | **Total serveur** | **≈ 19 800** |
-| Frontend — TypeScript (53 fichiers) | **7 672** |
-| Frontend — JavaScript restant | **58 515** |
+| Frontend — TypeScript (375 fichiers) | **81 026** |
+| Frontend — JavaScript restant | **0** — sinon le service worker, 141 lignes |
 | Socle Java (15 fichiers) | 2 255 |
 | Suites de contrôle | 8 406 |
 | Scripts d'exploitation | 1 380 |
@@ -201,8 +201,18 @@ meilleure façon de faire ignorer les vraies.
 |---|---|---|
 | **Socle commun** (`frontend/socle/`) | 3 209 | **TypeScript, 12/12** |
 | **portail** — libellés, icônes, deux pages, état partagé, hôte des modules, démarrage, instances, et l'écran de configuration **en entier**, les libellés littéraux, la barre d'écran, l'écran des comptes, le profil, l'accueil, le journal d'audit, le téléphone et les aides (`frontend/portail/`) | 7 452 | **TypeScript, 100 %** — 5 169 comparaisons sans écart, puis **70 noms de surface figés** (5.e.5, 5.e.9) |
-| **DROITS** (`frontend/droits/`) | 1 770 | **TypeScript, clos** |
+| **DROITS** (`frontend/droits/`) | 1 770 | **TypeScript, clos** — React, le seul écran qui l'est |
 | portail — le reste | **0** | `public/js/` n'existe plus (5.e.4). Les **84 gestes, 66 exercés** sont désormais relevés dans `frontend/portail/` |
+| **PLAN** (`frontend/planification/`) | 7 239 | **TypeScript, converti** |
+| **CARE** (`frontend/mesures/`) | 7 730 | **TypeScript, converti** |
+| **PR** (`frontend/profil_risque/`) | 8 518 | **TypeScript, converti** |
+| **RAMP** (`frontend/ramp/`) | 14 882 | **TypeScript, converti** |
+| **SURV** (`frontend/execution/`) | 29 991 | **TypeScript, converti** — le dernier, le 4 décembre 2026 (ADR-003, n° 5.f.174) |
+
+*Lignes du tableau relevées le 5 décembre 2026 ; le socle en compte désormais 3 326, le portail
+7 570.* Aucun `public/modules/<nom>/js/` ne reste. Les écrans de module convertis se parlent
+encore par les globales que posent leurs sas (`frontend/<module>/globales/`) : ce sont des
+modules TypeScript sans cadre, non des écrans React.
 
 **La surface globale du portail est passée de 135 noms à 61** — 72 le 13 octobre 2026
 (5.e.5), puis 61 le 14 (5.e.9). La cohabitation obligeait les sas à poser sur `window`
@@ -794,9 +804,9 @@ Chaque chiffre ci-dessus se relève. Si l'une de ces commandes ne rend pas ce qu
 # Pile et volumes
 node -e "const p=require('./package.json');console.log(p.engines, Object.keys(p.dependencies).length+' deps')"
 wc -l server.js && find src -name '*.js' -exec cat {} + | wc -l       # serveur : 1 323 + 19 824
-find frontend \( -name '*.ts' -o -name '*.tsx' \) | wc -l             # TypeScript : 53 fichiers
-find frontend \( -name '*.ts' -o -name '*.tsx' \) -exec cat {} + | wc -l   # 7 672 lignes
-cat public/js/*.js public/modules/*/js/*.js | wc -l                   # JS restant : 58 515
+find frontend \( -name '*.ts' -o -name '*.tsx' \) | wc -l             # TypeScript : 375 fichiers
+find frontend \( -name '*.ts' -o -name '*.tsx' \) -exec cat {} + | wc -l   # 81 026 lignes
+find public -name '*.js' -not -path '*/app/*'                         # JS restant : public/sw.js seul
 find backend-java conformite-java -name '*.java' -exec cat {} + | wc -l    # Java : 2 255
 
 # Routes

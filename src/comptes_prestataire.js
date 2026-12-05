@@ -133,7 +133,7 @@ function register(app, deps, M, o) {
       [o.champDroits]: R.normaliserDroits(d.droits) || o.droits.map((x) => x.cle),
       salt, hash, active: d.actif !== false, locked: false, failedAttempts: 0,
       mustChange: true, tempPassword: motDePasse,
-      passwordChangedAt: o.now(), passwordHistory: [hash],
+      passwordChangedAt: o.now(), passwordHistory: [{ salt, hash }],
       createdAt: o.now(), createdBy: req.user.username,
     };
     // Le doublon est vérifié **dans** la transformation : le vérifier au-dehors

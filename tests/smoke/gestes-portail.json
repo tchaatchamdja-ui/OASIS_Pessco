@@ -1,5 +1,5 @@
 {
- "releve": "2026-11-14",
+ "releve": "2026-11-20",
  "gestesNommes": 86,
  "occurrences": 131,
  "exerces": 68,
@@ -668,7 +668,7 @@
   },
   {
    "fichier": "frontend/portail/pages/login-page.ts",
-   "ligne": 199,
+   "ligne": 208,
    "forme": "écouteur",
    "evenement": "click",
    "nom": "document.getElementById('mfaResend'):click",

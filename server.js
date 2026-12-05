@@ -255,26 +255,50 @@ app.post('/api/login', limiterAuth, asynchrone(async (req, res) => {
   res.json({ ok: true, user: result.user });
 }));
 
+// Ce qui ferme la porte à un compte dont le premier facteur est passé : les
+// motifs de `/api/login` (inactif, bloqué, temporaire échu), et l'instance
+// désactivée. Le second facteur et le renvoi d'un code n'ouvrent pas de session
+// à un compte que `/api/login` refuserait : entre le défi et le code, le compte
+// a pu être bloqué, ou son instance mise en sommeil.
+function refusDuSecondFacteur(user) {
+  const motif = auth.refusDuCompte(user);
+  if (motif) return { statut: 401, error: motif };
+  if (!instances.estActive(instances.courante(user, loadConfig))) return { statut: 403, error: 'instance_desactivee' };
+  return null;
+}
+
 // Vérification du code MFA : ouvre la session
 app.post('/api/login/mfa', limiterAuth, asynchrone(async (req, res) => {
   const cfg = loadConfig();
   const { challengeId, code } = req.body || {};
   const v = await mfa.verifyChallenge(challengeId, code);
   if (!v.ok) return res.status(401).json({ error: v.error, remaining: v.remaining });
+  // L'annuaire est relu : le blocage a pu être posé par un autre processus.
+  await auth.rafraichirAnnuaire();
   const user = auth.findUser(v.username);
-  if (!user || !user.active) return res.status(401).json({ error: 'invalid' });
+  const refus = refusDuSecondFacteur(user);
+  if (refus) {
+    await audit.log(v.username, 'LOGIN_ECHEC', { motif: refus.error, mfa: true });
+    return res.status(refus.statut).json({ error: refus.error });
+  }
   const token = await auth.createSession(user.username, cfg);
   await audit.log(user.username, 'LOGIN', { role: user.role, mfa: true });
   setSessionCookie(res, token);
   res.json({ ok: true, user: auth.publicUser(user) });
 }));
 
-// Renvoi d'un nouveau code (éventuellement sur un autre canal)
+// Renvoi d'un nouveau code (éventuellement sur un autre canal). Le compte est
+// celui du défi, jamais celui du corps : voir `reprendre` dans `src/mfa.js`. Le
+// nom envoyé par la page n'est plus qu'un contrôle — s'il diffère, refus.
 app.post('/api/login/mfa/resend', limiterAuth, asynchrone(async (req, res) => {
   const { challengeId, username, channel } = req.body || {};
-  const user = auth.findUser(String(username || '').trim().toLowerCase());
-  if (!user || !user.active) return res.status(401).json({ error: 'invalid' });
-  const ch = await mfa.resend(challengeId, user, channel);
+  const r = await mfa.reprendre(challengeId, username);
+  if (!r.ok) return res.status(r.error === 'invalid' ? 401 : 400).json({ error: r.error });
+  await auth.rafraichirAnnuaire();
+  const user = auth.findUser(r.username);
+  const refus = refusDuSecondFacteur(user);
+  if (refus) return res.status(refus.statut).json({ error: refus.error });
+  const ch = await mfa.createChallenge(user, channel);
   if (!ch.ok) return res.status(400).json({ error: ch.error });
   res.json({
     ok: true, challengeId: ch.challengeId, channel: ch.channel,
@@ -532,7 +556,7 @@ app.post('/api/users', requireAuth, requireRole('SUPERADMIN', 'ADMIN'), valider(
     mustChange: true,
     tempExpiresAt: new Date(Date.now() + TEMP_PWD_TTL_MS).toISOString(),
     passwordChangedAt: new Date().toISOString(),
-    passwordHistory: [hash],
+    passwordHistory: [{ salt, hash }],
     createdAt: new Date().toISOString(),
     createdBy: req.user.username,
   };

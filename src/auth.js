@@ -163,7 +163,7 @@ async function seedUsers(cfg) {
         failedAttempts: 0,
         mustChange: u.mustChange,
         passwordChangedAt: new Date().toISOString(),
-        passwordHistory: [hash],
+        passwordHistory: [{ salt, hash }],
         createdAt: new Date().toISOString(),
         createdBy: 'installation',
       };
@@ -279,10 +279,11 @@ async function changePassword(username, oldPassword, newPassword, cfg) {
   if (!checkPassword(user, oldPassword)) return { ok: false, error: 'wrong_old' };
   const errors = passwordPolicyErrors(newPassword, cfg);
   if (errors.length) return { ok: false, error: 'policy', details: errors };
-  const { hash: newHash } = hashPassword(newPassword, user.salt);
-  const history = user.passwordHistory || [];
-  if (history.includes(newHash)) return { ok: false, error: 'reused' };
+  if (await dejaEmploye(historique(user), newPassword)) return { ok: false, error: 'reused' };
   const { salt, hash } = hashPassword(newPassword);
+  // Le mot de passe qui vient d'être posé compte parmi ceux qu'on retient : un
+  // historique de cinq refuse le courant et les quatre précédents.
+  const retenus = Math.max(1, Number(cfg.security.passwordHistoryCount) || 1);
   await modifierUsers((comptes) => comptes.map((u) => (u.username !== username ? u : {
     ...u,
     salt,
@@ -290,11 +291,68 @@ async function changePassword(username, oldPassword, newPassword, cfg) {
     mustChange: false,
     tempExpiresAt: null,
     passwordChangedAt: new Date().toISOString(),
-    passwordHistory: [...(u.passwordHistory || []), newHash]
-      .slice(-cfg.security.passwordHistoryCount),
+    passwordHistory: [...historique(u), { salt, hash }].slice(-retenus),
   })));
   await audit.log(username, 'MOT_DE_PASSE_CHANGE', {});
   return { ok: true };
+}
+
+// ── L'historique des mots de passe : chaque empreinte garde son sel ──
+//
+// L'historique gardait des empreintes nues, et la nouvelle était calculée avec
+// le sel **courant** du compte. Or ce sel change à chaque changement : aucune
+// entrée ancienne ne pouvait plus être recalculée, et la comparaison ne trouvait
+// jamais rien. Mesuré : P0→P1, P1→P0, P0→P1, P1→P1 rendaient tous `{ ok: true }`
+// avec un historique de cinq. Le mot de passe courant lui-même passait.
+//
+// Une entrée est désormais `{ salt, hash }`, et le mot de passe proposé est
+// recalculé avec le sel de chacune.
+//
+// ── La migration, à la lecture ──
+//
+// Une empreinte nue n'est recalculable que si son sel est encore connu, c'est-à-
+// dire si elle est celle du mot de passe courant (un compte créé ou amorcé, qui
+// n'a jamais changé le sien). Elle prend alors le sel du compte. Les autres sont
+// orphelines — calculées avec un sel que plus rien ne garde — et ne comparent
+// rien : elles sont écartées. La connexion n'en dépend pas (`salt` et `hash` du
+// compte ne sont pas touchés), et le mot de passe courant entre toujours dans
+// l'historique : un compte migré refuse au moins celui-là, puis retient les
+// suivants.
+function historique(user) {
+  const courant = user.salt && user.hash ? { salt: user.salt, hash: user.hash } : null;
+  const entrees = (user.passwordHistory || []).map((e) => {
+    if (e && typeof e === 'object' && e.salt && e.hash) return { salt: String(e.salt), hash: String(e.hash) };
+    if (courant && e === courant.hash) return courant;
+    return null;
+  }).filter(Boolean);
+  if (courant && !entrees.some((e) => e.salt === courant.salt && e.hash === courant.hash)) entrees.push(courant);
+  return entrees;
+}
+
+// Le mot de passe proposé est-il l'un de ceux de l'historique ? scrypt est
+// appelé en asynchrone : un historique de cinq coûte cinq dérivations, qui ne
+// doivent pas tenir la boucle d'événements.
+const scryptAsync = (password, salt) => new Promise((resoudre, rejeter) => {
+  crypto.scrypt(password, salt, 64, (err, cle) => (err ? rejeter(err) : resoudre(cle)));
+});
+async function dejaEmploye(entrees, password) {
+  for (const e of entrees) {
+    const calcule = await scryptAsync(password, e.salt);
+    const garde = Buffer.from(e.hash, 'hex');
+    if (garde.length === calcule.length && crypto.timingSafeEqual(calcule, garde)) return true;
+  }
+  return false;
+}
+
+// Ce qui ferme la porte à un compte dont le mot de passe a déjà été vérifié :
+// les mêmes motifs que `login`, pour les chemins qui ouvrent une session sans
+// repasser par lui — le second facteur, le renvoi d'un code. L'instance
+// désactivée n'est pas ici : elle se lit dans la configuration, côté serveur.
+function refusDuCompte(user) {
+  if (!user || !user.active) return 'invalid';
+  if (user.locked) return 'locked';
+  if (user.mustChange && user.tempExpiresAt && Date.now() > new Date(user.tempExpiresAt).getTime()) return 'temp_expired';
+  return null;
 }
 
 // ── Notifications globales (socle) ──
@@ -331,5 +389,7 @@ module.exports = {
   annuairePrisLe: annuaire.pris,
   login,
   changePassword,
+  historique,
+  refusDuCompte,
   notify
 };

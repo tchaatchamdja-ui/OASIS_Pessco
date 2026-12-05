@@ -2578,7 +2578,13 @@ module.exports = async function tailleSmoke() {
     // 1 997 → 2 106 : les deux contrôles du nommeur qui reconnaît une action de
     // barre sous la forme que la construction réimprime (n° 5.f.117). Sans eux,
     // un geste pressé de CARE passait pour non exercé dès sa conversion.
-    'unitaires.smoke.js': 2106,
+    // 2 106 → 2 246, le 5 décembre 2026, en deux temps. La configuration livrée
+    // en lecture seule (sept contrôles, `src/configuration.js`) a d'abord mangé
+    // la marge **sans le dire** — 2 189 lignes, sous les 5 % ; le report du
+    // correctif d'authentification (520665e : historique des mots de passe qui
+    // retient, quatre contrôles) l'a franchie. Les deux sont des règles du
+    // socle éprouvées sans serveur : c'est l'office de cette suite.
+    'unitaires.smoke.js': 2246,
     'ramp.smoke.js': 1447,
     // Franchi le 11 novembre 2026, au tour suivant la pose de ce garde : la
     // ronde de portée des notifications l'a mené de 995 à 1 174 lignes, et le

@@ -190,6 +190,15 @@ document.getElementById('mfaForm')?.addEventListener('submit', async (e) => {
   });
   if (res.ok) { window.location.href = '/'; return; }
   const data = await lire(res);
+  // Le code était juste, mais le compte a été fermé entre-temps (bloqué,
+  // temporaire échu, instance désactivée) : le dire comme `/api/login` le dit,
+  // et revenir au premier facteur — le défi est consommé.
+  if (['locked', 'temp_expired', 'invalid', 'instance_desactivee'].includes(String(data.error))) {
+    dire(data.error === 'locked' ? t('login_err_locked')
+      : data.error === 'temp_expired' ? t('login_err_temp_expired') : t('login_err_invalid'));
+    resetToLogin();
+    return;
+  }
   dire(data.error === 'mfa_expired' ? t('mfa_err_expired')
     : data.error === 'mfa_too_many_attempts' ? t('mfa_err_too_many')
       : `${t('mfa_err_code')}${typeof data.remaining === 'number' ? ` ${data.remaining} ${t('mfa_err_restantes')}` : ''}`);

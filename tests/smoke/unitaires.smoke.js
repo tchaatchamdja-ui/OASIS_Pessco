@@ -610,6 +610,62 @@ async function annuaireDesComptes() {
     (auth.getSession(jeton, { security: { sessionTimeoutMinutes: 60 } }) || {}).username === 'a@x.bj');
 }
 
+// ── 5 ter. L'historique des mots de passe ──
+//
+// Chaque empreinte de l'historique était calculée avec un sel que le
+// changement suivant remplaçait : la comparaison ne trouvait jamais rien.
+// Mesuré : P0→P1, P1→P0, P0→P1 et P1→P1 rendaient tous `{ ok: true }`. Les
+// comptes d'avant la correction gardent des empreintes nues : la migration est
+// éprouvée sur les deux formes qu'elles ont pu prendre.
+async function historiqueDesMotsDePasse() {
+  const annuaire = require('../../src/annuaire');
+  const auth = require('../../src/auth');
+  const cfg = { security: {
+    passwordMinLength: 12, passwordRequireUpper: true, passwordRequireLower: true,
+    passwordRequireDigit: true, passwordRequireSpecial: true, passwordHistoryCount: 3,
+  } };
+  const P = ['Premier-mot-1!', 'Deuxieme-mot-2!', 'Troisieme-mot-3!', 'Quatrieme-mot-4!'];
+  const neuf = (username, mdp) => { const { salt, hash } = auth.hashPassword(mdp); return { username, salt, hash, active: true }; };
+  const changer = (u, de, vers) => auth.changePassword(u, de, vers, cfg).then((r) => r.error || 'ok');
+
+  // Un compte créé aujourd'hui : l'historique porte une entrée avec son sel.
+  const a = neuf('h@x.bj', P[0]);
+  // Un compte d'avant, jamais changé : l'empreinte nue est celle du courant.
+  const b = neuf('nu@x.bj', P[0]);
+  // Un compte d'avant, déjà changé : ses empreintes ont un sel perdu.
+  const c = neuf('tourne@x.bj', P[1]);
+  await annuaire.remplacer([
+    { ...a, passwordHistory: [{ salt: a.salt, hash: a.hash }] },
+    { ...b, passwordHistory: [b.hash] },
+    { ...c, passwordHistory: [auth.hashPassword(P[0]).hash, auth.hashPassword(P[1]).hash] },
+  ]);
+
+  const suite = [
+    await changer('h@x.bj', P[0], P[1]), await changer('h@x.bj', P[1], P[0]),
+    await changer('h@x.bj', P[1], P[1]), await changer('h@x.bj', P[1], P[2]),
+    await changer('h@x.bj', P[2], P[0]), await changer('h@x.bj', P[2], P[3]),
+    await changer('h@x.bj', P[3], P[0]),
+  ];
+  verifier('historique : un mot de passe ancien ou courant est refusé, le plus vieux revient après trois',
+    JSON.stringify(suite) === JSON.stringify(['ok', 'reused', 'reused', 'ok', 'reused', 'ok', 'ok']),
+    JSON.stringify(suite));
+
+  const nu = [await changer('nu@x.bj', P[0], P[0]), await changer('nu@x.bj', P[0], P[1]),
+    await changer('nu@x.bj', P[1], P[0])];
+  verifier('historique migré : l’empreinte nue du mot de passe courant garde son effet',
+    JSON.stringify(nu) === JSON.stringify(['reused', 'ok', 'reused']), JSON.stringify(nu));
+
+  const tourne = [await changer('tourne@x.bj', P[1], P[1]), await changer('tourne@x.bj', P[1], P[2])];
+  const apres = auth.findUser('tourne@x.bj');
+  verifier('historique migré : le courant est refusé, et le compte change puis se connecte',
+    JSON.stringify(tourne) === JSON.stringify(['reused', 'ok']) && auth.checkPasswordPublic(apres, P[2]),
+    JSON.stringify(tourne));
+  verifier('historique migré : chaque entrée garde désormais son sel, et aucune empreinte nue ne reste',
+    ['h@x.bj', 'nu@x.bj', 'tourne@x.bj'].every((u) => (auth.findUser(u).passwordHistory || [])
+      .every((e) => e && typeof e === 'object' && e.salt && e.hash)),
+    JSON.stringify(apres.passwordHistory).slice(0, 160));
+}
+
 // ── 5 bis. La façade, sur fichiers ──
 // `src/magasin.js` sert les deux régimes. Sans `DATABASE_URL` — celui des
 // contrôles, et celui d'une instance qui n'a pas encore basculé — tout reste
@@ -2161,6 +2217,7 @@ module.exports = async function unitairesSmoke() {
     barreDeRamp();
     await compteurDuSecondFacteur();
     await annuaireDesComptes();
+    await historiqueDesMotsDePasse();
     repertoireNonFige();
     await retraitSansDestruction();
     await magasins();

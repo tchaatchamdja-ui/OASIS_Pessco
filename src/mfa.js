@@ -142,16 +142,36 @@ async function verifyChallenge(challengeId, code) {
   return verdict;
 }
 
-async function resend(challengeId, user, channelId) {
-  let existait = false;
+// ── Le renvoi d'un code : le compte est celui du défi ──
+//
+// Le renvoi prenait le compte **dans le corps de la requête** et ne vérifiait
+// que l'existence du défi. Mesuré : un défi posé pour a@x.bj, renvoyé avec
+// `username: b@x.bj`, rendait un défi neuf pour b@x.bj — et `/api/login/mfa`
+// ouvrait ensuite la session au nom du défi. Le mot de passe de b n'avait
+// jamais été demandé.
+//
+// `reprendre` consomme le défi et rend **son** titulaire ; c'est à lui que le
+// serveur envoie le code neuf. Un nom donné qui diffère est refusé, et le défi
+// reste en place : le titulaire légitime peut encore s'en servir.
+async function reprendre(challengeId, demande) {
+  const voulu = String(demande || '').trim().toLowerCase();
+  let verdict = { ok: false, error: 'mfa_expired' };
   await modifierDefis((d) => {
-    existait = !!d[challengeId];
-    if (!existait) return d;
+    const c = d[challengeId];
+    if (!c) { verdict = { ok: false, error: 'mfa_expired' }; return magasin.INCHANGE; }
+    if (voulu && voulu !== c.username) {
+      verdict = { ok: false, error: 'invalid', titulaire: c.username };
+      return magasin.INCHANGE;
+    }
+    verdict = { ok: true, username: c.username };
     const reste = { ...d }; delete reste[challengeId];
     return reste;
   });
-  if (!existait) return { ok: false, error: 'mfa_expired' };
-  return createChallenge(user, channelId);
+  if (verdict.titulaire) {
+    await audit.log(verdict.titulaire, 'MFA_ECHEC', { motif: 'renvoi demandé pour un autre compte' });
+    return { ok: false, error: verdict.error };
+  }
+  return verdict;
 }
 
-module.exports = { createChallenge, verifyChallenge, resend };
+module.exports = { createChallenge, verifyChallenge, reprendre };

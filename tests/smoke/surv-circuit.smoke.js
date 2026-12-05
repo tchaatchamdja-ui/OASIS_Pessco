@@ -365,6 +365,36 @@ module.exports = async function survCircuitSmoke(port) {
         r.ligneDuLot.rouvre = typeof EXEC_PROC !== 'undefined' && EXEC_PROC && EXEC_PROC.notif
           ? EXEC_PROC.notif.id === mienne.id : false;
         r.ligneDuLot.etape = e ? e.etape : null;
+
+        // ── 6 bis. Le repli « Rédiger le rapport », la réalisation close ──
+        //
+        // Quand l'étape Réalisation est déjà close, sa coiffe porte un bouton
+        // qui mène à la rédaction. Le portage l'avait gardé **sans texte** — il
+        // lisait un `libelle` que son entrée ne porte pas (ADR-003, n° 5.f.171)
+        // — et aucune suite ne le regardait. Il n'apparaît qu'une fois le
+        // rapport soumis : jusque-là, le circuit garde la Réalisation close
+        // ouverte à la saisie, et c'est le bouton de clôture qui occupe la
+        // place, sous le même libellé. La ronde clôt donc la réalisation,
+        // soumet le rapport, chacun par son geste, revient à l'étape et lit le
+        // bouton — désigné par son action, sa classe étant partagée.
+        r.repli = {};
+        window.execProcAller('realisation');
+        await attendre(1500);
+        r.repli.cloture = await cliquer('execCloseRealisation', 700);
+        r.repli.confirmee = await confirmer();
+        await attendre(1500);
+        window.execProcAller('rapport');
+        await attendre(1500);
+        r.repli.soumission = await cliquer('execSubmitDossier', 700);
+        r.repli.soumissionConfirmee = await confirmer();
+        await attendre(1500);
+        window.execProcAller('realisation');
+        await attendre(1500);
+        r.repli.closDansEtat = !!(EXEC_PROC && EXEC_PROC.dossier && Number(EXEC_PROC.dossier.realisation_closed) === 1);
+        const b = document.querySelector(`#execSlider .exec-proc-btn-rapport[onclick="execProcAller('rapport')"]`);
+        r.repli.bouton = !!b;
+        r.repli.texte = b ? (b.textContent || '').trim() : null;
+        r.repli.attendu = typeof window.te === 'function' ? window.te('proc_rediger_rapport') : null;
       }
 
       // ── 7. L'archivage du lot entier, d'un seul geste ──
@@ -528,6 +558,13 @@ module.exports = async function survCircuitSmoke(port) {
       && circuit.archivage.lotRendu === circuit.archivage.lotAvant,
       JSON.stringify(circuit.archivage));
 
+    verifier('la réalisation close, la coiffe de son étape porte le bouton « Rédiger le rapport », et il a son texte',
+      !!circuit.repli && circuit.repli.cloture === true && circuit.repli.confirmee === true
+      && circuit.repli.soumission === true && circuit.repli.soumissionConfirmee === true
+      && circuit.repli.closDansEtat === true && circuit.repli.bouton === true
+      && !!circuit.repli.attendu && circuit.repli.attendu !== 'proc_rediger_rapport'
+      && circuit.repli.texte === circuit.repli.attendu,
+      JSON.stringify(circuit.repli || null));
     verifier('« Enregistrer » l’accord écrit les dates et le périmètre sans franchir l’étape, et « Confirmer » les franchit',
       circuit.accord.champs === true
       && circuit.accord.enregistre === true

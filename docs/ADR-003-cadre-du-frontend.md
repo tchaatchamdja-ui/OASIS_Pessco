@@ -18531,7 +18531,17 @@ Ce que l'ingénierie peut dire, et qui a été dit :
            posé quand l'étape Réalisation est déjà close, lit un `libelle` que
            son entrée ne porte pas — elle porte une clé, `cle`, que personne ne
            traduit. Le bouton reste sans texte, comme avant. Il est nommé ici
-           plutôt que corrigé au passage.
+           plutôt que corrigé au passage. **Corrigé depuis**, le 3 décembre
+           2026, reporté sur `main` le 5 : le repli ne déclare plus de `libelle` ; son rendu traduit
+           sa clé par `te(r.cle)`, comme les actions de fin d'étape, et le
+           bouton porte « Rédiger Rapport » (« Draft report », « Redigir
+           relatório ») — le relevé des gestes n'en change pas. Aucune suite ne
+           regardait ce bouton : `surv-circuit` le lit désormais, la
+           réalisation close et le rapport soumis par leurs gestes — c'est
+           seulement alors qu'il paraît, le circuit gardant jusque-là la
+           Réalisation ouverte à la saisie, avec le bouton de clôture à sa
+           place et sous le même libellé. Contre-essayé : sans la correction,
+           le contrôle échoue sur un texte vide.
 
            **Un écart que les scénarios ciblés ont trouvé.**
            `execProcSansConfirm` rend `window.oasisSaisir` tel qu'il l'avait

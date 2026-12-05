@@ -157,9 +157,9 @@ const EXEC_PROC_FIN_ETAPE: { action: string; cle?: string; classe: string }[] = 
 ];
 
 // Étape Réalisation déjà close : le bouton mène simplement à la rédaction.
-// **À la lettre** : le bouton lit `libelle`, que ce repli ne porte pas — il
-// reste sans texte, comme avant (la clé `cle` n'est pas lue).
-const EXEC_PROC_REPLI_REALISATION: { classe: string; cle: string; action: string; libelle?: string } = {
+// Son texte est la clé `cle` traduite, comme pour les actions de fin d'étape
+// (le portage avait gardé à la lettre un `libelle` absent : bouton sans texte).
+const EXEC_PROC_REPLI_REALISATION: { classe: string; cle: string; action: string } = {
   classe: 'exec-proc-btn-rapport', cle: 'proc_rediger_rapport', action: "execProcAller('rapport')",
 };
 
@@ -280,7 +280,7 @@ export function execProcRepartirActions(): void {
       const b = document.createElement('button');
       b.className = `btn btn-sm btn-primary ${r.classe}`;
       b.setAttribute('onclick', r.action);
-      b.textContent = r.libelle as string;
+      b.textContent = te(r.cle);
       groupe.appendChild(b);
     }
   });

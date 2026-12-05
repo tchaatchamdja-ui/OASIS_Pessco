@@ -1288,6 +1288,72 @@ function nommeurDeGestes() {
     'la source et le mouchard doivent passer par formeDeFleche');
 }
 
+// ── La configuration livrée ne se réécrit pas (5 décembre 2026) ──
+//
+// `config/` est en lecture seule sous Docker et cuit dans l'image sur Render :
+// « Enregistrer » rendait 500 dans le premier cas, et dans le second le réglage
+// partait au redéploiement, hors des sauvegardes. Ce que l'administration change
+// va désormais au magasin (`src/configuration.js`). Le fichier d'essai est posé
+// en lecture seule : un retour à l'écriture en place lèverait ici.
+function configurationSurchargee() {
+  const C = require('../../src/configuration');
+  const store = require('../../src/store');
+  const dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'oasis-cfg-'));
+  const fichier = path.join(dossier, 'oasis.config.json');
+  const livree = {
+    modules: { PLAN: true, SURV: true, REG: false },
+    security: { passwordMinLength: 12, mfaEnabled: false },
+    aac: { nom: 'Agence', logo: 'x'.repeat(1000) },
+    replication: { enabled: false, centralUrl: '' },
+  };
+  fs.writeFileSync(fichier, JSON.stringify(livree));
+  fs.chmodSync(fichier, 0o444);
+  const surcharge = () => store.load(C.COLLECTION, null);
+  const effacer = () => fs.rmSync(path.join(BAC, `${C.COLLECTION}.json`), { force: true });
+  effacer();
+  try {
+    const cfg = C.fabriquer(fichier);
+    verifier('configuration : sans surcharge, on lit le fichier livré',
+      JSON.stringify(cfg.charger()) === JSON.stringify(livree));
+
+    const a = cfg.charger();
+    a.security.passwordMinLength = 14;
+    a.modules.REG = true;
+    let leve = null;
+    try { cfg.enregistrer(a); } catch (e) { leve = e.message; }
+    verifier('configuration : enregistrer n’écrit pas le fichier livré, posé en lecture seule',
+      leve === null && fs.readFileSync(fichier, 'utf8') === JSON.stringify(livree), leve);
+    verifier('configuration : seul l’écart est retenu — ni le logo, ni ce qui n’a pas bougé',
+      JSON.stringify(surcharge()) === JSON.stringify({ modules: { REG: true }, security: { passwordMinLength: 14 } }),
+      JSON.stringify(surcharge()));
+
+    const b = cfg.charger();
+    verifier('configuration : la lecture rend le fichier recouvert de l’écart, dans l’ordre du fichier',
+      b.security.passwordMinLength === 14 && b.security.mfaEnabled === false
+      && JSON.stringify(Object.keys(b.modules)) === '["PLAN","SURV","REG"]' && b.modules.REG === true
+      && b.aac.logo.length === 1000);
+
+    b.security.passwordMinLength = 99;
+    verifier('configuration : ce qu’on reçoit se modifie sans toucher à la surcharge',
+      cfg.charger().security.passwordMinLength === 14);
+
+    const c = cfg.charger();
+    c.security.passwordMinLength = 12;
+    c.modules.REG = false;
+    cfg.enregistrer(c);
+    verifier('configuration : une valeur ramenée à celle du fichier sort de la surcharge',
+      JSON.stringify(surcharge()) === '{}', JSON.stringify(surcharge()));
+
+    verifier('configuration : l’écart remplace un tableau entier, et ignore l’égal',
+      JSON.stringify(C.ecart({ l: [1, 2], n: 1 }, { l: [1], n: 1 })) === '{"l":[1]}'
+      && C.ecart({ o: { a: 1 } }, { o: { a: 1 } }) === undefined);
+  } finally {
+    effacer();
+    fs.chmodSync(fichier, 0o644);
+    fs.rmSync(dossier, { recursive: true, force: true });
+  }
+}
+
 function sondeDesSauvegardes() {
   // eslint-disable-next-line global-require
   const sauvegardes = require('../../src/sauvegardes');
@@ -2099,6 +2165,7 @@ module.exports = async function unitairesSmoke() {
     await retraitSansDestruction();
     await magasins();
     await facadeDuMagasin();
+    configurationSurchargee();
     sondeDesSauvegardes();
     nommeurDeGestes();
     await baremeDeRisque();

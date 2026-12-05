@@ -362,6 +362,55 @@ payée** — il ne reste qu'à l'exercer le jour venu.
        sauvegarde jamais restaurée est une hypothèse, pas une protection — et
        c'est la seule partie que ni la sonde ni moi ne pouvons faire à votre
        place. Le point reste donc ouvert jusqu'à ce constat.
+
+       **5 décembre 2026 — l'exercice de restauration, et ce qu'il a trouvé avant
+       même de commencer.** En préparant le geste, une question : *que contient
+       l'archive ?* Le répertoire de données seul. Or trois gestes de
+       l'application réécrivaient `config/oasis.config.json` : l'écran
+       « Paramètres » (politique de sécurité, identité de l'instance,
+       réplication, détails de l'Administration), l'activation d'un module, la
+       reprise RAMP au démarrage. Une restauration aurait rendu les données et
+       **perdu la politique de sécurité**. Et ce n'était que le moindre des
+       trois effets, mesurés :
+
+       | Où | Ce qui se passait |
+       |---|---|
+       | Docker (`config/` monté en lecture seule) | « Enregistrer » et l'activation d'un module rendaient **500** |
+       | Render (`config/` cuit dans l'image) | L'écriture réussissait, et **disparaissait au redéploiement** ; le journal d'audit gardait « configuration modifiée » |
+       | Toute restauration | Les réglages n'étaient pas dans l'archive |
+
+       **Corrigé (`src/configuration.js`)** : le fichier livré n'est plus jamais
+       réécrit ; ce que l'administration change va au magasin, dans
+       `configuration` — **l'écart seul**, champ par champ, de sorte qu'un défaut
+       changé par une livraison s'applique partout où l'on n'y avait pas touché,
+       et que les 374 Ko du logo livré ne sont pas recopiés. Le harnais pose
+       désormais `config/` **en lecture seule** pour toutes les suites, comme
+       Docker : une écriture en place rougirait la campagne sur un 500. Sept
+       contrôles unitaires, deux mutants tués (l'écriture en place rétablie ;
+       la fusion privée du fichier livré). Campagne n° 99 : 1 929/1 929.
+
+       **Puis l'exercice, sur le poste et non en production** : sauvegarde par
+       `scripts/sauvegarde.sh`, extraction **à côté** du répertoire en service,
+       comparaison — **identique octet pour octet** à `data/` ; chaîne du journal
+       du socle intacte (1 679 entrées), les cinq chaînes de module intactes
+       (2 010) ; un serveur démarré sur la copie, à côté de l'instance en
+       service : santé `ok`, sauvegardes `ok`, aucune trace d'erreur, verrou posé
+       puis rendu. Le geste est écrit dans `DEPLOYMENT.md` § 5 (« Restaurer une
+       archive »), messagerie retirée à dessein — la copie porte les vrais
+       comptes.
+
+       *Une erreur de ma part, consignée parce qu'elle aurait pu partir en
+       constat :* le premier appel à la vérification du journal des modules,
+       sans code de module, a rendu « rompue à l'entrée 1 ». Ce journal tient
+       **une chaîne par module** ; appelé sans code, il vérifiait leur
+       entrelacement. Module par module, tout est intact — sur la copie comme
+       sur l'original.
+
+       **Ce qui reste ouvert** n'a pas changé de nature : planifier la
+       sauvegarde sur l'instance de production, brancher l'alerte, et y refaire
+       ce même exercice une fois. Un déploiement antérieur au 5 décembre doit en
+       outre **revoir ses paramètres** : ce qu'il croit réglé a pu partir au
+       dernier redéploiement.
 5. [x] ~~Rouvrir cet ADR à la réception de la spécification.~~ — fait le
        26 septembre 2026.
 6. [x] ~~**Trancher l'arbitrage n° 1**~~ — rendu le 26 septembre 2026 :

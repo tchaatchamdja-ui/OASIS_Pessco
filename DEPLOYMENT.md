@@ -357,6 +357,45 @@ scripts/sauvegarde.sh /var/data/sauvegardes 30
 
 Sur le plan gratuit, il n'y a rien à sauvegarder qui survive au réveil.
 
+### Ce que l'administration règle vit dans les données, non dans `config/`
+
+`config/oasis.config.json` est **livré, et jamais réécrit** : il est cuit dans l'image
+sur Render et monté en lecture seule sous Docker. Ce que l'écran « Paramètres » change —
+politique de sécurité, identité de l'instance, réplication, détails de l'Administration —
+et l'activation d'un module vont dans `data/configuration.json`, **l'écart seul** au
+fichier livré. Il est donc sur le disque persistant, et dans chaque archive de
+`scripts/sauvegarde.sh`.
+
+Jusqu'au 5 décembre 2026, ces réglages réécrivaient le fichier livré : sous Docker,
+« Enregistrer » rendait **500** ; sur Render, le réglage **disparaissait au redéploiement
+suivant**, alors que le journal d'audit gardait « configuration modifiée ». Un déploiement
+de cette période doit donc revoir ses paramètres une fois : ce qu'il croit réglé ne l'est
+peut-être plus.
+
+Pour revenir aux valeurs livrées : effacer `data/configuration.json`, serveur arrêté.
+
+### Restaurer une archive
+
+Une sauvegarde jamais restaurée est une hypothèse. Le geste, **à faire une fois** sur
+chaque instance — à côté de l'instance en service, jamais par-dessus :
+
+```bash
+mkdir -p /tmp/restauration && tar xzf /var/sauvegardes/oasis/oasis-data-AAAAMMJJ-HHMMSS.tgz -C /tmp/restauration
+env -u OASIS_SMTP_HOST OASIS_DATA_DIR=/tmp/restauration/data PORT=4751 node server.js
+```
+
+`data` est le nom du répertoire de données sauvegardé (`tar tzf … | head -1` le dit).
+L'hôte SMTP est retiré à dessein : la copie restaurée porte les vrais comptes, et ses
+notifications ne doivent partir chez personne.
+
+Puis, sur ce second serveur, connecté en administrateur : `GET /api/health` rend
+`"statut":"ok"`, `GET /api/audit/verify` rend la chaîne du journal **intacte**, et les
+paramètres retrouvent leurs valeurs (ils sont dans l'archive). Le verrou n'y est pas :
+l'archive ne l'emporte pas, et le second serveur démarre à côté du premier.
+
+Pour une vraie restauration : arrêter le service, mettre le répertoire de données courant
+de côté (ne pas l'effacer), extraire l'archive à sa place, redémarrer.
+
 ---
 
 ## 6. Déploiement par conteneur

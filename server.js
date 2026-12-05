@@ -44,12 +44,12 @@ const CONFIG_DIR = process.env.OASIS_CONFIG_DIR || path.join(__dirname, 'config'
 const CONFIG_PATH = path.join(CONFIG_DIR, 'oasis.config.json');
 const MODULES_PATH = path.join(CONFIG_DIR, 'modules.json');
 
-function loadConfig() {
-  return JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf-8'));
-}
-function saveConfig(cfg) {
-  fs.writeFileSync(CONFIG_PATH, JSON.stringify(cfg, null, 2));
-}
+// Le fichier livré n'est jamais réécrit : il est en lecture seule sous Docker et
+// cuit dans l'image sur Render. Ce que l'administration change va au répertoire
+// de données, qui dure et qui est sauvegardé (src/configuration.js).
+const configuration = require('./src/configuration').fabriquer(CONFIG_PATH);
+const loadConfig = configuration.charger;
+const saveConfig = configuration.enregistrer;
 // Feuille de route métier (10 modules du TDR) ; l'état réellement installé
 // provient des manifestes découverts dans src/modules/.
 const MODULES = JSON.parse(fs.readFileSync(MODULES_PATH, 'utf-8'));

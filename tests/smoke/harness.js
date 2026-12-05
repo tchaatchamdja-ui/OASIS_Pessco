@@ -72,7 +72,13 @@ function copierDonnees() {
   fs.readdirSync(path.join(RACINE, 'config')).forEach((f) => {
     const contenu = fs.readFileSync(path.join(RACINE, 'config', f), 'utf-8');
     fs.writeFileSync(path.join(cfgDir, f), contenu.replace(/"singleSession":\s*true/g, '"singleSession": false'));
+    fs.chmodSync(path.join(cfgDir, f), 0o444);
   });
+  // En lecture seule, comme sous Docker : l'application ne réécrit jamais la
+  // configuration livrée, et ce que l'administration change va au répertoire de
+  // données (src/configuration.js). Une écriture en place lèverait, et la suite
+  // qui l'aurait faite rougirait sur un 500.
+  fs.chmodSync(cfgDir, 0o555);
   return tmp;
 }
 
@@ -287,6 +293,9 @@ async function demarrer({ port = 4788, env: envSup = {} } = {}) {
     // Rien à arrêter ni à effacer quand le serveur n'est pas de nous.
     if (!proc) return;
     proc.kill();
+    // Le répertoire de configuration est en lecture seule : on lui rend
+    // l'écriture, sans quoi ses fichiers ne s'effacent pas.
+    try { fs.chmodSync(path.join(tmp, 'config'), 0o755); } catch (e) { /* déjà parti */ }
     fs.rmSync(tmp, { recursive: true, force: true });
     // Le schéma part avec la suite. L'effacement n'est pas attendu : la suite
     // est finie, et un schéma oublié ne gêne que l'espace disque — le prochain

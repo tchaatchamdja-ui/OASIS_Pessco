@@ -233,26 +233,33 @@ app.post('/api/login', limiterAuth, asynchrone(async (req, res) => {
   const { username, password, channel } = req.body || {};
   if (!username || !password) return res.status(400).json({ error: 'invalid' });
   const mfaOn = mfaActive(cfg);
+  // Le mot de passe est vérifié **sans ouvrir de session** : la session ne
+  // s'ouvre qu'une fois tous les refus passés. Elle s'ouvrait jusqu'au
+  // 6 décembre 2026 avant le refus pour instance désactivée — le 403 partait
+  // sans cookie, mais la session restait dans la table et le journal disait
+  // `LOGIN` (relevé par la modélisation BPMN, P1 ; mesuré par la suite socle).
+  const result = await auth.login(String(username).trim().toLowerCase(), String(password), cfg, { noSession: true });
+  if (!result.ok) return res.status(401).json({ error: result.error });
   // Une instance désactivée ne laisse plus entrer les siens. Le contrôle est
   // ici, après l'authentification : refuser avant dirait qui existe.
-  const compte = auth.findUser(String(username).trim().toLowerCase());
-  const result = await auth.login(String(username).trim().toLowerCase(), String(password), cfg, { noSession: mfaOn });
-  if (!result.ok) return res.status(401).json({ error: result.error });
-  if (compte && !instances.estActive(instances.courante(compte, loadConfig))) {
+  if (!instances.estActive(instances.courante(result.account, loadConfig))) {
+    await audit.log(result.account.username, 'LOGIN_ECHEC', { motif: 'instance_desactivee' });
     return res.status(403).json({ error: 'instance_desactivee' });
   }
 
-  if (result.pending) {
-    const ch = await mfa.createChallenge(result.account, channel);
-    if (!ch.ok) return res.status(500).json({ error: ch.error });
-    return res.json({
-      ok: true, mfaRequired: true, challengeId: ch.challengeId,
-      channel: ch.channel, masked: ch.masked, expiresIn: ch.expiresIn,
-      channels: ch.channels.map((c) => ({ id: c.id, label: c.label, masked: c.masked })),
-    });
+  if (!mfaOn) {
+    const token = await auth.createSession(result.account.username, cfg);
+    await audit.log(result.account.username, 'LOGIN', { role: result.account.role });
+    setSessionCookie(res, token);
+    return res.json({ ok: true, user: auth.publicUser(result.account) });
   }
-  setSessionCookie(res, result.token);
-  res.json({ ok: true, user: result.user });
+  const ch = await mfa.createChallenge(result.account, channel);
+  if (!ch.ok) return res.status(500).json({ error: ch.error });
+  return res.json({
+    ok: true, mfaRequired: true, challengeId: ch.challengeId,
+    channel: ch.channel, masked: ch.masked, expiresIn: ch.expiresIn,
+    channels: ch.channels.map((c) => ({ id: c.id, label: c.label, masked: c.masked })),
+  });
 }));
 
 // Ce qui ferme la porte à un compte dont le premier facteur est passé : les

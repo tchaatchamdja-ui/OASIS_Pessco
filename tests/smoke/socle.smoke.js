@@ -1,10 +1,14 @@
 // Fumée — socle : authentification, référentiels, catalogue de modules,
 // bus de services et journal d'audit.
 const { demarrer, verifier, horsPortee, bilan, cheminSocle } = require('./harness');
+// La boîte d'essai lit le mot de passe temporaire d'un compte créé : sans elle,
+// aucun compte neuf ne se connecte (voir `connexionDansUneInstanceEnSommeil`).
+const messagerie = require('./messagerie-essai');
 
 module.exports = async function socleSmoke(port) {
   console.log('\n── Socle ──');
-  const srv = await demarrer({ port });
+  const boite = await messagerie.demarrer();
+  const srv = await demarrer({ port, env: boite.env });
   try {
     const anonyme = await srv.appel('/api/modules');
     verifier('les routes protégées refusent l’anonyme', anonyme.statut === 401, `statut ${anonyme.statut}`);
@@ -313,13 +317,68 @@ module.exports = async function socleSmoke(port) {
     const nomEtrange = await poser({ label: 'Essai', 'champ avec espaces & <script>': 1 });
     verifier('un nom de champ inattendu est refusé',
       nomEtrange.statut === 400, `statut ${nomEtrange.statut}`);
+
+    await connexionDansUneInstanceEnSommeil(srv, boite);
   } finally {
     srv.arreter();
+    await boite.arreter();
   }
   await controlerDoubleEnvoi();
   controlerJourLocal();
   return bilan('Socle');
 };
+
+// ── Sans MFA, une instance en sommeil refuse avant d'ouvrir ──
+// Relevé par la modélisation BPMN (P1, 24 novembre 2026) : sans second facteur,
+// `/api/login` créait la session et journalisait `LOGIN` **avant** de refuser
+// pour instance désactivée. Le 403 partait sans cookie, mais la session restait
+// dans la table, et le journal disait « connecté » pour une connexion refusée.
+// La suite MFA ne le voit pas : chez elle, le mot de passe ne donne qu'un défi.
+async function connexionDansUneInstanceEnSommeil(srv, boite) {
+  if (!srv.local) {
+    horsPortee('instance en sommeil : aucune session posée pour un compte refusé',
+      'la table des sessions ne se lit que d’un serveur local');
+    return;
+  }
+  const NOM = 'Essai-Sommeil';
+  const AGENT = 'agent.sommeil@essai.bj';
+  await srv.appel('/api/instances', { method: 'POST', body: JSON.stringify({ nom: NOM }) });
+  const rang = boite.recus.length;
+  const cree = await srv.appel('/api/users', {
+    method: 'POST',
+    body: JSON.stringify({ email: AGENT, nom: 'ESSAI', prenom: 'Sommeil', role: 'AAC', instance: NOM }),
+  });
+  let message = null;
+  for (let i = 0; i < 50 && !message; i += 1) {
+    message = boite.recus.slice(rang).filter((m) => m.pour.includes(AGENT)).pop() || null;
+    if (!message) await new Promise((r) => { setTimeout(r, 100); });
+  }
+  const temporaire = (/Mot de passe temporaire\s*:\s*(\S+)/.exec((message && message.texte) || '') || [])[1] || '';
+  const veille = await srv.appel(`/api/instances/${encodeURIComponent(NOM)}/activite`, { method: 'PUT', body: '{}' });
+  verifier('instance en sommeil : compte ouvert, puis instance désactivée',
+    cree.statut === 200 && !!temporaire && veille.statut === 200 && veille.corps.active === false,
+    `${cree.statut} ${veille.statut} ${JSON.stringify(veille.corps).slice(0, 100)}`);
+
+  // Le jeton du super-administrateur est mis de côté : une connexion qui
+  // réussirait le remplacerait.
+  const jeton = srv.session();
+  const r = await srv.appel('/api/login', { method: 'POST', body: JSON.stringify({ username: AGENT, password: temporaire }) });
+  srv.session(jeton);
+  verifier('instance en sommeil : le mot de passe juste est refusé (403)',
+    r.statut === 403 && r.corps.error === 'instance_desactivee', `${r.statut} ${JSON.stringify(r.corps).slice(0, 120)}`);
+
+  const sessions = await srv.donnees('sessions') || {};
+  const ouvertes = Object.values(sessions).filter((s) => s && s.username === AGENT).length;
+  verifier('instance en sommeil : aucune session n’est posée pour le compte refusé', ouvertes === 0,
+    `${ouvertes} session(s)`);
+
+  const journal = (await srv.appel('/api/audit')).corps || [];
+  const siennes = journal.filter((e) => e.user === AGENT);
+  verifier('instance en sommeil : le journal dit l’échec, non une connexion',
+    !siennes.some((e) => e.action === 'LOGIN')
+    && siennes.some((e) => e.action === 'LOGIN_ECHEC' && (e.details || {}).motif === 'instance_desactivee'),
+    siennes.map((e) => `${e.action}:${JSON.stringify(e.details || {})}`).join(' · ').slice(0, 160));
+}
 
 // ── Date du calendrier local ──
 // `oasisJour` et `oasisHorodatage` exécutés sous le fuseau de Porto-Novo

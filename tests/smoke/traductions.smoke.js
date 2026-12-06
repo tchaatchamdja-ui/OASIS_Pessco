@@ -177,9 +177,77 @@ module.exports = async function () {
 
   controlerPhrasesServeur();
   controlerAccentsPortugais();
+  controlerAccentsFrancais();
 
   return bilan('traductions');
 };
+
+// ── Accents du français ──
+// Le volet français de SURV portait soixante-douze valeurs privées de leurs
+// accents — « Activites de Supervision » en titre de page, d'entrée de menu et
+// d'export PDF, « Etats », « Annee », « deja declenchees ont ete exclues ».
+// Aucune de ces formes n'est française : on les cherche dans les chaînes de
+// chaque volet `fr` (ou `const FR`), des modules comme du socle converti.
+//
+// Les limites de mot ne sont pas `\b` : pour JavaScript, « é » n'est pas une
+// lettre, et `\bete\b` mordrait dans « complète ». Les clés et les trous
+// `{debut}` ne sont pas du texte : ils sont écartés.
+const SANS_ACCENT_FR = ['activite', 'activites', 'etat', 'etats', 'ecart', 'ecarts', 'delai', 'delais',
+  'creer', 'cree', 'creee', 'creees', 'annee', 'annees', 'echeance', 'echeances', 'equipe', 'equipes',
+  'evaluation', 'evaluations', 'deja', 'ete', 'etes', 'declenche', 'declenchee', 'declenchees', 'declencher',
+  'declenchement', 'cloture', 'cloturee', 'cloturees', 'cloturer', 'echange', 'echanges', 'telecharger',
+  'selectionner', 'reinitialiser', 'deconnexion', 'generer', 'referentiel', 'referentiels', 'reference',
+  'references', 'perimetre', 'synthese', 'apercu', 'repondre', 'prevue', 'prevues', 'criticite',
+  'reglementaire', 'reglementaires', 'succes', 'egalement', 'evenement', 'evenements', 'categorie',
+  'categories', 'donnee', 'donnees', 'parametre', 'parametres', 'periode', 'debut', 'detail', 'details',
+  'etape', 'etapes', 'numero', 'precedent', 'precedente', 'planifiee', 'planifiees', 'soldee', 'envoyee',
+  'envoyees', 'validee', 'rejetee', 'synchronises', 'designation', 'elaboration', 'emission'];
+const LETTRE = 'A-Za-zÀ-ÖØ-öø-ÿŒœ';
+const MOTIF_FR = new RegExp(`(?<![${LETTRE}])(${SANS_ACCENT_FR.join('|')})(?![${LETTRE}])`, 'i');
+
+// Les chaînes du bloc ouvert à `debut`, sous-objets compris, hors clés.
+function chainesDuBloc(texte, debut) {
+  const chaines = [];
+  let profondeur = 0;
+  for (let i = debut; i < texte.length; i += 1) {
+    const c = texte[i];
+    if (c === '/' && texte[i + 1] === '/') { i = texte.indexOf('\n', i); if (i < 0) break; continue; }
+    if (c === '/' && texte[i + 1] === '*') { i = texte.indexOf('*/', i) + 1; if (i <= 0) break; continue; }
+    if (c === "'" || c === '"' || c === '`') {
+      let j = i + 1;
+      while (j < texte.length && texte[j] !== c) j += texte[j] === '\\' ? 2 : 1;
+      if (!/^\s*:/.test(texte.slice(j + 1, j + 40))) chaines.push(texte.slice(i + 1, j));
+      i = j;
+      continue;
+    }
+    if (c === '{' || c === '[' || c === '(') profondeur += 1;
+    if (c === '}' || c === ']' || c === ')') { profondeur -= 1; if (profondeur === 0) break; }
+  }
+  return chaines;
+}
+
+function controlerAccentsFrancais() {
+  const fichiers = [...TABLES.map(repertoire), 'frontend/socle'].flatMap((d) => scripts(d));
+  const ouvertures = /(?:^|[^A-Za-z0-9_$.])fr\s*:\s*\{|\bconst FR\b[^=\n]*=\s*\{/g;
+  const fautes = [];
+  let lues = 0;
+  fichiers.forEach((f) => {
+    const texte = fs.readFileSync(f, 'utf8');
+    for (const m of texte.matchAll(ouvertures)) {
+      // Un commentaire peut citer l'ouverture — « (`const FR = {`) » en tête de
+      // frontend/ramp/traductions-fiche.fr.ts — : ce n'est pas un volet.
+      if (texte.slice(texte.lastIndexOf('\n', m.index) + 1, m.index).includes('//')) continue;
+      chainesDuBloc(texte, m.index + m[0].length - 1).forEach((s) => {
+        lues += 1;
+        const faute = MOTIF_FR.exec(s.replace(/\$?\{[^}]*\}/g, ''));
+        if (faute) fautes.push(`${path.relative(RACINE, f)} : « ${faute[1]} » dans « ${s.slice(0, 60)} »`);
+      });
+    }
+  });
+  // Un volet illisible passerait pour un volet sans faute : on exige d'en lire.
+  verifier(`volets français : aucune forme privée de son accent (${lues} chaînes lues)`,
+    lues > 1000 && fautes.length === 0, fautes.length ? fautes.slice(0, 6).join(' · ') : `${lues} chaînes lues`);
+}
 
 // ── Accents du portugais ──
 // Des formes sans accent déjà corrigées une fois — « constituida »,
@@ -190,7 +258,7 @@ const SANS_ACCENT_PT = ['constituida', 'constituidas', 'constituido', 'constitui
   'incluida', 'incluidas', 'incluido', 'incluidos', 'excluida', 'excluidas', 'excluido', 'excluidos',
   'substituida', 'substituido', 'especifico', 'especifica', 'avancar', 'tambem', 'ultimo', 'ultima',
   'codigo', 'periodo', 'analise', 'pagina', 'inicio', 'obrigatorio', 'obrigatoria', 'relatorio', 'nao',
-  'mantem'];
+  'mantem', 'enderecado', 'enderecada'];
 
 function controlerAccentsPortugais() {
   // Le socle converti est lu **en entier** : ses fichiers ont perdu le préfixe

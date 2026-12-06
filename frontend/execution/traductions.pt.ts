@@ -287,7 +287,7 @@ export const PT = {
     date_signature: 'Data',
     signataire: 'Signatário',
     emis_par: 'Emitido Por',
-    adresse_a: 'Enderecado a',
+    adresse_a: 'Endereçado a',
     ref_reglementaires: 'Ref. Regulamentares',
     date_ouverture: 'Data de Abertura',
     source: 'Fonte',

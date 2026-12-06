@@ -66,11 +66,11 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
 - **corrigés** : le renvoi du code MFA lié à son défi, l'historique des mots de
   passe, et la revérification de l'instance et du blocage au second facteur
   (2a3f7da) ; `config/` hors de l'archive, et la restauration non écrite
-  (3ad26e2) ;
-- **toujours là** : sans MFA, la session et `LOGIN` sont posés avant le refus
-  pour instance désactivée (`server.js`, `/api/login`) ; en mode PostgreSQL, la
-  sauvegarde n'emporte pas les collections migrées ; l'archive interrompue
-  garde son nom final, et la rétention efface par l'âge seul.
+  (3ad26e2) ; sans MFA, session et `LOGIN` posés avant le refus pour instance
+  désactivée, l'archive interrompue sous son nom final, la rétention par l'âge
+  seul (6 décembre, chacun mesuré par un contrôle rouge avant correction) ;
+- **toujours là** : en mode PostgreSQL, la sauvegarde n'emporte pas les
+  collections migrées.
 
 
 | | Écart | Processus |

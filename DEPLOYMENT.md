@@ -451,7 +451,7 @@ d'esbuild, de TypeScript et de React — ce téléchargement pèse plus que tout
 | « le répertoire de données porte un verrou posé par … » | Verrou d'une autre machine — deux conteneurs sur un volume partagé | N'en servir qu'un. Si c'est un reste, effacer `.verrou` dans le répertoire de données |
 | Données disparues | Disque éphémère du plan free | Passer au plan Starter avec un disque (§ 2) |
 | Trace « sauvegardes : répertoire de sauvegardes introuvable » | La sonde ne voit pas le répertoire — elle ne prétend pas que tout va bien | Poser `OASIS_SAUVEGARDES_DIR` sur le répertoire réellement employé (§ 5) |
-| Trace « sauvegardes : la dernière archive est trop petite » | Un `tar` interrompu, le plus souvent un disque plein | Libérer de la place, relancer `scripts/sauvegarde.sh`, **et ne pas compter sur cette archive** |
+| Trace « sauvegardes : la dernière archive est trop petite » | Une archive écrite par une version antérieure au 6 décembre 2026 et interrompue (disque plein) : le script n'en laisse plus sous son nom final | Libérer de la place, relancer `scripts/sauvegarde.sh`, **et ne pas compter sur cette archive** |
 | Trace « sauvegardes : la dernière sauvegarde dépasse le seuil » | La planification s'est arrêtée | Vérifier la tâche `cron` ou l'ordonnanceur ; `age_h` dans la trace dit depuis quand |
 | Première requête très lente | Mise en veille du plan free | Normal : environ 30 secondes de réveil |
 | « Moteur de rendu PDF indisponible sur ce serveur » | Chromium n'a pas pu démarrer : les 512 Mo du plan free ne lui suffisent pas | Le reste de l'application n'est pas touché — le rendu PDF exige le plan Starter |

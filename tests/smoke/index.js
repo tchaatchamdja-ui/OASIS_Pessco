@@ -28,6 +28,9 @@ const { SUITES, choisir } = require('./suites');
 const verrouCampagne = require('./verrou-campagne');
 // eslint-disable-next-line global-require, import/no-dynamic-require
 const suites = SUITES.map((s) => ({ ...s, run: require(s.fichier) }));
+// Les compteurs des contrôles : remis à zéro avant chaque suite, relevés quand
+// une suite lève (voir `nouvelleSuite` dans le harnais).
+const harnais = require('./harness');
 
 (async () => {
   const filtre = process.argv[2];
@@ -139,10 +142,20 @@ const suites = SUITES.map((s) => ({ ...s, run: require(s.fichier) }));
 
   const resultats = [];
   for (const s of choisies) {
+    // Compteurs à zéro **avant** la suite : une précédente qui a levé avant son
+    // bilan ne lui lègue pas ses contrôles.
+    harnais.nouvelleSuite();
     try {
       resultats.push([s.nom, await s.run(s.port)]);
     } catch (e) {
-      console.error(`\n✗ ${s.nom} — exception : ${e.message}`);
+      // Ce qu'elle avait passé est dit ici, et n'est reporté nulle part.
+      const r = harnais.nouvelleSuite();
+      const avant = r.total
+        ? `${r.reussis}/${r.total} contrôles passés avant de lever`
+        : 'aucun contrôle passé avant de lever';
+      const hors = r.horsPortee.length ? ` · ${r.horsPortee.length} hors de portée` : '';
+      console.error(`\n✗ ${s.nom} — exception (${avant}${hors}) : ${e.message}`);
+      r.echecs.forEach((x) => console.error(`   · ${x}`));
       resultats.push([s.nom, false]);
     }
   }

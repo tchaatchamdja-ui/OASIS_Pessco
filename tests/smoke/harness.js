@@ -390,10 +390,41 @@ function bilan(titre) {
   console.log(`\n${ok ? '✓' : '✗'} ${titre} : ${etat.total - etat.echecs.length}/${etat.total} contrôles${hors}`);
   if (!ok) etat.echecs.forEach((e) => console.log(`   · ${e}`));
   etat.horsPortee.forEach((e) => console.log(`   ◌ ${e}`));
-  etat.total = 0;          // compteurs propres à chaque suite
+  remettreAZero();         // compteurs propres à chaque suite
+  return ok;
+}
+
+// ── Les compteurs d'une suite qui n'arrive pas au bilan ──
+//
+// `bilan()` remettait seul les compteurs à zéro. Une suite qui lève avant de
+// l'appeler — « Target closed » sur un navigateur, par exemple — laissait donc
+// ses contrôles à la suivante : le 25 novembre 2026, `ramp-navigateur` (14),
+// `droits-navigateur` (6) et `planification-navigateur` (10) ont levé, et
+// `CARE (navigateur)` a affiché 70/70 pour ses 40 contrôles.
+//
+// Le lanceur appelle donc `nouvelleSuite()` **avant** chaque suite, et lit
+// `releve()` quand une suite lève, pour dire ce qu'elle avait passé plutôt que
+// de le perdre ou de le reporter. Une suite qui va à son terme n'y voit rien :
+// son `bilan()` remet déjà les compteurs à zéro.
+function remettreAZero() {
+  etat.total = 0;
   etat.echecs = [];
   etat.horsPortee = [];
-  return ok;
+}
+
+function releve() {
+  return {
+    total: etat.total,
+    reussis: etat.total - etat.echecs.length,
+    echecs: [...etat.echecs],
+    horsPortee: [...etat.horsPortee],
+  };
+}
+
+function nouvelleSuite() {
+  const reste = releve();
+  remettreAZero();
+  return reste;
 }
 
 // ── Un refus que la ronde attend, déclaré et vérifié ──
@@ -609,7 +640,7 @@ function sourceSocle(nom) {
 const urlSocle = (nom) => `/shared/${fs.existsSync(path.join(RACINE, 'frontend', 'socle', 'globales', `${nom}.ts`)) ? 'app' : 'js'}/${nom}.js`;
 
 module.exports = {
-  demarrer, verifier, horsPortee, bilan, etat, cheminSocle, sourceSocle, urlSocle,
+  demarrer, verifier, horsPortee, bilan, etat, nouvelleSuite, releve, cheminSocle, sourceSocle, urlSocle,
   refusAttendus,
   refusDeclares,
   adresseDeConsole,

@@ -307,7 +307,14 @@ async function register(app, deps) {
   app.put(`${R}/:module/users/:username`, requireAuth, canManage, asynchrone(async (req, res) => {
     const code = req.params.module.toUpperCase();
     const username = req.params.username;
-    const target = auth.getUsers().find((u) => u.username === username);
+    // Même filtre d'instance que la liste : un compte d'une autre AAC n'existe
+    // pas pour celui qui règle les droits. Jusqu'au 6 décembre 2026, l'écriture
+    // ne filtrait pas — un ADMIN qui connaissait l'identifiant d'un compte d'une
+    // autre instance pouvait lui poser un privilège (BPMN P5). La réponse est
+    // celle d'un compte inconnu : elle ne dit pas que le compte existe ailleurs.
+    const target = instances
+      .filtrer(auth.getUsers(), instances.courante(req.user, loadConfig), loadConfig)
+      .find((u) => u.username === username);
     if (!target) return res.status(404).json({ error: 'unknown_user' });
     if (!Array.isArray(target.modules) || !target.modules.includes(code)) {
       return res.status(400).json({ error: 'no_module_access' });

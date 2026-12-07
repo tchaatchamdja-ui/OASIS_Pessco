@@ -1,6 +1,6 @@
 // Fumée — module « Gestion des Droits » : contexte, privilèges, portées,
 // évaluateurs éligibles et intégrité du journal d'audit du module.
-const { demarrer, verifier, bilan } = require('./harness');
+const { demarrer, verifier, horsPortee, bilan } = require('./harness');
 
 module.exports = async function droitsSmoke(port) {
   console.log('\n── Module DROITS — Gestion des Droits ──');
@@ -102,6 +102,8 @@ module.exports = async function droitsSmoke(port) {
         })).statut === 400);
     }
 
+    await droitsHorsInstance(srv);
+
     const journal = await srv.appel('/api/m/droits/PLAN/audit');
     verifier('journal d’audit du module', journal.statut === 200);
 
@@ -113,3 +115,55 @@ module.exports = async function droitsSmoke(port) {
   }
   return bilan('Module DROITS');
 };
+
+// ── Un administrateur d'AAC ne règle que les droits des comptes de son instance ──
+//
+// La liste filtrait déjà par instance ; l'écriture, non : jusqu'au 6 décembre
+// 2026, un ADMIN qui connaissait l'identifiant d'un compte d'une autre AAC
+// pouvait lui attribuer un privilège — relevé par la modélisation BPMN (P5).
+async function droitsHorsInstance(srv) {
+  const NOM = 'Essai-Droits';
+  const AGENT = 'agent.droits@essai.bj';
+  await srv.appel('/api/instances', { method: 'POST', body: JSON.stringify({ nom: NOM }) });
+  const cree = await srv.appel('/api/users', {
+    method: 'POST',
+    body: JSON.stringify({ email: AGENT, nom: 'ESSAI', prenom: 'Droits', role: 'AAC', modules: ['PLAN'], instance: NOM }),
+  });
+  const url = `/api/m/droits/PLAN/users/${encodeURIComponent(AGENT)}`;
+  const corps = JSON.stringify({ privilege: 'CONTRIBUTEUR', scopes: [] });
+
+  // Témoin : le super-administrateur régional règle ce compte une fois
+  // l'instance prise en barre supérieure — il n'agit, comme la liste le
+  // montre, que sur l'instance qu'il tient.
+  const avant = ((await srv.appel('/api/instance')).corps || {}).courante || '';
+  const prise = await srv.appel('/api/instance', { method: 'PUT', body: JSON.stringify({ instance: NOM }) });
+  const parLeRegional = await srv.appel(url, { method: 'PUT', body: corps });
+  await srv.appel('/api/instance', { method: 'PUT', body: JSON.stringify({ instance: avant }) });
+  verifier('droits hors instance : le super-administrateur régional règle le compte depuis son instance',
+    cree.statut === 200 && prise.statut === 200 && parLeRegional.statut === 200,
+    `${cree.statut} ${prise.statut} ${parLeRegional.statut} ${JSON.stringify(parLeRegional.corps).slice(0, 100)}`);
+
+  const jeton = srv.session();
+  try {
+    await srv.connexion('admin@anac.bj');
+    const liste = (await srv.appel('/api/m/droits/PLAN/users')).corps || [];
+    verifier('droits hors instance : le compte d’une autre AAC est absent de la liste de l’ADMIN',
+      Array.isArray(liste) && !liste.some((u) => u.username === AGENT));
+    const r = await srv.appel(url, { method: 'PUT', body: JSON.stringify({ privilege: 'GESTIONNAIRE', scopes: [] }) });
+    verifier('droits hors instance : l’ADMIN ne peut pas les régler (404, comme un compte inconnu)',
+      r.statut === 404 && r.corps.error === 'unknown_user', `${r.statut} ${JSON.stringify(r.corps).slice(0, 120)}`);
+  } finally {
+    srv.session(jeton);
+  }
+
+  // Le régional ne voit la liste que de l'instance qu'il a choisie : on lit
+  // le magasin lui-même.
+  if (!srv.local) {
+    horsPortee('droits hors instance : le privilège du compte est resté celui du régional',
+      'le magasin des droits ne se lit que d’un serveur local');
+    return;
+  }
+  const apres = ((await srv.donnees('module_rights') || {}).PLAN || {})[AGENT];
+  verifier('droits hors instance : le privilège du compte est resté celui du régional',
+    !!apres && apres.privilege === 'CONTRIBUTEUR', JSON.stringify(apres || {}).slice(0, 120));
+}

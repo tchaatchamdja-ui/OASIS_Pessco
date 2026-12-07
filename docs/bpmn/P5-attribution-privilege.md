@@ -31,7 +31,7 @@ Diagramme : [`P5-attribution-privilege.bpmn`](P5-attribution-privilege.bpmn)
 | Portées : domaine obligatoire, privilège de portée parmi les cinq (AUCUN compris), une seule par couple domaine-secteur | `src/module_rights.js:133-143` |
 | Portées d'organisme : organismes connus du référentiel seulement | `src/module_rights.js:148-155` |
 | Écriture atomique de `module_rights`, instantané mis à jour | `src/module_rights.js:68-76` ; `src/instantane.js:104-109` |
-| La liste des comptes est filtrée par instance | `src/module_rights.js:278-305` |
+| La liste des comptes, et depuis le 6 décembre 2026 l'écriture, sont filtrées par instance | `src/module_rights.js:278-318` |
 
 ## Fins
 
@@ -39,7 +39,7 @@ Liste à jour (défaut ou droits posés) · 400, 401, 403, 404, 429.
 
 ## Écarts
 
-- **[lu] Pas de cloisonnement par instance à l'écriture.** La liste est filtrée par l'instance de l'administrateur (`module_rights.js:282-283`), mais le `PUT` cherche le compte dans tout l'annuaire (`310`). Un ADMIN d'une AAC peut modifier les droits d'un compte d'une autre s'il connaît son identifiant. Non mesuré.
+- **[lu] Pas de cloisonnement par instance à l'écriture.** La liste est filtrée par l'instance de l'administrateur (`module_rights.js:282-283`), mais le `PUT` cherche le compte dans tout l'annuaire (`310`). Un ADMIN d'une AAC peut modifier les droits d'un compte d'une autre s'il connaît son identifiant. → **Mesuré puis corrigé le 6 décembre 2026** : l'ADMIN obtenait 200 et le privilège était écrit ; le `PUT` cherche désormais le compte dans la population filtrée de la liste, et répond 404 `unknown_user` au-delà (suite droits, « droits hors instance »). Le super-administrateur régional, comme pour la liste, n'agit que sur l'instance qu'il a prise en barre supérieure.
 - **[lu] Les droits de tous les modules s'inscrivent dans le journal de PLAN** : le manifeste de DROITS déclare `auditModule: "PLAN"` (`src/modules/droits/module.json`), et l'action est `DROITS` (`src/module_audit.js:55`). Un droit SURV ne figure donc pas dans la chaîne de SURV.
 - **[lu] Deux lectures de l'accès divergent.** `can()` lit l'absence de liste `modules` comme « tout accès » (`module_rights.js:99`) ; `/me` et `/my-access` la lisent comme « aucun accès » (`218, 255`). Un écran peut donc dire « pas d'accès » à un compte que le serveur laisse écrire.
 - **[lu]** Une portée invalide est ôtée sans être signalée (`module_rights.js:141-142`) : l'administrateur croit l'avoir posée.

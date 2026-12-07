@@ -40,6 +40,12 @@ const ROLES_GERES_MODULE = {
   RAMP: [...ROLES_GERES, 'ADMIN_PRESTATAIRE'],
 };
 
+// Les droits d'un super-administrateur ne se règlent que par un pair. Le rôle
+// reste « géré » — il figure dans la liste, son privilège s'y lit — mais un
+// ADMIN ne peut ni l'abaisser ni le relever. Jusqu'au 7 décembre 2026, il le
+// pouvait (BPMN P5) ; la maîtrise d'ouvrage a tranché : bloquer.
+const modifiablePar = (operateur, cible) => cible.role !== 'SUPERADMIN' || (operateur || {}).role === 'SUPERADMIN';
+
 const privilegesDe = (moduleCode) => PRIVILEGES_MODULE[moduleCode] || PRIVILEGES;
 const rolesGeresDe = (moduleCode) => ROLES_GERES_MODULE[moduleCode] || ROLES_GERES;
 
@@ -299,6 +305,8 @@ async function register(app, deps) {
           isDefault: r.isDefault,
           updatedAt: r.updatedAt || null,
           updatedBy: r.updatedBy || null,
+          // L'écran n'offre pas ce que le serveur refuserait.
+          modifiable: modifiablePar(req.user, u),
         };
       });
     res.json(users);
@@ -316,6 +324,7 @@ async function register(app, deps) {
       .filtrer(auth.getUsers(), instances.courante(req.user, loadConfig), loadConfig)
       .find((u) => u.username === username);
     if (!target) return res.status(404).json({ error: 'unknown_user' });
+    if (!modifiablePar(req.user, target)) return res.status(403).json({ error: 'superadmin_reserve' });
     if (!Array.isArray(target.modules) || !target.modules.includes(code)) {
       return res.status(400).json({ error: 'no_module_access' });
     }

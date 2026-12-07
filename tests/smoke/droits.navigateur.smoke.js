@@ -445,6 +445,38 @@ module.exports = async function droitsNavigateurSmoke(port) {
 
     verifier('aucune erreur de console ni requête échouée sur DROITS',
       incidents.length === 0, incidents.slice(0, 4).join(' · '));
+
+    // ── Vu par un ADMIN : le super-administrateur se lit, ne se modifie pas ──
+    // Le serveur refuse l'écriture (403 superadmin_reserve, 7 décembre 2026) ;
+    // l'écran ne doit pas offrir le geste. Un contexte à part : la session du
+    // super-administrateur reste intacte dans l'autre.
+    const bocal = await navigateur.createBrowserContext();
+    try {
+      const vue = await bocal.newPage();
+      await vue.goto(`${srv.base}/login.html`, { waitUntil: 'networkidle2' });
+      await vue.type('#username', 'admin@anac.bj');
+      await vue.type('#password', MOT_DE_PASSE);
+      await Promise.all([
+        vue.waitForNavigation({ waitUntil: 'networkidle2' }),
+        vue.click('#loginForm button[type="submit"]'),
+      ]);
+      await vue.goto(`${srv.base}/modules/droits/index.html`, { waitUntil: 'networkidle2' });
+      await vue.waitForFunction(() => document.querySelectorAll('tbody tr').length > 1,
+        { timeout: 20000 }).catch(() => { /* le contrôle qui suit le dira */ });
+      const boutons = await vue.evaluate(() => [...document.querySelectorAll('tbody tr')].map((tr) => {
+        const b = [...tr.querySelectorAll('button')].find((x) => /^Modifier$/.test((x.textContent || '').trim()));
+        const role = (tr.querySelector('.badge') || { textContent: '' }).textContent.trim();
+        return { texte: tr.textContent || '', role, inerte: !!b && b.disabled, raison: b ? b.title : '' };
+      }));
+      const sa = boutons.find((l) => l.texte.includes('superadmin@anac.bj'));
+      const autres = boutons.filter((l) => l !== sa && l.role !== 'SUPERADMIN');
+      verifier('vu par un ADMIN : « Modifier » inerte sur le super-administrateur, actif sur un agent',
+        !!sa && sa.inerte && /super-administrateur/.test(sa.raison)
+        && autres.length > 0 && autres.every((l) => !l.inerte),
+        JSON.stringify({ lignes: boutons.length, sa: sa && { inerte: sa.inerte, raison: sa.raison }, agents: autres.length }));
+    } finally {
+      await bocal.close();
+    }
   } finally {
     if (process.env.OASIS_MOUCHARD && navigateur) {
       const vu = { enLigne: [], ecouteurs: [], propriete: [], jsx: [], barre: [], poses: 0, pages: 0 };

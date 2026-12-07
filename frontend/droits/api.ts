@@ -39,6 +39,8 @@ export interface CompteDuModule {
   /** Vrai quand aucun privilège n'a été posé : c'est le défaut qui s'applique. */
   isDefault: boolean;
   scopes: Portee[];
+  /** Faux quand le serveur refuserait l'écriture : un ADMIN devant un SUPERADMIN. */
+  modifiable?: boolean;
 }
 
 export interface Reference { id: string; nom: string; code?: string }

@@ -103,6 +103,7 @@ module.exports = async function droitsSmoke(port) {
     }
 
     await droitsHorsInstance(srv);
+    await droitsDuSuperAdministrateur(srv);
 
     const journal = await srv.appel('/api/m/droits/PLAN/audit');
     verifier('journal d’audit du module', journal.statut === 200);
@@ -166,4 +167,41 @@ async function droitsHorsInstance(srv) {
   const apres = ((await srv.donnees('module_rights') || {}).PLAN || {})[AGENT];
   verifier('droits hors instance : le privilège du compte est resté celui du régional',
     !!apres && apres.privilege === 'CONTRIBUTEUR', JSON.stringify(apres || {}).slice(0, 120));
+}
+
+// ── Les droits d'un super-administrateur ne se règlent que par un pair ──
+//
+// SUPERADMIN est un rôle « géré » : il figure dans la liste, et jusqu'au
+// 7 décembre 2026 un ADMIN pouvait abaisser ou relever son privilège — relevé
+// par la modélisation BPMN (P5), tranché par la maîtrise d'ouvrage : bloquer.
+async function droitsDuSuperAdministrateur(srv) {
+  const SA = 'superadmin@anac.bj';
+  const url = `/api/m/droits/PLAN/users/${encodeURIComponent(SA)}`;
+  const lirePrivilege = async () => ((await srv.appel('/api/m/droits/PLAN/users')).corps || [])
+    .find((u) => u.username === SA);
+  const avant = await lirePrivilege();
+  verifier('droits du super-administrateur : il figure dans la liste, modifiable par un pair',
+    !!avant && avant.modifiable === true, JSON.stringify(avant || {}).slice(0, 160));
+
+  const jeton = srv.session();
+  let vuParAdmin;
+  let r;
+  try {
+    await srv.connexion('admin@anac.bj');
+    vuParAdmin = await lirePrivilege();
+    r = await srv.appel(url, { method: 'PUT', body: JSON.stringify({ privilege: 'LECTEUR', scopes: [] }) });
+  } finally {
+    srv.session(jeton);
+  }
+  verifier('droits du super-administrateur : l’ADMIN le voit, sans pouvoir le modifier',
+    !!vuParAdmin && vuParAdmin.modifiable === false, JSON.stringify(vuParAdmin || {}).slice(0, 160));
+  verifier('droits du super-administrateur : l’ADMIN est refusé (403 superadmin_reserve)',
+    !!r && r.statut === 403 && r.corps.error === 'superadmin_reserve',
+    `${r && r.statut} ${JSON.stringify((r || {}).corps).slice(0, 160)}`);
+
+  const apres = await lirePrivilege();
+  verifier('droits du super-administrateur : son privilège est inchangé',
+    !!avant && !!apres && apres.privilege === avant.privilege
+    && JSON.stringify(apres.scopes) === JSON.stringify(avant.scopes),
+    `${(avant || {}).privilege} → ${(apres || {}).privilege}`);
 }

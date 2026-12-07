@@ -68,8 +68,9 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
   (2a3f7da) ; `config/` hors de l'archive, et la restauration non écrite
   (3ad26e2) ; sans MFA, session et `LOGIN` posés avant le refus pour instance
   désactivée, l'archive interrompue sous son nom final, la rétention par l'âge
-  seul, le `PUT` des droits sans contrôle d'instance (6 décembre, chacun
-  mesuré par un contrôle rouge avant correction) ;
+  seul, le `PUT` des droits sans contrôle d'instance (6 décembre), un ADMIN
+  qui règle les droits d'un SUPERADMIN (7 décembre) — chacun mesuré par un
+  contrôle rouge avant correction ;
 - **toujours là** : en mode PostgreSQL, la sauvegarde n'emporte pas les
   collections migrées.
 

@@ -1,5 +1,5 @@
 {
- "releve": "2026-11-03",
+ "releve": "2026-12-07",
  "gestesNommes": 16,
  "occurrences": 31,
  "exerces": 15,
@@ -287,7 +287,7 @@
   },
   {
    "fichier": "frontend/droits/Privileges.tsx",
-   "ligne": 163,
+   "ligne": 168,
    "forme": "propriété JSX",
    "evenement": "click",
    "nom": "surModifier",
@@ -297,7 +297,7 @@
   },
   {
    "fichier": "frontend/droits/Privileges.tsx",
-   "ligne": 169,
+   "ligne": 175,
    "forme": "propriété JSX",
    "evenement": "click",
    "nom": "surJournal",

@@ -94,6 +94,7 @@ const FR = {
     modifier: 'Modifier',
     journal: 'Journal',
     journal_utilisateur: 'Journal d’audit de cet utilisateur',
+    superadmin_reserve: 'Les droits d’un super-administrateur ne se règlent que par un super-administrateur',
 
     // ── Journal d'audit ──
     audit_titre: 'Journal d’audit — {0}',
@@ -218,6 +219,7 @@ const EN: Readonly<Record<Cle, string>> = {
     modifier: 'Edit',
     journal: 'Log',
     journal_utilisateur: 'Audit log for this user',
+    superadmin_reserve: 'A super-administrator’s rights can only be set by a super-administrator',
 
     audit_titre: 'Audit log — {0}',
     audit_sous_titre: 'Tamper-evident log: each entry is chained to the previous one by a SHA-256 hash.',
@@ -331,6 +333,7 @@ const PT: Readonly<Record<Cle, string>> = {
     modifier: 'Alterar',
     journal: 'Registo',
     journal_utilisateur: 'Registo de auditoria deste utilizador',
+    superadmin_reserve: 'Os direitos de um superadministrador só podem ser definidos por um superadministrador',
 
     audit_titre: 'Registo de auditoria — {0}',
     audit_sous_titre: 'Registo inalterável: cada entrada está encadeada a anterior por impressão SHA-256.',

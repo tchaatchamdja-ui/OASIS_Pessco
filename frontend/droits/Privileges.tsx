@@ -160,7 +160,13 @@ export function Privileges({
                   </div>
                 </td>
                 <td style={{ whiteSpace: 'nowrap' }}>
-                  <button type="button" className="btn btn-primary btn-sm" onClick={() => surModifier(u.username)}>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    disabled={u.modifiable === false}
+                    title={u.modifiable === false ? dt('superadmin_reserve') : undefined}
+                    onClick={() => surModifier(u.username)}
+                  >
                     {dt('modifier')}
                   </button>
                   <button

@@ -136,28 +136,59 @@ function can(moduleCode, username, privilege, domaineId, secteurId) {
   return have >= 0 && need >= 0 && have <= need;
 }
 
+// Portées domaine/secteur. Jusqu'au 7 décembre 2026, une ligne fautive était
+// ôtée sans un mot — ou, pour un domaine inexistant, enregistrée telle quelle —
+// et la réponse disait 200 : l'administrateur croyait avoir posé ce qu'il
+// n'avait pas posé (BPMN P5). Chaque ligne fautive est désormais nommée, avec
+// son rang dans la liste reçue et son motif ; rien n'est écrit tant qu'il en
+// reste une.
 function normalizeScopes(raw) {
-  if (!Array.isArray(raw)) return [];
-  return raw
-    .map((s) => ({
-      domaine_id: String(s.domaine_id || '').trim(),
-      secteur_id: String(s.secteur_id || '').trim(),
-      privilege: String(s.privilege || '').toUpperCase(),
-    }))
-    .filter((s) => s.domaine_id && SCOPE_PRIVILEGES.includes(s.privilege))
-    .filter((s, i, a) => a.findIndex((x) => x.domaine_id === s.domaine_id && x.secteur_id === s.secteur_id) === i);
+  if (!Array.isArray(raw)) return { scopes: [], details: [] };
+  const refs = referentiels.getAll();
+  const domaines = new Set((refs.domaines || []).map((d) => d.id));
+  const secteurs = new Map((refs.secteurs || []).map((x) => [x.id, x.domaine_id]));
+  const scopes = [];
+  const details = [];
+  raw.forEach((brut, index) => {
+    const s = {
+      domaine_id: String((brut && brut.domaine_id) || '').trim(),
+      secteur_id: String((brut && brut.secteur_id) || '').trim(),
+      privilege: String((brut && brut.privilege) || '').toUpperCase(),
+    };
+    let motif = null;
+    if (!s.domaine_id) motif = 'domaine_manquant';
+    else if (!domaines.has(s.domaine_id)) motif = 'domaine_inconnu';
+    else if (s.secteur_id && secteurs.get(s.secteur_id) !== s.domaine_id) motif = 'secteur_inconnu';
+    else if (!SCOPE_PRIVILEGES.includes(s.privilege)) motif = 'privilege_inconnu';
+    else if (scopes.some((x) => x.domaine_id === s.domaine_id && x.secteur_id === s.secteur_id)) motif = 'portee_en_double';
+    if (motif) details.push({ index, motif });
+    else scopes.push(s);
+  });
+  return { scopes, details };
 }
 
 // Portées du privilège « Prestataire » : la liste des prestataires dont le
 // compte voit les données. Elle remplace les portées domaine/secteur, sans
-// objet ici. Liste vide = aucun accès aux données du module.
+// objet ici : une ligne qui ne porte qu'un domaine ou un secteur est écartée,
+// non refusée. Un prestataire absent, inconnu ou en double est nommé, comme
+// ci-dessus. Liste vide = aucun accès aux données du module.
 function normalizeScopesPrestataire(raw) {
-  if (!Array.isArray(raw)) return [];
+  if (!Array.isArray(raw)) return { scopes: [], details: [] };
   const connus = new Set((referentiels.getAll().prestataires || []).map((p) => p.id));
-  return raw
-    .map((s) => ({ prestataire_id: String((s && s.prestataire_id) || s || '').trim() }))
-    .filter((s) => s.prestataire_id && connus.has(s.prestataire_id))
-    .filter((s, i, a) => a.findIndex((x) => x.prestataire_id === s.prestataire_id) === i);
+  const scopes = [];
+  const details = [];
+  raw.forEach((brut, index) => {
+    const objet = brut && typeof brut === 'object';
+    const id = String((objet ? brut.prestataire_id : brut) || '').trim();
+    if (!id && objet && (brut.domaine_id || brut.secteur_id)) return;
+    let motif = null;
+    if (!id) motif = 'prestataire_manquant';
+    else if (!connus.has(id)) motif = 'prestataire_inconnu';
+    else if (scopes.some((x) => x.prestataire_id === id)) motif = 'portee_en_double';
+    if (motif) details.push({ index, motif });
+    else scopes.push({ prestataire_id: id });
+  });
+  return { scopes, details };
 }
 
 // Prestataires accessibles à un compte au titre du privilège « Prestataire ».
@@ -339,9 +370,10 @@ async function register(app, deps) {
 
     // En mode prestataire, la portée désigne les prestataires accessibles ;
     // les portées domaine/secteur n'ont pas de sens et sont écartées.
-    const scopes = privilege === 'PRESTATAIRE'
+    const { scopes, details } = privilege === 'PRESTATAIRE'
       ? normalizeScopesPrestataire((req.body || {}).scopes)
       : normalizeScopes((req.body || {}).scopes);
+    if (details.length) return res.status(400).json({ error: 'portee_invalide', details });
 
     // Défaut (Lecteur sans portée particulière) : aucun enregistrement à conserver
     if (privilege === DEFAULT_PRIVILEGE && !scopes.length) {

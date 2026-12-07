@@ -104,6 +104,7 @@ module.exports = async function droitsSmoke(port) {
 
     await droitsHorsInstance(srv);
     await droitsDuSuperAdministrateur(srv);
+    await porteesInvalides(srv, refs.corps);
 
     const journal = await srv.appel('/api/m/droits/PLAN/audit');
     verifier('journal d’audit du module', journal.statut === 200);
@@ -204,4 +205,88 @@ async function droitsDuSuperAdministrateur(srv) {
     !!avant && !!apres && apres.privilege === avant.privilege
     && JSON.stringify(apres.scopes) === JSON.stringify(avant.scopes),
     `${(avant || {}).privilege} → ${(apres || {}).privilege}`);
+}
+
+// ── Une portée invalide est refusée, et la réponse dit laquelle ──
+//
+// Jusqu'au 7 décembre 2026, le serveur ôtait sans un mot une portée sur un
+// domaine ou un secteur inconnu, un secteur hors de son domaine, un privilège
+// inconnu ou un doublon, et répondait 200 — l'administrateur croyait avoir
+// posé ce qu'il n'avait pas posé (BPMN P5). Seules les portées domaine/secteur
+// envoyées avec le privilège Prestataire restent écartées : elles n'y ont pas
+// de sens, et le contrôle plus haut le garde.
+async function porteesInvalides(srv, refs) {
+  const domaines = refs.domaines || [];
+  const secteurs = refs.secteurs || [];
+  const d0 = (domaines[0] || {}).id;
+  const s0 = secteurs.find((s) => s.domaine_id === d0);
+  const ailleurs = secteurs.find((s) => s.domaine_id !== d0);
+  const d1 = (domaines.find((d) => d.id !== d0) || {}).id;
+  const cible = ((await srv.appel('/api/m/droits/PLAN/users')).corps || [])
+    .find((u) => u.role === 'AAC' && u.modifiable !== false);
+  if (!d0 || !s0 || !ailleurs || !d1 || !cible) {
+    verifier('portées invalides : référentiels et compte d’essai disponibles', false,
+      `${d0} ${!!s0} ${!!ailleurs} ${d1} ${!!cible}`);
+    return;
+  }
+  const url = `/api/m/droits/PLAN/users/${encodeURIComponent(cible.username)}`;
+  const poser = (scopes, privilege = 'CONTRIBUTEUR') => srv.appel(url, {
+    method: 'PUT', body: JSON.stringify({ privilege, scopes }),
+  });
+
+  const temoin = await poser([{ domaine_id: d0, secteur_id: s0.id, privilege: 'GESTIONNAIRE' }]);
+  verifier('portées invalides : témoin — une portée valide est posée',
+    temoin.statut === 200 && (temoin.corps.scopes || []).length === 1,
+    `${temoin.statut} ${JSON.stringify(temoin.corps).slice(0, 120)}`);
+
+  const r = await poser([
+    { domaine_id: d0, privilege: 'GESTIONNAIRE' },
+    { domaine_id: 'domaine-inexistant', privilege: 'LECTEUR' },
+    { domaine_id: d0, secteur_id: ailleurs.id, privilege: 'LECTEUR' },
+    { domaine_id: d1, privilege: 'MAITRE' },
+    { secteur_id: s0.id, privilege: 'LECTEUR' },
+    { domaine_id: d0, privilege: 'LECTEUR' },
+  ]);
+  const attendu = [
+    { index: 1, motif: 'domaine_inconnu' },
+    { index: 2, motif: 'secteur_inconnu' },
+    { index: 3, motif: 'privilege_inconnu' },
+    { index: 4, motif: 'domaine_manquant' },
+    { index: 5, motif: 'portee_en_double' },
+  ];
+  verifier('portées invalides : refus 400 portee_invalide, chaque ligne fautive nommée avec son motif',
+    r.statut === 400 && r.corps.error === 'portee_invalide'
+    && JSON.stringify(r.corps.details) === JSON.stringify(attendu),
+    `${r.statut} ${JSON.stringify(r.corps).slice(0, 200)}`);
+
+  const apres = ((await srv.appel('/api/m/droits/PLAN/users')).corps || [])
+    .find((u) => u.username === cible.username);
+  verifier('portées invalides : rien n’est écrit, les portées du témoin restent',
+    !!apres && apres.privilege === 'CONTRIBUTEUR'
+    && JSON.stringify(apres.scopes) === JSON.stringify(temoin.corps.scopes),
+    JSON.stringify(apres || {}).slice(0, 160));
+
+  // Mode prestataire : un prestataire inconnu, absent ou en double.
+  const presta = ((await srv.appel('/api/m/droits/SURV/users')).corps || [])
+    .find((u) => u.role === 'ADMIN_PRESTATAIRE');
+  const connu = ((refs.prestataires || [])[0] || {}).id;
+  if (!presta || !connu) {
+    verifier('portées invalides : compte de prestataire et prestataire d’essai disponibles', false);
+    return;
+  }
+  const rp = await srv.appel(`/api/m/droits/SURV/users/${encodeURIComponent(presta.username)}`, {
+    method: 'PUT',
+    body: JSON.stringify({
+      privilege: 'PRESTATAIRE',
+      scopes: [{ prestataire_id: connu }, { prestataire_id: 'prestataire-inexistant' }, { prestataire_id: connu }, {}],
+    }),
+  });
+  verifier('portées invalides : en mode prestataire, inconnu, en double et manquant sont nommés',
+    rp.statut === 400 && rp.corps.error === 'portee_invalide'
+    && JSON.stringify(rp.corps.details) === JSON.stringify([
+      { index: 1, motif: 'prestataire_inconnu' },
+      { index: 2, motif: 'portee_en_double' },
+      { index: 3, motif: 'prestataire_manquant' },
+    ]),
+    `${rp.statut} ${JSON.stringify(rp.corps).slice(0, 200)}`);
 }

@@ -139,6 +139,7 @@ const ERREURS: Readonly<Record<string, readonly [string, string, string]>> = {
   unknown_collection: ['Collection inconnue.', 'Unknown collection.', 'Coleção desconhecida.'],
   unknown_module: ['Module inconnu.', 'Unknown module.', 'Módulo desconhecido.'],
   unknown_privilege: ['Privilège inconnu.', 'Unknown privilege.', 'Privilégio desconhecido.'],
+  portee_invalide: ['Une portée est invalide (domaine, secteur, prestataire ou privilège inconnu, ou ligne en double) : rien n’a été enregistré.', 'A scope is invalid (unknown domain, sector, provider or privilege, or a duplicate line): nothing was saved.', 'Um âmbito é inválido (domínio, setor, prestador ou privilégio desconhecido, ou linha duplicada): nada foi gravado.'],
   unknown_user: ['Utilisateur inconnu.', 'Unknown user.', 'Utilizador desconhecido.'],
   nom_requis: ['Le nom est obligatoire.', 'The name is required.', 'O nome é obrigatório.'],
   nom_invalide: ['Ce nom n’est pas valide.', 'This name is not valid.', 'Este nome não é válido.'],

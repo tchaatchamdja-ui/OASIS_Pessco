@@ -1348,7 +1348,11 @@ MAGASIN_PRET
   .catch((e) => {
     trace.erreur('amorçage interrompu : le serveur n’écoutera pas', {
       detail: e.message,
-      remede: 'vérifier DATABASE_URL et que la base répond, ou retirer la variable pour rester sur fichiers',
+      // Un fichier de collection abîmé n'a rien à voir avec la base : le
+      // remède est la restauration, que le message d'erreur nomme déjà.
+      remede: e.code === 'COLLECTION_ILLISIBLE'
+        ? 'restaurer le fichier nommé depuis la dernière archive (DEPLOYMENT.md, « Restaurer une archive ») ; ne pas l’effacer : la collection repartirait vide, et un annuaire effacé serait réamorcé'
+        : 'vérifier DATABASE_URL et que la base répond, ou retirer la variable pour rester sur fichiers',
     });
     process.exit(1);
   });

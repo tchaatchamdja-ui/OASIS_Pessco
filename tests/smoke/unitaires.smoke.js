@@ -2225,6 +2225,7 @@ module.exports = async function unitairesSmoke() {
     configurationSurchargee();
     sondeDesSauvegardes();
     require('./sauvegarde-script')();
+    require('./magasin-illisible')();
     nommeurDeGestes();
     await baremeDeRisque();
     telechargements();

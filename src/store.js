@@ -59,12 +59,24 @@ function load(name, fallback) {
   const enCache = cache.get(chemin);
   if (enCache && enCache.mtimeMs === surDisque) return enCache.valeur;
 
+  // Absent : c'est le premier démarrage, la valeur par défaut est juste.
+  // Présent et illisible : c'est une panne. Jusqu'au 7 décembre 2026, elle se
+  // lisait aussi comme la valeur par défaut, sans un mot — et l'écriture
+  // suivante écrasait le fichier. Un `users.json` abîmé faisait ainsi réamorcer
+  // trois comptes par-dessus l'annuaire (BPMN P3). Elle lève désormais, rien
+  // n'est mis en cache, et le fichier reste tel quel pour qu'on le restaure.
   let valeur = fallback;
   if (surDisque) {
     try {
       valeur = JSON.parse(fs.readFileSync(chemin, 'utf-8'));
-    } catch {
-      valeur = fallback;
+    } catch (cause) {
+      const e = new Error(
+        `collection illisible : ${chemin} (${cause.message}). Le fichier est laissé tel quel ; `
+        + 'le restaurer depuis la dernière archive (DEPLOYMENT.md, « Restaurer une archive »).',
+      );
+      e.code = 'COLLECTION_ILLISIBLE';
+      e.cause = cause;
+      throw e;
     }
   }
   cache.set(chemin, { valeur, mtimeMs: surDisque });

@@ -98,12 +98,18 @@ function domaineOfSecteur(secteurId) {
 // dont la liste n'a jamais été renseignée les garde tous — c'était l'état de
 // l'application avant que ce champ n'existe ; et le super-administrateur, qui
 // coche ces cases, ne peut pas s'enfermer dehors.
+//
+// **Une seule règle, lue partout.** Jusqu'au 8 décembre 2026, `/me`,
+// `/my-access`, la liste des comptes, les évaluateurs et l'écriture des droits
+// lisaient une liste absente comme « aucun module » : sur une installation
+// neuve — dont les comptes d'amorçage n'ont pas de liste —, l'administrateur
+// ouvrait PLAN, la barre lui disait qu'il n'y avait pas accès, et ses droits ne
+// se réglaient pas (BPMN P5). Tous passent désormais par `ouvertA`.
+const ouvertA = (u, moduleCode) => !!u
+  && (u.role === 'SUPERADMIN' || !Array.isArray(u.modules) || u.modules.includes(moduleCode));
+
 function accesAuModule(moduleCode, username) {
-  const u = auth.findUser(username);
-  if (!u) return false;
-  if (u.role === 'SUPERADMIN') return true;
-  if (!Array.isArray(u.modules)) return true;
-  return u.modules.includes(moduleCode);
+  return ouvertA(auth.findUser(username), moduleCode);
 }
 
 // Privilège effectif : la portée la plus spécifique l'emporte
@@ -252,7 +258,7 @@ async function register(app, deps) {
   // Privilège de l'utilisateur courant (lisible par tous : affiché en barre supérieure)
   app.get(`${R}/:module/me`, requireAuth, (req, res) => {
     const code = req.params.module.toUpperCase();
-    const hasModule = Array.isArray(req.user.modules) && req.user.modules.includes(code);
+    const hasModule = ouvertA(req.user, code);
     if (!hasModule) return res.json({ module: code, hasAccess: false, privilege: '', scopes: [] });
     const r = getRights(code, req.user.username);
     res.json({ module: code, hasAccess: true, ...r });
@@ -268,7 +274,7 @@ async function register(app, deps) {
       .getUsers()
       .filter((u) => u.active !== false)
       .filter((u) => u.role !== 'SUPERADMIN')
-      .filter((u) => Array.isArray(u.modules) && u.modules.includes(code))
+      .filter((u) => ouvertA(u, code))
       .map((u) => ({ u, priv: effectivePrivilege(code, u.username, dom || '', sec || '') }))
       .filter(({ priv }) => ['GESTIONNAIRE', 'VALIDATEUR', 'CONTRIBUTEUR'].includes(priv))
       .map(({ u, priv }) => ({
@@ -289,7 +295,7 @@ async function register(app, deps) {
   // d'affichage et de création côté module.
   app.get(`${R}/:module/my-access`, requireAuth, (req, res) => {
     const code = req.params.module.toUpperCase();
-    const hasModule = Array.isArray(req.user.modules) && req.user.modules.includes(code);
+    const hasModule = ouvertA(req.user, code);
     if (!hasModule) return res.json({ hasAccess: false, privilege: '', secteurs: {} });
     const base = getRights(code, req.user.username);
     const secteurs = {};
@@ -319,7 +325,7 @@ async function register(app, deps) {
     const users = instances
       .filtrer(auth.getUsers(), instances.courante(req.user, loadConfig), loadConfig)
       .filter((u) => rolesGeresDe(code).includes(u.role))
-      .filter((u) => Array.isArray(u.modules) && u.modules.includes(code))
+      .filter((u) => ouvertA(u, code))
       .map((u) => {
         const r = getRights(code, u.username);
         return {
@@ -356,7 +362,7 @@ async function register(app, deps) {
       .find((u) => u.username === username);
     if (!target) return res.status(404).json({ error: 'unknown_user' });
     if (!modifiablePar(req.user, target)) return res.status(403).json({ error: 'superadmin_reserve' });
-    if (!Array.isArray(target.modules) || !target.modules.includes(code)) {
+    if (!ouvertA(target, code)) {
       return res.status(400).json({ error: 'no_module_access' });
     }
     // Même population que la liste : on ne règle pas les droits d'un compte

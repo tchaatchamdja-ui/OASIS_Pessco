@@ -117,8 +117,7 @@ public class DroitsControleur {
     String code = module.toUpperCase();
     Map<String, Object> corps = new LinkedHashMap<>();
     corps.put("module", code);
-    List<String> modules = u.get().modules();
-    if (modules == null || !modules.contains(code)) {
+    if (!MoteurDeDroits.ouvertA(u.get(), code)) {
       corps.put("hasAccess", false);
       corps.put("privilege", "");
       corps.put("scopes", List.of());
@@ -148,8 +147,7 @@ public class DroitsControleur {
     }
     String code = module.toUpperCase();
     Map<String, Object> corps = new LinkedHashMap<>();
-    List<String> modules = u.get().modules();
-    if (modules == null || !modules.contains(code)) {
+    if (!MoteurDeDroits.ouvertA(u.get(), code)) {
       corps.put("hasAccess", false);
       corps.put("privilege", "");
       corps.put("secteurs", Map.of());
@@ -187,8 +185,7 @@ public class DroitsControleur {
     // AAC jusqu'au 8 décembre 2026.
     Utilisateur operateur = u.get();
     for (Utilisateur c : instances.filtrer(sessions.comptes(), instances.courante(operateur))) {
-      List<String> modules = c.modules();
-      if (!rolesGeres.contains(c.role()) || modules == null || !modules.contains(code)) {
+      if (!rolesGeres.contains(c.role()) || !MoteurDeDroits.ouvertA(c, code)) {
         continue;
       }
       MoteurDeDroits.Droits r = moteur.droitsDe(code, c.identifiant());
@@ -226,9 +223,8 @@ public class DroitsControleur {
     List<String> eligibles = List.of("GESTIONNAIRE", "VALIDATEUR", "CONTRIBUTEUR");
     List<Map<String, Object>> liste = new ArrayList<>();
     for (Utilisateur c : sessions.comptes()) {
-      List<String> modules = c.modules();
       // Le super-administrateur est un compte technique, non un évaluateur.
-      if (!c.actif() || "SUPERADMIN".equals(c.role()) || modules == null || !modules.contains(code)) {
+      if (!c.actif() || "SUPERADMIN".equals(c.role()) || !MoteurDeDroits.ouvertA(c, code)) {
         continue;
       }
       String priv = moteur.privilegeEffectif(code, c.identifiant(), domaine, secteur);

@@ -1,5 +1,8 @@
 // Fumée — module « Gestion des Droits » : contexte, privilèges, portées,
 // évaluateurs éligibles et intégrité du journal d'audit du module.
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
 const { demarrer, verifier, horsPortee, bilan } = require('./harness');
 
 module.exports = async function droitsSmoke(port) {
@@ -115,6 +118,7 @@ module.exports = async function droitsSmoke(port) {
   } finally {
     srv.arreter();
   }
+  await installationNeuve(port);
   return bilan('Module DROITS');
 };
 
@@ -289,4 +293,67 @@ async function porteesInvalides(srv, refs) {
       { index: 3, motif: 'prestataire_manquant' },
     ]),
     `${rp.statut} ${JSON.stringify(rp.corps).slice(0, 200)}`);
+}
+
+// ── Sur une installation neuve, les lectures de l'accès disent la même chose ──
+//
+// Les comptes créés par l'amorçage n'ont **pas** de liste de modules : seuls les
+// comptes ouverts ensuite en reçoivent une. Le jeu d'essai, lui, en donne une à
+// chacun — d'où un écart que rien ne montrait (BPMN P5) : `can()` et l'accueil
+// du portail lisent une liste absente comme « tous les modules », tandis que
+// `/me`, `/my-access` et la gestion des droits la lisaient comme « aucun ».
+// Mesuré le 8 décembre 2026 : sur une installation neuve, l'administrateur
+// ouvrait PLAN, et la barre du module lui disait qu'il n'y avait pas accès ;
+// la gestion des droits ne le listait pas et refusait de régler ses droits.
+//
+// Une seule règle désormais, `accesAuModule` : une liste jamais renseignée
+// ouvre tout, et le super-administrateur, qui coche ces cases, a toujours accès.
+async function installationNeuve(port) {
+  const vide = fs.mkdtempSync(path.join(os.tmpdir(), 'oasis-neuve-'));
+  const avant = process.env.OASIS_SMOKE_DATA;
+  process.env.OASIS_SMOKE_DATA = vide;
+  let srv;
+  try {
+    srv = await demarrer({ port });
+  } finally {
+    if (avant === undefined) delete process.env.OASIS_SMOKE_DATA;
+    else process.env.OASIS_SMOKE_DATA = avant;
+    fs.rmSync(vide, { recursive: true, force: true });
+  }
+  if (!srv.local) {
+    horsPortee('installation neuve : les lectures de l’accès concordent', 'un jeu vierge ne se monte que localement');
+    srv.arreter();
+    return;
+  }
+  const ADMIN = 'admin@anac.bj';
+  const NOUVEAU = 'Essai-Neuve-2026!Adm';
+  try {
+    // L'administrateur d'amorçage doit changer son mot de passe d'abord.
+    await srv.connexion(ADMIN);
+    const change = await srv.appel('/api/change-password', {
+      method: 'POST', body: JSON.stringify({ oldPassword: 'Aerosup@2026!Uemoa', newPassword: NOUVEAU }),
+    });
+    const sansListe = !Array.isArray(((await srv.appel('/api/me')).corps.user || {}).modules);
+    verifier('installation neuve : l’administrateur d’amorçage n’a pas de liste de modules',
+      change.statut === 200 && sansListe, `${change.statut} sans liste ${sansListe}`);
+
+    const ouvre = await srv.appel('/api/m/planification/context');
+    const me = await srv.appel('/api/m/droits/PLAN/me');
+    const acces = await srv.appel('/api/m/droits/PLAN/my-access');
+    verifier('installation neuve : PLAN s’ouvre, et /me et /my-access disent qu’il y a accès',
+      ouvre.statut === 200 && me.corps.hasAccess === true && acces.corps.hasAccess === true,
+      `context ${ouvre.statut} · me ${JSON.stringify(me.corps).slice(0, 60)} · my-access ${JSON.stringify(acces.corps).slice(0, 40)}`);
+
+    // Le super-administrateur règle les droits de l'administrateur.
+    await srv.connexion();
+    const liste = (await srv.appel('/api/m/droits/PLAN/users')).corps || [];
+    const regle = await srv.appel(`/api/m/droits/PLAN/users/${encodeURIComponent(ADMIN)}`, {
+      method: 'PUT', body: JSON.stringify({ privilege: 'CONTRIBUTEUR', scopes: [] }),
+    });
+    verifier('installation neuve : la gestion des droits liste l’administrateur et règle ses droits',
+      Array.isArray(liste) && liste.some((u) => u.username === ADMIN) && regle.statut === 200,
+      `listé ${Array.isArray(liste) && liste.some((u) => u.username === ADMIN)} · PUT ${regle.statut} ${JSON.stringify(regle.corps).slice(0, 80)}`);
+  } finally {
+    srv.arreter();
+  }
 }

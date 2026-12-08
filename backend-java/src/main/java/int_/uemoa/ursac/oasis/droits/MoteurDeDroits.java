@@ -107,13 +107,21 @@ public class MoteurDeDroits {
   /** La première porte : « Accès aux modules ». */
   public boolean accesAuModule(String moduleCode, String identifiant) {
     Optional<Utilisateur> u = sessions.compte(identifiant);
-    if (u.isEmpty()) {
-      return false;
-    }
-    if ("SUPERADMIN".equals(u.get().role())) {
+    return u.isPresent() && ouvertA(u.get(), moduleCode);
+  }
+
+  /**
+   * La règle d'« Accès aux modules », lue partout — celle d'{@code ouvertA} côté
+   * Node : le super-administrateur a toujours accès, et une liste jamais
+   * renseignée ouvre tous les modules. Jusqu'au 8 décembre 2026, /me, /my-access,
+   * la liste des comptes et les évaluateurs lisaient une liste absente comme
+   * « aucun module », des deux côtés (BPMN P5).
+   */
+  public static boolean ouvertA(Utilisateur u, String moduleCode) {
+    if ("SUPERADMIN".equals(u.role())) {
       return true;
     }
-    List<String> modules = u.get().modules();
+    List<String> modules = u.modules();
     return modules == null || modules.contains(moduleCode);
   }
 

@@ -71,7 +71,9 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
   seul, le `PUT` des droits sans contrôle d'instance (6 décembre), un ADMIN
   qui règle les droits d'un SUPERADMIN, un fichier JSON illisible lu comme
   vide puis écrasé, une portée de droits invalide ôtée sans le dire,
-  `locked` et `mustChange` ignorés par `requireAuth` (7 décembre) — chacun mesuré par un contrôle rouge avant
+  `locked` et `mustChange` ignorés par `requireAuth` (7 décembre), `can()`
+  et `/me` qui lisaient différemment un compte sans liste de modules
+  (8 décembre) — chacun mesuré par un contrôle rouge avant
   correction ;
 - **toujours là** : en mode PostgreSQL, la sauvegarde n'emporte pas les
   collections migrées.
@@ -91,7 +93,7 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
 | [lu] | Privilège vérifié hors de la transformation atomique ; pas de précondition de statut sur la route suivie | P3 |
 | [lu] | Les droits de tous les modules s'inscrivent dans la chaîne de PLAN | P5 |
 | ~~[lu]~~ corrigé | Une portée de droits invalide est ôtée sans être signalée | P5 |
-| [lu] | `can()` et `/me` lisent différemment un compte sans liste de modules | P5 |
+| ~~[lu]~~ corrigé | `can()` et `/me` lisent différemment un compte sans liste de modules | P5 |
 | [lu] | Une session expirée pendant une coupure fait échouer toute la file hors ligne, sans rejeu après reconnexion | P2 |
 | [lu] | Pas de reprise après reconnexion : la page et la saisie sont perdues | P2 |
 | [lu] | Le 401 d'un téléchargement par navigation sort en JSON brut : `requireAuth` précède `pageDeRefus` | P8 |

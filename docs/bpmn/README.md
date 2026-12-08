@@ -79,7 +79,8 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
   atomique d'un verrou périmé et le verrou vide lu comme périmé, le registre
   des modules en échec qui empêchait l'accueil du portail, la file hors ligne
   bloquée par une session expirée, la décision du directeur et la
-  soumission admises depuis tout statut (8 décembre) — chacun mesuré par un contrôle rouge avant
+  soumission admises depuis tout statut, le circuit contourné par le
+  `PUT` (8 décembre) — chacun mesuré par un contrôle rouge avant
   correction ;
 - **toujours là** : en mode PostgreSQL, la sauvegarde n'emporte pas les
   collections migrées.
@@ -96,7 +97,7 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
 | ~~[lu]~~ corrigé | Sans MFA, session et `LOGIN` posés avant le refus pour instance désactivée ; `/api/login/mfa` ne revérifie ni instance ni blocage | P1 |
 | ~~[lu]~~ corrigé | `locked` et `mustChange` ne sont pas vérifiés par `requireAuth` | S2 |
 | [lu] | Audit du module non attendu, déduit du corps reçu ; audit du socle après l'écriture (corrigé pour les droits, 8 décembre) | P3, P5 |
-| [lu] | Privilège vérifié hors de la transformation atomique ; ~~pas de précondition de statut sur la décision du directeur ni sur la soumission~~ (corrigés, 8 décembre) | P3 |
+| [lu] | Privilège vérifié hors de la transformation atomique ; ~~pas de précondition de statut sur la décision du directeur ni sur la soumission ; statut posé par le PUT ou la création~~ (corrigés, 8 décembre) | P3 |
 | ~~[lu]~~ corrigé | Les droits de tous les modules s'inscrivent dans la chaîne de PLAN | P5 |
 | ~~[lu]~~ corrigé | Une portée de droits invalide est ôtée sans être signalée | P5 |
 | ~~[lu]~~ corrigé | `can()` et `/me` lisent différemment un compte sans liste de modules | P5 |

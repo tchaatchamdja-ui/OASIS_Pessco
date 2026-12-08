@@ -64,7 +64,11 @@ module.exports = async function profilRisqueSmoke(port) {
     // Une évaluation réévaluée ne se supprime pas tant que sa réévaluation
     // existe : celle-ci perdrait son origine.
     const EV = '/api/m/profil-risque/evaluations';
-    await srv.appel(`${EV}/${ev.corps.id}`, { method: 'PUT', body: JSON.stringify({ statut: 'valide' }) });
+    // Validée par le circuit : le PUT ne pose plus de statut.
+    await srv.appel(`${EV}/${ev.corps.id}/soumettre-directeur`, { method: 'POST', body: '{}' });
+    for (const decision of ['accepter', 'cloturer', 'valider']) {
+      await srv.appel(`${EV}/${ev.corps.id}/decision-directeur`, { method: 'POST', body: JSON.stringify({ decision }) });
+    }
     const reev = await srv.appel(`${EV}/${ev.corps.id}/reevaluer`, { method: 'POST', body: '{}' });
     // La route rend l'identifiant ; le disque n'était qu'un filet pour le cas
     // où elle ne le ferait pas. À distance on s'en remet à la réponse.
@@ -287,6 +291,31 @@ module.exports = async function profilRisqueSmoke(port) {
     verifier('une évaluation renvoyée se soumet de nouveau', apresRenvoi.statut === 200,
       `renvoi ${renvoi.statut}, soumission ${apresRenvoi.statut}`);
     await srv.appel(`${EV}/${neuve.corps.id}`, { method: 'DELETE' });
+
+    // ── Le statut ne se pose que par le circuit ──
+    //
+    // Aucun écran n'envoie de statut par le PUT ni à la création : les gardes
+    // des deux routes du circuit n'auraient rien gardé si l'on pouvait écrire
+    // « valide » à côté.
+    const creeeValide = await srv.appel(EV, {
+      method: 'POST',
+      body: JSON.stringify({ prestataire_id: 'smoke-circuit', statut: 'valide', domaine_id: sec.domaine_id || '', secteur_id: sec.id || '' }),
+    });
+    verifier('une évaluation ne se crée pas validée',
+      creeeValide.statut === 409 && (creeeValide.corps || {}).error === 'statut_par_le_circuit',
+      `statut ${creeeValide.statut}, évaluation ${(creeeValide.corps || {}).statut}`);
+    if (creeeValide.statut === 200) await srv.appel(`${EV}/${creeeValide.corps.id}`, { method: 'DELETE' });
+    const aPoser = await srv.appel(EV, {
+      method: 'POST',
+      body: JSON.stringify({ prestataire_id: 'smoke-circuit', statut: 'brouillon', domaine_id: sec.domaine_id || '', secteur_id: sec.id || '' }),
+    });
+    const poseParPut = await srv.appel(`${EV}/${aPoser.corps.id}`, { method: 'PUT', body: JSON.stringify({ statut: 'valide' }) });
+    const statutPose = ((await srv.appel(`${EV}/${aPoser.corps.id}`)).corps || {}).statut;
+    verifier('le PUT ne pose pas un statut de décision',
+      poseParPut.statut === 409 && statutPose === 'brouillon', `statut ${poseParPut.statut}, évaluation ${statutPose}`);
+    const memeStatut = await srv.appel(`${EV}/${aPoser.corps.id}`, { method: 'PUT', body: JSON.stringify({ statut: 'brouillon', observations: 'x' }) });
+    verifier('le PUT qui renvoie le même statut passe', memeStatut.statut === 200, `statut ${memeStatut.statut}`);
+    await srv.appel(`${EV}/${aPoser.corps.id}`, { method: 'DELETE' });
   } finally {
     srv.arreter();
   }

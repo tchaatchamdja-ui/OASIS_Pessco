@@ -217,6 +217,12 @@ module.exports = function register(app, deps, M) {
       // relèvent de la contribution, mais aucune n'était gardée.
       const requis = coll === 'evaluations' ? 'VALIDATEUR' : 'CONTRIBUTEUR';
       if (!D.peut(req, requis, portee(req.body))) return D.refus(res);
+      // Une évaluation naît en brouillon : un statut de décision posé à la
+      // création sautait tout le circuit — une évaluation « valide » d'emblée
+      // devenait le profil en vigueur de l'organisme (BPMN P3).
+      if (coll === 'evaluations' && D.STATUTS_DECIDES.includes((req.valide || {}).statut)) {
+        return res.status(409).json({ error: 'statut_par_le_circuit', statut: req.valide.statut });
+      }
       // L'enregistrement appartient à l'instance sous laquelle il est ouvert :
       // c'est elle qui le reverra. En vue régionale, l'instance retenue est
       // vide et le champ retombe sur l'instance locale, comme partout.
@@ -241,18 +247,36 @@ module.exports = function register(app, deps, M) {
       // pas par une route dédiée — elles se déduisent de l'état de l'évaluation
       // —, et les horodater était jusqu'ici une **seconde** écriture : le statut
       // posé, l'étape pas encore, et deux occasions de se perdre.
+      //
+      // ── Le statut d'une évaluation ne change que par le circuit (BPMN P3) ──
+      //
+      // Aucun écran n'envoie de statut ici : la soumission et les décisions ont
+      // leurs routes, qui vérifient d'où part chaque transition. Un PUT qui
+      // changeait le statut les contournait toutes — un brouillon se validait,
+      // une évaluation validée redevenait brouillon. Le même statut renvoyé
+      // tel quel passe ; la comparaison se fait dans la transformation, sur
+      // l'état que l'on va écrire.
       let rec = null;
+      let statutRefuse = '';
       await db.transformer((d) => {
         const arr = d[coll] || [];
         const i = arr.findIndex((x) => x.id === req.params.id);
-        rec = null;
+        rec = null; statutRefuse = '';
         if (i < 0) return db.INCHANGE;
+        if (coll === 'evaluations' && req.valide && req.valide.statut !== undefined
+          && req.valide.statut !== arr[i].statut) {
+          statutRefuse = arr[i].statut || '(sans statut)';
+          return db.INCHANGE;
+        }
         let maj = { ...arr[i], ...req.valide, id: req.params.id, updatedAt: new Date().toISOString() };
         if (coll === 'evaluations') maj = D.avecEtapesNotation(maj);
         arr[i] = maj;
         rec = maj;
         return d;
       });
+      if (statutRefuse) {
+        return res.status(409).json({ error: 'statut_par_le_circuit', statut_actuel: statutRefuse, statut: req.valide.statut });
+      }
       if (!rec) return res.status(404).json({ error: 'not_found' });
       await audit.log(req.user.username, 'PR_UPDATE', { coll, id: rec.id });
       return res.json(rec);

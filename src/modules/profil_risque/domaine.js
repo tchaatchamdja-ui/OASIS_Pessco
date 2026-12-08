@@ -7,10 +7,11 @@ const referentiels = require('../../referentiels');
 const roles = require('./roles');
 const db = require('./store');
 
-// Statuts qui relèvent d'une décision, non d'une saisie. Le front valide une
-// évaluation par un PUT direct (et non par `decision-directeur`) : la garde ne
-// peut donc pas interdire `statut` sur le PUT — elle exige le Validateur dès
-// que la valeur posée en fait partie.
+// Statuts qui relèvent d'une décision, non d'une saisie. Ils ne se posent que
+// par les routes du circuit (`routes-workflow.js`), qui vérifient d'où part
+// chaque transition : la création les refuse, et le PUT ne change plus aucun
+// statut (BPMN P3, 8 décembre 2026). On l'avait cru autrement — « le front
+// valide par un PUT direct » — ; aucun écran ne le faisait.
 const STATUTS_DECIDES = [
   'soumis_directeur', 'acceptee', 'cloturee', 'valide', 'rejetee', 'renvoyee',
 ];
@@ -143,7 +144,8 @@ function avecEtapesNotation(rec) {
   const complet = toutesNotesSoumises(rec);
   if (complet && !e.soumission) { e.soumission = now; touched = true; }
   if (!complet && e.soumission && ['brouillon', 'renvoyee'].includes(rec.statut)) { delete e.soumission; touched = true; }
-  // La validation finale passe par un PUT direct, pas par decision-directeur.
+  // Filet pour les évaluations d'avant le fil d'avancement : la décision du
+  // directeur horodate désormais elle-même l'étape.
   if (rec.statut === 'valide' && !e.validee) { e.validee = rec.date_validation || now; touched = true; }
   if (rec.statut === 'rejetee' && !e.rejetee) { e.rejetee = now; touched = true; }
   return touched ? { ...rec, etapes: e } : rec;

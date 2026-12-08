@@ -76,7 +76,8 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
   droits de tous les modules journalisés dans la chaîne de PLAN, un droit
   posé sans que son journal s'inscrive, le 401 d'un téléchargement en JSON
   brut, les messages du module acceptés de toute fenêtre, la reprise non
-  atomique d'un verrou périmé et le verrou vide lu comme périmé (8 décembre) — chacun mesuré par un contrôle rouge avant
+  atomique d'un verrou périmé et le verrou vide lu comme périmé, le registre
+  des modules en échec qui empêchait l'accueil du portail (8 décembre) — chacun mesuré par un contrôle rouge avant
   correction ;
 - **toujours là** : en mode PostgreSQL, la sauvegarde n'emporte pas les
   collections migrées.
@@ -103,3 +104,4 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
 | [lu] | ~~Reprise d'un verrou périmé non atomique ; verrou vide lu comme périmé~~ (corrigés, 8 décembre) ; conteneur recréé refusé | P6 |
 | [lu] | Choix d'instance par compte, non par session ; `instances` hors de la base | P4 |
 | ~~[lu]~~ corrigé | Messages du module sans contrôle d'origine, cible `'*'` | P7 |
+| ~~[lu]~~ corrigé | Registre des modules en échec lu comme vide — l'accueil du portail ne s'affichait pas | P7 |

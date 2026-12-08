@@ -229,6 +229,7 @@ export const PT: Readonly<Record<Cle, string>> = {
     section_reservee: 'Secção reservada a este tipo de utilizador.',
     vider_recherche: 'Limpar a pesquisa',
     module_non_ouvert: 'Este módulo não lhe está aberto. Contacte o administrador.',
+    registre_en_echec: 'O servidor não conseguiu fornecer a lista de módulos. Tente novamente dentro de instantes.',
     reinitialiser_mdp: 'Repor a palavra-passe',
     ex_courriel_aac: 'nome.apelido@aac.bj',
     supprimer_photo: 'Eliminar a foto',

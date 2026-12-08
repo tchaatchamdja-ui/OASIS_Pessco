@@ -228,6 +228,7 @@ export const FR = {
     section_reservee: 'Section réservée à ce type d\'utilisateur.',
     vider_recherche: 'Vider la recherche',
     module_non_ouvert: 'Ce module ne vous est pas ouvert. Veuillez contacter l’administrateur.',
+    registre_en_echec: 'Le serveur n’a pas pu fournir la liste des modules. Réessayez dans un instant.',
     reinitialiser_mdp: 'Réinitialiser le mot de passe',
     ex_courriel_aac: 'prenom.nom@anac.bj',
     supprimer_photo: 'Supprimer la photo',

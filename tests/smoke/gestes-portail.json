@@ -417,7 +417,7 @@
   },
   {
    "fichier": "frontend/portail/modules-hote.ts",
-   "ligne": 180,
+   "ligne": 216,
    "forme": "écouteur",
    "evenement": "message",
    "nom": "window:message",

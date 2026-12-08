@@ -13,6 +13,7 @@
 // seul. C'était le but de cette suite, et c'est sa première preuve.
 import { sessionPerdue } from '../socle/requete';
 import { escapeHtml } from '../socle/utils';
+import { t } from './traductions';
 import { vues, type Vue } from './etat';
 import { naviguer } from './demarrage';
 
@@ -81,11 +82,41 @@ const MODULE_HOST: {
   registre: ModuleInstalle[];
   cartes: Record<string, string>;
   courant: string | null;
+  echec: boolean;
 } = {
   registre: [],
   cartes: {},
   courant: null,
+  echec: false,
 };
+
+// ── Un registre en échec n'est pas un registre vide (BPMN P7) ──
+//
+// Une erreur du serveur — 500, réseau coupé, corps illisible — était prise pour
+// « aucun module installé ». Pire : un 500 au corps JSON (`{ error }`) passait
+// pour le registre lui-même, et `forEach` levait sur un objet. `demarrer()`
+// s'arrêtait là, avant `naviguer('home')` : **le portail n'affichait pas son
+// accueil**. Mesuré dans la suite parcours avant ce correctif : aucune carte.
+//
+// Le registre n'est donc retenu que s'il en a la forme, et un échec est
+// **dit** : `registreEnEchec()` le rend, et le clic sur une carte l'annonce au
+// lieu d'un « module activé » de circonstance. Une session perdue n'en est pas
+// un : le départ vers la connexion est déjà lancé, il n'y a rien à dire.
+function lireTableau(v: unknown): ModuleInstalle[] | null {
+  return Array.isArray(v) ? v.filter((m): m is ModuleInstalle => !!m && typeof m === 'object') : null;
+}
+
+function lireCartes(v: unknown): Record<string, string> | null {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+  const cartes: Record<string, string> = {};
+  for (const [carte, cle] of Object.entries(v)) if (typeof cle === 'string') cartes[carte] = cle;
+  return cartes;
+}
+
+/** Vrai si le dernier chargement du registre a échoué côté serveur. */
+export function registreEnEchec(): boolean {
+  return MODULE_HOST.echec;
+}
 
 /** Chargement, une fois, du registre des modules installés. */
 export async function chargerRegistre(): Promise<ModuleInstalle[]> {
@@ -96,11 +127,16 @@ export async function chargerRegistre(): Promise<ModuleInstalle[]> {
       appel('/api/modules/super-menus'),
       appel('/api/modules/cartes'),
     ]);
-    MODULE_HOST.registre = ((await rSupers.json()) as ModuleInstalle[] | null) ?? [];
-    MODULE_HOST.cartes = ((await rCartes.json()) as Record<string, string> | null) ?? {};
-  } catch {
+    const registre = rSupers.ok ? lireTableau(await rSupers.json()) : null;
+    const cartes = rCartes.ok ? lireCartes(await rCartes.json()) : null;
+    if (!registre || !cartes) throw new Error('registre_en_echec');
+    MODULE_HOST.registre = registre;
+    MODULE_HOST.cartes = cartes;
+    MODULE_HOST.echec = false;
+  } catch (e) {
     MODULE_HOST.registre = [];
     MODULE_HOST.cartes = {};
+    MODULE_HOST.echec = !(e instanceof Error && e.message === 'unauthenticated');
   }
   return MODULE_HOST.registre;
 }
@@ -126,7 +162,7 @@ export async function afficherModule(cle: string): Promise<void> {
   const registre = await chargerRegistre();
   const m = registre.find((x) => x.key === cle || x.code === cle);
   if (!m) {
-    mv.innerHTML = '<div class="shell-card">Module indisponible.</div>';
+    mv.innerHTML = `<div class="shell-card">${escapeHtml(MODULE_HOST.echec ? t('registre_en_echec') : 'Module indisponible.')}</div>`;
     return;
   }
   MODULE_HOST.courant = m.key;

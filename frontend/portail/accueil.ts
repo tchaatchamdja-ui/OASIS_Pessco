@@ -41,7 +41,7 @@ import { langueRetenue } from './traductions';
 // `typeof … === 'function'` qui gardait l'enregistrement des vues n'a plus
 // d'objet — un import est là ou le fichier ne compile pas.
 import { naviguer } from './demarrage';
-import { enregistrerVues } from './modules-hote';
+import { enregistrerVues, registreEnEchec } from './modules-hote';
 import type { Moi } from './etat';
 
 /** Un thème de la page d'accueil. L'icône est facultative — voir plus bas. */
@@ -276,6 +276,9 @@ export async function renderHome(): Promise<void> {
       // ouverte après le script) : on le redemande avant de renoncer.
       if (enabled && !window.VIEWS[`mod_${code}`]) await enregistrerVues(true);
       if (enabled && window.VIEWS[`mod_${code}`]) { naviguer(`mod_${code}`); return; }
+      // Le serveur n'a pas rendu le registre : le dire, et non annoncer un
+      // module « activé » qu'on n'a pas pu ouvrir (BPMN P7).
+      if (registreEnEchec()) { showToast(t('registre_en_echec'), 'error'); return; }
       showToast(enabled ? t('mod_toast_enabled') : t('mod_toast_disabled'), enabled ? 'success' : 'warning');
     });
   });

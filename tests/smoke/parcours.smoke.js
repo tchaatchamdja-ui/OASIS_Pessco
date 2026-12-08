@@ -1067,6 +1067,56 @@ module.exports = async function parcoursSmoke(port) {
       !!cadreDuModule && retour.dehors && retour.accueil > 50 && retour.barreRendue,
       JSON.stringify({ cadre: !!cadreDuModule, ...retour }));
 
+    // ── Un registre que le serveur n'a pas rendu (BPMN P7) ──
+    //
+    // Le registre des modules en échec — une erreur 500, non une session
+    // perdue — était pris pour un registre vide. Le clic sur une carte ouverte
+    // tombait alors dans le message d'un module « activé, en attente
+    // d'intégration », ou ne disait rien du tout : l'utilisateur ne pouvait pas
+    // savoir que c'était le serveur, ni qu'il suffisait de réessayer.
+    //
+    // Éprouvé dans une page à part, dont le seul registre échoue ; puis le
+    // serveur rendu, le même clic doit ouvrir le module — l'échec ne se fige pas.
+    etape = 'registre des modules en échec';
+    if (ouverture) {
+      const panne = await ouvrirPage();
+      await panne.setViewport({ width: 1280, height: 900 });
+      await panne.setRequestInterception(true);
+      let enPanne = true;
+      panne.on('request', (req) => {
+        if (enPanne && new URL(req.url()).pathname === '/api/modules/super-menus') {
+          req.respond({ status: 500, contentType: 'application/json', body: JSON.stringify({ error: 'erreur_interne' }) });
+        } else {
+          req.continue();
+        }
+      });
+      await panne.goto(`${srv.base}/`, { waitUntil: 'networkidle2' });
+      await panne.waitForSelector(`.portal-card[data-module="${ouverture}"][data-enabled="true"]`, { timeout: 15000 })
+        .catch(() => null);
+      const cliquer = () => panne.evaluate(async (c) => {
+        const vus = [];
+        const origine = window.oasisToast;
+        window.oasisToast = (m, type, duree) => { vus.push({ m, type }); return origine ? origine(m, type, duree) : null; };
+        const carte = document.querySelector(`.portal-card[data-module="${c}"][data-enabled="true"]`);
+        if (carte) carte.click();
+        await new Promise((r) => { setTimeout(r, 2000); });
+        window.oasisToast = origine;
+        return { carte: !!carte, cadre: !!document.getElementById('prFrame'), toasts: vus };
+      }, ouverture);
+      const enEchec = await cliquer();
+      verifier('registre en échec : le clic dit, en erreur, que le serveur a échoué',
+        enEchec.carte && !enEchec.cadre && enEchec.toasts.length === 1
+        && enEchec.toasts[0].type === 'error' && /serveur/i.test(enEchec.toasts[0].m),
+        JSON.stringify(enEchec));
+      enPanne = false;
+      const rendu = await cliquer();
+      verifier('registre rendu : le même clic ouvre le module',
+        rendu.cadre && rendu.toasts.length === 0, JSON.stringify(rendu));
+      await panne.close();
+    } else {
+      verifier('registre en échec : une carte ouverte à éprouver', false, 'aucune carte ouverte');
+    }
+
     // ── Les instances du dispositif : ouvrir, basculer, supprimer ──
     //
     // `supprimerInstance` **retire l'instance d'un État**, sans retour. C'est le

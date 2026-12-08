@@ -229,6 +229,7 @@ export const EN: Readonly<Record<Cle, string>> = {
     section_reservee: 'Section reserved for this type of user.',
     vider_recherche: 'Clear the search',
     module_non_ouvert: 'This module is not open to you. Please contact the administrator.',
+    registre_en_echec: 'The server could not provide the list of modules. Please try again in a moment.',
     reinitialiser_mdp: 'Reset the password',
     ex_courriel_aac: 'first.last@caa.bj',
     supprimer_photo: 'Delete the photo',

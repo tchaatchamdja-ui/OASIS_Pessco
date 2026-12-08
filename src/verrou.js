@@ -17,6 +17,7 @@
 // n'a pas de sens ailleurs. Il refuse alors, et le dit — c'est le cas où deux
 // conteneurs partagent un volume, exactement celui qu'on veut interdire. Un
 // opérateur qui sait ce qu'il fait le lève par OASIS_VERROU=0.
+const crypto = require('crypto');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -39,8 +40,37 @@ function decrire(d) {
   return `le processus ${d.pid} sur « ${d.machine} »${depuis}`;
 }
 
-// Prend le verrou, ou lève une erreur qui dit quoi faire. `relacher()` le rend ;
-// il se rend aussi tout seul à la sortie du processus.
+// Le texte brut du verrou, ou `null` s'il n'y en a pas — la reprise compare
+// des textes, non des objets : deux verrous du même processus diffèrent par
+// leur date.
+const texte = (chemin) => {
+  try { return fs.readFileSync(chemin, 'utf-8'); } catch { return null; }
+};
+
+const unique = (chemin, quoi) => `${chemin}.${quoi}.${process.pid}.${crypto.randomBytes(4).toString('hex')}`;
+
+// ── Deux courses, mesurées le 8 décembre 2026 (BPMN P6) ──
+//
+// Huit processus lancés au même instant sur un même répertoire : sur un verrou
+// périmé, plusieurs se croyaient seuls dans 13 tours sur 20, jusqu'à quatre à
+// la fois ; sur un répertoire neuf, 2 tours sur 20.
+//
+// · **Le verrou vide.** Il était créé (`wx`), puis rempli : entre les deux, un
+//   second démarrage le lisait vide, le prenait pour un reste illisible, et le
+//   reprenait. Il est désormais écrit complet dans un fichier à part, puis
+//   **lié** sous son nom : `link` échoue si le nom existe, comme `wx`, et le
+//   verrou n'est jamais visible à moitié écrit.
+// · **La reprise.** Deux démarrages qui trouvaient le même verrou mort
+//   l'effaçaient chacun et reposaient le leur — le second effaçant celui du
+//   premier. Le verrou périmé est désormais **écarté** par un renommage, qui
+//   n'a qu'un gagnant ; celui qui l'a écarté relit ce qu'il a pris, et s'il
+//   n'a pas pris le verrou mort qu'il avait lu — un autre l'a repris entre-
+//   temps — il le remet en place et recommence, ce qui le fait refuser.
+//
+// Reste une fenêtre : pendant qu'un verrou vivant pris par erreur est hors de
+// son nom, un troisième démarrage pourrait poser le sien. Trois démarrages
+// dans la même milliseconde sur le même répertoire ; le cas est écrit, non
+// traité.
 function prendre(dossier) {
   if (process.env.OASIS_VERROU === '0') return { relacher() {}, leve: true };
   if (!fs.existsSync(dossier)) fs.mkdirSync(dossier, { recursive: true });
@@ -48,17 +78,31 @@ function prendre(dossier) {
   const moi = { pid: process.pid, machine: os.hostname(), debut: new Date().toISOString() };
 
   const poser = () => {
-    // `wx` échoue si le fichier existe : c'est ce qui rend la prise atomique,
-    // et empêche deux démarrages simultanés de se croire seuls tous les deux.
-    const fd = fs.openSync(chemin, 'wx');
-    fs.writeFileSync(fd, JSON.stringify(moi, null, 2));
-    fs.closeSync(fd);
+    const brouillon = unique(chemin, 'pose');
+    fs.writeFileSync(brouillon, JSON.stringify(moi, null, 2));
+    try {
+      fs.linkSync(brouillon, chemin);
+    } catch (e) {
+      // Un système de fichiers sans liens physiques : repli sur `wx`, atomique
+      // lui aussi, avec la fenêtre du verrou vide.
+      if (!['EPERM', 'ENOTSUP', 'EOPNOTSUPP', 'ENOSYS'].includes(e.code)) throw e;
+      const fd = fs.openSync(chemin, 'wx');
+      fs.writeFileSync(fd, JSON.stringify(moi, null, 2));
+      fs.closeSync(fd);
+    } finally {
+      try { fs.unlinkSync(brouillon); } catch { /* déjà parti */ }
+    }
   };
 
-  try {
-    poser();
-  } catch (e) {
-    if (e.code !== 'EEXIST') throw e;
+  for (let essai = 0; essai < 5; essai += 1) {
+    try {
+      poser();
+      return { relacher: () => relacher(chemin, moi) };
+    } catch (e) {
+      if (e.code !== 'EEXIST') throw e;
+    }
+    const brut = texte(chemin);
+    if (brut === null) continue;            // rendu entre-temps : on repose
     const tenant = lire(chemin);
     const memeMachine = tenant && tenant.machine === os.hostname();
 
@@ -85,13 +129,32 @@ function prendre(dossier) {
       throw err;
     }
 
-    // Verrou périmé : le processus qui l'a posé n'est plus. On le reprend.
-    fs.unlinkSync(chemin);
-    poser();
+    // Verrou périmé : l'écarter, vérifier que c'est bien lui, puis poser.
+    const ecarte = unique(chemin, 'perime');
+    try {
+      fs.renameSync(chemin, ecarte);
+    } catch (e) {
+      if (e.code === 'ENOENT') continue;    // un autre l'a écarté le premier
+      throw e;
+    }
+    if (texte(ecarte) !== brut) {
+      // Ce n'était plus le verrou mort : celui d'un démarrage qui l'a repris.
+      try { fs.linkSync(ecarte, chemin); } catch { /* un autre a posé le sien */ }
+      try { fs.unlinkSync(ecarte); } catch { /* déjà parti */ }
+      continue;
+    }
+    try { fs.unlinkSync(ecarte); } catch { /* déjà parti */ }
+    try {
+      poser();
+    } catch (e) {
+      if (e.code === 'EEXIST') continue;
+      throw e;
+    }
     return { relacher: () => relacher(chemin, moi), repris: tenant };
   }
-
-  return { relacher: () => relacher(chemin, moi) };
+  const err = new Error(`le verrou du répertoire de données n'a pu être pris : ${chemin} change sans cesse de tenant.`);
+  err.code = 'VERROU_INSTABLE';
+  throw err;
 }
 
 // On ne relâche que son propre verrou : un processus qui s'arrête ne doit pas

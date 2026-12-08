@@ -1530,6 +1530,40 @@ function verrouDuRepertoire() {
   }
 }
 
+// ── La course : des démarrages simultanés, un seul tenant ──
+//
+// Les contrôles ci-dessus prennent le verrou l'un après l'autre ; ils ne
+// pouvaient pas voir la course (BPMN P6). Mesurée le 8 décembre 2026 : huit
+// processus lancés au même instant, et sur un verrou périmé plusieurs se
+// croyaient seuls dans 13 tours sur 20 — jusqu'à quatre ; sur un répertoire
+// neuf, 2 tours sur 20, par le verrou vide pris pour un reste.
+async function verrouEnCourse() {
+  const { spawn } = require('child_process');
+  const enfant = path.join(__dirname, 'verrou-enfant.js');
+  const TOURS = 6;
+  const N = 8;
+  for (const cas of ['perime', 'neuf']) {
+    const tenants = [];
+    for (let t = 0; t < TOURS; t += 1) {
+      const bac = fs.mkdtempSync(path.join(os.tmpdir(), 'oasis-course-'));
+      if (cas === 'perime') {
+        fs.writeFileSync(path.join(bac, '.verrou'), JSON.stringify({ pid: 999999, machine: os.hostname(), debut: 'x' }));
+      }
+      const depart = Date.now() + 500;
+      const sorties = await Promise.all(Array.from({ length: N }, () => new Promise((ok) => {
+        const p = spawn(process.execPath, [enfant, bac, String(depart)], { env: { ...process.env, OASIS_VERROU: '' } });
+        let o = '';
+        p.stdout.on('data', (b) => { o += b; });
+        p.on('exit', () => ok(o.trim()));
+      })));
+      tenants.push(sorties.filter((x) => x === 'PRIS').length);
+      fs.rmSync(bac, { recursive: true, force: true });
+    }
+    verifier(`verrou en course (${cas === 'perime' ? 'verrou périmé' : 'répertoire neuf'}) : huit démarrages simultanés, un seul tenant à chaque tour`,
+      tenants.every((n) => n === 1), `tenants par tour : ${tenants.join(' ')}`);
+  }
+}
+
 // ── Les vecteurs de la réécriture Java (ADR-002) ──
 //
 // Deux mécanismes se jouent à l'octet près, et une erreur d'un bit n'y produit
@@ -2212,6 +2246,7 @@ module.exports = async function unitairesSmoke() {
     nommageDesGestes();
     releveFige();
     verrouDuRepertoire();
+    await verrouEnCourse();
     await vecteursDeMigration();
     conservation();
     barreDeRamp();

@@ -36,8 +36,9 @@ trap 'exit 1' HUP INT TERM
 # archive prise à chaud ne peut pas contenir de fichier à moitié écrit.
 # Le verrou du répertoire n'entre pas dans l'archive : restaurée sur une autre
 # machine, elle y porterait un verrou qu'aucun processus ne tient et que rien ne
-# peut vérifier — le serveur refuserait de démarrer.
-tar czf "$PARTIELLE" --exclude='.verrou' --exclude='.sonde' \
+# peut vérifier — le serveur refuserait de démarrer. Ses brouillons non plus
+# (`.verrou.pose.*`, `.verrou.perime.*`), qu'un arrêt brutal peut laisser.
+tar czf "$PARTIELLE" --exclude='.verrou' --exclude='.verrou.*' --exclude='.sonde' \
   -C "$(dirname "$SOURCE")" "$(basename "$SOURCE")"
 tar tzf "$PARTIELLE" > /dev/null
 mv "$PARTIELLE" "$ARCHIVE"

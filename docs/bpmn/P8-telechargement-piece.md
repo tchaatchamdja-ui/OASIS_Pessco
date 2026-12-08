@@ -30,9 +30,9 @@ Diagramme : [`P8-telechargement-piece.bpmn`](P8-telechargement-piece.bpmn)
 
 ## Fins
 
-Fichier enregistré · page de refus 403 ou 404 · 401 en JSON brut.
+Fichier enregistré · page de refus 401, 403 ou 404 (le 401 sortait en JSON brut jusqu'au 8 décembre 2026).
 
 ## Écarts
 
-- **[lu] Le 401 d'une navigation n'est jamais mis en page.** Sur chaque route, `requireAuth` précède `pageDeRefus` (ex. `routes-partage.js:161`, `routes-dossiers.js:633`, `routes-excel.js:152`). `requireAuth` répond donc (`server.js:112`) avant que `res.json` soit enveloppé. Un agent dont la session a expiré voit `{"error":"unauthenticated"}` brut, et la phrase prévue (`src/telechargement.js:95`) n'est jamais servie. Le contrôle `tests/smoke/unitaires.smoke.js:1995-2031` éprouve le middleware isolé et ne le voit pas. À mesurer dans un navigateur.
+- **[lu] Le 401 d'une navigation n'est jamais mis en page.** Sur chaque route, `requireAuth` précède `pageDeRefus` (ex. `routes-partage.js:161`, `routes-dossiers.js:633`, `routes-excel.js:152`). `requireAuth` répond donc (`server.js:112`) avant que `res.json` soit enveloppé. Un agent dont la session a expiré voit `{"error":"unauthenticated"}` brut, et la phrase prévue (`src/telechargement.js:95`) n'est jamais servie. Le contrôle `tests/smoke/unitaires.smoke.js:1995-2031` éprouve le middleware isolé et ne le voit pas. → **Mesuré puis corrigé le 8 décembre 2026** : une navigation sans session sur les neuf routes de téléchargement recevait `401 {"error":"unauthenticated"}` brut. `pageDeRefus` précède désormais `requireAuth` sur chacune, comme son commentaire le demandait ; un appel de l'application, qui porte `X-OASIS-Request`, garde son JSON. La suite socle éprouve les neuf routes, et refuse toute route qui reposerait le garde avant (« aucune route ne pose requireAuth avant pageDeRefus »).
 - **[lu]** Les pièces préparées vivent dans la mémoire du processus (`src/telechargement.js:167`) : un redémarrage entre le POST et le GET donne une page 404. C'est voulu (`157-158`), et sans gravité.

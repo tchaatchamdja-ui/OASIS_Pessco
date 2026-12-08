@@ -320,6 +320,7 @@ module.exports = async function socleSmoke(port) {
 
     await connexionDansUneInstanceEnSommeil(srv, boite);
     await sessionSuitLEtatDuCompte(srv, boite);
+    await refusDeNavigationEnPage(srv);
   } finally {
     srv.arreter();
     await boite.arreter();
@@ -525,4 +526,59 @@ async function sessionSuitLEtatDuCompte(srv, boite) {
   } finally {
     srv.session(jeton);
   }
+}
+
+// ── Une session expirée, au bout d'une ancre de téléchargement, reçoit une page ──
+//
+// `pageDeRefus` met en page tout refus d'une navigation — mais seulement ceux
+// qui passent par lui. Sur chaque route de téléchargement, `requireAuth` le
+// précédait : le 401 d'une session expirée partait avant que la réponse soit
+// enveloppée, et l'agent lisait `{"error":"unauthenticated"}` dans un onglet nu
+// (BPMN P8). Le contrôle unitaire éprouvait le middleware isolé, et ne pouvait
+// pas le voir.
+const TELECHARGEMENTS = [
+  '/api/documents/x/download',
+  '/api/m/execution/checklists/x/export-xlsx',
+  '/api/m/execution/checklist-fill/x/y/export-xlsx',
+  '/api/m/execution/checklists/x/sous-themes/export-xlsx',
+  '/api/m/execution/constatations/export-xlsx',
+  '/api/m/execution/constatations/fichier/x',
+  '/api/m/profil-risque/indicateurs/export',
+  '/api/m/profil-risque/indicateurs/template',
+  '/api/m/profil-risque/evaluations/x/export-excel',
+];
+async function refusDeNavigationEnPage(srv) {
+  const fs = require('fs');
+  const path = require('path');
+  const enPage = [];
+  const brutes = [];
+  for (const url of TELECHARGEMENTS) {
+    // Une navigation : ni cookie de session, ni en-tête du socle.
+    const r = await fetch(srv.base + url, { redirect: 'manual' });
+    const corps = await r.text();
+    const page = r.status === 401 && /text\/html/.test(r.headers.get('content-type') || '')
+      && corps.includes('Votre session a expiré');
+    (page ? enPage : brutes).push(`${url} ${r.status} ${corps.slice(0, 30)}`);
+  }
+  verifier('navigation sans session : chaque téléchargement rend la page « session expirée »',
+    brutes.length === 0, brutes.slice(0, 3).join(' | '));
+
+  // Un appel de l'application garde son JSON : l'écran le traduit.
+  const api = await fetch(srv.base + TELECHARGEMENTS[0], { headers: { 'X-OASIS-Request': '1' } });
+  const json = /application\/json/.test(api.headers.get('content-type') || '');
+  verifier('appel d’API sans session : le refus reste en JSON',
+    api.status === 401 && json, `${api.status} ${api.headers.get('content-type')}`);
+
+  // Et la règle tient pour les routes à venir : aucune ne pose le garde avant.
+  const racine = path.join(__dirname, '..', '..', 'src');
+  const fautifs = [];
+  const parcourir = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) parcourir(p);
+    else if (e.name.endsWith('.js') && /requireAuth,\s*telechargement\.pageDeRefus/.test(fs.readFileSync(p, 'utf-8'))) {
+      fautifs.push(path.relative(racine, p));
+    }
+  });
+  parcourir(racine);
+  verifier('aucune route ne pose requireAuth avant pageDeRefus', fautifs.length === 0, fautifs.join(', '));
 }

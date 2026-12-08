@@ -149,12 +149,12 @@ module.exports = function register(app, deps, M) {
   const gerer = (req, res, next) => (D.peut(req, 'GESTIONNAIRE') ? next() : D.refus(res));
   const portee = (ev) => ({ domaine_id: (ev && ev.domaine_id) || '', secteur_id: (ev && ev.secteur_id) || '' });
 
-  app.get(`${M}/indicateurs/export`, requireAuth, telechargement.pageDeRefus, lecture,
+  app.get(`${M}/indicateurs/export`, telechargement.pageDeRefus, requireAuth, lecture,
     asynchrone(async (req, res) => {
     sendWorkbook(res, await indicateursWorkbook(true), 'indicateurs.xlsx');
   }));
 
-  app.get(`${M}/indicateurs/template`, requireAuth, telechargement.pageDeRefus, lecture,
+  app.get(`${M}/indicateurs/template`, telechargement.pageDeRefus, requireAuth, lecture,
     asynchrone(async (req, res) => {
     sendWorkbook(res, await indicateursWorkbook(false), 'modele_indicateurs.xlsx');
   }));
@@ -191,7 +191,7 @@ module.exports = function register(app, deps, M) {
   }));
 
   // Évaluation — export des notes et import
-  app.get(`${M}/evaluations/:id/export-excel`, requireAuth, telechargement.pageDeRefus,
+  app.get(`${M}/evaluations/:id/export-excel`, telechargement.pageDeRefus, requireAuth,
     asynchrone(async (req, res) => {
     const ev = await db.get('evaluations', req.params.id);
     if (!ev) return res.status(404).json({ error: 'not_found' });

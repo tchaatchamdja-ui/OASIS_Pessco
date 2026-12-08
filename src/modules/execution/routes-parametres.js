@@ -279,7 +279,7 @@ module.exports = function register(app, deps, M) {
   // ── Items d'une checklist ──
   const ENTETES_ITEMS = ['Ordre', 'Réf. Item', 'Thème', 'Sous-thème', 'Réf. Règlement', 'Description', 'Directives'];
 
-  app.get(`${M}/checklists/:id/export-xlsx`, requireAuth, telechargement.pageDeRefus,
+  app.get(`${M}/checklists/:id/export-xlsx`, telechargement.pageDeRefus, requireAuth,
     asynchrone(async (req, res) => {
     const cl = await db.get('checklists', req.params.id);
     if (!cl) return introuvable(res, 'checklist');
@@ -346,8 +346,8 @@ module.exports = function register(app, deps, M) {
   // ── Checklist renseignée sur un dossier ──
   const ENTETES_FILL = ['Ordre', 'Réf. Item', 'Réf. Règlement', 'Thème', 'Sous-thème', 'Description', 'Directives', 'Statut', 'Observations'];
 
-  app.get(`${M}/checklist-fill/:dossierId/:checklistId/export-xlsx`, requireAuth,
-    telechargement.pageDeRefus, asynchrone(async (req, res) => {
+  app.get(`${M}/checklist-fill/:dossierId/:checklistId/export-xlsx`, telechargement.pageDeRefus,
+    requireAuth, asynchrone(async (req, res) => {
     const cl = await db.get('checklists', req.params.checklistId);
     if (!cl) return introuvable(res, 'checklist');
     const themes = themesSupervision();
@@ -424,8 +424,8 @@ module.exports = function register(app, deps, M) {
   }));
 
   // ── Sous-thèmes d'une checklist ──
-  app.get(`${M}/checklists/:id/sous-themes/export-xlsx`, requireAuth,
-    telechargement.pageDeRefus, asynchrone(async (req, res) => {
+  app.get(`${M}/checklists/:id/sous-themes/export-xlsx`, telechargement.pageDeRefus,
+    requireAuth, asynchrone(async (req, res) => {
     const cl = await db.get('checklists', req.params.id);
     if (!cl) return introuvable(res, 'checklist');
     const themes = themesSupervision();

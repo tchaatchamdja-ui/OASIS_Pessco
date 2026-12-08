@@ -490,8 +490,8 @@ module.exports = function register(app, deps, M) {
   // pas, et qui ne se manifeste qu'au démarrage du serveur. Un relais le résout
   // **à l'appel**, ce qui garde l'ordre des routes et la place de la définition.
   const exportConstatations = (req, res, next) => exporterConstatations(req, res, next);
-  app.get(`${M}/constatations/export-xlsx`, requireAuth,
-    telechargement.pageDeRefus, exportConstatations);
+  app.get(`${M}/constatations/export-xlsx`, telechargement.pageDeRefus,
+    requireAuth, exportConstatations);
   app.post(`${M}/constatations/export-xlsx`, requireAuth, exportConstatations);
 
   app.get(`${M}/constatations/:id`, requireAuth, asynchrone(async (req, res) => {
@@ -630,7 +630,7 @@ module.exports = function register(app, deps, M) {
 
   // La pièce préparée, que le navigateur vient chercher. Le refus est une page
   // lisible et non un objet JSON : c'est le navigateur qui l'affiche.
-  app.get(`${M}/constatations/fichier/:jeton`, requireAuth, telechargement.pageDeRefus,
+  app.get(`${M}/constatations/fichier/:jeton`, telechargement.pageDeRefus, requireAuth,
     (req, res) => {
       if (telechargement.servir(res, req.params.jeton, req.user.username)) return undefined;
       return res.status(404).json({ error: 'piece_expiree' });

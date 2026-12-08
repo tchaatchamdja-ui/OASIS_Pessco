@@ -158,7 +158,7 @@ module.exports = function register(app, deps, M) {
   // Et `pageDeRefus` : une vraie ancre mène ici, et le navigateur **affiche**
   // ce qu'il reçoit. Un `{"error":"introuvable"}` dans un onglet nu n'est pas
   // une réponse à un agent qui attendait un fichier.
-  app.get('/api/documents/:id/download', requireAuth, telechargement.pageDeRefus, lecture,
+  app.get('/api/documents/:id/download', telechargement.pageDeRefus, requireAuth, lecture,
     asynchrone(async (req, res) => {
       const doc = await db.get('documents', req.params.id);
       if (!doc || !doc.contenu) return introuvable(res, 'fichier');

@@ -319,6 +319,7 @@ module.exports = async function socleSmoke(port) {
       nomEtrange.statut === 400, `statut ${nomEtrange.statut}`);
 
     await connexionDansUneInstanceEnSommeil(srv, boite);
+    await sessionSuitLEtatDuCompte(srv, boite);
   } finally {
     srv.arreter();
     await boite.arreter();
@@ -460,4 +461,68 @@ async function controlerDoubleEnvoi() {
     coupure.n === 1 && coupure.r.every((x) => x === 'rejet'), JSON.stringify(coupure));
   verifier('après la coupure, la création repart',
     (await compter(() => creer())).r.envoi === 1);
+}
+
+// ── Une session ouverte suit l'état du compte ──
+//
+// `requireAuth` ne vérifiait que l'existence et l'activité du compte. Relevé
+// par la modélisation BPMN (S2, 24 novembre 2026), mesuré le 7 décembre 2026 :
+//   · un compte qui doit changer son mot de passe temporaire se servait de
+//     toute l'API — seule la fenêtre de l'écran le lui demandait ;
+//   · un compte bloqué après cinq mots de passe faux gardait la session qu'il
+//     avait ouverte avant, jusqu'à son expiration.
+// Le premier n'a plus que trois routes : `/api/me`, le changement de mot de
+// passe et la déconnexion. Le second est refusé à la requête suivante — au
+// prix connu qu'un tiers qui force le mot de passe coupe la session du
+// titulaire : c'est le blocage qui le décide, non la session.
+async function sessionSuitLEtatDuCompte(srv, boite) {
+  const AGENT = 'agent.change@anac.bj';
+  const NOUVEAU = 'Essai-Change-2026!Api';
+  const rang = boite.recus.length;
+  const cree = await srv.appel('/api/users', {
+    method: 'POST',
+    body: JSON.stringify({ email: AGENT, nom: 'ESSAI', prenom: 'Change', role: 'AAC', modules: ['PLAN'] }),
+  });
+  let message = null;
+  for (let i = 0; i < 50 && !message; i += 1) {
+    message = boite.recus.slice(rang).filter((m) => m.pour.includes(AGENT)).pop() || null;
+    if (!message) await new Promise((r) => { setTimeout(r, 100); });
+  }
+  const temporaire = (/Mot de passe temporaire\s*:\s*(\S+)/.exec((message && message.texte) || '') || [])[1] || '';
+
+  const jeton = srv.session();
+  try {
+    const entree = await srv.appel('/api/login', { method: 'POST', body: JSON.stringify({ username: AGENT, password: temporaire }) });
+    const moi = await srv.appel('/api/me');
+    verifier('mot de passe à changer : la session s’ouvre, et /api/me le dit',
+      cree.statut === 200 && entree.statut === 200 && moi.statut === 200 && (moi.corps.user || {}).mustChange === true,
+      `${cree.statut} ${entree.statut} ${moi.statut} ${JSON.stringify(moi.corps).slice(0, 100)}`);
+
+    const lecture = await srv.appel('/api/modules');
+    const module = await srv.appel('/api/m/droits/context');
+    verifier('mot de passe à changer : toute autre route est refusée (403 mot_de_passe_a_changer)',
+      [lecture, module].every((r) => r.statut === 403 && r.corps.error === 'mot_de_passe_a_changer'),
+      `${lecture.statut} ${module.statut} ${JSON.stringify(lecture.corps).slice(0, 80)}`);
+
+    const change = await srv.appel('/api/change-password', {
+      method: 'POST', body: JSON.stringify({ oldPassword: temporaire, newPassword: NOUVEAU }),
+    });
+    const ensuite = await srv.appel('/api/modules');
+    verifier('mot de passe à changer : une fois changé, la même session sert les autres routes',
+      change.statut === 200 && ensuite.statut === 200,
+      `${change.statut} ${JSON.stringify(change.corps).slice(0, 80)} ${ensuite.statut}`);
+
+    // Le compte est forcé jusqu'au blocage, sa session restant ouverte.
+    let bloque = false;
+    for (let i = 0; i < 8 && !bloque; i += 1) {
+      const r = await srv.appel('/api/login', { method: 'POST', body: JSON.stringify({ username: AGENT, password: 'Faux-mot-de-passe-1!' }) });
+      bloque = r.corps.error === 'locked';
+    }
+    const coupee = await srv.appel('/api/modules');
+    verifier('compte bloqué : la session ouverte avant le blocage est refusée (401 locked)',
+      bloque && coupee.statut === 401 && coupee.corps.error === 'locked',
+      `bloqué ${bloque} — ${coupee.statut} ${JSON.stringify(coupee.corps).slice(0, 80)}`);
+  } finally {
+    srv.session(jeton);
+  }
 }

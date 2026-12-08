@@ -70,8 +70,8 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
   désactivée, l'archive interrompue sous son nom final, la rétention par l'âge
   seul, le `PUT` des droits sans contrôle d'instance (6 décembre), un ADMIN
   qui règle les droits d'un SUPERADMIN, un fichier JSON illisible lu comme
-  vide puis écrasé, une portée de droits invalide ôtée sans le dire
-  (7 décembre) — chacun mesuré par un contrôle rouge avant
+  vide puis écrasé, une portée de droits invalide ôtée sans le dire,
+  `locked` et `mustChange` ignorés par `requireAuth` (7 décembre) — chacun mesuré par un contrôle rouge avant
   correction ;
 - **toujours là** : en mode PostgreSQL, la sauvegarde n'emporte pas les
   collections migrées.
@@ -86,7 +86,7 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
 | [lu] | En mode PostgreSQL, la sauvegarde n'emporte pas les collections migrées ; `config/` n'est jamais archivé | P9 |
 | [lu] | Archive interrompue sous son nom final ; rétention par l'âge seul ; aucune restauration écrite | P9 |
 | [lu] | Sans MFA, session et `LOGIN` posés avant le refus pour instance désactivée ; `/api/login/mfa` ne revérifie ni instance ni blocage | P1 |
-| [lu] | `locked` et `mustChange` ne sont pas vérifiés par `requireAuth` | S2 |
+| ~~[lu]~~ corrigé | `locked` et `mustChange` ne sont pas vérifiés par `requireAuth` | S2 |
 | [lu] | Audit du module non attendu, déduit du corps reçu ; audit du socle après l'écriture | P3, P5 |
 | [lu] | Privilège vérifié hors de la transformation atomique ; pas de précondition de statut sur la route suivie | P3 |
 | [lu] | Les droits de tous les modules s'inscrivent dans la chaîne de PLAN | P5 |

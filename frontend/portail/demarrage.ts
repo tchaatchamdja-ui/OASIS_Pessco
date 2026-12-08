@@ -19,7 +19,7 @@
 // **l'appel d'API n'est plus emprunté du tout** — voir `appel()`.
 import { messageErreur } from '../socle/commun';
 import { sessionPerdue } from '../socle/requete';
-import { escapeHtml } from '../socle/utils';
+import { escapeHtml, showToast } from '../socle/utils';
 import {
   dernierVu, marque, moi, poserDernierVu, poserMoi, poserVue, vueCourante, vues, type Moi,
 } from './etat';
@@ -42,9 +42,11 @@ import { basculerPleinEcran, enregistrerVues } from './modules-hote';
 import { poserLangue, t } from './traductions';
 import { fmtDate, reglesMotDePasse } from './outils';
 
-// `window.showToast` n'est **pas** déclaré ici : le sas du socle le déclare, et
-// la règle de 5.b veut une seule déclaration. Sa signature a d'ailleurs été
-// corrigée en l'écrivant — elle oubliait la durée. Voir `socle/utils.ts`.
+// `window.showToast` n'existe **pas** sur le portail : seul `oasisToast` y est
+// chargé. La fenêtre du mot de passe l'appelait pourtant — confirmation
+// discordante, refus de politique et succès levaient une exception sans rien
+// afficher, jusqu'au 7 décembre 2026 (mesuré par la suite
+// motdepasse-navigateur). Elle passe par `showToast` du socle, importé.
 declare global {
   interface Window {
     /**
@@ -283,7 +285,7 @@ export function brancherGestes(): void {
     const oldPassword = champ('pwdOld');
     const newPassword = champ('pwdNew');
     if (newPassword !== champ('pwdConfirm')) {
-      window.showToast(t('mdp_discordants'), 'error');
+      showToast(t('mdp_discordants'), 'error');
       return;
     }
     const res = await appel('/api/change-password', {
@@ -292,17 +294,17 @@ export function brancherGestes(): void {
       body: JSON.stringify({ oldPassword, newPassword }),
     });
     if (res.ok) {
-      const fenetre = document.getElementById('pwdModal');
-      if (fenetre) fenetre.style.display = 'none';
-      window.showToast(t('mdp_change'), 'success');
-      void chargerMoi();
+      // La page repart : le portail s'est arrêté à la fenêtre, rien d'autre
+      // n'est monté, et une session ordinaire le monte en entier.
+      showToast(t('mdp_change'), 'success');
+      window.location.reload();
       return;
     }
     const data = (await res.json().catch(() => ({}))) as { error?: string; details?: unknown };
     const message = data.error === 'policy'
       ? t('mdp_politique', reglesMotDePasse(data.details))
       : messageErreur(data, res.status);
-    window.showToast(message, 'error', 4500);
+    showToast(message, 'error', 4500);
   });
 }
 
@@ -313,6 +315,9 @@ export async function demarrer(): Promise<void> {
   poserIcones();
   poserLangue(localStorage.getItem('pr_lang') ?? 'fr');
   await chargerMoi();
+  // Un mot de passe à changer arrête le portail à sa fenêtre : le serveur ne
+  // sert plus à cette session que `/api/me`, le changement et la déconnexion.
+  if (moi()?.user.mustChange) return;
   // Les vues des modules installés : le registre n'est lisible qu'une session
   // ouverte, d'où ce second appel après `chargerMoi`.
   await enregistrerVues(true);

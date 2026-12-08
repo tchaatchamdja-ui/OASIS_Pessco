@@ -1,5 +1,5 @@
 {
- "releve": "2026-11-20",
+ "releve": "2026-12-07",
  "gestesNommes": 86,
  "occurrences": 131,
  "exerces": 68,
@@ -185,7 +185,7 @@
   },
   {
    "fichier": "frontend/portail/demarrage.ts",
-   "ligne": 252,
+   "ligne": 254,
    "forme": "écouteur",
    "evenement": "click",
    "nom": "document.getElementById('sidebarNav'):click",
@@ -195,7 +195,7 @@
   },
   {
    "fichier": "frontend/portail/demarrage.ts",
-   "ligne": 258,
+   "ligne": 260,
    "forme": "écouteur",
    "evenement": "click",
    "nom": "document.getElementById('logoutBtn'):click",
@@ -205,7 +205,7 @@
   },
   {
    "fichier": "frontend/portail/demarrage.ts",
-   "ligne": 263,
+   "ligne": 265,
    "forme": "écouteur",
    "evenement": "click",
    "nom": "document.getElementById('notifBell'):click",
@@ -215,7 +215,7 @@
   },
   {
    "fichier": "frontend/portail/demarrage.ts",
-   "ligne": 280,
+   "ligne": 282,
    "forme": "écouteur",
    "evenement": "click",
    "nom": "document.getElementById('pwdSubmit'):click",

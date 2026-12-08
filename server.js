@@ -105,6 +105,8 @@ function parseCookies(req) {
   return out;
 }
 
+const OUVERTES_AVANT_CHANGEMENT = new Set(['GET /api/me', 'POST /api/change-password', 'POST /api/logout']);
+
 async function requireAuth(req, res, next) {
   const cfg = loadConfig();
   const token = parseCookies(req).oasis_session;
@@ -123,7 +125,21 @@ async function requireAuth(req, res, next) {
   // Voir `src/instantane.js` pour ce qu'elle ne garantit pas.
   await auth.rafraichirAnnuaire();
   const user = auth.findUser(session.username);
-  if (!user || !user.active) return res.status(401).json({ error: 'unauthenticated' });
+  // La session suit l'état du compte, et non celui qu'il avait à la connexion.
+  // Jusqu'au 7 décembre 2026, seule l'activité était revue : un compte bloqué
+  // après cinq mots de passe faux gardait la session ouverte avant, et un mot
+  // de passe temporaire expiré aussi (BPMN S2). Mêmes motifs qu'au second
+  // facteur — `refusDuCompte`, une seule règle. Le prix est connu : qui force
+  // le mot de passe d'un compte coupe la session de son titulaire ; c'est le
+  // blocage qui le décide, et l'administrateur qui le lève.
+  const refus = auth.refusDuCompte(user);
+  if (refus) return res.status(401).json({ error: refus === 'invalid' ? 'unauthenticated' : refus });
+  // Un mot de passe à changer ne laisse que de quoi le changer : jusque-là,
+  // seule la fenêtre de l'écran le demandait, et la session servait toute
+  // l'API (BPMN S2).
+  if (user.mustChange && !OUVERTES_AVANT_CHANGEMENT.has(`${req.method} ${req.baseUrl || ''}${req.path}`)) {
+    return res.status(403).json({ error: 'mot_de_passe_a_changer' });
+  }
   req.user = user;
   req.cfg = cfg;
   req.token = token;

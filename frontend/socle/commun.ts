@@ -151,6 +151,7 @@ const ERREURS: Readonly<Record<string, readonly [string, string, string]>> = {
   policy: ['Le mot de passe ne respecte pas la politique de sécurité.', 'The password does not meet the security policy.', 'A palavra-passe não cumpre a política de segurança.'],
   temp_expired: ['Mot de passe temporaire expiré.', 'Temporary password expired.', 'Palavra-passe temporária expirada.'],
   locked: ['Compte verrouillé.', 'Account locked.', 'Conta bloqueada.'],
+  mot_de_passe_a_changer: ['Changez d’abord votre mot de passe temporaire.', 'Change your temporary password first.', 'Altere primeiro a sua palavra-passe temporária.'],
   too_many_attempts: ['Trop de tentatives. Reprenez plus tard.', 'Too many attempts. Try again later.', 'Demasiadas tentativas. Tente mais tarde.'],
   mfa_expired: ['Code expiré. Demandez un nouveau code.', 'Code expired. Request a new code.', 'Código expirado. Peça um novo código.'],
   mfa_invalid_code: ['Code incorrect.', 'Incorrect code.', 'Código incorreto.'],

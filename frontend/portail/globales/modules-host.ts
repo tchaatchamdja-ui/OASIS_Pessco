@@ -29,9 +29,12 @@ import {
 
 brancherMessages();
 
-// L'ordre du fichier d'origine : les vues sont enregistrées dès le chargement, et
-// le démarrage le refait une fois la session ouverte — le registre n'est lisible
-// qu'à ce moment-là.
-void enregistrerVues();
+// Les vues ne sont plus enregistrées dès le chargement. L'ordre du fichier
+// d'origine le faisait, et le démarrage le refaisait une fois la session
+// ouverte, en vidant le registre (`enregistrerVues(true)`) : le premier appel
+// ne servait à rien. Depuis le 7 décembre 2026, il nuisait — une session dont
+// le mot de passe est à changer n'a droit qu'à trois routes, et ces deux-là
+// lui sont refusées (suite motdepasse-navigateur). `demarrer()` les charge
+// seul, quand la session le permet.
 
 export { enregistrerVues };

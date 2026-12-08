@@ -190,9 +190,13 @@ function inferRef(req) {
 }
 
 // Middleware : journalise les mutations abouties (2xx) d'un préfixe d'API.
-function middleware(moduleCode, prefix) {
+// `chaine` : le code de la chaîne, ou une fonction de la requête qui le donne.
+// La fonction est évaluée **avant** la réponse : après, `req.path` peut avoir
+// été réécrit par les routeurs traversés.
+function middleware(chaine, prefix) {
   return (req, res, next) => {
     if (req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS') return next();
+    const moduleCode = typeof chaine === 'function' ? chaine(req) : chaine;
     res.on('finish', () => {
       if (res.statusCode >= 400) return;
       const body = req.body && typeof req.body === 'object' ? req.body : {};

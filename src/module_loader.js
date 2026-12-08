@@ -43,6 +43,17 @@ function discover() {
 function mount(app, deps, moduleAudit) {
   const modules = discover();
   const montes = [];
+  // Les chaînes d'audit que les modules déclarent : un module qui journalise
+  // « selon le module » (la gestion des droits) inscrit chaque acte dans la
+  // chaîne du module dont l'URL porte le code — `/api/m/droits/SURV/…` dans
+  // celle de SURV. Jusqu'au 8 décembre 2026, tout allait à la chaîne de PLAN, et
+  // le journal de SURV ne disait pas qui en avait changé les droits (BPMN P5).
+  // Un code inconnu retombe sur la chaîne déclarée : pas de chaîne parasite.
+  const chaines = new Set(modules.map((m) => m.auditModule).filter(Boolean));
+  const chaineDe = (m) => (!m.auditSelonModule ? m.auditModule : (req) => {
+    const code = String(req.path.split('/')[1] || '').toUpperCase();
+    return chaines.has(code) ? code : m.auditModule;
+  });
 
   modules.forEach((m) => {
     let impl;
@@ -65,7 +76,7 @@ function mount(app, deps, moduleAudit) {
         METHODES_MUTATIVES.has(req.method) ? valider.enveloppe(req, res, next) : next()
       ));
       // Journal d'audit inaltérable sur les mutations de chaque préfixe déclaré
-      if (moduleAudit && m.auditModule) app.use(prefix, moduleAudit.middleware(m.auditModule, prefix));
+      if (moduleAudit && m.auditModule) app.use(prefix, moduleAudit.middleware(chaineDe(m), prefix));
     });
     impl.register(app, deps);
     montes.push({ ...m, impl });

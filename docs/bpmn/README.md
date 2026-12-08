@@ -72,7 +72,8 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
   qui règle les droits d'un SUPERADMIN, un fichier JSON illisible lu comme
   vide puis écrasé, une portée de droits invalide ôtée sans le dire,
   `locked` et `mustChange` ignorés par `requireAuth` (7 décembre), `can()`
-  et `/me` qui lisaient différemment un compte sans liste de modules
+  et `/me` qui lisaient différemment un compte sans liste de modules, les
+  droits de tous les modules journalisés dans la chaîne de PLAN
   (8 décembre) — chacun mesuré par un contrôle rouge avant
   correction ;
 - **toujours là** : en mode PostgreSQL, la sauvegarde n'emporte pas les
@@ -91,7 +92,7 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
 | ~~[lu]~~ corrigé | `locked` et `mustChange` ne sont pas vérifiés par `requireAuth` | S2 |
 | [lu] | Audit du module non attendu, déduit du corps reçu ; audit du socle après l'écriture | P3, P5 |
 | [lu] | Privilège vérifié hors de la transformation atomique ; pas de précondition de statut sur la route suivie | P3 |
-| [lu] | Les droits de tous les modules s'inscrivent dans la chaîne de PLAN | P5 |
+| ~~[lu]~~ corrigé | Les droits de tous les modules s'inscrivent dans la chaîne de PLAN | P5 |
 | ~~[lu]~~ corrigé | Une portée de droits invalide est ôtée sans être signalée | P5 |
 | ~~[lu]~~ corrigé | `can()` et `/me` lisent différemment un compte sans liste de modules | P5 |
 | [lu] | Une session expirée pendant une coupure fait échouer toute la file hors ligne, sans rejeu après reconnexion | P2 |

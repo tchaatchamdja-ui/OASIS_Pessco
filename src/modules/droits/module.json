@@ -18,6 +18,7 @@
     "/api/m/droits"
   ],
   "auditModule": "PLAN",
+  "auditSelonModule": true,
   "rightsModule": "PLAN",
   "front": {
     "key": "droits",

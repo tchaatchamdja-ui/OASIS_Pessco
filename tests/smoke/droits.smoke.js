@@ -108,12 +108,13 @@ module.exports = async function droitsSmoke(port) {
     await droitsHorsInstance(srv);
     await droitsDuSuperAdministrateur(srv);
     await porteesInvalides(srv, refs.corps);
+    await droitsDansLaChaineDuModule(srv);
 
     const journal = await srv.appel('/api/m/droits/PLAN/audit');
     verifier('journal d’audit du module', journal.statut === 200);
 
     const verif = await srv.appel('/api/m/droits/PLAN/audit/verify');
-    verifier('chaîne d’audit intègre', verif.statut === 200 && verif.corps.ok !== false,
+    verifier('chaîne d’audit intègre', verif.statut === 200 && verif.corps.valid === true,
       JSON.stringify(verif.corps).slice(0, 120));
   } finally {
     srv.arreter();
@@ -121,6 +122,42 @@ module.exports = async function droitsSmoke(port) {
   await installationNeuve(port);
   return bilan('Module DROITS');
 };
+
+// ── Un droit se journalise dans la chaîne du module qu'il règle ──
+//
+// Le manifeste de DROITS déclare `auditModule: "PLAN"` : jusqu'au 8 décembre
+// 2026, toute écriture sous `/api/m/droits/…` s'inscrivait dans la chaîne de
+// PLAN, quel que soit le module réglé (BPMN P5). Le journal de SURV, tel que
+// l'écran des droits l'affiche, ne disait donc pas qui avait changé les droits
+// de SURV. Les entrées passées restent où elles sont — une chaîne scellée ne se
+// réécrit pas ; les nouvelles vont à la chaîne du module réglé.
+async function droitsDansLaChaineDuModule(srv) {
+  const cible = ((await srv.appel('/api/m/droits/SURV/users')).corps || [])
+    .find((u) => u.role === 'AAC' && u.modifiable !== false);
+  if (!cible) {
+    verifier('chaîne du module : un compte AAC figure dans l’espace SURV', false);
+    return;
+  }
+  const url = `/api/m/droits/SURV/users/${encodeURIComponent(cible.username)}`;
+  const compter = async (code) => ((await srv.appel(`/api/m/droits/${code}/audit?limit=2000`)).corps.entries || [])
+    .filter((e) => e.action === 'DROITS' && ((e.details || {}).url || '') === url).length;
+  const survAvant = await compter('SURV');
+  const planAvant = await compter('PLAN');
+  const pose = await srv.appel(url, { method: 'PUT', body: JSON.stringify({ privilege: 'VALIDATEUR', scopes: [] }) });
+  // L'inscription suit la réponse (`res.on('finish')`) : on lui laisse le temps.
+  let survApres = survAvant;
+  for (let i = 0; i < 20 && survApres === survAvant; i += 1) {
+    await new Promise((r) => { setTimeout(r, 100); });
+    survApres = await compter('SURV');
+  }
+  const planApres = await compter('PLAN');
+  verifier('chaîne du module : un droit SURV s’inscrit dans la chaîne de SURV, non dans celle de PLAN',
+    pose.statut === 200 && survApres === survAvant + 1 && planApres === planAvant,
+    `PUT ${pose.statut} · SURV ${survAvant}→${survApres} · PLAN ${planAvant}→${planApres}`);
+  const verif = await srv.appel('/api/m/droits/SURV/audit/verify');
+  verifier('chaîne du module : la chaîne de SURV reste intègre', verif.statut === 200 && verif.corps.valid === true,
+    JSON.stringify(verif.corps).slice(0, 120));
+}
 
 // ── Un administrateur d'AAC ne règle que les droits des comptes de son instance ──
 //

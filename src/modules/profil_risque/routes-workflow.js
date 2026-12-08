@@ -25,6 +25,11 @@ const DECISION_STATUT = {
 // profil en vigueur d'un organisme, sans soumission ni réunion —, et deux
 // décisions parties ensemble passaient toutes deux, la seconde effaçant la
 // première.
+// La soumission ne part que d'un brouillon ou d'une évaluation renvoyée :
+// décision de la maîtrise d'ouvrage du 8 décembre 2026. L'onglet des réunions
+// l'offrait depuis tout statut non verrouillé.
+const SOUMISSION_ORIGINES = ['brouillon', 'renvoyee'];
+
 const DECISION_ORIGINES = {
   accepter: ['soumis_directeur'],
   renvoyer: ['soumis_directeur'],
@@ -48,11 +53,33 @@ module.exports = function register(app, deps, M) {
     if (!cur) return res.status(404).json({ error: 'not_found' });
     if (!D.peut(req, 'CONTRIBUTEUR', portee(cur))) return D.refus(res);
     const now = new Date().toISOString();
-    const rec = await db.update('evaluations', req.params.id, {
-      statut: 'soumis_directeur', soumis_le: now, soumis_par: req.user.username,
-      etapes: D.etapesWith(cur, { soumission: (cur.etapes || {}).soumission || now, acceptation: now }),
+    // Relu dans la transformation, comme pour les décisions : deux soumissions
+    // parties ensemble passaient toutes deux, et une évaluation déjà décidée
+    // se resoumettait, effaçant la décision et rouvrant le circuit.
+    let refus = '';
+    let rec = null;
+    await db.transformer((d) => {
+      refus = ''; rec = null;
+      const evs = d.evaluations || [];
+      const i = evs.findIndex((x) => x.id === req.params.id);
+      if (i < 0) { refus = 'not_found'; return db.INCHANGE; }
+      const ev = evs[i];
+      if (!SOUMISSION_ORIGINES.includes(ev.statut)) { refus = ev.statut || '(sans statut)'; return db.INCHANGE; }
+      rec = {
+        ...ev, statut: 'soumis_directeur', soumis_le: now, soumis_par: req.user.username,
+        etapes: D.etapesWith(ev, { soumission: (ev.etapes || {}).soumission || now, acceptation: now }),
+        updatedAt: now,
+      };
+      evs[i] = rec;
+      d.evaluations = evs;
+      return d;
     });
-    if (!rec) return res.status(404).json({ error: 'not_found' });
+    if (refus === 'not_found') return res.status(404).json({ error: 'not_found' });
+    if (refus) {
+      return res.status(409).json({
+        error: 'transition_refusee', decision: 'soumettre', statut_actuel: refus, attendu: SOUMISSION_ORIGINES,
+      });
+    }
     await audit.log(req.user.username, 'PR_SOUMISSION_DIRECTEUR', { id: rec.id });
     return res.json(rec);
   }));

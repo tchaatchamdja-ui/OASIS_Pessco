@@ -264,7 +264,29 @@ module.exports = async function profilRisqueSmoke(port) {
       passees === 1 && deux.some((r) => r.statut === 409), `statuts ${deux.map((r) => r.statut).join(' / ')}`);
     verifier('l’évaluation porte la décision qui est passée',
       (await statutDe()) === (deux[0].statut === 200 ? 'acceptee' : 'rejetee'));
+
+    // La soumission ne part que d'un brouillon ou d'une évaluation renvoyée —
+    // décision de la maîtrise d'ouvrage du 8 décembre 2026. Resoumise après
+    // une décision, elle effaçait celle-ci et rouvrait le circuit.
+    const resoumise = await srv.appel(`${CI}/soumettre-directeur`, { method: 'POST', body: '{}' });
+    verifier('soumettre une évaluation déjà décidée est refusé',
+      resoumise.statut === 409 && (resoumise.corps || {}).error === 'transition_refusee',
+      `statut ${resoumise.statut}, évaluation ${await statutDe()}`);
     await srv.appel(CI, { method: 'DELETE' });
+    const neuve = await srv.appel(EV, {
+      method: 'POST',
+      body: JSON.stringify({ prestataire_id: 'smoke-circuit', statut: 'brouillon', domaine_id: sec.domaine_id || '', secteur_id: sec.id || '' }),
+    });
+    const soumettre = () => srv.appel(`${EV}/${neuve.corps.id}/soumettre-directeur`, { method: 'POST', body: '{}' });
+    const deuxSoumissions = await Promise.all([soumettre(), soumettre()]);
+    verifier('deux soumissions parties ensemble : une seule passe',
+      deuxSoumissions.filter((r) => r.statut === 200).length === 1,
+      `statuts ${deuxSoumissions.map((r) => r.statut).join(' / ')}`);
+    const renvoi = await srv.appel(`${EV}/${neuve.corps.id}/decision-directeur`, { method: 'POST', body: JSON.stringify({ decision: 'renvoyer' }) });
+    const apresRenvoi = renvoi.statut === 200 ? await soumettre() : renvoi;
+    verifier('une évaluation renvoyée se soumet de nouveau', apresRenvoi.statut === 200,
+      `renvoi ${renvoi.statut}, soumission ${apresRenvoi.statut}`);
+    await srv.appel(`${EV}/${neuve.corps.id}`, { method: 'DELETE' });
   } finally {
     srv.arreter();
   }

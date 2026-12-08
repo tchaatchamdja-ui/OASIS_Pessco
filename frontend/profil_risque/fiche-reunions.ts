@@ -107,7 +107,7 @@ export async function _loadReunionEvalTab(evalId: string): Promise<void> {
             </details>`;
         }).join('') : `<div style="color:var(--text-muted);font-size:0.85rem;padding:0.5rem;">${t('no_meeting')}</div>`;
 
-        const showResubmit = (cur.__anyMeeting && ev && ev.statut !== 'valide' && ev.statut !== 'rejetee' && !isLocked);
+        const showResubmit = (cur.__anyMeeting && ev && (ev.statut === 'brouillon' || ev.statut === 'renvoyee') && !isLocked);
         const formHtml = `<details open style="border:1px solid var(--border);border-radius:6px;margin-bottom:0.75rem;background:var(--bg-card);">
             <summary style="cursor:pointer;padding:0.6rem 0.75rem;font-weight:700;font-size:0.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
                 <span>Comptes-rendus de la consolidation${allMeetings.length ? ' (' + allMeetings.length + ')' : ''}${isLocked ? ' — lecture seule' : ''}</span>

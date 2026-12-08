@@ -86,13 +86,13 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
 
 | | Écart | Processus |
 |---|---|---|
-| **[mesuré]** | Le renvoi du code MFA ne lie pas le défi à son compte : un défi valide permet d'en obtenir un pour un autre compte, et d'ouvrir sa session sans son mot de passe | P1 |
-| **[mesuré]** | L'historique des mots de passe ne refuse aucune réutilisation, pas même du mot de passe courant | P1 |
-| [lu] | Un fichier JSON illisible devient la valeur par défaut, puis est écrasé à l'écriture suivante | P3 |
-| [lu] | `PUT` des droits sans contrôle d'instance : un ADMIN peut toucher un compte d'une autre AAC | P5 |
-| [lu] | En mode PostgreSQL, la sauvegarde n'emporte pas les collections migrées ; `config/` n'est jamais archivé | P9 |
-| [lu] | Archive interrompue sous son nom final ; rétention par l'âge seul ; aucune restauration écrite | P9 |
-| [lu] | Sans MFA, session et `LOGIN` posés avant le refus pour instance désactivée ; `/api/login/mfa` ne revérifie ni instance ni blocage | P1 |
+| ~~**[mesuré]**~~ corrigé | Le renvoi du code MFA ne lie pas le défi à son compte : un défi valide permet d'en obtenir un pour un autre compte, et d'ouvrir sa session sans son mot de passe | P1 |
+| ~~**[mesuré]**~~ corrigé | L'historique des mots de passe ne refuse aucune réutilisation, pas même du mot de passe courant | P1 |
+| ~~[lu]~~ corrigé | Un fichier JSON illisible devient la valeur par défaut, puis est écrasé à l'écriture suivante | P3 |
+| ~~[lu]~~ corrigé | `PUT` des droits sans contrôle d'instance : un ADMIN peut toucher un compte d'une autre AAC | P5 |
+| [lu] | En mode PostgreSQL, la sauvegarde n'emporte pas les collections migrées ; ~~`config/` n'est jamais archivé~~ (corrigé) | P9 |
+| ~~[lu]~~ corrigé | Archive interrompue sous son nom final ; rétention par l'âge seul ; aucune restauration écrite | P9 |
+| ~~[lu]~~ corrigé | Sans MFA, session et `LOGIN` posés avant le refus pour instance désactivée ; `/api/login/mfa` ne revérifie ni instance ni blocage | P1 |
 | ~~[lu]~~ corrigé | `locked` et `mustChange` ne sont pas vérifiés par `requireAuth` | S2 |
 | [lu] | Audit du module non attendu, déduit du corps reçu ; audit du socle après l'écriture (corrigé pour les droits, 8 décembre) | P3, P5 |
 | [lu] | Privilège vérifié hors de la transformation atomique ; pas de précondition de statut sur la route suivie | P3 |

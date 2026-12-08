@@ -266,7 +266,7 @@ export function goSuper(key: string) {
     (LEGENDES[cle] || {})[langue()] || (LEGENDES[cle] || {})['fr'] || cle;
 
 export function backToPortal(): void {
-    parent.postMessage({ type: 'oasis:back-portal' }, '*');
+    parent.postMessage({ type: 'oasis:back-portal' }, window.location.origin);
   }
 
   // Le serveur filtre déjà les super-menus selon le rôle du porteur de session

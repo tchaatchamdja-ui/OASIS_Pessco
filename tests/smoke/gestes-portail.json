@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-07",
+ "releve": "2026-12-08",
  "gestesNommes": 86,
  "occurrences": 131,
  "exerces": 68,
@@ -417,7 +417,7 @@
   },
   {
    "fichier": "frontend/portail/modules-hote.ts",
-   "ligne": 171,
+   "ligne": 180,
    "forme": "écouteur",
    "evenement": "message",
    "nom": "window:message",

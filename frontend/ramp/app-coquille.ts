@@ -162,7 +162,7 @@ export function rampNavigateTo(page: string): void {
   rampRenderApp();
   rampRenderPage();
   document.querySelector('.app-content')?.scrollTo(0, 0);
-  parent.postMessage({ type: 'ramp:page', page }, '*');
+  parent.postMessage({ type: 'ramp:page', page }, window.location.origin);
 }
 
 // Déplier un bandeau redessine la page : sans précaution, le contenu remplacé

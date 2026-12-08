@@ -1026,21 +1026,46 @@ module.exports = async function parcoursSmoke(port) {
     // `planBackToPortal` de la surface : le relevé le donnait pour n'ayant qu'un
     // lecteur d'essai, et c'était vrai — l'essai était le seul à passer par là.
     // Contre-essayé en changeant le type du message d'un caractère : rouge.
+    //
+    // ── Du cadre du module, et de lui seul (BPMN P7) ──
+    //
+    // L'hôte n'examinait ni l'origine ni la source du message : toute fenêtre
+    // qui tenait une référence au portail — un onglet qu'il avait ouvert, une
+    // page tierce qui l'encadrait — pouvait le renvoyer à l'accueil ou le
+    // mettre en plein écran. Le message vient donc **du cadre** : c'est lui
+    // qui l'adresse, à l'origine du portail. Deux messages qui n'en viennent
+    // pas — l'un de la fenêtre du portail elle-même, l'autre d'une origine
+    // étrangère — doivent rester sans effet.
     etape = 'retour d’un module';
-    const retour = await page.evaluate(async () => {
+    const ignores = await page.evaluate(async () => {
+      const cadre = document.getElementById('prFrame');
       const dedans = document.body.classList.contains('module-fullscreen');
       window.postMessage({ type: 'oasis:back-portal' }, '*');
+      window.dispatchEvent(new MessageEvent('message', {
+        data: { type: 'oasis:back-portal' },
+        origin: 'https://etranger.example',
+        source: cadre ? cadre.contentWindow : null,
+      }));
+      await new Promise((r) => setTimeout(r, 1000));
+      return { dedans, toujours: document.body.classList.contains('module-fullscreen') };
+    });
+    verifier('un message qui ne vient pas du cadre du module reste sans effet',
+      ignores.dedans && ignores.toujours, JSON.stringify(ignores));
+    const cadreDuModule = await (await page.$('#prFrame'))?.contentFrame();
+    if (cadreDuModule) {
+      await cadreDuModule.evaluate(() => { parent.postMessage({ type: 'oasis:back-portal' }, window.location.origin); });
+    }
+    const retour = await page.evaluate(async () => {
       await new Promise((r) => setTimeout(r, 1500));
       return {
-        dedans,
         dehors: !document.body.classList.contains('module-fullscreen'),
         accueil: ((document.getElementById('mainView') || {}).textContent || '').trim().length,
         barreRendue: !document.body.classList.contains('app-sidebar-collapsed'),
       };
     });
     verifier('le retour d’un module défait le plein écran et rouvre l’accueil',
-      retour.dedans && retour.dehors && retour.accueil > 50 && retour.barreRendue,
-      JSON.stringify(retour));
+      !!cadreDuModule && retour.dehors && retour.accueil > 50 && retour.barreRendue,
+      JSON.stringify({ cadre: !!cadreDuModule, ...retour }));
 
     // ── Les instances du dispositif : ouvrir, basculer, supprimer ──
     //

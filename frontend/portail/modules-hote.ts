@@ -166,9 +166,21 @@ export async function enregistrerVues(force?: boolean): Promise<ModuleInstalle[]
   return registre;
 }
 
-/** Les messages remontés par le cadre du module. */
+/**
+ * Les messages remontés par le cadre du module — **de lui seul**.
+ *
+ * Jusqu'au 8 décembre 2026, ni l'origine ni la source n'étaient examinées :
+ * toute fenêtre qui tenait une référence au portail (un onglet qu'il avait
+ * ouvert, une page tierce qui l'encadrait) pouvait le renvoyer à l'accueil ou
+ * le mettre en plein écran (BPMN P7). Les modules sont servis par le même
+ * serveur : l'origine attendue est celle du portail, et la source, la fenêtre
+ * du cadre `#prFrame`.
+ */
 export function brancherMessages(): void {
   window.addEventListener('message', (ev: MessageEvent) => {
+    if (ev.origin !== window.location.origin) return;
+    const cadre = document.getElementById('prFrame');
+    if (!(cadre instanceof HTMLIFrameElement) || !cadre.contentWindow || ev.source !== cadre.contentWindow) return;
     const data = ev.data as { type?: unknown; page?: unknown } | null;
     if (!data || typeof data.type !== 'string') return;
     if (data.type === 'oasis:back-portal') { retourAuPortail(); return; }

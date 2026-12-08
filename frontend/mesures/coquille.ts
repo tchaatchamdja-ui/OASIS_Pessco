@@ -181,7 +181,7 @@ export function mesNavigateTo(page: string): void {
   MES_STATE.currentPage = page;
   mesRenderApp();
   mesRenderPage();
-  window.parent.postMessage({ type: 'mes:page', page }, '*');
+  window.parent.postMessage({ type: 'mes:page', page }, window.location.origin);
 }
 
 export function mesRenderPage(): void {

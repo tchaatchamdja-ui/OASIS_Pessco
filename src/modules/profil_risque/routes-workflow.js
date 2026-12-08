@@ -16,6 +16,24 @@ const DECISION_STATUT = {
   rejeter: 'rejetee',
 };
 
+// ── D'où part chaque décision (BPMN P3) ──
+//
+// Les statuts depuis lesquels l'écran offre chaque décision (`fiche-rendu.ts`,
+// `fiche-reunions.ts`) : la réunion prestataire ne se clôt qu'une fois
+// l'évaluation acceptée, et l'on ne valide qu'une réunion clôturée. La route ne
+// vérifiait que le privilège : un appel direct validait un brouillon — le
+// profil en vigueur d'un organisme, sans soumission ni réunion —, et deux
+// décisions parties ensemble passaient toutes deux, la seconde effaçant la
+// première.
+const DECISION_ORIGINES = {
+  accepter: ['soumis_directeur'],
+  renvoyer: ['soumis_directeur'],
+  rejeter: ['soumis_directeur'],
+  cloturer: ['acceptee'],
+  valider: ['cloturee'],
+  approuve: ['cloturee'],
+};
+
 module.exports = function register(app, deps, M) {
   const { requireAuth, audit } = deps;
 
@@ -59,21 +77,44 @@ module.exports = function register(app, deps, M) {
       rejeter: { rejetee: now },
       renvoyer: { notation: now, soumission: null, acceptation: null, reunion: null, validation: null },
     };
-    const patch = {
-      statut, decision_directeur: decision, motif_decision: commentaire,
-      commentaire_directeur: commentaire,
-      date_revue_directeur: now,
-      decide_le: now, decide_par: req.user.username,
-      etapes: D.etapesWith(cur, ETAPE_DECISION[decision] || {}),
-    };
-    // La validation par le directeur est la date de validation de l'évaluation
-    // (affichée dans « Évaluations validées », les archives et les rapports).
-    if (statut === 'valide') patch.date_validation = now;
-    // Renvoi : l'évaluation redevient modifiable par les évaluateurs
-    if (decision === 'renvoyer') { patch.soumis_le = ''; patch.decide_le = ''; }
 
-    const rec = await db.update('evaluations', req.params.id, patch);
-    if (!rec) return res.status(404).json({ error: 'not_found' });
+    // Le statut de départ se relit **dans** la transformation, sur l'état que
+    // l'on va écrire : relu avant, deux décisions parties ensemble le
+    // trouvaient toutes deux libre. Le refus se rend après — un transformateur
+    // peut être rejoué.
+    let refus = '';
+    let rec = null;
+    await db.transformer((d) => {
+      refus = ''; rec = null;
+      const evs = d.evaluations || [];
+      const i = evs.findIndex((x) => x.id === req.params.id);
+      if (i < 0) { refus = 'not_found'; return db.INCHANGE; }
+      const ev = evs[i];
+      if (!DECISION_ORIGINES[decision].includes(ev.statut)) { refus = ev.statut || '(sans statut)'; return db.INCHANGE; }
+      const patch = {
+        statut, decision_directeur: decision, motif_decision: commentaire,
+        commentaire_directeur: commentaire,
+        date_revue_directeur: now,
+        decide_le: now, decide_par: req.user.username,
+        etapes: D.etapesWith(ev, ETAPE_DECISION[decision] || {}),
+        updatedAt: now,
+      };
+      // La validation par le directeur est la date de validation de l'évaluation
+      // (affichée dans « Évaluations validées », les archives et les rapports).
+      if (statut === 'valide') patch.date_validation = now;
+      // Renvoi : l'évaluation redevient modifiable par les évaluateurs
+      if (decision === 'renvoyer') { patch.soumis_le = ''; patch.decide_le = ''; }
+      rec = { ...ev, ...patch };
+      evs[i] = rec;
+      d.evaluations = evs;
+      return d;
+    });
+    if (refus === 'not_found') return res.status(404).json({ error: 'not_found' });
+    if (refus) {
+      return res.status(409).json({
+        error: 'transition_refusee', decision, statut_actuel: refus, attendu: DECISION_ORIGINES[decision],
+      });
+    }
     await audit.log(req.user.username, 'PR_DECISION_DIRECTEUR', { id: rec.id, decision, statut });
     return res.json(rec);
   }));

@@ -234,6 +234,37 @@ module.exports = async function profilRisqueSmoke(port) {
     } else {
       horsPortee('les réunions partent avec leur évaluation', 'se lit sur le disque du serveur');
     }
+
+    // ── Une décision du directeur part d'un statut, non de n'importe lequel (BPMN P3) ──
+    //
+    // L'écran n'offre chaque décision que depuis un statut : accepter,
+    // renvoyer, rejeter depuis « soumis au directeur », clôturer depuis
+    // « acceptée », valider depuis « clôturée ». La route, elle, ne vérifiait
+    // que le privilège : un appel direct validait un brouillon — le profil en
+    // vigueur d'un organisme, sans soumission ni réunion —, et deux décisions
+    // parties ensemble passaient toutes deux.
+    const circuit = await srv.appel(EV, {
+      method: 'POST',
+      body: JSON.stringify({ prestataire_id: 'smoke-circuit', statut: 'brouillon', domaine_id: sec.domaine_id || '', secteur_id: sec.id || '' }),
+    });
+    const CI = `${EV}/${circuit.corps.id}`;
+    const decider = (decision) => srv.appel(`${CI}/decision-directeur`, { method: 'POST', body: JSON.stringify({ decision }) });
+    const statutDe = async () => ((await srv.appel(CI)).corps || {}).statut;
+    const surBrouillon = await decider('valider');
+    verifier('valider un brouillon est refusé',
+      surBrouillon.statut === 409 && (surBrouillon.corps || {}).error === 'transition_refusee',
+      `statut ${surBrouillon.statut}, évaluation ${await statutDe()}`);
+    await srv.appel(`${CI}/soumettre-directeur`, { method: 'POST', body: '{}' });
+    const cloturerTot = await decider('cloturer');
+    verifier('clôturer avant d’avoir accepté est refusé', cloturerTot.statut === 409,
+      `statut ${cloturerTot.statut}, évaluation ${await statutDe()}`);
+    const deux = await Promise.all([decider('accepter'), decider('rejeter')]);
+    const passees = deux.filter((r) => r.statut === 200).length;
+    verifier('deux décisions parties ensemble : une seule passe',
+      passees === 1 && deux.some((r) => r.statut === 409), `statuts ${deux.map((r) => r.statut).join(' / ')}`);
+    verifier('l’évaluation porte la décision qui est passée',
+      (await statutDe()) === (deux[0].statut === 200 ? 'acceptee' : 'rejetee'));
+    await srv.appel(CI, { method: 'DELETE' });
   } finally {
     srv.arreter();
   }

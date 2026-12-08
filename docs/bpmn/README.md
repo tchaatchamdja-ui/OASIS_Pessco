@@ -90,7 +90,7 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
 | [lu] | Archive interrompue sous son nom final ; rétention par l'âge seul ; aucune restauration écrite | P9 |
 | [lu] | Sans MFA, session et `LOGIN` posés avant le refus pour instance désactivée ; `/api/login/mfa` ne revérifie ni instance ni blocage | P1 |
 | ~~[lu]~~ corrigé | `locked` et `mustChange` ne sont pas vérifiés par `requireAuth` | S2 |
-| [lu] | Audit du module non attendu, déduit du corps reçu ; audit du socle après l'écriture | P3, P5 |
+| [lu] | Audit du module non attendu, déduit du corps reçu ; audit du socle après l'écriture (corrigé pour les droits, 8 décembre) | P3, P5 |
 | [lu] | Privilège vérifié hors de la transformation atomique ; pas de précondition de statut sur la route suivie | P3 |
 | ~~[lu]~~ corrigé | Les droits de tous les modules s'inscrivent dans la chaîne de PLAN | P5 |
 | ~~[lu]~~ corrigé | Une portée de droits invalide est ôtée sans être signalée | P5 |

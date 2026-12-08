@@ -140,6 +140,7 @@ const ERREURS: Readonly<Record<string, readonly [string, string, string]>> = {
   unknown_module: ['Module inconnu.', 'Unknown module.', 'Módulo desconhecido.'],
   unknown_privilege: ['Privilège inconnu.', 'Unknown privilege.', 'Privilégio desconhecido.'],
   portee_invalide: ['Une portée est invalide (domaine, secteur, prestataire ou privilège inconnu, ou ligne en double) : rien n’a été enregistré.', 'A scope is invalid (unknown domain, sector, provider or privilege, or a duplicate line): nothing was saved.', 'Um âmbito é inválido (domínio, setor, prestador ou privilégio desconhecido, ou linha duplicada): nada foi gravado.'],
+  journal_indisponible: ['Le journal d’audit n’a pu être écrit : rien n’a été enregistré. Réessayer ; si le défaut persiste, prévenir l’exploitant.', 'The audit log could not be written: nothing was saved. Try again; if the fault persists, notify the operator.', 'O registo de auditoria não pôde ser escrito: nada foi gravado. Tentar de novo; se a falha persistir, avisar o operador.'],
   unknown_user: ['Utilisateur inconnu.', 'Unknown user.', 'Utilizador desconhecido.'],
   nom_requis: ['Le nom est obligatoire.', 'The name is required.', 'O nome é obrigatório.'],
   nom_invalide: ['Ce nom n’est pas valide.', 'This name is not valid.', 'Este nome não é válido.'],

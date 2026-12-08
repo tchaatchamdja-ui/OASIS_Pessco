@@ -13,6 +13,7 @@ const moduleAudit = require('./module_audit');
 const instantane = require('./instantane');
 const instances = require('./instances');
 const auth = require('./auth');
+const trace = require('./trace');
 
 const PRIVILEGES = ['GESTIONNAIRE', 'VALIDATEUR', 'CONTRIBUTEUR', 'LECTEUR'];
 const SCOPE_PRIVILEGES = ['GESTIONNAIRE', 'VALIDATEUR', 'CONTRIBUTEUR', 'LECTEUR', 'AUCUN'];
@@ -381,17 +382,44 @@ async function register(app, deps) {
       : normalizeScopes((req.body || {}).scopes);
     if (details.length) return res.status(400).json({ error: 'portee_invalide', details });
 
+    // Un droit ne vaut que journalisé. L'écriture précède l'inscription au
+    // journal du socle ; si l'inscription échoue (disque plein, fichier protégé,
+    // base injoignable), l'enregistrement d'avant est rétabli et la réponse le
+    // dit. Jusqu'au 8 décembre 2026, la réponse partait en 500 mais le droit
+    // restait posé, sans aucune trace — le journal du module ne s'inscrit, lui,
+    // que sur un succès (BPMN P3, P5).
+    //
+    // Compensation, non transaction : une autre écriture du même compte, dans
+    // le même module et dans le même instant, serait recouverte par le
+    // rétablissement. Le cas suppose deux administrateurs sur le même compte au
+    // moment précis où le journal tombe ; il est accepté, et écrit ici.
+    const avant = (load()[code] || {})[username] || null;
+    const poserJournalise = async (valeur, action, details) => {
+      await setRights(code, username, valeur);
+      try {
+        await audit.log(req.user.username, action, details);
+        return true;
+      } catch (e) {
+        await setRights(code, username, avant);
+        trace.erreur('droits rétablis : journal du socle non inscrit', {
+          module: code, cible: username, utilisateur: req.user.username, detail: e.message,
+        });
+        res.status(503).json({ error: 'journal_indisponible' });
+        return false;
+      }
+    };
+
     // Défaut (Lecteur sans portée particulière) : aucun enregistrement à conserver
     if (privilege === DEFAULT_PRIVILEGE && !scopes.length) {
-      await setRights(code, username, null);
-      await audit.log(req.user.username, 'DROITS_MODULE_DEFAUT', { module: code, cible: username });
+      if (!await poserJournalise(null, 'DROITS_MODULE_DEFAUT', { module: code, cible: username })) return undefined;
       return res.json({ ok: true, privilege: DEFAULT_PRIVILEGE, scopes: [], isDefault: true });
     }
 
     const value = { privilege, scopes, updatedAt: new Date().toISOString(), updatedBy: req.user.username };
-    await setRights(code, username, value);
-    await audit.log(req.user.username, 'DROITS_MODULE_MODIFIES', { module: code, cible: username, privilege, scopes });
-    res.json({ ok: true, ...value, isDefault: false });
+    if (!await poserJournalise(value, 'DROITS_MODULE_MODIFIES', { module: code, cible: username, privilege, scopes })) {
+      return undefined;
+    }
+    return res.json({ ok: true, ...value, isDefault: false });
   }));
 
   return { can, getRights, effectivePrivilege };

@@ -109,6 +109,7 @@ module.exports = async function droitsSmoke(port) {
     await droitsDuSuperAdministrateur(srv);
     await porteesInvalides(srv, refs.corps);
     await droitsDansLaChaineDuModule(srv);
+    await droitsSansJournal(srv);
 
     const journal = await srv.appel('/api/m/droits/PLAN/audit');
     verifier('journal d’audit du module', journal.statut === 200);
@@ -157,6 +158,56 @@ async function droitsDansLaChaineDuModule(srv) {
   const verif = await srv.appel('/api/m/droits/SURV/audit/verify');
   verifier('chaîne du module : la chaîne de SURV reste intègre', verif.statut === 200 && verif.corps.valid === true,
     JSON.stringify(verif.corps).slice(0, 120));
+}
+
+// ── Un droit dont le journal n'a pu s'inscrire n'est pas posé ──
+//
+// Le `PUT` des droits écrivait le privilège, **puis** l'inscrivait au journal du
+// socle. Si l'inscription échouait (disque plein, fichier protégé, base
+// injoignable), la réponse partait en 500, mais le privilège restait posé — et
+// sans aucune trace : le journal du module, lui, ne s'inscrit que sur un
+// succès (BPMN P3, P5). Un droit accordé sans que le registre le dise, c'est
+// précisément ce que le registre doit rendre impossible.
+//
+// Mesuré en rendant le journal du socle non inscriptible le temps d'un `PUT`.
+async function droitsSansJournal(srv) {
+  if (!srv.local) {
+    horsPortee('journal indisponible : le droit n’est pas posé', 'le journal ne se protège que sur un serveur local');
+    return;
+  }
+  const cible = ((await srv.appel('/api/m/droits/SURV/users')).corps || [])
+    .find((u) => u.role === 'AAC' && u.modifiable !== false);
+  const fichier = srv.cheminDonnees('audit.jsonl');
+  if (!cible || !fs.existsSync(fichier)) {
+    verifier('journal indisponible : un compte AAC et un journal du socle à protéger', false,
+      `cible ${!!cible} · journal ${fs.existsSync(fichier)}`);
+    return;
+  }
+  const lire = async () => (((await srv.appel('/api/m/droits/SURV/users')).corps || [])
+    .find((u) => u.username === cible.username) || {}).privilege;
+  const avant = await lire();
+  const nouveau = avant === 'GESTIONNAIRE' ? 'CONTRIBUTEUR' : 'GESTIONNAIRE';
+  fs.chmodSync(fichier, 0o444);
+  let pose;
+  try {
+    pose = await srv.appel(`/api/m/droits/SURV/users/${encodeURIComponent(cible.username)}`, {
+      method: 'PUT', body: JSON.stringify({ privilege: nouveau, scopes: [] }),
+    });
+  } finally {
+    fs.chmodSync(fichier, 0o644);
+  }
+  const apres = await lire();
+  verifier('journal indisponible : le PUT échoue et le privilège reste celui d’avant',
+    pose.statut >= 500 && apres === avant,
+    `PUT ${pose.statut} ${JSON.stringify(pose.corps).slice(0, 60)} · ${avant} → ${apres}`);
+  verifier('journal indisponible : la réponse dit pourquoi',
+    (pose.corps || {}).error === 'journal_indisponible', JSON.stringify(pose.corps).slice(0, 80));
+  // Le journal rendu, le même geste aboutit.
+  const reprise = await srv.appel(`/api/m/droits/SURV/users/${encodeURIComponent(cible.username)}`, {
+    method: 'PUT', body: JSON.stringify({ privilege: nouveau, scopes: [] }),
+  });
+  verifier('journal rendu : le même PUT aboutit', reprise.statut === 200 && (await lire()) === nouveau,
+    `PUT ${reprise.statut}`);
 }
 
 // ── Un administrateur d'AAC ne règle que les droits des comptes de son instance ──

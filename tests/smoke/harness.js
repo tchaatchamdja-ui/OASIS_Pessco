@@ -344,6 +344,12 @@ async function demarrer({ port = 4788, env: envSup = {} } = {}) {
     ? fs.existsSync(path.join(tmp, 'data', relatif))
     : seulementEnLocal('fichierExiste()'));
 
+  // Chemin d'un fichier du dossier de données du serveur d'essai — pour le
+  // rendre indisponible le temps d'un geste (journal protégé en écriture).
+  const cheminDonnees = (relatif) => (tmp
+    ? path.join(tmp, 'data', relatif)
+    : seulementEnLocal('cheminDonnees()'));
+
   return {
     base,
     // Vrai quand le serveur est de nous, et que son disque est donc à portée.
@@ -354,6 +360,7 @@ async function demarrer({ port = 4788, env: envSup = {} } = {}) {
     arreter,
     donnees,
     fichierExiste,
+    cheminDonnees,
     logs: () => (proc ? sortie : seulementEnLocal('logs()')),
   };
 }

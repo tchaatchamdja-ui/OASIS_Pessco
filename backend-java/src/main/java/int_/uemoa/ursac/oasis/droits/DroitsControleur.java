@@ -3,6 +3,7 @@ package int_.uemoa.ursac.oasis.droits;
 import com.fasterxml.jackson.databind.JsonNode;
 import int_.uemoa.ursac.oasis.journal.JournalDesModules;
 import int_.uemoa.ursac.oasis.magasin.Magasin;
+import int_.uemoa.ursac.oasis.securite.Instances;
 import int_.uemoa.ursac.oasis.securite.Sessions;
 import int_.uemoa.ursac.oasis.securite.Utilisateur;
 import jakarta.servlet.http.HttpServletRequest;
@@ -44,13 +45,15 @@ public class DroitsControleur {
   private final Sessions sessions;
   private final MoteurDeDroits moteur;
   private final JournalDesModules journal;
+  private final Instances instances;
 
   public DroitsControleur(Magasin magasin, Sessions sessions, MoteurDeDroits moteur,
-      JournalDesModules journal) {
+      JournalDesModules journal, Instances instances) {
     this.magasin = magasin;
     this.sessions = sessions;
     this.moteur = moteur;
     this.journal = journal;
+    this.instances = instances;
   }
 
   // ── Contexte ──────────────────────────────────────────────────────────────
@@ -60,7 +63,7 @@ public class DroitsControleur {
       @RequestParam(name = "module", required = false, defaultValue = "") String module) {
     Optional<Utilisateur> u = sessions.utilisateurDe(requete);
     if (u.isEmpty()) {
-      return refus(401, "unauthenticated");
+      return refusDeSession(requete);
     }
     if (ROLES_ORGANISME.contains(u.get().role())) {
       return refus(403, "reserve_autorite");
@@ -80,7 +83,7 @@ public class DroitsControleur {
   public ResponseEntity<?> referentielsDePortee(HttpServletRequest requete) {
     Optional<Utilisateur> u = sessions.utilisateurDe(requete);
     if (u.isEmpty()) {
-      return refus(401, "unauthenticated");
+      return refusDeSession(requete);
     }
     if (!ROLES_GESTION.contains(u.get().role())) {
       return refus(403, "forbidden");
@@ -109,7 +112,7 @@ public class DroitsControleur {
   public ResponseEntity<?> monPrivilege(HttpServletRequest requete, @PathVariable String module) {
     Optional<Utilisateur> u = sessions.utilisateurDe(requete);
     if (u.isEmpty()) {
-      return refus(401, "unauthenticated");
+      return refusDeSession(requete);
     }
     String code = module.toUpperCase();
     Map<String, Object> corps = new LinkedHashMap<>();
@@ -141,7 +144,7 @@ public class DroitsControleur {
   public ResponseEntity<?> monAcces(HttpServletRequest requete, @PathVariable String module) {
     Optional<Utilisateur> u = sessions.utilisateurDe(requete);
     if (u.isEmpty()) {
-      return refus(401, "unauthenticated");
+      return refusDeSession(requete);
     }
     String code = module.toUpperCase();
     Map<String, Object> corps = new LinkedHashMap<>();
@@ -171,7 +174,7 @@ public class DroitsControleur {
   public ResponseEntity<?> comptesDuModule(HttpServletRequest requete, @PathVariable String module) {
     Optional<Utilisateur> u = sessions.utilisateurDe(requete);
     if (u.isEmpty()) {
-      return refus(401, "unauthenticated");
+      return refusDeSession(requete);
     }
     if (!ROLES_GESTION.contains(u.get().role())) {
       return refus(403, "forbidden");
@@ -179,7 +182,11 @@ public class DroitsControleur {
     String code = module.toUpperCase();
     List<String> rolesGeres = moteur.rolesGeresDe(code);
     List<Map<String, Object>> liste = new ArrayList<>();
-    for (Utilisateur c : sessions.comptes()) {
+    // Une AAC règle les droits de ses propres comptes : la liste suit l'instance
+    // regardée, comme côté Node. Java servait tous les comptes de toutes les
+    // AAC jusqu'au 8 décembre 2026.
+    Utilisateur operateur = u.get();
+    for (Utilisateur c : instances.filtrer(sessions.comptes(), instances.courante(operateur))) {
       List<String> modules = c.modules();
       if (!rolesGeres.contains(c.role()) || modules == null || !modules.contains(code)) {
         continue;
@@ -199,6 +206,9 @@ public class DroitsControleur {
       vue.put("isDefault", r.parDefaut());
       vue.put("updatedAt", r.majLe());
       vue.put("updatedBy", r.majPar());
+      // L'écran n'offre pas ce que le serveur refuserait : les droits d'un
+      // super-administrateur ne se règlent que par un pair (Node, 7 décembre 2026).
+      vue.put("modifiable", !"SUPERADMIN".equals(c.role()) || "SUPERADMIN".equals(operateur.role()));
       liste.add(vue);
     }
     return ResponseEntity.ok(liste);
@@ -210,7 +220,7 @@ public class DroitsControleur {
       @RequestParam(name = "secteur_id", required = false, defaultValue = "") String secteur) {
     Optional<Utilisateur> u = sessions.utilisateurDe(requete);
     if (u.isEmpty()) {
-      return refus(401, "unauthenticated");
+      return refusDeSession(requete);
     }
     String code = module.toUpperCase();
     List<String> eligibles = List.of("GESTIONNAIRE", "VALIDATEUR", "CONTRIBUTEUR");
@@ -252,7 +262,7 @@ public class DroitsControleur {
       @RequestParam(required = false) Integer limit) {
     Optional<Utilisateur> u = sessions.utilisateurDe(requete);
     if (u.isEmpty()) {
-      return refus(401, "unauthenticated");
+      return refusDeSession(requete);
     }
     if (!ROLES_GESTION.contains(u.get().role())) {
       return refus(403, "forbidden");
@@ -285,7 +295,7 @@ public class DroitsControleur {
   public ResponseEntity<?> verifierLaChaine(HttpServletRequest requete, @PathVariable String module) {
     Optional<Utilisateur> u = sessions.utilisateurDe(requete);
     if (u.isEmpty()) {
-      return refus(401, "unauthenticated");
+      return refusDeSession(requete);
     }
     if (!ROLES_GESTION.contains(u.get().role())) {
       return refus(403, "forbidden");
@@ -325,6 +335,12 @@ public class DroitsControleur {
         + "deux écrivains sur le magasin par fichiers se perdent l'un l'autre, "
         + "et deux rédacteurs sur une chaîne d'audit la rompent (ADR-002).");
     return ResponseEntity.status(501).body(corps);
+  }
+
+  /** Le refus d'une session non servie, au code et au motif de Node. */
+  private ResponseEntity<Map<String, Object>> refusDeSession(HttpServletRequest requete) {
+    Sessions.Refus r = sessions.refusDe(requete);
+    return r == null ? refus(401, "unauthenticated") : refus(r.code(), r.erreur());
   }
 
   private ResponseEntity<Map<String, Object>> refus(int code, String erreur) {

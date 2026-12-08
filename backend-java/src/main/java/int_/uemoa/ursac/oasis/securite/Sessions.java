@@ -57,6 +57,67 @@ public class Sessions {
     this.magasin = magasin;
   }
 
+  /** Le refus à renvoyer, au code et au motif de Node ; {@code null} si la session est servie. */
+  public record Refus(int code, String erreur) { }
+
+  /**
+   * Pourquoi la session n'est pas servie — au code et au motif près de Node — ou
+   * {@code null} si elle l'est. Calculé à part de {@link #utilisateurDe}, et
+   * seulement sur le chemin du refus.
+   */
+  public Refus refusDe(HttpServletRequest requete) {
+    Optional<JsonNode> titulaire = jeton(requete).flatMap(this::titulaireDuJeton);
+    if (titulaire.isEmpty()) {
+      return new Refus(401, "unauthenticated");
+    }
+    String motif = motifDuCompte(titulaire.get(), System.currentTimeMillis());
+    if (motif == null) {
+      return null;
+    }
+    return switch (motif) {
+      case "locked", "temp_expired" -> new Refus(401, motif);
+      case "mot_de_passe_a_changer" -> new Refus(403, motif);
+      default -> new Refus(401, "unauthenticated");
+    };
+  }
+
+  /**
+   * Ce qui ferme la porte au titulaire d'une session — la règle de
+   * {@code refusDuCompte} et de {@code requireAuth} côté Node (BPMN S2, 7 décembre
+   * 2026). Jusque-là, Java ne regardait que l'activité : un administrateur bloqué
+   * lisait encore la gestion des droits par une session ouverte avant le blocage.
+   *
+   * <p>Un mot de passe à changer ferme toutes les routes servies ici : aucune
+   * n'est l'une des trois que Node laisse à ce compte (/api/me, le changement, la
+   * déconnexion).
+   *
+   * @return {@code null} si la session est servie ; sinon {@code invalid},
+   *     {@code locked}, {@code temp_expired} ou {@code mot_de_passe_a_changer}.
+   */
+  static String motifDuCompte(JsonNode u, long maintenant) {
+    if (u == null || !u.path("active").asBoolean(true)) {
+      return "invalid";
+    }
+    if (u.path("locked").asBoolean(false)) {
+      return "locked";
+    }
+    if (u.path("mustChange").asBoolean(false)) {
+      String echeance = u.path("tempExpiresAt").asText("");
+      if (!echeance.isBlank()) {
+        try {
+          if (maintenant > java.time.Instant.parse(echeance).toEpochMilli()) {
+            return "temp_expired";
+          }
+        } catch (java.time.format.DateTimeParseException e) {
+          // Une échéance illisible n'expire pas : Node lit alors NaN, et
+          // `Date.now() > NaN` est faux.
+        }
+      }
+      return "mot_de_passe_a_changer";
+    }
+    return null;
+  }
+
   /** Le compte derrière la requête, s'il y en a un de valable. */
   public Optional<Utilisateur> utilisateurDe(HttpServletRequest requete) {
     return jeton(requete).flatMap(this::compteDuJeton);
@@ -75,6 +136,20 @@ public class Sessions {
   }
 
   private Optional<Utilisateur> compteDuJeton(String jeton) {
+    long maintenant = System.currentTimeMillis();
+    Optional<JsonNode> titulaire = titulaireDuJeton(jeton)
+        .filter(u -> motifDuCompte(u, maintenant) == null);
+    // L'activité ne se rafraîchit que pour une session qu'on vient de reconnaître
+    // comme valable : repousser l'expiration d'un compte désactivé ou bloqué
+    // prolongerait un accès qu'on refuse par ailleurs.
+    if (titulaire.isPresent()) {
+      rafraichir(jeton, maintenant);
+    }
+    return titulaire.map(Utilisateur::new);
+  }
+
+  /** Le compte d'une session non expirée, tel que le magasin le porte — sans juger son état. */
+  private Optional<JsonNode> titulaireDuJeton(String jeton) {
     JsonNode session = magasin.objet("sessions").get(jeton);
     if (session == null) {
       return Optional.empty();
@@ -91,14 +166,12 @@ public class Sessions {
     if (compte.isBlank()) {
       return Optional.empty();
     }
-    Optional<Utilisateur> trouve = compte(compte);
-    // L'activité ne se rafraîchit que pour une session qu'on vient de reconnaître
-    // comme valable : repousser l'expiration d'un compte désactivé prolongerait un
-    // accès qu'on refuse par ailleurs.
-    if (trouve.isPresent()) {
-      rafraichir(jeton, maintenant);
+    for (JsonNode u : magasin.liste("users")) {
+      if (compte.equals(u.path("username").asText())) {
+        return Optional.of(u);
+      }
     }
-    return trouve;
+    return Optional.empty();
   }
 
   /**

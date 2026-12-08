@@ -158,8 +158,10 @@ public class Magasin {
 
   /**
    * Une collection, ou {@code null} si elle n'existe pas. Une donnée illisible
-   * rend {@code null} elle aussi : c'est ce que fait Node, et le contraire
-   * ferait tomber une requête pour une virgule de trop.
+   * rend {@code null} elle aussi. Node, depuis le 7 décembre 2026, refuse au
+   * contraire de lire un fichier illisible (il l'écrasait ensuite) ; Java ne
+   * l'écrit jamais, et un {@code null} ne lui ouvre rien — un annuaire illisible
+   * ne reconnaît aucune session —, d'où la différence.
    */
   public JsonNode lire(String nom) {
     return enBase(nom) ? lireEnBase(nom) : lireFichier(nom);

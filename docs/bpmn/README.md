@@ -77,7 +77,8 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
   posé sans que son journal s'inscrive, le 401 d'un téléchargement en JSON
   brut, les messages du module acceptés de toute fenêtre, la reprise non
   atomique d'un verrou périmé et le verrou vide lu comme périmé, le registre
-  des modules en échec qui empêchait l'accueil du portail (8 décembre) — chacun mesuré par un contrôle rouge avant
+  des modules en échec qui empêchait l'accueil du portail, la file hors ligne
+  bloquée par une session expirée (8 décembre) — chacun mesuré par un contrôle rouge avant
   correction ;
 - **toujours là** : en mode PostgreSQL, la sauvegarde n'emporte pas les
   collections migrées.
@@ -98,7 +99,7 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
 | ~~[lu]~~ corrigé | Les droits de tous les modules s'inscrivent dans la chaîne de PLAN | P5 |
 | ~~[lu]~~ corrigé | Une portée de droits invalide est ôtée sans être signalée | P5 |
 | ~~[lu]~~ corrigé | `can()` et `/me` lisent différemment un compte sans liste de modules | P5 |
-| [lu] | Une session expirée pendant une coupure fait échouer toute la file hors ligne, sans rejeu après reconnexion | P2 |
+| ~~[lu]~~ corrigé | Une session expirée pendant une coupure fait échouer toute la file hors ligne, sans rejeu après reconnexion | P2 |
 | [lu] | Pas de reprise après reconnexion : la page et la saisie sont perdues | P2 |
 | ~~[lu]~~ corrigé | Le 401 d'un téléchargement par navigation sort en JSON brut : `requireAuth` précède `pageDeRefus` | P8 |
 | [lu] | ~~Reprise d'un verrou périmé non atomique ; verrou vide lu comme périmé~~ (corrigés, 8 décembre) ; conteneur recréé refusé | P6 |

@@ -3205,6 +3205,78 @@ module.exports = async function parcoursSmoke(port) {
       JSON.stringify(apresRetour));
     await ramp.close();
 
+    // ── Une session expirée pendant la coupure (BPMN P2) ──
+    //
+    // Au retour du réseau, une session expirée entre-temps fait répondre 401 à
+    // chaque entrée rejouée. Le rejeu les marquait **en échec** — « à
+    // reprendre » par un humain —, alors que rien ne cloche dans la saisie :
+    // seule la session manque. Et une entrée en échec n'est plus jamais
+    // rejouée d'elle-même : après reconnexion, la file restait bloquée.
+    //
+    // Éprouvé pour de vrai, dans un contexte à part pour ne pas toucher la
+    // session de la suite : le cookie de session est retiré le temps du rejeu
+    // — le serveur répond alors ce qu'il répond à une session expirée —, puis
+    // rendu, et la page rechargée, comme après une reconnexion.
+    etape = 'hors-ligne, session expirée';
+    const bocalSession = await navigateur.createBrowserContext();
+    try {
+      const terrain = await bocalSession.newPage();
+      await terrain.goto(`${srv.base}/login.html`, { waitUntil: 'networkidle2' });
+      await terrain.type('#username', IDENTIFIANT);
+      await terrain.type('#password', MOT_DE_PASSE);
+      await Promise.all([
+        terrain.waitForNavigation({ waitUntil: 'networkidle2' }),
+        terrain.click('#loginForm button[type="submit"]'),
+      ]);
+      await terrain.goto(`${srv.base}/modules/ramp/index.html`, { waitUntil: 'networkidle2' });
+      const marque = `session expirée ${Date.now()}`;
+      await terrain.setOfflineMode(true);
+      const retenue = await terrain.evaluate(async (m) => {
+        const r = await fetch('/api/m/ramp/poi', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ essai: m }),
+        });
+        return r.status;
+      }, marque);
+      const biscuits = await terrain.cookies();
+      await terrain.deleteCookie(...biscuits);
+      await terrain.setOfflineMode(false);
+      const sansSession = await terrain.evaluate(async (m) => {
+        // Le retour du réseau a déjà lancé un rejeu : on attend qu'il finisse,
+        // sans quoi la file serait lue en cours de route.
+        await window.oasisHorsLigne.rejouer();
+        for (let i = 0; i < 100 && window.oasisHorsLigne.etat().rejeuEnCours; i += 1) {
+          await new Promise((r) => { setTimeout(r, 50); });
+        }
+        const e = (await window.oasisHorsLigne.file()).find((x) => x.corps.includes(m));
+        const b = document.querySelector('.oasis-hl-bandeau');
+        return { enFile: !!e, echec: e ? e.echec : null, statut: e ? e.statut : null, bandeau: b ? b.textContent : null };
+      }, marque);
+      verifier('session expirée au rejeu : la saisie reste en attente, non « à reprendre »',
+        retenue === 202 && sansSession.enFile && sansSession.echec === false,
+        JSON.stringify({ retenue, ...sansSession }));
+      verifier('session expirée au rejeu : le bandeau dit de se reconnecter',
+        /reconnect/i.test(sansSession.bandeau || ''), JSON.stringify(sansSession));
+      // Reconnexion : la session revient, la page se recharge — et la file part.
+      await terrain.setCookie(...biscuits);
+      await terrain.reload({ waitUntil: 'networkidle2' });
+      const reconnecte = await terrain.evaluate(async (m) => {
+        for (let i = 0; i < 60; i += 1) {
+          const e = (await window.oasisHorsLigne.file()).find((x) => x.corps.includes(m));
+          if (!e) return { reste: false };
+          if (e.echec) return { reste: true, statut: e.statut };
+          await new Promise((r) => { setTimeout(r, 50); });
+        }
+        return { reste: true, attente: true };
+      }, marque);
+      // Le serveur refuse cette saisie d'essai, qui n'a pas la forme d'une
+      // fiche : un refus autre que 401 prouve que le rejeu est parti.
+      verifier('après reconnexion, la saisie est rejouée d’elle-même',
+        !reconnecte.reste || (reconnecte.statut >= 400 && reconnecte.statut !== 401),
+        JSON.stringify(reconnecte));
+    } finally {
+      await bocalSession.close();
+    }
+
     // ── La page des témoins, et son unique geste (ADR-003, 5.c) ──
     //
     // Convertie en TypeScript le 7 octobre 2026. Elle n'a qu'un geste —

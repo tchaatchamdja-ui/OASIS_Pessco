@@ -77,6 +77,8 @@ export interface Etat {
   enAttente: number;
   aReprendre: number;
   rejeuEnCours: boolean;
+  /** Vrai quand le rejeu s'est arrêté sur un 401 : la file attend une reconnexion. */
+  sessionRequise: boolean;
 }
 
 /** Ce que les écrans peuvent appeler. */
@@ -157,7 +159,7 @@ export const differable = (methode: string, chemin: string): Differable | null =
   const remplacer = (entree: Entree) => transaction<void>('readwrite', (m) => m.put(entree));
 
   // ── L'état, et ceux qui l'écoutent ──
-  const etat: Etat = { enLigne: navigator.onLine, enAttente: 0, aReprendre: 0, rejeuEnCours: false };
+  const etat: Etat = { enLigne: navigator.onLine, enAttente: 0, aReprendre: 0, rejeuEnCours: false, sessionRequise: false };
   const auditeurs = new Set<(e: Etat) => void>();
   const prevenir = () => auditeurs.forEach((f) => { try { f({ ...etat }); } catch { /* un écran sourd n'arrête rien */ } });
 
@@ -193,6 +195,19 @@ export async function rejouer(): Promise<void> {
           // reste attendra le prochain retour.
           break;
         }
+        // ── Une session expirée n'est pas un refus (BPMN P2) ──
+        //
+        // Un 401 ne dit rien de la saisie : seule la session manque. Marquer
+        // l'entrée en échec la livrait à un humain, et une entrée en échec
+        // n'est plus rejouée d'elle-même — toute la file restait bloquée après
+        // la reconnexion. On s'arrête donc là, l'entrée **en attente** et
+        // l'ordre préservé ; le bandeau dit de se reconnecter, et le
+        // chargement qui suit la reconnexion rejoue la file.
+        if (reponse.status === 401) {
+          etat.sessionRequise = true;
+          break;
+        }
+        etat.sessionRequise = false;
         if (reponse.ok) {
           await retirer(entree.id);
         } else {
@@ -285,7 +300,7 @@ function envelopperFetch(): void {
   // ── Le bandeau ──
   let bandeau: HTMLElement | null = null;
   function dessiner(): void {
-    const doitParaitre = !etat.enLigne || etat.enAttente > 0 || etat.aReprendre > 0;
+    const doitParaitre = !etat.enLigne || etat.enAttente > 0 || etat.aReprendre > 0 || etat.sessionRequise;
     if (!doitParaitre) {
       if (bandeau) { bandeau.remove(); bandeau = null; }
       return;
@@ -307,9 +322,20 @@ function envelopperFetch(): void {
     if (etat.aReprendre) {
       morceaux.push(`${etat.aReprendre} à reprendre`);
     }
+    if (etat.sessionRequise) morceaux.push('session expirée — reconnectez-vous pour envoyer ce qui attend');
     if (etat.rejeuEnCours) morceaux.push('envoi en cours…');
     bandeau.textContent = morceaux.join(' · ');
   }
+
+/** Remet en file les entrées tombées en échec sur un 401 (BPMN P2). */
+async function remettreLesRefusDeSession(): Promise<void> {
+  const tout = await toute().catch((): Entree[] => []);
+  for (const e of tout) {
+    if (e.echec && e.statut === 401) {
+      await remplacer({ ...e, echec: false, statut: undefined, raison: undefined, echoueLe: undefined });
+    }
+  }
+}
 
 // ── Les évènements, le service worker, et le rattrapage au chargement ──
 function brancherEvenements(): void {
@@ -327,10 +353,15 @@ function brancherEvenements(): void {
   // Au chargement : compter ce qui attend depuis la dernière session, et le
   // rejouer si le réseau est là. Une saisie faite hier ne doit pas attendre
   // qu'on y repense.
+  //
+  // Une entrée qu'un rejeu antérieur a marquée en échec sur un 401 n'a été
+  // refusée que faute de session : elle est remise en file, pour partir avec
+  // le reste. Les autres refus restent à un humain.
+  const rattraper = () => remettreLesRefusDeSession().then(recompter).then(rejouer);
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => { recompter().then(rejouer); });
+    document.addEventListener('DOMContentLoaded', () => { void rattraper(); });
   } else {
-    recompter().then(rejouer);
+    void rattraper();
   }
   }
 

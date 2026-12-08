@@ -2555,7 +2555,15 @@ module.exports = async function tailleSmoke() {
     'surv.smoke.js': 7736,
     'ramp.navigateur.smoke.js': 6526,
     'profil-risque.navigateur.smoke.js': 3432,
-    'parcours.smoke.js': 3211,
+    // 3 211 → 3 430, le 8 décembre 2026 : deux écarts BPMN mesurés puis
+    // corrigés. Le registre que le serveur n'a pas rendu (P7) a mangé la marge
+    // sans la franchir ; la file hors ligne qu'une session expirée bloquait
+    // (P2) l'a franchie. Les deux sont **liés** : ils ont besoin d'une session
+    // ouverte par le formulaire et d'une page servie, la chaîne que ce fichier
+    // bâtit déjà. La coupe qui vient est nommée : les blocs BPMN, qui ouvrent
+    // chacun leur propre contexte, partiraient ensemble dans un
+    // `parcours-bpmn.smoke.js` sans rien rebâtir.
+    'parcours.smoke.js': 3430,
     'planification.navigateur.smoke.js': 2720,
     'mesures.navigateur.smoke.js': 2652,
     // 2 377 → 2 473 : le garde qui vérifie qu'un écran charge le fichier du

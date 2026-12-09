@@ -6,7 +6,7 @@
 // déplacement de l'évaluation vers un domaine où l'agent n'est que lecteur —
 // est glissé dans le premier appel à `db.transformer` de la route, c'est-à-dire
 // exactement entre le contrôle d'avant et l'écriture. Jusqu'au 9 décembre
-// 2026, les six cas passaient (200, écriture faite) ; le témoin, lui, était
+// 2026, les sept cas passaient (200, écriture faite) ; le témoin, lui, était
 // déjà refusé. Sortie : un objet JSON, un cas par clé.
 const fs = require('fs'); const path = require('path'); const os = require('os');
 const RACINE = path.join(__dirname, '..', '..');
@@ -28,6 +28,12 @@ const app = { post: prendre('POST'), put: prendre('PUT'), delete: prendre('DELET
 const deps = { requireAuth: () => {}, audit: { log: async () => {} }, auth: {}, loadConfig: () => ({}) };
 require(path.join(RACINE, 'src/modules/profil_risque/routes-workflow'))(app, deps, '/m');
 require(path.join(RACINE, 'src/modules/profil_risque/routes-partage'))(app, deps, '/m');
+require(path.join(RACINE, 'src/modules/profil_risque/routes-excel'))(app, deps, '/m');
+// Un classeur d'une note : la feuille Conformité, une ligne notée.
+const XLSX = require('xlsx');
+const classeur = XLSX.utils.book_new();
+XLSX.utils.book_append_sheet(classeur, XLSX.utils.json_to_sheet([{ cle: 'essai-portee', note: 2 }]), 'Conformite');
+const fichier = XLSX.write(classeur, { type: 'base64', bookType: 'xlsx' });
 const CAS = [
   // [nom, route, statut de départ, corps, l'évaluation est-elle déplacée en route ?]
   ['témoin : soumission directe hors portée', 'POST /m/evaluations/:id/soumettre-directeur', 'brouillon', {}, false, OPS],
@@ -37,6 +43,7 @@ const CAS = [
   ['PUT', 'PUT /m/evaluations/:id', 'brouillon', { observations: 'x' }, true],
   ['PUT qui sort l’évaluation de la portée', 'PUT /m/evaluations/:id', 'brouillon', { domaine_id: OPS }, false],
   ['suppression', 'DELETE /m/evaluations/:id', 'brouillon', {}, true],
+  ['import Excel', 'POST /m/evaluations/:id/import-excel', 'brouillon', { fileB64: fichier }, true],
 ];
 (async () => {
   const sortie = {};
@@ -61,7 +68,7 @@ const CAS = [
     db.transformer = orig;
     const evs = await db.getColl('evaluations');
     const apres = evs.find((x) => x.id === id) || { statut: '(ôtée)' };
-    sortie[nom] = { code: res.code, statut: apres.statut, domaine: apres.domaine_id === OPS ? 'OPS' : 'AIR', clones: evs.filter((x) => x.parent_id === id).length };
+    sortie[nom] = { code: res.code, statut: apres.statut, domaine: apres.domaine_id === OPS ? 'OPS' : 'AIR', clones: evs.filter((x) => x.parent_id === id).length, notes: Object.keys(apres.notes_conf || {}).length };
   }
   console.log(JSON.stringify(sortie));
   fs.rmSync(bac, { recursive: true, force: true });

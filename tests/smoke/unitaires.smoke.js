@@ -1659,6 +1659,9 @@ function porteeEnCourse() {
     verifier(`portée : ${nom} refusée quand l’évaluation sort de la portée avant l’écriture`,
       c.code === 403 && c.statut === statut && c.clones === 0, JSON.stringify(c));
   }
+  const excel = cas('import Excel');
+  verifier('portée : un import Excel n’écrit aucune note quand l’évaluation sort de la portée',
+    excel.code === 403 && excel.notes === 0, JSON.stringify(excel));
   const sortie = cas('PUT qui sort l’évaluation de la portée');
   verifier('portée : un PUT ne sort pas l’évaluation vers une portée sans privilège',
     sortie.code === 403 && sortie.domaine === 'AIR', JSON.stringify(sortie));

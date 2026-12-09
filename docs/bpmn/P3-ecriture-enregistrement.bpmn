@@ -96,7 +96,7 @@
       <bpmn:incoming>Flow_P3_8</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:task id="sv_ecoute" name="Poser l'écoute d'audit du module (sur « finish »)">
-      <bpmn:documentation>src/module_loader.js:68 ; src/module_audit.js:193-196</bpmn:documentation>
+      <bpmn:documentation>src/module_loader.js:68 ; src/module_audit.js:208-248 — une réponse JSON attend l'inscription (res.json intercepté) ; les autres s'inscrivent sur « finish »</bpmn:documentation>
       <bpmn:incoming>Flow_P3_9</bpmn:incoming>
       <bpmn:outgoing>Flow_P3_10</bpmn:outgoing>
     </bpmn:task>
@@ -190,8 +190,8 @@
     <bpmn:endEvent id="m_fin" name="Écran à jour">
       <bpmn:incoming>Flow_P3_28</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:callActivity id="sv_journal_module" name="Journal du module (S1), sans être attendu" calledElement="Proc_S1_Oasis">
-      <bpmn:documentation>Action et objet déduits de l'URL, détails tirés du corps reçu — non de ce qui a été écrit : src/module_audit.js:173-227</bpmn:documentation>
+    <bpmn:callActivity id="sv_journal_module" name="Journal du module (S1), après coup si la réponse n'est pas en JSON" calledElement="Proc_S1_Oasis">
+      <bpmn:documentation>Action et objet déduits de l'URL ; référence et statut lus dans l'enregistrement rendu, à défaut dans la requête : src/module_audit.js:173-250. En JSON, l'inscription précède la réponse (9 décembre 2026).</bpmn:documentation>
       <bpmn:incoming>Flow_P3_29</bpmn:incoming>
       <bpmn:outgoing>Flow_P3_30</bpmn:outgoing>
     </bpmn:callActivity>
@@ -204,7 +204,7 @@
       <bpmn:incoming>Flow_P3_31</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:endEvent id="sv_fin_trace" name="Trace « journal du module non inscrit » seulement (écart)">
-      <bpmn:documentation>src/module_audit.js:221-227</bpmn:documentation>
+      <bpmn:documentation>src/module_audit.js:227-231</bpmn:documentation>
       <bpmn:incoming>Flow_P3_32</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="Flow_P3_4" sourceRef="m_debut" targetRef="m_post" />

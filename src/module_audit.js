@@ -193,42 +193,56 @@ function inferRef(req) {
 // `chaine` : le code de la chaîne, ou une fonction de la requête qui le donne.
 // La fonction est évaluée **avant** la réponse : après, `req.path` peut avoir
 // été réécrit par les routeurs traversés.
+//
+// L'entrée s'inscrit **avant** que la réponse parte (BPMN P3, 9 décembre
+// 2026) : `res.json` est intercepté, l'inscription attendue, puis la réponse
+// envoyée. Elle dit ce qui a été écrit, non seulement ce qui était demandé :
+// - la référence d'une création, que l'URL ne porte pas, est l'identifiant
+//   rendu — l'identifiant naît au serveur ;
+// - le statut est celui de l'enregistrement rendu quand il en porte un — une
+//   soumission ou une décision ne l'envoie pas, elle le produit.
+// Une réponse qui ne passe pas par `res.json` (fichier, flux) garde
+// l'inscription après coup, par `finish`.
+const CLES_DETAILS = ['statut', 'annee', 'libelle', 'nom', 'privilege', 'commentaire', 'decision'];
+
 function middleware(chaine, prefix) {
   return (req, res, next) => {
     if (req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS') return next();
     const moduleCode = typeof chaine === 'function' ? chaine(req) : chaine;
-    res.on('finish', () => {
-      if (res.statusCode >= 400) return;
+    let inscrit = false;
+    const qui = () => (req.user && req.user.username) || 'anonyme';
+
+    const inscrire = (rendu) => {
+      inscrit = true;
       const body = req.body && typeof req.body === 'object' ? req.body : {};
+      const ecrit = rendu && typeof rendu === 'object' && !Array.isArray(rendu) ? rendu : {};
       const details = {};
-      for (const k of ['statut', 'annee', 'libelle', 'nom', 'privilege', 'commentaire', 'decision']) {
-        if (body[k] !== undefined) details[k] = body[k];
-      }
+      for (const k of CLES_DETAILS) if (body[k] !== undefined) details[k] = body[k];
+      if (typeof ecrit.statut === 'string') details.statut = ecrit.statut;
       details.methode = req.method;
       details.url = req.originalUrl.split('?')[0];
-      // `res.on('finish')` est appelé **après** la réponse : l'inscription ne
-      // peut plus être attendue par la requête, et c'était déjà le cas quand
-      // elle était synchrone. Ce qui change, c'est qu'une promesse rejetée ne
-      // mène nulle part : un échec d'écriture du journal disparaîtrait sans
-      // bruit, dans le registre même qui doit dire ce qui a eu lieu.
-      //
-      // Il est donc inscrit aux traces, avec de quoi retrouver l'acte qui n'a
-      // pas été journalisé. On ne peut pas faire mieux d'ici — la réponse est
-      // partie, et l'acte a eu lieu.
-      log(
-        moduleCode,
-        (req.user && req.user.username) || 'anonyme',
-        inferAction(req),
-        inferObjet(req, prefix),
-        inferRef(req),
-        details
-      ).catch((e) => trace.erreur('journal du module non inscrit', {
-        module: moduleCode,
-        url: details.url,
-        methode: details.methode,
-        utilisateur: (req.user && req.user.username) || 'anonyme',
-        detail: e.message,
-      }));
+      const idRendu = typeof ecrit.id === 'string' || typeof ecrit.id === 'number' ? String(ecrit.id) : '';
+      // Un échec d'écriture du journal ne défait pas l'acte, qui a eu lieu :
+      // il est inscrit aux traces, avec de quoi le retrouver.
+      return log(moduleCode, qui(), inferAction(req), inferObjet(req, prefix), inferRef(req) || idRendu, details)
+        .catch((e) => trace.erreur('journal du module non inscrit', {
+          module: moduleCode, url: details.url, methode: details.methode, utilisateur: qui(), detail: e.message,
+        }));
+    };
+
+    const json = res.json.bind(res);
+    res.json = (corps) => {
+      res.json = json;
+      if (inscrit || res.statusCode >= 400) return json(corps);
+      inscrire(corps).then(() => {
+        try { json(corps); } catch (e) {
+          trace.erreur('réponse non envoyée après le journal du module', { module: moduleCode, detail: e.message });
+        }
+      });
+      return res;
+    };
+    res.on('finish', () => {
+      if (!inscrit && res.statusCode < 400) inscrire(null);
     });
     next();
   };

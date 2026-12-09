@@ -81,8 +81,9 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
   bloquée par une session expirée, la décision du directeur et la
   soumission admises depuis tout statut, le circuit contourné par le
   `PUT`, la page perdue à la reconnexion, la reprise
-  d'un verrou périmé qui pouvait encore emporter celui d'un autre (8 décembre) — chacun mesuré par un contrôle rouge avant
-  correction ;
+  d'un verrou périmé qui pouvait encore emporter celui d'un autre (8 décembre),
+  le journal d'un module sans référence de création ni statut atteint
+  (9 décembre) — chacun mesuré par un contrôle rouge avant correction ;
 - **toujours là** : en mode PostgreSQL, la sauvegarde n'emporte pas les
   collections migrées.
 
@@ -97,7 +98,7 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
 | ~~[lu]~~ corrigé | Archive interrompue sous son nom final ; rétention par l'âge seul ; aucune restauration écrite | P9 |
 | ~~[lu]~~ corrigé | Sans MFA, session et `LOGIN` posés avant le refus pour instance désactivée ; `/api/login/mfa` ne revérifie ni instance ni blocage | P1 |
 | ~~[lu]~~ corrigé | `locked` et `mustChange` ne sont pas vérifiés par `requireAuth` | S2 |
-| [lu] | Audit du module non attendu, déduit du corps reçu ; audit du socle après l'écriture (corrigé pour les droits, 8 décembre) | P3, P5 |
+| [lu] | ~~Audit du module non attendu, déduit du corps reçu~~ (corrigé pour les réponses JSON, 9 décembre) ; audit du socle après l'écriture (corrigé pour les droits, 8 décembre) | P3, P5 |
 | [lu] | Privilège vérifié hors de la transformation atomique ; ~~pas de précondition de statut sur la décision du directeur ni sur la soumission ; statut posé par le PUT ou la création~~ (corrigés, 8 décembre) | P3 |
 | ~~[lu]~~ corrigé | Les droits de tous les modules s'inscrivent dans la chaîne de PLAN | P5 |
 | ~~[lu]~~ corrigé | Une portée de droits invalide est ôtée sans être signalée | P5 |

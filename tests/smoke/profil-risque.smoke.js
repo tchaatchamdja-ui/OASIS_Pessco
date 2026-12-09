@@ -316,6 +316,25 @@ module.exports = async function profilRisqueSmoke(port) {
     const memeStatut = await srv.appel(`${EV}/${aPoser.corps.id}`, { method: 'PUT', body: JSON.stringify({ statut: 'brouillon', observations: 'x' }) });
     verifier('le PUT qui renvoie le même statut passe', memeStatut.statut === 200, `statut ${memeStatut.statut}`);
     await srv.appel(`${EV}/${aPoser.corps.id}`, { method: 'DELETE' });
+
+    // ── Le journal du module dit ce qui a été écrit (BPMN P3) ──
+    //
+    // Jusqu'au 9 décembre 2026, il se déduisait de la requête seule : une
+    // création n'y portait aucune référence — l'identifiant naît au serveur —,
+    // et une soumission ne disait pas le statut atteint, que le corps reçu ne
+    // contient pas.
+    const audite = await srv.appel(EV, {
+      method: 'POST',
+      body: JSON.stringify({ prestataire_id: 'smoke-journal', statut: 'brouillon', domaine_id: sec.domaine_id || '', secteur_id: sec.id || '' }),
+    });
+    const journalPR = async () => ((await srv.appel('/api/m/droits/PLAN/audit?limit=5')).corps || {}).entries || [];
+    const creation = (await journalPR()).find((e) => e.action === 'CREATION' && e.details.url === EV);
+    verifier('journal du module : la création porte l’identifiant créé',
+      !!creation && creation.ref === audite.corps.id, JSON.stringify(creation && { ref: creation.ref }));
+    await srv.appel(`${EV}/${audite.corps.id}/soumettre-directeur`, { method: 'POST', body: '{}' });
+    const soumission = (await journalPR()).find((e) => e.action === 'SOUMISSION' && e.ref === audite.corps.id);
+    verifier('journal du module : la soumission porte le statut atteint',
+      !!soumission && soumission.details.statut === 'soumis_directeur', JSON.stringify(soumission && soumission.details));
   } finally {
     srv.arreter();
   }

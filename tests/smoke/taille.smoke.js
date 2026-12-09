@@ -2005,7 +2005,9 @@ module.exports = async function tailleSmoke() {
   //
   // Deux endroits s'en dispensent, et le déclarent : les deux crochets
   // `res.on('finish')`, appelés après la réponse par construction. Ils prennent
-  // le rejet en charge et l'inscrivent aux traces.
+  // le rejet en charge et l'inscrivent aux traces. Depuis le 9 décembre 2026,
+  // celui de l'audit des modules ne sert plus qu'aux réponses hors JSON : une
+  // réponse JSON attend l'inscription (`res.json` intercepté).
   const APRES_REPONSE = ['src/module_audit.js', 'src/consultations.js'];
   const JOURNAL_NU = [];
   sources()

@@ -47,6 +47,34 @@ const texte = (chemin) => {
   try { return fs.readFileSync(chemin, 'utf-8'); } catch { return null; }
 };
 
+// La porte d'une reprise : créée en exclusivité, elle désigne le seul
+// démarrage admis à écarter un verrou mort donné. Le geste qu'elle garde dure
+// quelques millisecondes ; une porte plus vieille que ceci est le reste d'un
+// arrêt brutal au milieu de ce geste, et s'efface.
+const PORTE_PERIMEE_MS = 10000;
+// Un démarrage qui trouve la porte tenue attend et recommence : assez d'essais
+// pour couvrir la reprise d'un autre, sans boucler sans fin.
+const ESSAIS = 60;
+
+function ouvrirPorte(porte) {
+  try {
+    fs.writeFileSync(porte, String(process.pid), { flag: 'wx' });
+    return true;
+  } catch (e) {
+    if (e.code !== 'EEXIST') throw e;
+    try {
+      if (Date.now() - fs.statSync(porte).mtimeMs > PORTE_PERIMEE_MS) fs.unlinkSync(porte);
+    } catch { /* partie entre-temps */ }
+    return false;
+  }
+}
+
+// `prendre` est synchrone — le serveur ne démarre pas sans son verrou —, d'où
+// une attente qui bloque, brève.
+function patienter() {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10);
+}
+
 const unique = (chemin, quoi) => `${chemin}.${quoi}.${process.pid}.${crypto.randomBytes(4).toString('hex')}`;
 
 // ── Deux courses, mesurées le 8 décembre 2026 (BPMN P6) ──
@@ -94,7 +122,7 @@ function prendre(dossier) {
     }
   };
 
-  for (let essai = 0; essai < 5; essai += 1) {
+  for (let essai = 0; essai < ESSAIS; essai += 1) {
     try {
       poser();
       return { relacher: () => relacher(chemin, moi) };
@@ -129,26 +157,36 @@ function prendre(dossier) {
       throw err;
     }
 
-    // Verrou périmé : l'écarter, vérifier que c'est bien lui, puis poser.
-    const ecarte = unique(chemin, 'perime');
+    // ── Verrou périmé : un seul l'écarte (BPMN P6, second correctif) ──
+    //
+    // La première reprise renommait le verrou pour l'écarter, puis vérifiait
+    // que c'était bien le mort, et remettait sinon ce qu'elle avait pris. Mais
+    // entre ce renommage et la remise, le fichier n'existait plus : un
+    // troisième démarrage y posait le sien, la remise échouait, et le verrou
+    // du premier — qui se croyait tenant — était effacé. Deux tenants. Mesuré
+    // le 8 décembre 2026 : six tours sur quatre-vingts, à seize démarrages
+    // simultanés ; un sur quarante environ à huit.
+    //
+    // Désormais, on ne touche plus au verrou d'un autre, pas même un instant.
+    // Seul celui qui crée la **porte** liée à ce contenu-là — le verrou mort,
+    // octet pour octet — peut l'écarter, et il le relit d'abord, porte tenue :
+    // personne ne peut alors le changer, puisqu'on ne pose que sur un
+    // répertoire libre et qu'on n'écarte qu'en tenant cette porte. Les autres
+    // attendent un instant et recommencent : ils trouvent alors le nouveau
+    // tenant, vivant, et sont refusés.
+    const porte = `${chemin}.reprise-${crypto.createHash('sha256').update(brut).digest('hex').slice(0, 16)}`;
+    if (!ouvrirPorte(porte)) { patienter(); continue; }
     try {
-      fs.renameSync(chemin, ecarte);
-    } catch (e) {
-      if (e.code === 'ENOENT') continue;    // un autre l'a écarté le premier
-      throw e;
-    }
-    if (texte(ecarte) !== brut) {
-      // Ce n'était plus le verrou mort : celui d'un démarrage qui l'a repris.
-      try { fs.linkSync(ecarte, chemin); } catch { /* un autre a posé le sien */ }
-      try { fs.unlinkSync(ecarte); } catch { /* déjà parti */ }
-      continue;
-    }
-    try { fs.unlinkSync(ecarte); } catch { /* déjà parti */ }
-    try {
-      poser();
-    } catch (e) {
-      if (e.code === 'EEXIST') continue;
-      throw e;
+      if (texte(chemin) !== brut) continue;   // repris ou rendu entre-temps
+      try { fs.unlinkSync(chemin); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+      try {
+        poser();
+      } catch (e) {
+        if (e.code === 'EEXIST') continue;
+        throw e;
+      }
+    } finally {
+      try { fs.unlinkSync(porte); } catch { /* déjà partie */ }
     }
     return { relacher: () => relacher(chemin, moi), repris: tenant };
   }

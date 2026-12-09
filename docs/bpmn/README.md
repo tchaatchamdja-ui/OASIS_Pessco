@@ -80,7 +80,8 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
   des modules en échec qui empêchait l'accueil du portail, la file hors ligne
   bloquée par une session expirée, la décision du directeur et la
   soumission admises depuis tout statut, le circuit contourné par le
-  `PUT` (8 décembre) — chacun mesuré par un contrôle rouge avant
+  `PUT`, la page perdue à la reconnexion, la reprise
+  d'un verrou périmé qui pouvait encore emporter celui d'un autre (8 décembre) — chacun mesuré par un contrôle rouge avant
   correction ;
 - **toujours là** : en mode PostgreSQL, la sauvegarde n'emporte pas les
   collections migrées.

@@ -1508,6 +1508,20 @@ function verrouDuRepertoire() {
       repris.v && repris.v.repris && repris.v.repris.pid === 999999);
     repris.v.relacher();
 
+    // Arrêt brutal au milieu d'une reprise : la porte qui la gardait reste.
+    // Vieille de plus de dix secondes, elle ne garde plus rien et s'efface.
+    const mort = JSON.stringify({ pid: 999998, machine: os.hostname(), debut: 'y' });
+    fs.writeFileSync(chemin, mort);
+    const porte = `${chemin}.reprise-${require('crypto').createHash('sha256').update(mort).digest('hex').slice(0, 16)}`;
+    fs.writeFileSync(porte, '999998');
+    const vieux = (Date.now() - 60000) / 1000;
+    fs.utimesSync(porte, vieux, vieux);
+    const malgrePorte = prise(bac);
+    verifier('verrou : la porte laissée par une reprise interrompue ne bloque pas le démarrage',
+      malgrePorte.v && malgrePorte.v.repris && malgrePorte.v.repris.pid === 999998 && !fs.existsSync(porte),
+      malgrePorte.e && malgrePorte.e.code);
+    if (malgrePorte.v) malgrePorte.v.relacher();
+
     // Deux conteneurs sur un même volume : rien ici ne peut vérifier l'autre.
     fs.writeFileSync(chemin, JSON.stringify({ pid: 1234, machine: 'autre-machine', debut: 'x' }));
     const etranger = prise(bac);
@@ -1541,8 +1555,13 @@ async function verrouEnCourse() {
   const { spawn } = require('child_process');
   const enfant = path.join(__dirname, 'verrou-enfant.js');
   const TOURS = 6;
-  const N = 8;
+  // Seize démarrages sur le verrou périmé : à huit, la course qui donnait deux
+  // tenants ne tombait qu'un tour sur quarante environ, et ce contrôle passait
+  // presque toujours sur un défaut réel (mesuré le 8 décembre 2026 : six tours
+  // sur quatre-vingts à seize).
+  const parCas = { perime: 16, neuf: 8 };
   for (const cas of ['perime', 'neuf']) {
+    const N = parCas[cas];
     const tenants = [];
     for (let t = 0; t < TOURS; t += 1) {
       const bac = fs.mkdtempSync(path.join(os.tmpdir(), 'oasis-course-'));
@@ -1559,7 +1578,7 @@ async function verrouEnCourse() {
       tenants.push(sorties.filter((x) => x === 'PRIS').length);
       fs.rmSync(bac, { recursive: true, force: true });
     }
-    verifier(`verrou en course (${cas === 'perime' ? 'verrou périmé' : 'répertoire neuf'}) : huit démarrages simultanés, un seul tenant à chaque tour`,
+    verifier(`verrou en course (${cas === 'perime' ? 'verrou périmé' : 'répertoire neuf'}) : ${N === 16 ? 'seize' : 'huit'} démarrages simultanés, un seul tenant à chaque tour`,
       tenants.every((n) => n === 1), `tenants par tour : ${tenants.join(' ')}`);
   }
 }

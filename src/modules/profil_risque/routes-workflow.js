@@ -39,6 +39,17 @@ const DECISION_ORIGINES = {
   approuve: ['cloturee'],
 };
 
+// ── Le privilège se relit sur l'état écrit (BPMN P3) ──
+//
+// Il était vérifié sur l'évaluation lue **avant** la transformation, et non
+// revérifié dedans. Le 9 décembre 2026, mesuré : une évaluation passée dans un
+// domaine où l'agent n'est que lecteur, entre le contrôle et l'écriture, se
+// soumettait, s'acceptait, se réévaluait (200, écriture faite). Le contrôle
+// d'avant reste — il refuse tôt le cas ordinaire, sans écrire —, et le même se
+// rejoue dans la transformation, sur l'enregistrement que l'on va écrire.
+// `D.peut` est synchrone : il y a sa place.
+const PRIVILEGE = 'privilege_insuffisant';
+
 module.exports = function register(app, deps, M) {
   const { requireAuth, audit } = deps;
 
@@ -64,6 +75,7 @@ module.exports = function register(app, deps, M) {
       const i = evs.findIndex((x) => x.id === req.params.id);
       if (i < 0) { refus = 'not_found'; return db.INCHANGE; }
       const ev = evs[i];
+      if (!D.peut(req, 'CONTRIBUTEUR', portee(ev))) { refus = PRIVILEGE; return db.INCHANGE; }
       if (!SOUMISSION_ORIGINES.includes(ev.statut)) { refus = ev.statut || '(sans statut)'; return db.INCHANGE; }
       rec = {
         ...ev, statut: 'soumis_directeur', soumis_le: now, soumis_par: req.user.username,
@@ -74,6 +86,7 @@ module.exports = function register(app, deps, M) {
       d.evaluations = evs;
       return d;
     });
+    if (refus === PRIVILEGE) return D.refus(res);
     if (refus === 'not_found') return res.status(404).json({ error: 'not_found' });
     if (refus) {
       return res.status(409).json({
@@ -117,6 +130,7 @@ module.exports = function register(app, deps, M) {
       const i = evs.findIndex((x) => x.id === req.params.id);
       if (i < 0) { refus = 'not_found'; return db.INCHANGE; }
       const ev = evs[i];
+      if (!D.peut(req, 'VALIDATEUR', portee(ev))) { refus = PRIVILEGE; return db.INCHANGE; }
       if (!DECISION_ORIGINES[decision].includes(ev.statut)) { refus = ev.statut || '(sans statut)'; return db.INCHANGE; }
       const patch = {
         statut, decision_directeur: decision, motif_decision: commentaire,
@@ -136,6 +150,7 @@ module.exports = function register(app, deps, M) {
       d.evaluations = evs;
       return d;
     });
+    if (refus === PRIVILEGE) return D.refus(res);
     if (refus === 'not_found') return res.status(404).json({ error: 'not_found' });
     if (refus) {
       return res.status(409).json({
@@ -176,6 +191,7 @@ module.exports = function register(app, deps, M) {
       if (i < 0) { refus = 'not_found'; return db.INCHANGE; }
       // Relu sur l'état que l'on va écrire, et non sur celui d'avant : c'est ce
       // qui ferme la fenêtre.
+      if (!D.peut(req, 'VALIDATEUR', portee(evs[i]))) { refus = PRIVILEGE; return db.INCHANGE; }
       if (evs[i].reevalue_le) { refus = 'reevaluation_deja_lancee'; return db.INCHANGE; }
       // L'évaluation validée reste en place : elle demeure le profil de risque en
       // vigueur tant que la nouvelle n'est pas validée. On la marque seulement
@@ -201,6 +217,7 @@ module.exports = function register(app, deps, M) {
       d.evaluations = evs;
       return d;
     });
+    if (refus === PRIVILEGE) return D.refus(res);
     if (refus === 'not_found') return res.status(404).json({ error: 'not_found' });
     if (refus) return res.status(409).json({ error: refus });
     await audit.log(req.user.username, 'PR_REEVALUATION', { source: src.id, nouvelle: clone.id });

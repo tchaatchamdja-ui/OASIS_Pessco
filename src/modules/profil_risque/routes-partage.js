@@ -242,7 +242,8 @@ module.exports = function register(app, deps, M) {
       const statut = req.body && req.body.statut;
       const decide = coll === 'evaluations' && statut && statut !== avant.statut
         && D.STATUTS_DECIDES.includes(statut);
-      if (!D.peut(req, decide ? 'VALIDATEUR' : 'CONTRIBUTEUR', portee(avant))) return D.refus(res);
+      const requis = decide ? 'VALIDATEUR' : 'CONTRIBUTEUR';
+      if (!D.peut(req, requis, portee(avant))) return D.refus(res);
       // Un seul geste. Les deux premières étapes du fil d'avancement ne passent
       // pas par une route dédiée — elles se déduisent de l'état de l'évaluation
       // —, et les horodater était jusqu'ici une **seconde** écriture : le statut
@@ -256,12 +257,19 @@ module.exports = function register(app, deps, M) {
       // une évaluation validée redevenait brouillon. Le même statut renvoyé
       // tel quel passe ; la comparaison se fait dans la transformation, sur
       // l'état que l'on va écrire.
+      //
+      // Le privilège se relit aussi dans la transformation, sur l'état écrit —
+      // l'enregistrement a pu changer de portée depuis le contrôle d'avant — et
+      // sur la portée d'arrivée : un PUT qui change `domaine_id` ou
+      // `secteur_id` sortait l'enregistrement de la portée de l'agent, vers une
+      // portée où il n'a pas ce privilège (mesuré le 9 décembre 2026 : 200).
       let rec = null;
       let statutRefuse = '';
+      let privilegeRefuse = false;
       await db.transformer((d) => {
         const arr = d[coll] || [];
         const i = arr.findIndex((x) => x.id === req.params.id);
-        rec = null; statutRefuse = '';
+        rec = null; statutRefuse = ''; privilegeRefuse = false;
         if (i < 0) return db.INCHANGE;
         if (coll === 'evaluations' && req.valide && req.valide.statut !== undefined
           && req.valide.statut !== arr[i].statut) {
@@ -269,11 +277,16 @@ module.exports = function register(app, deps, M) {
           return db.INCHANGE;
         }
         let maj = { ...arr[i], ...req.valide, id: req.params.id, updatedAt: new Date().toISOString() };
+        if (!D.peut(req, requis, portee(arr[i])) || !D.peut(req, requis, portee(maj))) {
+          privilegeRefuse = true;
+          return db.INCHANGE;
+        }
         if (coll === 'evaluations') maj = D.avecEtapesNotation(maj);
         arr[i] = maj;
         rec = maj;
         return d;
       });
+      if (privilegeRefuse) return D.refus(res);
       if (statutRefuse) {
         return res.status(409).json({ error: 'statut_par_le_circuit', statut_actuel: statutRefuse, statut: req.valide.statut });
       }
@@ -309,12 +322,16 @@ module.exports = function register(app, deps, M) {
       // quatre écritures, l'application montrait une évaluation disparue dont le
       // parent se disait encore « réévaluation en cours », et des comptes rendus
       // rattachés à rien ; un échec au milieu l'y laissait pour de bon.
+      // Le privilège se relit sur l'état écrit, comme pour le PUT : Gestionnaire
+      // de la portée où l'enregistrement se trouve au moment de l'ôter.
       let ote = false;
+      let privilegeRefuse = false;
       await db.transformer((d) => {
-        ote = false;
+        ote = false; privilegeRefuse = false;
         const arr = d[coll] || [];
         const i = arr.findIndex((x) => x.id === req.params.id);
         if (i < 0) return db.INCHANGE;
+        if (!D.peut(req, 'GESTIONNAIRE', portee(arr[i]))) { privilegeRefuse = true; return db.INCHANGE; }
         arr.splice(i, 1);
         ote = true;
         if (parentId) {
@@ -336,6 +353,7 @@ module.exports = function register(app, deps, M) {
         }
         return d;
       });
+      if (privilegeRefuse) return D.refus(res);
       if (!ote) return res.status(404).json({ error: 'not_found' });
       await audit.log(req.user.username, 'PR_DELETE', { coll, id: req.params.id, parent_libere: parentId || null });
       return res.json({ ok: true });

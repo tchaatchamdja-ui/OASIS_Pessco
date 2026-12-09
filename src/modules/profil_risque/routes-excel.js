@@ -244,6 +244,9 @@ module.exports = function register(app, deps, M) {
       const evs = d.evaluations || [];
       const i = evs.findIndex((x) => x.id === req.params.id);
       if (i < 0) { refus = 'not_found'; return db.INCHANGE; }
+      // Le privilège aussi, sur l'état écrit : l'évaluation a pu changer de
+      // portée depuis le contrôle d'avant (BPMN P3, 9 décembre 2026).
+      if (!D.peut(req, 'CONTRIBUTEUR', portee(evs[i]))) { refus = 'privilege_insuffisant'; return db.INCHANGE; }
       if (VERROUILLEE.includes(evs[i].statut)) { refus = 'evaluation_verrouillee'; return db.INCHANGE; }
       const ev = { ...evs[i] };
       EVAL_TYPES.forEach((t) => {
@@ -277,6 +280,7 @@ module.exports = function register(app, deps, M) {
       d.evaluations = evs;
       return d;
     });
+    if (refus === 'privilege_insuffisant') return D.refus(res);
     if (refus === 'not_found') return res.status(404).json({ error: 'not_found' });
     if (refus) return res.status(409).json({ error: refus });
     await audit.log(req.user.username, 'PR_IMPORT_EVALUATION', { id: req.params.id, notes: updated });

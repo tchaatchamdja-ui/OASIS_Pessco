@@ -1640,6 +1640,30 @@ async function vecteursDeMigration() {
   }
 }
 
+// ── Le privilège se relit sur l'état écrit (BPMN P3) ──
+//
+// Une évaluation qui change de portée entre le contrôle du privilège et
+// l'écriture : le scénario met la course en scène (`portee-en-course.js`), dans
+// un processus à part, sur fichiers — l'isolement y est gratuit.
+function porteeEnCourse() {
+  const { execFileSync } = require('child_process');
+  const env = { ...process.env };
+  delete env.DATABASE_URL;
+  const r = JSON.parse(execFileSync(process.execPath, [path.join(__dirname, 'portee-en-course.js')],
+    { env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }));
+  const cas = (nom) => r[nom] || {};
+  verifier('portée : le témoin — une soumission hors portée est refusée',
+    cas('témoin : soumission directe hors portée').code === 403, JSON.stringify(cas('témoin : soumission directe hors portée')));
+  for (const [nom, statut] of [['soumission', 'brouillon'], ['décision', 'soumis_directeur'], ['réévaluation', 'valide'], ['PUT', 'brouillon'], ['suppression', 'brouillon']]) {
+    const c = cas(nom);
+    verifier(`portée : ${nom} refusée quand l’évaluation sort de la portée avant l’écriture`,
+      c.code === 403 && c.statut === statut && c.clones === 0, JSON.stringify(c));
+  }
+  const sortie = cas('PUT qui sort l’évaluation de la portée');
+  verifier('portée : un PUT ne sort pas l’évaluation vers une portée sans privilège',
+    sortie.code === 403 && sortie.domaine === 'AIR', JSON.stringify(sortie));
+}
+
 // ── Conservation : ce qui se purge, ce qui s'archive, ce qui ne bouge pas ──
 //
 // La purge efface pour de bon : elle ne s'éprouve pas dans le répertoire de
@@ -2282,6 +2306,7 @@ module.exports = async function unitairesSmoke() {
     sondeDesSauvegardes();
     require('./sauvegarde-script')();
     require('./magasin-illisible')();
+    porteeEnCourse();
     nommeurDeGestes();
     await baremeDeRisque();
     telechargements();

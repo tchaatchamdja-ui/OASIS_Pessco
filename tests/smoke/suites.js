@@ -139,6 +139,8 @@ const SUITES = [
   { nom: 'profil-risque-navigateur', port: 4805, fichier: './profil-risque.navigateur.smoke' },
   // Le changement obligatoire du mot de passe, vu du portail (BPMN S2).
   { nom: 'motdepasse-navigateur', port: 4822, fichier: './motdepasse.navigateur.smoke' },
+  // La reprise du module et de sa page après une session expirée (BPMN P2).
+  { nom: 'reprise-navigateur', port: 4823, fichier: './reprise.navigateur.smoke' },
 ];
 
 // ── Choisir une suite par son nom : l'exact l'emporte ──

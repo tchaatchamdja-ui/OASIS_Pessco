@@ -40,6 +40,7 @@ declare global {
 export function sessionPerdue(): void {
     if (window.__oasisSessionPerdue) return;
     window.__oasisSessionPerdue = true;
+    retenirLaPlace();
     try {
       localStorage.removeItem('pr_user');
       localStorage.removeItem('pr_token');
@@ -47,6 +48,61 @@ export function sessionPerdue(): void {
     const cible = '/login.html';
     try { (window.top || window).location.href = cible; }
     catch { window.location.href = cible; }
+  }
+
+  // ── La place retenue, pour la reprendre après reconnexion (BPMN P2) ──
+  //
+  // La reconnexion posait toujours l'agent sur l'accueil : le module et la page
+  // où il travaillait étaient perdus. On retient donc l'adresse du cadre du
+  // module, avec le compte qui l'occupait, le temps de l'onglet
+  // (`sessionStorage`, partagé par le portail et son cadre). Le portail la
+  // reprend une fois, et pour ce même compte seulement : un autre agent qui se
+  // connecte dans l'onglet n'hérite pas de la page du premier.
+  //
+  // Le portail écrit le compte à son démarrage (`CLE_COMPTE`) : le socle n'en
+  // sait rien d'autre, et un module n'a pas à le lui dire.
+export const CLE_COMPTE = 'oasis_compte';
+const CLE_REPRISE = 'oasis_reprise';
+// Au-delà, la page d'hier n'est plus une reprise mais une surprise.
+const REPRISE_VALIDE_MS = 8 * 3600 * 1000;
+// Une page de module, et rien d'autre : jamais une adresse hors de `/modules/`,
+// ni un chemin qui en remonterait.
+const ADRESSE_DE_MODULE = /^\/modules\/[\w\-./]+(\?[^#]*)?(#.*)?$/;
+const adresseSure = (a: string): boolean => ADRESSE_DE_MODULE.test(a) && !a.includes('..') && !a.includes('//');
+
+function retenirLaPlace(): void {
+    try {
+      const compte = sessionStorage.getItem(CLE_COMPTE);
+      if (!compte) return;
+      const lieu = (w: Window): string => w.location.pathname + w.location.search + w.location.hash;
+      let cadre = '';
+      if (window.top && window.top !== window) {
+        cadre = lieu(window);
+      } else {
+        const f = document.getElementById('prFrame') as HTMLIFrameElement | null;
+        if (f && f.contentWindow) cadre = lieu(f.contentWindow);
+      }
+      if (!adresseSure(cadre)) return;
+      sessionStorage.setItem(CLE_REPRISE, JSON.stringify({ compte, cadre, le: Date.now() }));
+    } catch { /* stockage fermé ou cadre étranger : la reconnexion mène à l'accueil */ }
+  }
+
+/**
+ * La place retenue à la perte de la session, si elle revient à ce compte.
+ * Lue **une fois** : elle est effacée dans tous les cas.
+ */
+export function reprendreLaPlace(compte: string): string | null {
+    try {
+      const brut = sessionStorage.getItem(CLE_REPRISE);
+      sessionStorage.removeItem(CLE_REPRISE);
+      if (!brut || !compte) return null;
+      const r = JSON.parse(brut) as { compte?: unknown; cadre?: unknown; le?: unknown };
+      if (r.compte !== compte || typeof r.cadre !== 'string' || typeof r.le !== 'number') return null;
+      if (Date.now() - r.le > REPRISE_VALIDE_MS || !adresseSure(r.cadre)) return null;
+      return r.cadre;
+    } catch {
+      return null;
+    }
   }
 
   /**

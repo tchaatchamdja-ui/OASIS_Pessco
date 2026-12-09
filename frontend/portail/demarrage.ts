@@ -18,7 +18,7 @@
 // l'hôte des modules, l'échappement et le retour à la connexion du socle. Et
 // **l'appel d'API n'est plus emprunté du tout** — voir `appel()`.
 import { messageErreur } from '../socle/commun';
-import { sessionPerdue } from '../socle/requete';
+import { CLE_COMPTE, reprendreLaPlace, sessionPerdue } from '../socle/requete';
 import { escapeHtml, showToast } from '../socle/utils';
 import {
   dernierVu, marque, moi, poserDernierVu, poserMoi, poserVue, vueCourante, vues, type Moi,
@@ -38,7 +38,7 @@ import { renderUsers } from './utilisateurs';
 import { renderConfig } from './configuration';
 import { portailReinitialiserRecherche } from './barre';
 import { majBandeauInstance } from './instances';
-import { basculerPleinEcran, enregistrerVues } from './modules-hote';
+import { basculerPleinEcran, enregistrerVues, rouvrirModule } from './modules-hote';
 import { poserLangue, t } from './traductions';
 import { fmtDate, reglesMotDePasse } from './outils';
 
@@ -321,7 +321,13 @@ export async function demarrer(): Promise<void> {
   // Les vues des modules installés : le registre n'est lisible qu'une session
   // ouverte, d'où ce second appel après `chargerMoi`.
   await enregistrerVues(true);
-  naviguer('home');
+  // La place qu'une session perdue a retenue, si elle revient à ce compte
+  // (BPMN P2) ; à défaut, l'accueil. Le compte est noté pour la prochaine
+  // perte : le socle, qui la retient, ne le connaît pas autrement.
+  const compte = moi()?.user.username ?? '';
+  const reprise = reprendreLaPlace(compte);
+  try { sessionStorage.setItem(CLE_COMPTE, compte); } catch { /* stockage fermé : pas de reprise */ }
+  if (!reprise || !(await rouvrirModule(reprise))) naviguer('home');
   void rafraichirNotifications();
   window.setInterval(() => { void rafraichirNotifications(); }, 60000);
 }

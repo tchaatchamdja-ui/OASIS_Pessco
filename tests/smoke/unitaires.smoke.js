@@ -1993,8 +1993,10 @@ function refusEtConsole() {
 function tableDesSuites() {
   const { SUITES, choisir } = require('./suites');
 
-  verifier('suites : la table en porte trente-sept, et chacune dit son nom, son port et son fichier',
-    SUITES.length === 37
+  // Trente-huit depuis le 8 décembre 2026 : la reprise après une session
+  // expirée (BPMN P2), dans un navigateur.
+  verifier('suites : la table en porte trente-huit, et chacune dit son nom, son port et son fichier',
+    SUITES.length === 38
     && SUITES.every((s) => typeof s.nom === 'string' && s.nom.length > 2
       && Number.isInteger(s.port) && typeof s.fichier === 'string'),
     `${SUITES.length} suites`);

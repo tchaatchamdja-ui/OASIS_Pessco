@@ -14,7 +14,7 @@
 import { sessionPerdue } from '../socle/requete';
 import { escapeHtml } from '../socle/utils';
 import { t } from './traductions';
-import { vues, type Vue } from './etat';
+import { poserVue, vues, type Vue } from './etat';
 import { naviguer } from './demarrage';
 
 /** Un module installé, tel que `/api/modules/super-menus` le rend. */
@@ -155,8 +155,11 @@ export function basculerPleinEcran(actif: boolean): void {
   document.body.classList.toggle('module-fullscreen', !!actif);
 }
 
-/** Affiche le module dans la surface principale. */
-export async function afficherModule(cle: string): Promise<void> {
+/**
+ * Affiche le module dans la surface principale — à sa page d'accueil, ou à
+ * `page` quand elle est une page de ce module (la reprise après reconnexion).
+ */
+export async function afficherModule(cle: string, page?: string): Promise<void> {
   const mv = document.getElementById('mainView');
   if (!mv) return;
   const registre = await chargerRegistre();
@@ -167,7 +170,23 @@ export async function afficherModule(cle: string): Promise<void> {
   }
   MODULE_HOST.courant = m.key;
   basculerPleinEcran(true);
-  mv.innerHTML = `<iframe id="prFrame" class="pr-frame pr-frame-full" src="${m.src}" title="${escapeHtml(m.label)}"></iframe>`;
+  const src = page && cheminDe(page) === cheminDe(m.src) ? page : m.src;
+  mv.innerHTML = `<iframe id="prFrame" class="pr-frame pr-frame-full" src="${escapeHtml(src)}" title="${escapeHtml(m.label)}"></iframe>`;
+}
+
+const cheminDe = (adresse: string): string => new URL(adresse, window.location.origin).pathname;
+
+/**
+ * Rouvre le module dont `page` est une page, à cette page (BPMN P2). Faux si
+ * aucun module installé ne la sert : le portail ouvre alors l'accueil.
+ */
+export async function rouvrirModule(page: string): Promise<boolean> {
+  const registre = await chargerRegistre();
+  const m = registre.find((x) => cheminDe(x.src) === cheminDe(page));
+  if (!m) return false;
+  poserVue(`mod_${m.code}`);
+  await afficherModule(m.key, page);
+  return true;
 }
 
 /** Le retour au portail, depuis la barre du module ou son message. */

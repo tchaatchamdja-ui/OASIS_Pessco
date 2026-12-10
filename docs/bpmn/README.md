@@ -99,7 +99,7 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
 | ~~[lu]~~ corrigé | Sans MFA, session et `LOGIN` posés avant le refus pour instance désactivée ; `/api/login/mfa` ne revérifie ni instance ni blocage | P1 |
 | ~~[lu]~~ corrigé | `locked` et `mustChange` ne sont pas vérifiés par `requireAuth` | S2 |
 | [lu] | ~~Audit du module non attendu, déduit du corps reçu~~ (corrigé pour les réponses JSON, 9 décembre) ; audit du socle après l'écriture (corrigé pour les droits, 8 décembre) | P3, P5 |
-| [lu] | ~~Privilège vérifié hors de la transformation atomique~~ (corrigé, 9 décembre ; les droits restent ceux de l'instantané de la requête) ; ~~pas de précondition de statut sur la décision du directeur ni sur la soumission ; statut posé par le PUT ou la création~~ (corrigés, 8 décembre) | P3 |
+| [lu] | ~~Privilège vérifié hors de la transformation atomique~~ (corrigé, 9 décembre ; un retrait de droits fait par le processus est vu à l'écriture, celui d'un autre processus ne l'est qu'à la requête suivante) ; ~~pas de précondition de statut sur la décision du directeur ni sur la soumission ; statut posé par le PUT ou la création~~ (corrigés, 8 décembre) | P3 |
 | ~~[lu]~~ corrigé | Les droits de tous les modules s'inscrivent dans la chaîne de PLAN | P5 |
 | ~~[lu]~~ corrigé | Une portée de droits invalide est ôtée sans être signalée | P5 |
 | ~~[lu]~~ corrigé | `can()` et `/me` lisent différemment un compte sans liste de modules | P5 |

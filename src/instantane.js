@@ -24,19 +24,29 @@
 //
 // Ces trois collections sont donc tenues en mémoire et **rafraîchies ensemble,
 // une fois par requête**, au seul endroit déjà asynchrone par lequel toute route
-// protégée passe : `requireAuth`. Les lectures restent synchrones, et toutes
-// celles d'une même requête voient le même état.
+// protégée passe : `requireAuth`. Les lectures restent synchrones.
 //
-// C'est une garantie **plus forte** que celle d'avant, non plus faible : avec un
-// magasin asynchrone, deux lectures d'un même gestionnaire pourraient sinon
-// rendre des états différents, et une décision se prendrait sur l'un pendant
-// qu'un autre servirait à écrire.
+// ── C'est l'état du processus, non une copie par requête ──
+//
+// Cet en-tête disait jusqu'au 9 décembre 2026 que toutes les lectures d'une
+// même requête voyaient le même état. C'était inexact, et l'inexactitude joue
+// dans le bon sens : `etat` est **un seul objet pour tout le processus**. Une
+// autre requête qui le rafraîchit, ou qui écrit par `modifier` — un privilège
+// retiré depuis « Gestion des Droits », par exemple —, le change pour toutes
+// les requêtes en cours. Deux lectures séparées par un `await` peuvent donc
+// différer ; et un contrôle refait **dans** une transformation voit l'écriture
+// faite entre-temps par ce processus. Mesuré : un privilège retiré pendant une
+// soumission ou un PUT de profil de risque est vu à l'écriture, 403
+// (`tests/smoke/portee-en-course.js`).
 //
 // ── Ce que cela ne garantit pas, et il faut le dire ──
 //
-// À l'intérieur d'une requête, l'instantané **ne voit pas** une écriture
-// concurrente. Une décision peut donc se prendre sur un état vieux de quelques
-// millisecondes.
+// L'instantané **ne voit pas**, avant le rafraîchissement suivant, ce qu'un
+// *autre processus* a écrit — mesuré lui aussi : 200. Le verrou du répertoire
+// de données (`src/verrou.js`) interdit ce second processus en mode fichiers ;
+// plusieurs instances sur une même base PostgreSQL le rendraient possible, et
+// une décision pourrait alors se prendre sur un état vieux de la durée d'une
+// requête.
 //
 // Ce n'est pas une régression — c'est exactement ce que le magasin par fichiers
 // offrait, où rien ne se relisait au milieu d'un gestionnaire synchrone. Et cela

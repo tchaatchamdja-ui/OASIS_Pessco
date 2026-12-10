@@ -1662,6 +1662,11 @@ function porteeEnCourse() {
   const excel = cas('import Excel');
   verifier('portée : un import Excel n’écrit aucune note quand l’évaluation sort de la portée',
     excel.code === 403 && excel.notes === 0, JSON.stringify(excel));
+  for (const [nom, statut] of [['retrait de droits : soumission', 'brouillon'], ['retrait de droits : PUT', 'brouillon']]) {
+    const c = cas(nom);
+    verifier(`portée : ${nom} — un privilège retiré pendant la requête est vu à l’écriture`,
+      c.code === 403 && c.statut === statut, JSON.stringify(c));
+  }
   const sortie = cas('PUT qui sort l’évaluation de la portée');
   verifier('portée : un PUT ne sort pas l’évaluation vers une portée sans privilège',
     sortie.code === 403 && sortie.domaine === 'AIR', JSON.stringify(sortie));

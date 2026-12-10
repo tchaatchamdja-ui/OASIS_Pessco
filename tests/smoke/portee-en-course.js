@@ -22,6 +22,8 @@ fs.writeFileSync(path.join(bac, 'data/module_rights.json'), JSON.stringify(droit
 process.env.OASIS_DATA_DIR = path.join(bac, 'data'); process.env.OASIS_CONFIG_DIR = path.join(bac, 'config');
 const db = require(path.join(RACINE, 'src/modules/profil_risque/store'));
 const instantane = require(path.join(RACINE, 'src/instantane'));
+const droitsDesModules = require(path.join(RACINE, 'src/module_rights'));
+const DROITS_DE_DEPART = droits.PLAN[QUI];
 const routes = {};
 const prendre = (m) => (p, ...h) => { routes[`${m} ${p}`] = h[h.length - 1]; };
 const app = { post: prendre('POST'), put: prendre('PUT'), delete: prendre('DELETE'), get() {}, use() {} };
@@ -35,7 +37,8 @@ const classeur = XLSX.utils.book_new();
 XLSX.utils.book_append_sheet(classeur, XLSX.utils.json_to_sheet([{ cle: 'essai-portee', note: 2 }]), 'Conformite');
 const fichier = XLSX.write(classeur, { type: 'base64', bookType: 'xlsx' });
 const CAS = [
-  // [nom, route, statut de départ, corps, l'évaluation est-elle déplacée en route ?]
+  // [nom, route, statut de départ, corps, ce qui change en route : `true` déplace
+  //  l'évaluation vers OPS, 'droits' retire à l'agent son privilège sur AIR]
   ['témoin : soumission directe hors portée', 'POST /m/evaluations/:id/soumettre-directeur', 'brouillon', {}, false, OPS],
   ['soumission', 'POST /m/evaluations/:id/soumettre-directeur', 'brouillon', {}, true],
   ['décision', 'POST /m/evaluations/:id/decision-directeur', 'soumis_directeur', { decision: 'accepter' }, true],
@@ -44,18 +47,25 @@ const CAS = [
   ['PUT qui sort l’évaluation de la portée', 'PUT /m/evaluations/:id', 'brouillon', { domaine_id: OPS }, false],
   ['suppression', 'DELETE /m/evaluations/:id', 'brouillon', {}, true],
   ['import Excel', 'POST /m/evaluations/:id/import-excel', 'brouillon', { fileB64: fichier }, true],
+  // Le retrait de droits est fait par ce processus, par le geste de l'écran
+  // « Gestion des Droits » (`setRights`). L'instantané étant l'état du
+  // processus, non une copie par requête, la transformation le voit.
+  ['retrait de droits : soumission', 'POST /m/evaluations/:id/soumettre-directeur', 'brouillon', {}, 'droits'],
+  ['retrait de droits : PUT', 'PUT /m/evaluations/:id', 'brouillon', { observations: 'x' }, 'droits'],
 ];
 (async () => {
   const sortie = {};
   for (const [nom, route, statut, corps, deplacer, domaine = AIR] of CAS) {
     const id = `essai-${Object.keys(sortie).length}`;
     await db.transformer((d) => { d.evaluations = [...(d.evaluations || []), { id, statut, domaine_id: domaine, secteur_id: '' }]; return d; });
+    await droitsDesModules.setRights('PLAN', QUI, DROITS_DE_DEPART);
     await instantane.rafraichir();
     const orig = db.transformer;
     if (deplacer) {
       db.transformer = async (fn) => {
         db.transformer = orig;
-        await orig((d) => { d.evaluations.find((x) => x.id === id).domaine_id = OPS; return d; });
+        if (deplacer === 'droits') await droitsDesModules.setRights('PLAN', QUI, { privilege: 'LECTEUR', scopes: [] });
+        else await orig((d) => { d.evaluations.find((x) => x.id === id).domaine_id = OPS; return d; });
         return orig(fn);
       };
     }

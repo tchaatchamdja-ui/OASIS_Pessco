@@ -36,6 +36,20 @@ module.exports = async function socleSmoke(port) {
     const me = await srv.connexion();
     verifier('connexion superadmin', me && me.ok === true);
 
+    // ── Le temps restant, et ce qui le repousse (BPMN P2) ──
+    // Un relevé « de fond » — celui des notifications, celui du temps restant —
+    // ne prolonge pas la session ; un geste, si.
+    await new Promise((r) => { setTimeout(r, 1500); });
+    await srv.appel('/api/notifications', { headers: { 'X-OASIS-Fond': '1' } });
+    const restant = await srv.appel('/api/session');
+    verifier('session : le relevé de fond ne prolonge pas',
+      restant.statut === 200 && restant.corps.restant_s < restant.corps.duree_s && restant.corps.restant_s > 0,
+      JSON.stringify(restant.corps));
+    const prolongee = await srv.appel('/api/session/prolonger', { method: 'POST' });
+    verifier('session : « Rester connecté » la prolonge',
+      prolongee.statut === 200 && prolongee.corps.restant_s === prolongee.corps.duree_s,
+      JSON.stringify(prolongee.corps));
+
     const modules = await srv.appel('/api/modules');
     verifier('catalogue des modules servi', modules.statut === 200 && Array.isArray(modules.corps));
     const installes = (modules.corps || []).filter((m) => m.installed).map((m) => m.code);

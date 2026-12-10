@@ -281,4 +281,7 @@ export const FR = {
     installee_ici: 'installée ici',
     desactivee: 'Désactivée',
     donnees_col: 'Données',
+    session_expire_titre: 'Votre session va expirer',
+    session_expire_texte: 'Sans activité, vous serez déconnecté dans {0}. Ce qui n\'est pas enregistré serait perdu.',
+    session_rester: 'Rester connecté',
 } as const;

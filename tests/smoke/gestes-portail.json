@@ -1,7 +1,7 @@
 {
- "releve": "2026-12-08",
- "gestesNommes": 86,
- "occurrences": 131,
+ "releve": "2026-12-10",
+ "gestesNommes": 87,
+ "occurrences": 132,
  "exerces": 68,
  "indecidables": 8,
  "gestes": [
@@ -185,7 +185,7 @@
   },
   {
    "fichier": "frontend/portail/demarrage.ts",
-   "ligne": 254,
+   "ligne": 257,
    "forme": "écouteur",
    "evenement": "click",
    "nom": "document.getElementById('sidebarNav'):click",
@@ -195,7 +195,7 @@
   },
   {
    "fichier": "frontend/portail/demarrage.ts",
-   "ligne": 260,
+   "ligne": 263,
    "forme": "écouteur",
    "evenement": "click",
    "nom": "document.getElementById('logoutBtn'):click",
@@ -205,7 +205,7 @@
   },
   {
    "fichier": "frontend/portail/demarrage.ts",
-   "ligne": 265,
+   "ligne": 268,
    "forme": "écouteur",
    "evenement": "click",
    "nom": "document.getElementById('notifBell'):click",
@@ -215,7 +215,7 @@
   },
   {
    "fichier": "frontend/portail/demarrage.ts",
-   "ligne": 282,
+   "ligne": 285,
    "forme": "écouteur",
    "evenement": "click",
    "nom": "document.getElementById('pwdSubmit'):click",
@@ -357,6 +357,16 @@
    "source": "saveReglement(${argEchappe(reglement)})",
    "nom": "saveReglement",
    "exerce": true
+  },
+  {
+   "fichier": "frontend/portail/expiration.ts",
+   "ligne": 80,
+   "forme": "écouteur",
+   "evenement": "click",
+   "nom": "f.querySelector('#expirationRester'):click",
+   "source": "f.querySelector('#expirationRester')?.addEventListener('click', () => { void rester(); });",
+   "id": "expirationRester",
+   "exerce": false
   },
   {
    "fichier": "frontend/portail/instances.ts",

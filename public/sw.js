@@ -117,9 +117,11 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(requete.url);
   if (url.origin !== self.location.origin) return; // rien de ce qui est ailleurs
 
-  // La sonde de santé et la politique de session disent l'état du serveur :
-  // les servir du cache reviendrait à répondre « tout va bien » hors réseau.
-  if (url.pathname === '/api/health' || url.pathname === '/api/politique-session') return;
+  // La sonde de santé, la politique de session et le temps restant à la
+  // session disent l'état du serveur : les servir du cache reviendrait à
+  // répondre « tout va bien » hors réseau — ou à annoncer une échéance passée.
+  if (url.pathname === '/api/health' || url.pathname === '/api/politique-session'
+    || url.pathname === '/api/session') return;
 
   if (requete.mode === 'navigate') {
     e.respondWith(reseauDAbord(requete, COQUILLE));

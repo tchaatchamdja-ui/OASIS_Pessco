@@ -608,6 +608,18 @@ async function annuaireDesComptes() {
   await auth.chargerSessions();
   verifier('sessions : rechargée depuis le magasin, elle le reconnaît de nouveau',
     (auth.getSession(jeton, { security: { sessionTimeoutMinutes: 60 } }) || {}).username === 'a@x.bj');
+  // Une lecture « de fond » ne repousse pas l'échéance (BPMN P2) : le relevé
+  // des notifications la repoussait, et un portail ouvert n'expirait jamais.
+  const soixante = { security: { sessionTimeoutMinutes: 60 } };
+  const ancienne = Date.now() - 50 * 60000;
+  auth.sessions.get(jeton).lastActivity = ancienne;
+  auth.getSession(jeton, soixante, { prolonger: false });
+  verifier('sessions : une lecture de fond ne prolonge pas, et le temps restant le dit',
+    auth.sessions.get(jeton).lastActivity === ancienne
+    && Math.abs(auth.restantSession(auth.sessions.get(jeton), soixante) - 600) <= 1,
+    String(auth.sessions.get(jeton).lastActivity - ancienne));
+  auth.getSession(jeton, soixante);
+  verifier('sessions : une requête ordinaire prolonge', auth.sessions.get(jeton).lastActivity > ancienne);
 }
 
 // ── 5 ter. L'historique des mots de passe ──
@@ -2065,10 +2077,10 @@ function refusEtConsole() {
 function tableDesSuites() {
   const { SUITES, choisir } = require('./suites');
 
-  // Trente-huit depuis le 8 décembre 2026 : la reprise après une session
-  // expirée (BPMN P2), dans un navigateur.
-  verifier('suites : la table en porte trente-huit, et chacune dit son nom, son port et son fichier',
-    SUITES.length === 38
+  // Trente-neuf depuis le 10 décembre 2026 : l'avertissement avant
+  // l'expiration de la session (BPMN P2), dans un navigateur.
+  verifier('suites : la table en porte trente-neuf, et chacune dit son nom, son port et son fichier',
+    SUITES.length === 39
     && SUITES.every((s) => typeof s.nom === 'string' && s.nom.length > 2
       && Number.isInteger(s.port) && typeof s.fichier === 'string'),
     `${SUITES.length} suites`);

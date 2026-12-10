@@ -110,8 +110,13 @@ const OUVERTES_AVANT_CHANGEMENT = new Set(['GET /api/me', 'POST /api/change-pass
 async function requireAuth(req, res, next) {
   const cfg = loadConfig();
   const token = parseCookies(req).oasis_session;
-  const session = auth.getSession(token, cfg);
+  // Une requête « de fond » — partie sans geste de l'agent — ne repousse pas
+  // l'échéance de la session : voir `getSession`. L'en-tête ne peut que la
+  // raccourcir, jamais l'allonger ; il n'y a rien à lui refuser.
+  const fond = req.oasisFond === true || req.get('X-OASIS-Fond') === '1';
+  const session = auth.getSession(token, cfg, { prolonger: !fond });
   if (!session) return res.status(401).json({ error: 'unauthenticated' });
+  req.oasisSession = session;
   // ── L'instantané, pris ici et une seule fois par requête ──
   //
   // Trois collections vivent en base et se lisent pourtant de façon synchrone :
@@ -336,6 +341,20 @@ app.post('/api/logout', requireAuth, asynchrone(async (req, res) => {
   res.setHeader('Set-Cookie', 'oasis_session=; HttpOnly; Path=/; Max-Age=0');
   res.json({ ok: true });
 }));
+
+// ── Le temps qui reste à la session (BPMN P2) ──
+// Le portail avertit l'agent avant l'expiration ; il lui faut l'échéance que
+// le serveur tient, non une estimation : l'agent travaille dans le cadre d'un
+// module, dont les requêtes prolongent la session sans que le portail les voie.
+// La lecture ne prolonge pas — sans quoi interroger empêcherait d'expirer —, et
+// « Rester connecté » est un geste, qui prolonge.
+const marquerFond = (req, res, next) => { req.oasisFond = true; next(); };
+const etatSession = (req) => ({
+  restant_s: auth.restantSession(req.oasisSession, req.cfg),
+  duree_s: Math.round(req.cfg.security.sessionTimeoutMinutes * 60),
+});
+app.get('/api/session', marquerFond, requireAuth, (req, res) => res.json(etatSession(req)));
+app.post('/api/session/prolonger', requireAuth, (req, res) => res.json(etatSession(req)));
 
 app.get('/api/me', requireAuth, (req, res) => {
   const aac = instances.aac(req.user, loadConfig);

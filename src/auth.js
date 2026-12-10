@@ -204,7 +204,14 @@ async function createSession(username, cfg) {
 // refusée — elle l'est déjà, en mémoire. Un échec de persistance part donc aux
 // traces : la session restera refusée ici, et sera refusée de nouveau au
 // prochain démarrage puisque son horodatage n'aura pas bougé.
-function getSession(token, cfg) {
+//
+// `prolonger: false` lit la session sans repousser son échéance. C'est le cas
+// des requêtes « de fond » — le relevé des notifications, la lecture du temps
+// restant — que le portail fait seul, sans geste de l'agent. Mesuré le
+// 10 décembre 2026 : délai réglé à une minute, une session relevée toutes les
+// vingt secondes répondait encore après quatre-vingt-deux, quand la session
+// témoin, laissée seule, était coupée. Un portail ouvert n'expirait jamais.
+function getSession(token, cfg, { prolonger = true } = {}) {
   if (!token || !sessions.has(token)) return null;
   const s = sessions.get(token);
   const timeoutMs = cfg.security.sessionTimeoutMinutes * 60 * 1000;
@@ -214,8 +221,14 @@ function getSession(token, cfg) {
       { detail: e.message }));
     return null;
   }
-  s.lastActivity = Date.now();
+  if (prolonger) s.lastActivity = Date.now();
   return s;
+}
+
+/** Les secondes qui restent à une session avant son expiration, sans la prolonger. */
+function restantSession(s, cfg) {
+  const timeoutMs = cfg.security.sessionTimeoutMinutes * 60 * 1000;
+  return Math.max(0, Math.ceil((timeoutMs - (Date.now() - s.lastActivity)) / 1000));
 }
 
 async function destroySession(token) {
@@ -380,6 +393,7 @@ module.exports = {
   publicUser,
   seedUsers,
   getSession,
+  restantSession,
   createSession,
   destroySession,
   chargerSessions,

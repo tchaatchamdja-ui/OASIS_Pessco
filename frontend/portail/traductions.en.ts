@@ -282,4 +282,7 @@ export const EN: Readonly<Record<Cle, string>> = {
     installee_ici: 'installed here',
     desactivee: 'Disabled',
     donnees_col: 'Data',
+    session_expire_titre: 'Your session is about to expire',
+    session_expire_texte: 'Without activity, you will be signed out in {0}. Anything not saved would be lost.',
+    session_rester: 'Stay signed in',
 };

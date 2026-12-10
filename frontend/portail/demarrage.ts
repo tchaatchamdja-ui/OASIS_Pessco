@@ -39,6 +39,7 @@ import { renderConfig } from './configuration';
 import { portailReinitialiserRecherche } from './barre';
 import { majBandeauInstance } from './instances';
 import { basculerPleinEcran, enregistrerVues, rouvrirModule } from './modules-hote';
+import { surveillerExpiration } from './expiration';
 import { poserLangue, t } from './traductions';
 import { fmtDate, reglesMotDePasse } from './outils';
 
@@ -162,7 +163,9 @@ interface Notification { id: number; message: string; ts: string }
 
 export async function rafraichirNotifications(): Promise<Notification[]> {
   try {
-    const res = await appel('/api/notifications');
+    // De fond : le relevé part sans geste de l'agent et ne prolonge donc pas la
+    // session. Il la prolongeait, et un portail ouvert n'expirait jamais.
+    const res = await appel('/api/notifications', { headers: { 'X-OASIS-Fond': '1' } });
     const notifs = (await res.json()) as Notification[];
     const nouvelles = notifs.filter((n) => n.id > dernierVu()).length;
     const pastille = document.getElementById('notifBadge');
@@ -330,6 +333,7 @@ export async function demarrer(): Promise<void> {
   if (!reprise || !(await rouvrirModule(reprise))) naviguer('home');
   void rafraichirNotifications();
   window.setInterval(() => { void rafraichirNotifications(); }, 60000);
+  surveillerExpiration();
 }
 
 export { moi };

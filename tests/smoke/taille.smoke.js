@@ -2594,7 +2594,12 @@ module.exports = async function tailleSmoke() {
     // correctif d'authentification (520665e : historique des mots de passe qui
     // retient, quatre contrôles) l'a franchie. Les deux sont des règles du
     // socle éprouvées sans serveur : c'est l'office de cette suite.
-    'unitaires.smoke.js': 2246,
+    // 2 246 → 2 360, les 9 et 10 décembre 2026 : deux courses du BPMN P3,
+    // chacune jouée dans un processus à part — la portée qui change entre le
+    // contrôle et l'écriture (dix contrôles, `portee-en-course.js`) et le
+    // journal du socle en panne après une écriture (trois, `journal-en-panne.js`).
+    // Les scénarios vivent dans leurs fichiers ; ici ne restent que les verdicts.
+    'unitaires.smoke.js': 2360,
     'ramp.smoke.js': 1447,
     // Franchi le 11 novembre 2026, au tour suivant la pose de ce garde : la
     // ronde de portée des notifications l'a mené de 995 à 1 174 lignes, et le

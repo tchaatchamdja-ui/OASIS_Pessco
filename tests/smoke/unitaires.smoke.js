@@ -1672,6 +1672,27 @@ function porteeEnCourse() {
     sortie.code === 403 && sortie.domaine === 'AIR', JSON.stringify(sortie));
 }
 
+// ── Le journal du socle en panne après une écriture de module (BPMN P3) ──
+//
+// Les modules inscrivent au journal du socle après avoir écrit. Un échec y
+// rendait 500 sur un acte écrit : l'agent recommençait, l'acte était doublé, et
+// aucun des deux journaux n'en gardait trace. Règle retenue : la réponse dit
+// l'acte, l'échec va aux traces d'erreur.
+function journalEnPanne() {
+  const { spawnSync } = require('child_process');
+  const env = { ...process.env };
+  delete env.DATABASE_URL;
+  const p = spawnSync(process.execPath, [path.join(__dirname, 'journal-en-panne.js')], { env, encoding: 'utf8' });
+  let r = {};
+  try { r = JSON.parse(p.stdout); } catch { r = { sortie: p.stdout, erreurs: p.stderr }; }
+  verifier('journal en panne : une création écrite répond 2xx, non 500',
+    r.code === 200 && !!r.id, JSON.stringify(r));
+  verifier('journal en panne : l’acte n’est écrit qu’une fois',
+    r.creees === 1, JSON.stringify(r));
+  verifier('journal en panne : l’échec du journal va aux traces d’erreur, avec l’acte',
+    /journal du socle non inscrit/.test(p.stderr || '') && (p.stderr || '').includes('PR_CREATE'), (p.stderr || '').slice(0, 300));
+}
+
 // ── Conservation : ce qui se purge, ce qui s'archive, ce qui ne bouge pas ──
 //
 // La purge efface pour de bon : elle ne s'éprouve pas dans le répertoire de
@@ -2315,6 +2336,7 @@ module.exports = async function unitairesSmoke() {
     require('./sauvegarde-script')();
     require('./magasin-illisible')();
     porteeEnCourse();
+    journalEnPanne();
     nommeurDeGestes();
     await baremeDeRisque();
     telechargements();

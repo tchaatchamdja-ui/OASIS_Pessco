@@ -22,6 +22,7 @@ déposer un dossier suffit, **aucun fichier du socle n'est à modifier**.
   "desc": { "fr": "…", "en": "…", "pt": "…" },
   "apiPrefixes": ["/api/m/profil-risque"],  // journalisés dans l'audit du module
   "auditModule": "PLAN",              // journal d'audit utilisé
+  "journalCompense": false,          // true : le module reçoit le journal du socle brut, qui lève, et défait lui-même l'acte si l'inscription échoue (Gestion des Droits) ; sinon un échec est tracé et la réponse dit l'acte
   "rightsModule": "PLAN",             // espace de privilèges utilisé
   "front": {                          // facultatif : entrée d'interface
     "key": "risques",                 // clé de super-menu

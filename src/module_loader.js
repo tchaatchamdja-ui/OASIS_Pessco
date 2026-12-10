@@ -38,6 +38,43 @@ function discover() {
     .sort((a, b) => (a.priority || 9) - (b.priority || 9) || String(a.code).localeCompare(String(b.code)));
 }
 
+// ── Le journal du socle, tel que les modules le reçoivent ──
+//
+// Dans les modules, `audit.log` vient **après** l'écriture : l'acte est fait
+// quand on l'inscrit. Un échec du journal levait jusque-là, et la route
+// répondait 500 sur un acte écrit. Mesuré le 10 décembre 2026 (BPMN P3) :
+// l'agent recommençait, l'évaluation était créée deux fois — et le journal du
+// module, qui n'inscrit que les réponses abouties, ne gardait trace d'aucune
+// des deux.
+//
+// Règle retenue par la maîtrise d'ouvrage : l'acte a eu lieu, la réponse le
+// dit. L'échec du journal du socle va aux traces d'erreur, avec de quoi
+// retrouver l'acte ; la réponse 2xx laisse le journal du module l'inscrire
+// dans sa propre chaîne. Le journal du socle garde un trou, signalé.
+//
+// Défaire l'acte — la compensation retenue pour les droits (P5) — aurait
+// demandé l'inverse de chacune des dix-huit transformations concernées. Un
+// module qui compense, lui, a besoin que l'échec lève : il le déclare par
+// `"journalCompense": true` dans son manifeste et reçoit le journal brut. C'est
+// le cas de la Gestion des Droits — l'envelopper lui faisait laisser posé un
+// privilège non journalisé (suite droits, campagne n° 130).
+function journalApresEcriture(audit) {
+  if (!audit || typeof audit.log !== 'function') return audit;
+  return {
+    ...audit,
+    log: async (user, action, details) => {
+      try {
+        return await audit.log(user, action, details);
+      } catch (e) {
+        trace.erreur('journal du socle non inscrit après une écriture de module', {
+          utilisateur: user || 'système', action, details: details || {}, detail: e.message,
+        });
+        return null;
+      }
+    },
+  };
+}
+
 // Monte tous les modules découverts : middleware d'audit sur leurs préfixes
 // d'API, puis `register`. Renvoie la liste des modules montés.
 function mount(app, deps, moduleAudit) {
@@ -78,7 +115,7 @@ function mount(app, deps, moduleAudit) {
       // Journal d'audit inaltérable sur les mutations de chaque préfixe déclaré
       if (moduleAudit && m.auditModule) app.use(prefix, moduleAudit.middleware(chaineDe(m), prefix));
     });
-    impl.register(app, deps);
+    impl.register(app, m.journalCompense ? deps : { ...deps, audit: journalApresEcriture(deps.audit) });
     montes.push({ ...m, impl });
   });
 
@@ -175,4 +212,4 @@ function superMenus(montes) {
     }));
 }
 
-module.exports = { mount, seedAll, catalogue, superMenus, cartesPortail };
+module.exports = { mount, seedAll, catalogue, superMenus, cartesPortail, journalApresEcriture };

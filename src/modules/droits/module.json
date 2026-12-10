@@ -19,6 +19,7 @@
   ],
   "auditModule": "PLAN",
   "auditSelonModule": true,
+  "journalCompense": true,
   "rightsModule": "PLAN",
   "front": {
     "key": "droits",

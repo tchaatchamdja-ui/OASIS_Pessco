@@ -979,6 +979,18 @@ module.exports = async function rampSmoke(port) {
       method: 'POST', body: JSON.stringify({ filtres: {} }),
     });
     verifier('export des écarts servi', exportEcarts.statut === 200);
+    // Un export est un POST qui ne crée rien. Le journal du module l'inscrivait
+    // « Création » : 67 entrées ainsi dans le journal de travail au 10 décembre
+    // 2026 (BPMN P3). Le fichier part par `res.send`, et l'entrée s'inscrit
+    // après lui : on la laisse arriver.
+    let exportInscrit = null;
+    for (let essai = 0; essai < 20 && !exportInscrit; essai += 1) {
+      const entrees = ((await srv.appel('/api/m/droits/RAMP/audit?limit=20')).corps || {}).entries || [];
+      exportInscrit = entrees.find((e) => (e.details || {}).url === `${M}/ecarts/export-xlsx`);
+      if (!exportInscrit) await new Promise((ok) => setTimeout(ok, 50));
+    }
+    verifier('journal du module : un export est inscrit « Export », non « Création »',
+      !!exportInscrit && exportInscrit.action === 'EXPORT', JSON.stringify(exportInscrit && { action: exportInscrit.action, url: exportInscrit.details.url }));
     verifier('modèle d’import servi', (await srv.appel(`${M}/import/modele`)).statut === 200);
     verifier('export d’une famille de paramètres servi',
       (await srv.appel(`${M}/parametres/export-xlsx`, {

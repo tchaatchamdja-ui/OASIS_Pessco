@@ -36,6 +36,7 @@ const ACTIONS = {
   AMENDEMENT: 'Amendement',
   REEVALUATION: 'Réévaluation',
   IMPORT: 'Import',
+  EXPORT: 'Export',
   SYNCHRONISATION: 'Synchronisation',
   DROITS: 'Modification des droits',
 };
@@ -51,6 +52,11 @@ const PATH_ACTIONS = [
   [/\/amender|\/annuler-amendement/i, 'AMENDEMENT'],
   [/\/reevaluer/i, 'REEVALUATION'],
   [/\/import/i, 'IMPORT'],
+  // Un export est un POST — les filtres voyagent dans le corps — qui ne crée
+  // rien. Il s'inscrivait « Création » : 67 entrées ainsi au journal de travail
+  // le 10 décembre 2026 (BPMN P3). Il reste inscrit, parce qu'une extraction
+  // de données d'une autorité se trace ; mais pour ce qu'elle est.
+  [/\/export/i, 'EXPORT'],
   [/\/sync|\/apply-sync/i, 'SYNCHRONISATION'],
   [/\/m\/droits\//i, 'DROITS'],
 ];

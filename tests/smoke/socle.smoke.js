@@ -333,6 +333,7 @@ module.exports = async function socleSmoke(port) {
       nomEtrange.statut === 400, `statut ${nomEtrange.statut}`);
 
     await connexionDansUneInstanceEnSommeil(srv, boite);
+    await regionalDansUneInstanceEnSommeil(srv);
     await sessionSuitLEtatDuCompte(srv, boite);
     await refusDeNavigationEnPage(srv);
   } finally {
@@ -394,6 +395,56 @@ async function connexionDansUneInstanceEnSommeil(srv, boite) {
     !siennes.some((e) => e.action === 'LOGIN')
     && siennes.some((e) => e.action === 'LOGIN_ECHEC' && (e.details || {}).motif === 'instance_desactivee'),
     siennes.map((e) => `${e.action}:${JSON.stringify(e.details || {})}`).join(' · ').slice(0, 160));
+}
+
+// ── Le régional et l'instance qu'il regarde, mise en sommeil ou supprimée ──
+// Mesuré le 10 décembre 2026 : le super-administrateur régional qui désactive
+// l'instance qu'il regarde y écrivait encore (200), puis ne pouvait plus se
+// reconnecter (403 `instance_desactivee`) — seul régional, plus personne ne
+// pouvait la réactiver. Une instance en sommeil, ou retirée, ne se regarde
+// plus : le choix revient à l'instance locale, qui ne se désactive pas.
+async function regionalDansUneInstanceEnSommeil(srv) {
+  const NOM = 'Essai veille régionale';
+  const TYPE = 'Niveau essai veille régionale';
+  const vue = async () => (((await srv.appel('/api/me')).corps || {}).instance_vue || {});
+  await srv.appel('/api/instances', { method: 'POST', body: JSON.stringify({ nom: NOM }) });
+  const prise = await srv.appel('/api/instance', { method: 'PUT', body: JSON.stringify({ instance: NOM }) });
+  const veille = await srv.appel(`/api/instances/${encodeURIComponent(NOM)}/activite`, { method: 'PUT', body: '{}' });
+  const v = await vue();
+  verifier('régional : l’instance qu’il regardait mise en sommeil, il regarde de nouveau l’instance locale',
+    prise.statut === 200 && veille.statut === 200 && veille.corps.active === false
+    && !!v.locale && v.courante === v.locale,
+    JSON.stringify({ prise: prise.statut, veille: veille.statut, locale: v.locale, courante: v.courante }));
+
+  // L'onglet qui la montrait encore la déclare : refusé, rien n'est écrit.
+  const ecrit = await srv.appel('/api/referentiels/organisation_levels', {
+    method: 'POST', body: JSON.stringify({ type: TYPE, ordre: 9 }),
+    headers: { 'X-OASIS-Instance': encodeURIComponent(NOM) },
+  });
+  const niveaux = (((await srv.donnees('referentiels')) || {}).organisation_levels || [])
+    .filter((n) => n && n.type === TYPE);
+  verifier('régional : rien ne s’écrit plus dans l’instance en sommeil (409)',
+    ecrit.statut === 409 && ecrit.corps.error === 'instance_changee' && niveaux.length === 0,
+    JSON.stringify({ statut: ecrit.statut, corps: ecrit.corps, niveaux: niveaux.map((n) => n.instance) }).slice(0, 160));
+
+  // Il se reconnecte : la porte ne se ferme pas sur le seul compte qui peut la
+  // rouvrir. La nouvelle session remplace l'ancienne dans le harnais.
+  const re = await srv.appel('/api/login', {
+    method: 'POST', body: JSON.stringify({ username: 'superadmin@anac.bj', password: 'Aerosup@2026!Uemoa' }),
+  });
+  const reveil = await srv.appel(`/api/instances/${encodeURIComponent(NOM)}/activite`, { method: 'PUT', body: '{}' });
+  verifier('régional : il se reconnecte, et peut réveiller l’instance',
+    re.statut === 200 && reveil.statut === 200 && reveil.corps.active === true,
+    JSON.stringify({ connexion: [re.statut, (re.corps || {}).error], reveil: reveil.statut }));
+
+  // Retirée du dispositif, elle ne se regarde plus davantage : `supprimer`
+  // rend au régional la vue régionale.
+  const reprise = await srv.appel('/api/instance', { method: 'PUT', body: JSON.stringify({ instance: NOM }) });
+  const retrait = await srv.appel(`/api/instances/${encodeURIComponent(NOM)}`, { method: 'DELETE' });
+  const v2 = await vue();
+  verifier('régional : l’instance qu’il regardait supprimée, il ne la regarde plus',
+    reprise.statut === 200 && retrait.statut === 200 && v2.courante !== NOM,
+    JSON.stringify({ reprise: reprise.statut, retrait: [retrait.statut, retrait.corps.error], courante: v2.courante }));
 }
 
 // ── Date du calendrier local ──

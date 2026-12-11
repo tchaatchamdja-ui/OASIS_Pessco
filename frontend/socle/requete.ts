@@ -62,6 +62,53 @@ export function sessionPerdue(): void {
   // Le portail écrit le compte à son démarrage (`CLE_COMPTE`) : le socle n'en
   // sait rien d'autre, et un module n'a pas à le lui dire.
 export const CLE_COMPTE = 'oasis_compte';
+
+// ── L'instance que l'onglet montre (BPMN P4) ──
+//
+// Le choix de l'instance vaut pour le compte : un onglet qui en change en
+// change pour tous. Un autre onglet, resté sur la précédente, écrivait donc
+// dans la nouvelle sans le savoir — mesuré le 10 décembre 2026 : l'onglet qui
+// montrait le Bénin a créé un niveau d'organisation au Togo (200). Le portail
+// note ici, à son démarrage, l'instance qu'il montre ; chaque écriture la
+// déclare, et le serveur refuse celle qui ne correspond plus (409
+// `instance_changee`). `sessionStorage` est celui de l'onglet, partagé avec le
+// cadre du module : chaque onglet a le sien.
+export const CLE_INSTANCE = 'oasis_instance';
+const LECTURES: readonly string[] = ['GET', 'HEAD', 'OPTIONS'];
+function instanceDeclaree(): string | null {
+  try {
+    const brut = sessionStorage.getItem(CLE_INSTANCE);
+    if (brut === null) return null;
+    const v = JSON.parse(brut) as unknown;
+    if (typeof v !== 'string') return null;
+    // Vide : la vue régionale. L'en-tête ne porte que de l'ASCII.
+    return v ? encodeURIComponent(v) : '~';
+  } catch {
+    return null;
+  }
+}
+// Un changement d'instance réussi — par le portail ou par la barre d'un
+// module — est désormais ce que l'onglet regarde : la réponse est lue avant
+// d'être rendue, pour que le rechargement qui suit déclare déjà la nouvelle.
+const CHANGEMENT_D_INSTANCE = /^\/api\/(m\/[\w-]+\/)?instance$/;
+function suivreLeChangement(entree: RequestInfo | URL, methode: string, envoi: Promise<Response>): Promise<Response> {
+  if (methode.toUpperCase() !== 'PUT') return envoi;
+  let chemin = '';
+  try {
+    chemin = new URL(entree instanceof Request ? entree.url : String(entree), location.href).pathname;
+  } catch {
+    return envoi;
+  }
+  if (!CHANGEMENT_D_INSTANCE.test(chemin)) return envoi;
+  return envoi.then(async (reponse) => {
+    if (!reponse.ok) return reponse;
+    try {
+      const d = await reponse.clone().json() as { instance?: unknown } | null;
+      if (d && typeof d.instance === 'string') sessionStorage.setItem(CLE_INSTANCE, JSON.stringify(d.instance));
+    } catch { /* réponse illisible : l'onglet garde ce qu'il déclarait */ }
+    return reponse;
+  });
+}
 const CLE_REPRISE = 'oasis_reprise';
 // Au-delà, la page d'hier n'est plus une reprise mais une surprise.
 const REPRISE_VALIDE_MS = 8 * 3600 * 1000;
@@ -162,25 +209,29 @@ export function marquer(): boolean {
     if (!versApplication(entree)) return fetchOrigine(entree, options);
 
     // Requête décrite par un objet Request : on le recrée avec l'en-tête.
+    const instance = instanceDeclaree();
     if (entree instanceof Request && !options) {
       const requete = new Request(entree, {});
       requete.headers.set('X-OASIS-Request', '1');
-      return fetchOrigine(requete);
+      if (instance && !LECTURES.includes(requete.method.toUpperCase())) requete.headers.set('X-OASIS-Instance', instance);
+      return suivreLeChangement(requete, requete.method, fetchOrigine(requete));
     }
 
     const o: RequestInit = { ...(options || {}) };
     const entetes = new Headers(o.headers || {});
     entetes.set('X-OASIS-Request', '1');
+    if (instance && !LECTURES.includes(String(o.method || 'GET').toUpperCase())) entetes.set('X-OASIS-Instance', instance);
     o.headers = entetes;
 
     const cle = cleEcriture(entree, o);
-    if (!cle) return fetchOrigine(entree, o);
+    const methode = String(o.method || 'GET');
+    if (!cle) return suivreLeChangement(entree, methode, fetchOrigine(entree, o));
     if (!enRoute.has(cle)) {
       const envoi = fetchOrigine(entree, o);
       enRoute.set(cle, envoi);
       const liberer = () => { if (enRoute.get(cle) === envoi) enRoute.delete(cle); };
       envoi.then(liberer, liberer);
     }
-    return (enRoute.get(cle) as Promise<Response>).then((reponse) => reponse.clone());
+    return suivreLeChangement(entree, methode, (enRoute.get(cle) as Promise<Response>).then((reponse) => reponse.clone()));
   };
   }

@@ -135,6 +135,7 @@ const ERREURS: Readonly<Record<string, readonly [string, string, string]>> = {
   instance_inconnue: ['Instance inconnue.', 'Unknown instance.', 'Instância desconhecida.'],
   instance_locale: ['Action impossible sur l’instance locale.', 'Action not possible on the local instance.', 'Ação impossível na instância local.'],
   instance_desactivee: ['Cette instance est désactivée.', 'This instance is disabled.', 'Esta instância está desativada.'],
+  instance_changee: ['L’instance regardée a changé dans un autre onglet : rien n’a été enregistré. Rechargez la page.', 'The instance in view was changed in another tab: nothing was saved. Reload the page.', 'A instância visualizada mudou noutro separador: nada foi guardado. Recarregue a página.'],
   instance_non_vide: ['Cette instance porte encore des données.', 'This instance still holds data.', 'Esta instância ainda tem dados.'],
   unknown_collection: ['Collection inconnue.', 'Unknown collection.', 'Coleção desconhecida.'],
   unknown_module: ['Module inconnu.', 'Unknown module.', 'Módulo desconhecido.'],

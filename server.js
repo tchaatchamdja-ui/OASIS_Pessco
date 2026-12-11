@@ -106,6 +106,10 @@ function parseCookies(req) {
 }
 
 const OUVERTES_AVANT_CHANGEMENT = new Set(['GET /api/me', 'POST /api/change-password', 'POST /api/logout']);
+const LECTURES = new Set(['GET', 'HEAD', 'OPTIONS']);
+const LIBRES_D_INSTANCE = new Set(['PUT /api/instance', 'POST /api/logout', 'POST /api/session/prolonger', 'POST /api/change-password']);
+// Changer d'instance depuis la barre d'un module, c'est le même geste.
+const CHANGEMENT_D_INSTANCE = /^PUT \/api\/m\/[\w-]+\/instance$/;
 
 async function requireAuth(req, res, next) {
   const cfg = loadConfig();
@@ -144,6 +148,25 @@ async function requireAuth(req, res, next) {
   // l'API (BPMN S2).
   if (user.mustChange && !OUVERTES_AVANT_CHANGEMENT.has(`${req.method} ${req.baseUrl || ''}${req.path}`)) {
     return res.status(403).json({ error: 'mot_de_passe_a_changer' });
+  }
+  // ── L'onglet écrit dans l'instance qu'il montre (BPMN P4) ──
+  // Le choix de l'instance vaut pour le compte : un onglet qui en change en
+  // change pour tous. Mesuré le 10 décembre 2026 : l'onglet resté sur le Bénin
+  // a créé un niveau d'organisation au Togo, qu'un autre onglet venait de
+  // prendre (200). Chaque écriture déclare désormais l'instance que son onglet
+  // montre (`X-OASIS-Instance`, posé par `requete.ts`) ; si ce n'est plus celle
+  // du compte, rien n'est écrit. Seul le régional a un choix qui bouge ; sans
+  // en-tête — un appel hors des pages —, rien n'est vérifié, comme avant.
+  // Changer d'instance, se déconnecter, rester connecté, changer son mot de
+  // passe : des gestes que l'onglet en retard doit pouvoir faire.
+  const declaree = req.get('X-OASIS-Instance');
+  if (declaree !== undefined && !LECTURES.has(req.method) && instances.estRegional(user)
+    && !LIBRES_D_INSTANCE.has(`${req.method} ${req.baseUrl || ''}${req.path}`)
+    && !CHANGEMENT_D_INSTANCE.test(`${req.method} ${req.baseUrl || ''}${req.path}`)) {
+    let vue = null;
+    try { vue = declaree === '~' ? '' : decodeURIComponent(declaree); } catch { vue = null; }
+    const courante = instances.courante(user, loadConfig);
+    if (vue !== courante) return res.status(409).json({ error: 'instance_changee', instance: courante });
   }
   req.user = user;
   req.cfg = cfg;

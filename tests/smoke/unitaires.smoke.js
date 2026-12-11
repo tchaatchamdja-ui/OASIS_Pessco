@@ -2077,10 +2077,11 @@ function refusEtConsole() {
 function tableDesSuites() {
   const { SUITES, choisir } = require('./suites');
 
-  // Trente-neuf depuis le 10 décembre 2026 : l'avertissement avant
-  // l'expiration de la session (BPMN P2), dans un navigateur.
-  verifier('suites : la table en porte trente-neuf, et chacune dit son nom, son port et son fichier',
-    SUITES.length === 39
+  // Quarante depuis le 10 décembre 2026 : l'avertissement avant l'expiration
+  // de la session (BPMN P2), et deux onglets d'un même compte (P4), dans un
+  // navigateur.
+  verifier('suites : la table en porte quarante, et chacune dit son nom, son port et son fichier',
+    SUITES.length === 40
     && SUITES.every((s) => typeof s.nom === 'string' && s.nom.length > 2
       && Number.isInteger(s.port) && typeof s.fichier === 'string'),
     `${SUITES.length} suites`);

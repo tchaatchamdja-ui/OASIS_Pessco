@@ -18,7 +18,7 @@
 // l'hôte des modules, l'échappement et le retour à la connexion du socle. Et
 // **l'appel d'API n'est plus emprunté du tout** — voir `appel()`.
 import { messageErreur } from '../socle/commun';
-import { CLE_COMPTE, reprendreLaPlace, sessionPerdue } from '../socle/requete';
+import { CLE_COMPTE, CLE_INSTANCE, reprendreLaPlace, sessionPerdue } from '../socle/requete';
 import { escapeHtml, showToast } from '../socle/utils';
 import {
   dernierVu, marque, moi, poserDernierVu, poserMoi, poserVue, vueCourante, vues, type Moi,
@@ -330,6 +330,13 @@ export async function demarrer(): Promise<void> {
   const compte = moi()?.user.username ?? '';
   const reprise = reprendreLaPlace(compte);
   try { sessionStorage.setItem(CLE_COMPTE, compte); } catch { /* stockage fermé : pas de reprise */ }
+  // L'instance que cet onglet montre : chaque écriture la déclarera, et le
+  // serveur refusera celle qu'un autre onglet aurait rendue fausse (BPMN P4).
+  const vue = moi()?.instance_vue;
+  try {
+    if (vue && typeof vue.courante === 'string') sessionStorage.setItem(CLE_INSTANCE, JSON.stringify(vue.courante));
+    else sessionStorage.removeItem(CLE_INSTANCE);
+  } catch { /* stockage fermé : les écritures ne déclarent rien, comme avant */ }
   if (!reprise || !(await rouvrirModule(reprise))) naviguer('home');
   void rafraichirNotifications();
   window.setInterval(() => { void rafraichirNotifications(); }, 60000);

@@ -143,6 +143,8 @@ const SUITES = [
   { nom: 'reprise-navigateur', port: 4823, fichier: './reprise.navigateur.smoke' },
   // L'avertissement avant l'expiration de la session, et l'échéance tenue (BPMN P2).
   { nom: 'expiration-navigateur', port: 4824, fichier: './expiration.navigateur.smoke' },
+  // Deux onglets d'un même compte régional, et l'instance que chacun montre (BPMN P4).
+  { nom: 'onglets-navigateur', port: 4825, fichier: './onglets.navigateur.smoke' },
 ];
 
 // ── Choisir une suite par son nom : l'exact l'emporte ──

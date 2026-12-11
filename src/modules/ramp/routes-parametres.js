@@ -122,6 +122,8 @@ module.exports = function register(app, deps, M) {
     if (demandee && !instances.liste(loadConfig).includes(demandee)) {
       return inconnu(res, 'instance');
     }
+    // En sommeil, elle ne se prend pas — pas plus qu'en barre du portail.
+    if (!instances.estActive(demandee)) return res.status(400).json({ error: 'instance_desactivee' });
     instances.definir(reel.username, demandee);
     return res.json({ status: 'ok', instance: demandee });
   }));

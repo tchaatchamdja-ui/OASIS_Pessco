@@ -108,10 +108,19 @@ const choix = () => (store.load('instances', {}) || {}).choix || {};
 // Instance retenue par un compte. Aucun choix enregistré : l'instance locale —
 // c'est chez elle que l'on travaille, et c'est ce que les écrans montraient
 // déjà. Un choix enregistré vide est la vue régionale, demandée expressément.
+//
+// Une instance mise en sommeil ou retirée ne se regarde plus : le choix qui la
+// visait revient à l'instance locale, qui ne se désactive ni ne se retire.
+// Mesuré le 10 décembre 2026 : le régional qui désactivait l'instance qu'il
+// regardait y écrivait encore (200), puis ne pouvait plus se reconnecter
+// (403 `instance_desactivee`) — seul régional, plus personne ne la réveillait.
+// Le choix enregistré n'est pas réécrit : il est lu tel qu'il vaut.
 function choisie(username, loadConfig) {
   const tous = choix();
   if (!Object.prototype.hasOwnProperty.call(tous, username)) return locale(loadConfig);
-  return String(tous[username] || '');
+  const v = String(tous[username] || '');
+  if (v && (!estActive(v) || !liste(loadConfig).includes(v))) return locale(loadConfig);
+  return v;
 }
 
 // ── Deux portées de super-administration ──

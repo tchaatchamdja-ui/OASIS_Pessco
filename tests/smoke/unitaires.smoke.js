@@ -1537,7 +1537,7 @@ function verrouDuRepertoire() {
     // Deux conteneurs sur un même volume : rien ici ne peut vérifier l'autre.
     fs.writeFileSync(chemin, JSON.stringify({ pid: 1234, machine: 'autre-machine', debut: 'x' }));
     const etranger = prise(bac);
-    verifier('verrou : celui d’une autre machine est refusé, faute de pouvoir le vérifier',
+    verifier('verrou : celui d’une autre machine, sans battement, est refusé faute de pouvoir le vérifier',
       etranger.e && etranger.e.code === 'VERROU_ETRANGER', etranger.e && etranger.e.code);
 
     process.env.OASIS_VERROU = '0';
@@ -1592,6 +1592,84 @@ async function verrouEnCourse() {
     }
     verifier(`verrou en course (${cas === 'perime' ? 'verrou périmé' : 'répertoire neuf'}) : ${N === 16 ? 'seize' : 'huit'} démarrages simultanés, un seul tenant à chaque tour`,
       tenants.every((n) => n === 1), `tenants par tour : ${tenants.join(' ')}`);
+  }
+}
+
+// ── Le battement : un conteneur recréé, deux conteneurs vivants (BPMN P6) ──
+//
+// Mesuré le 11 décembre 2026 : le verrou d'une autre machine était refusé sans
+// fin, fût-il inerte depuis une heure — un conteneur recréé après un arrêt
+// brutal ne redémarrait qu'à la main. Et dans un conteneur recréé sous le même
+// nom, où Node tourne en PID 1, le verrou de la vie précédente portait notre
+// propre numéro : « tenu », à chaque redémarrage.
+async function verrouQuiBat() {
+  const { spawn } = require('child_process');
+  const verrou = require('../../src/verrou');
+  const bac = fs.mkdtempSync(path.join(os.tmpdir(), 'oasis-battement-'));
+  const chemin = path.join(bac, verrou.NOM);
+  const prise = () => { try { return { v: verrou.prendre(bac) }; } catch (e) { return { e }; } };
+  const lu = () => { try { return JSON.parse(fs.readFileSync(chemin, 'utf-8')); } catch { return null; } };
+  const enfants = [];
+  const lancer = (code) => {
+    const p = spawn(process.execPath, ['-e', code], { env: { ...process.env, OASIS_VERROU: '' } });
+    enfants.push(p);
+    return p;
+  };
+  const attendre = (ms) => new Promise((ok) => { setTimeout(ok, ms); });
+  try {
+    fs.writeFileSync(chemin, JSON.stringify({ pid: process.pid, machine: os.hostname(), debut: 'vie précédente' }));
+    const soi = prise();
+    verifier('verrou : laissé sous notre propre numéro par une vie précédente, il est repris',
+      !!(soi.v && soi.v.repris && soi.v.repris.debut === 'vie précédente'), soi.e && soi.e.code);
+    verifier('verrou : il déclare son battement', verrou.BATTEMENT_MS > 0 && (lu() || {}).battement === verrou.BATTEMENT_MS,
+      JSON.stringify(lu()));
+    if (soi.v) soi.v.relacher();
+
+    // Le conteneur d'hier, mort : son verrou ne bat plus depuis une heure.
+    fs.writeFileSync(chemin, JSON.stringify({ pid: 1, machine: 'conteneur-ancien', debut: 'x', battement: 100 }));
+    const vieux = (Date.now() - 3600e3) / 1000;
+    fs.utimesSync(chemin, vieux, vieux);
+    const t0 = Date.now();
+    const recree = prise();
+    const duree = Date.now() - t0;
+    verifier('verrou : celui d’une autre machine qui ne bat plus est repris, après trois battements observés',
+      !!(recree.v && recree.v.etranger === true && recree.v.repris.machine === 'conteneur-ancien') && duree >= 300,
+      `${recree.e ? recree.e.code : 'pris'} en ${duree} ms`);
+    if (recree.v) recree.v.relacher();
+
+    // Un second conteneur, vivant, sur le même volume : son verrou bat.
+    fs.writeFileSync(chemin, JSON.stringify({ pid: 1, machine: 'conteneur-vivant', debut: 'x', battement: 100 }));
+    lancer(`const fs = require('fs'); setInterval(() => { const d = new Date(); try { fs.utimesSync(${JSON.stringify(chemin)}, d, d); } catch {} }, 40); setTimeout(() => process.exit(0), 8000);`);
+    await attendre(300);
+    const ailleurs = prise();
+    verifier('verrou : celui d’une autre machine qui bat encore est refusé',
+      !!(ailleurs.e && ailleurs.e.code === 'VERROU_ETRANGER' && /bat encore/.test(ailleurs.e.message)),
+      ailleurs.v ? 'pris' : ailleurs.e && ailleurs.e.code);
+    if (ailleurs.v) ailleurs.v.relacher();
+    enfants.forEach((p) => p.kill());
+    await attendre(100);
+    fs.rmSync(chemin, { force: true });
+
+    // Le tenant bat, et sait quand il a perdu son verrou.
+    const tenant = lancer(`const v = require(${JSON.stringify(path.join(__dirname, '../../src/verrou'))});
+      v.poserEtTenir(${JSON.stringify(bac)}, { battementMs: 50, perdu: (t) => { process.stdout.write('PERDU ' + (t && t.machine) + '\\n'); process.exit(3); } });
+      process.stdout.write('PRIS\\n'); setTimeout(() => {}, 8000);`);
+    let sortie = '';
+    tenant.stdout.on('data', (b) => { sortie += b; });
+    const fin = new Promise((ok) => { tenant.on('exit', (c) => ok(c)); });
+    for (let i = 0; i < 100 && !sortie.includes('PRIS'); i += 1) await attendre(20);
+    const d1 = fs.existsSync(chemin) ? fs.statSync(chemin).mtimeMs : null;
+    await attendre(250);
+    const d2 = fs.existsSync(chemin) ? fs.statSync(chemin).mtimeMs : null;
+    verifier('verrou : le tenant bat — la date de son verrou avance', d1 !== null && d2 !== null && d2 > d1,
+      JSON.stringify({ sortie: sortie.trim(), d1, d2 }));
+    fs.writeFileSync(chemin, JSON.stringify({ pid: 2, machine: 'intrus', debut: 'x', battement: 50 }));
+    const code = await Promise.race([fin, attendre(3000).then(() => 'toujours là')]);
+    verifier('verrou : le tenant qui a perdu son verrou le sait, et s’arrête',
+      code === 3 && /PERDU intrus/.test(sortie), JSON.stringify({ code, sortie: sortie.trim() }));
+  } finally {
+    enfants.forEach((p) => { try { p.kill(); } catch { /* déjà sorti */ } });
+    fs.rmSync(bac, { recursive: true, force: true });
   }
 }
 
@@ -2334,6 +2412,7 @@ module.exports = async function unitairesSmoke() {
     releveFige();
     verrouDuRepertoire();
     await verrouEnCourse();
+    await verrouQuiBat();
     await vecteursDeMigration();
     conservation();
     barreDeRamp();

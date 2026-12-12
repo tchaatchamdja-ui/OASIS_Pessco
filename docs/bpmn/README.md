@@ -107,7 +107,7 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
 | [lu] | Pas de reprise après reconnexion : ~~la page~~ (corrigé, 8 décembre) et la saisie sont perdues | P2 |
 | ~~[lu]~~ corrigé | Aucun avertissement avant l'expiration ; un portail ouvert n'expirait jamais, son relevé des notifications prolongeant la session (mesuré et corrigé, 10 décembre) | P2 |
 | ~~[lu]~~ corrigé | Le 401 d'un téléchargement par navigation sort en JSON brut : `requireAuth` précède `pageDeRefus` | P8 |
-| [lu] | ~~Reprise d'un verrou périmé non atomique ; verrou vide lu comme périmé~~ (corrigés, 8 décembre) ; conteneur recréé refusé | P6 |
+| ~~[lu]~~ corrigé | ~~Reprise d'un verrou périmé non atomique ; verrou vide lu comme périmé~~ (corrigés, 8 décembre) ; ~~conteneur recréé refusé~~ (battement du verrou — mesuré et corrigé, 11 décembre) | P6 |
 | [lu] | ~~Choix d'instance par compte, non par session~~ (gardé par compte ; l'onglet en retard ne peut plus écrire dans l'instance qu'un autre a prise — mesuré et corrigé, 10 décembre) ; ~~instance regardée mise en sommeil : écriture possible, régional enfermé dehors~~ (mesuré et corrigé, 10 décembre) ; `instances` hors de la base | P4 |
 | ~~[lu]~~ corrigé | Messages du module sans contrôle d'origine, cible `'*'` | P7 |
 | ~~[lu]~~ corrigé | Registre des modules en échec lu comme vide — l'accueil du portail ne s'affichait pas | P7 |

@@ -1253,10 +1253,20 @@ app.use(async (err, req, res, next) => {
 // répertoire s'effacent l'un l'autre en silence. C'est la condition qui rend
 // les fichiers acceptables ; elle était tacite, elle est désormais tenue.
 try {
-  const v = verrou.poserEtTenir(DATA_DIR_SONDE);
+  const v = verrou.poserEtTenir(DATA_DIR_SONDE, {
+    // Le verrou n'est plus le nôtre : un autre démarrage nous a crus morts et
+    // sert le même répertoire. Continuer, c'est s'effacer l'un l'autre.
+    perdu: (tenant) => {
+      trace.erreur('verrou du répertoire de données perdu — un autre processus le tient ; arrêt',
+        { repertoire: DATA_DIR_SONDE, tenant: tenant ? `${tenant.pid}@${tenant.machine}` : null });
+      process.exit(1);
+    },
+  });
   if (v.repris) {
-    trace.alerte('verrou périmé repris — le processus précédent s’est arrêté brutalement',
-      { precedent: v.repris.pid, depuis: v.repris.debut });
+    trace.alerte(v.etranger
+      ? 'verrou d’une autre machine repris — il ne battait plus : conteneur recréé après un arrêt brutal'
+      : 'verrou périmé repris — le processus précédent s’est arrêté brutalement',
+    { precedent: v.repris.pid, machine: v.repris.machine, depuis: v.repris.debut });
   }
   if (v.leve) trace.alerte('verrou du répertoire de données levé par OASIS_VERROU=0');
 } catch (e) {

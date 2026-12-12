@@ -247,7 +247,10 @@ refuse de démarrer si un autre le tient.
 | Répertoire libre | Le verrou se pose, le serveur démarre. |
 | Un processus vivant le tient, même machine | **Démarrage refusé**, avec le `ps -p` qui le retrouve. |
 | Verrou laissé par un arrêt brutal | Repris, le démarrage se poursuit ; une alerte le signale. |
-| Verrou d'une autre machine | **Démarrage refusé** : rien ici ne peut savoir si ce processus vit. C'est le cas de deux conteneurs sur un même volume — n'en servir qu'un. |
+| Verrou d'une autre machine qui **bat** encore | **Démarrage refusé**, après une observation de trois battements (une minute) : son processus vit. C'est le cas de deux conteneurs sur un même volume — n'en servir qu'un. |
+| Verrou d'une autre machine qui ne bat plus | Repris après la même minute d'observation ; une alerte le signale. C'est le conteneur recréé après un arrêt brutal. |
+| Verrou d'une autre machine sans battement (posé par une version antérieure) | **Démarrage refusé** : rien ne dit qu'il est mort. |
+| Le tenant perd son verrou (repris par un démarrage qui l'a cru mort) | Il le voit au battement suivant, le trace en erreur et **s'arrête**. |
 
 Sur Render, un service à disque ne tourne qu'en une instance : la contrainte est
 tenue par la plateforme, et le verrou ne fait que la rendre visible.
@@ -448,7 +451,8 @@ d'esbuild, de TypeScript et de React — ce téléchargement pèse plus que tout
 | `429` à la connexion | Plus de 20 tentatives en 15 minutes depuis une IP | Attendre le délai indiqué par `Retry-After` |
 | Impossible de se connecter | Mot de passe d'amorçage inconnu après un réveil | Définir `OASIS_SEED_PASSWORD`, ou lire les journaux du démarrage |
 | « démarrage refusé — le répertoire de données est déjà servi » | Un autre processus tient le répertoire | Le message donne le `ps -p` qui le retrouve ; l'arrêter, ou servir un autre répertoire (`OASIS_DATA_DIR`) |
-| « le répertoire de données porte un verrou posé par … » | Verrou d'une autre machine — deux conteneurs sur un volume partagé | N'en servir qu'un. Si c'est un reste, effacer `.verrou` dans le répertoire de données |
+| « le répertoire de données porte un verrou posé par … » | Verrou d'une autre machine qui bat encore — deux conteneurs sur un volume partagé ; ou verrou sans battement d'une version antérieure | N'en servir qu'un. Si c'est un reste, effacer `.verrou` dans le répertoire de données |
+| « verrou du répertoire de données perdu — un autre processus le tient ; arrêt » | Un autre démarrage a cru ce processus mort (boucle d'événements bloquée, disque gelé plus d'une minute) | Vérifier qu'un seul processus sert le répertoire, puis relancer |
 | Données disparues | Disque éphémère du plan free | Passer au plan Starter avec un disque (§ 2) |
 | Trace « sauvegardes : répertoire de sauvegardes introuvable » | La sonde ne voit pas le répertoire — elle ne prétend pas que tout va bien | Poser `OASIS_SAUVEGARDES_DIR` sur le répertoire réellement employé (§ 5) |
 | Trace « sauvegardes : la dernière archive est trop petite » | Une archive écrite par une version antérieure au 6 décembre 2026 et interrompue (disque plein) : le script n'en laisse plus sous son nom final | Libérer de la place, relancer `scripts/sauvegarde.sh`, **et ne pas compter sur cette archive** |

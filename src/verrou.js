@@ -13,16 +13,32 @@
 // arrêt brutal ne bloque donc pas le redémarrage — c'est l'ennui le plus
 // courant avec un verrou, et il se règle ici.
 //
-// D'une machine à l'autre, il ne peut rien vérifier : le numéro d'un processus
-// n'a pas de sens ailleurs. Il refuse alors, et le dit — c'est le cas où deux
-// conteneurs partagent un volume, exactement celui qu'on veut interdire. Un
-// opérateur qui sait ce qu'il fait le lève par OASIS_VERROU=0.
+// D'une machine à l'autre, le numéro d'un processus n'a pas de sens. Le
+// tenant **bat** donc : il rafraîchit la date de son verrou à intervalle
+// régulier, et l'écrit dans le verrou. Un démarrage qui trouve le verrou d'une
+// autre machine l'observe pendant trois battements : s'il bat, refus — c'est
+// le cas où deux conteneurs partagent un volume, exactement celui qu'on veut
+// interdire ; s'il ne bat plus, son tenant est mort — un conteneur recréé
+// après un arrêt brutal — et il est repris, avec une alerte. L'observation
+// compare des dates du même fichier entre elles, jamais à l'horloge locale :
+// deux machines peuvent ne pas être à la même heure.
+//
+// Un verrou étranger sans battement — posé avant que le battement n'existe —
+// reste refusé : rien ne dit qu'il est mort. Un opérateur qui sait ce qu'il
+// fait le lève par OASIS_VERROU=0.
 const crypto = require('crypto');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
 const NOM = '.verrou';
+
+// Le rythme du battement. L'observation dure trois battements du tenant, tels
+// qu'il les a déclarés, bornés : un verrou ne fait pas attendre un démarrage
+// plus de cinq minutes.
+const BATTEMENT_MS = 20000;
+const BATTEMENTS_OBSERVES = 3;
+const OBSERVATION_MAX_MS = 5 * 60 * 1000;
 
 const lire = (chemin) => {
   try { return JSON.parse(fs.readFileSync(chemin, 'utf-8')); } catch { return null; }
@@ -71,9 +87,36 @@ function ouvrirPorte(porte) {
 
 // `prendre` est synchrone — le serveur ne démarre pas sans son verrou —, d'où
 // une attente qui bloque, brève.
-function patienter() {
-  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10);
+function patienter(ms = 10) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 }
+
+const dateDe = (chemin) => {
+  try { return fs.statSync(chemin).mtimeMs; } catch { return null; }
+};
+
+// Le verrou d'une autre machine bat-il encore ? On le regarde pendant trois
+// battements de son tenant. Il bat si sa date ou son contenu change ; il est
+// rendu s'il disparaît. Sinon, son tenant est mort.
+function observer(chemin, brut, tenant) {
+  const rythme = Number(tenant.battement);
+  const duree = Math.min(OBSERVATION_MAX_MS, BATTEMENTS_OBSERVES * rythme);
+  const date0 = dateDe(chemin);
+  const fin = Date.now() + duree;
+  const pas = Math.max(10, Math.min(500, Math.floor(rythme / 4)));
+  while (Date.now() < fin) {
+    patienter(pas);
+    const t = texte(chemin);
+    if (t === null) return 'rendu';
+    if (t !== brut || dateDe(chemin) !== date0) return 'bat';
+  }
+  return 'mort';
+}
+
+
+// Les verrous que ce processus tient, par chemin. Un verrou qui porte notre
+// numéro sans figurer ici est le reste d'une vie précédente.
+const tenus = new Map();
 
 const unique = (chemin, quoi) => `${chemin}.${quoi}.${process.pid}.${crypto.randomBytes(4).toString('hex')}`;
 
@@ -99,11 +142,14 @@ const unique = (chemin, quoi) => `${chemin}.${quoi}.${process.pid}.${crypto.rand
 // son nom, un troisième démarrage pourrait poser le sien. Trois démarrages
 // dans la même milliseconde sur le même répertoire ; le cas est écrit, non
 // traité.
-function prendre(dossier) {
+function prendre(dossier, { battementMs = BATTEMENT_MS } = {}) {
   if (process.env.OASIS_VERROU === '0') return { relacher() {}, leve: true };
   if (!fs.existsSync(dossier)) fs.mkdirSync(dossier, { recursive: true });
   const chemin = path.join(dossier, NOM);
-  const moi = { pid: process.pid, machine: os.hostname(), debut: new Date().toISOString() };
+  const moi = {
+    pid: process.pid, machine: os.hostname(), debut: new Date().toISOString(), battement: battementMs,
+  };
+  let etranger = false;
 
   const poser = () => {
     const brouillon = unique(chemin, 'pose');
@@ -125,7 +171,8 @@ function prendre(dossier) {
   for (let essai = 0; essai < ESSAIS; essai += 1) {
     try {
       poser();
-      return { relacher: () => relacher(chemin, moi) };
+      tenus.set(chemin, moi);
+      return { relacher: () => relacher(chemin, moi), moi, chemin };
     } catch (e) {
       if (e.code !== 'EEXIST') throw e;
     }
@@ -134,7 +181,12 @@ function prendre(dossier) {
     const tenant = lire(chemin);
     const memeMachine = tenant && tenant.machine === os.hostname();
 
-    if (tenant && memeMachine && vivant(tenant.pid)) {
+    // Un verrou qui porte notre propre numéro n'est pas celui d'un autre : c'est
+    // le reste d'une vie précédente sous le même numéro — le conteneur recréé
+    // sous le même nom, où Node tourne en PID 1. Mesuré le 11 décembre 2026 :
+    // refusé comme « tenu », à chaque redémarrage.
+    const restePrecedent = tenant && memeMachine && tenant.pid === process.pid && !tenus.has(chemin);
+    if (tenant && memeMachine && !restePrecedent && vivant(tenant.pid)) {
       const err = new Error(
         `le répertoire de données est déjà servi par ${decrire(tenant)}.\n`
         + `  Deux processus sur le même répertoire s'effacent l'un l'autre en silence.\n`
@@ -146,15 +198,26 @@ function prendre(dossier) {
     }
 
     if (tenant && !memeMachine) {
-      const err = new Error(
-        `le répertoire de données porte un verrou posé par ${decrire(tenant)}.\n`
-        + `  Cette machine ne peut pas savoir si ce processus vit encore.\n`
-        + `  Deux conteneurs sur un même volume s'effacent l'un l'autre en silence :\n`
-        + `  n'en servir qu'un. Si le verrou est un reste, l'effacer — ${chemin} —\n`
-        + `  ou passer outre en connaissance de cause : OASIS_VERROU=0`,
-      );
-      err.code = 'VERROU_ETRANGER';
-      throw err;
+      const bat = Number(tenant.battement) > 0;
+      const vu = bat ? observer(chemin, brut, tenant) : 'inconnu';
+      if (vu === 'rendu') continue;
+      if (vu !== 'mort') {
+        const err = new Error(
+          `le répertoire de données porte un verrou posé par ${decrire(tenant)}.\n`
+          + (bat
+            ? `  Ce verrou bat encore : son processus vit, sur une autre machine.\n`
+            : `  Ce verrou ne bat pas — posé avant le battement — : cette machine ne peut\n`
+              + `  pas savoir si son processus vit encore.\n`)
+          + `  Deux conteneurs sur un même volume s'effacent l'un l'autre en silence :\n`
+          + `  n'en servir qu'un. Si le verrou est un reste, l'effacer — ${chemin} —\n`
+          + `  ou passer outre en connaissance de cause : OASIS_VERROU=0`,
+        );
+        err.code = 'VERROU_ETRANGER';
+        throw err;
+      }
+      // Il ne bat plus : son tenant est mort. Reprise comme d'un verrou
+      // périmé, par la même porte.
+      etranger = true;
     }
 
     // ── Verrou périmé : un seul l'écarte (BPMN P6, second correctif) ──
@@ -188,7 +251,8 @@ function prendre(dossier) {
     } finally {
       try { fs.unlinkSync(porte); } catch { /* déjà partie */ }
     }
-    return { relacher: () => relacher(chemin, moi), repris: tenant };
+    tenus.set(chemin, moi);
+    return { relacher: () => relacher(chemin, moi), moi, chemin, repris: tenant, etranger };
   }
   const err = new Error(`le verrou du répertoire de données n'a pu être pris : ${chemin} change sans cesse de tenant.`);
   err.code = 'VERROU_INSTABLE';
@@ -197,20 +261,40 @@ function prendre(dossier) {
 
 // On ne relâche que son propre verrou : un processus qui s'arrête ne doit pas
 // emporter celui d'un autre, repris entre-temps.
+const estLeMien = (tenant, moi) => !!tenant && tenant.pid === moi.pid
+  && tenant.machine === moi.machine && tenant.debut === moi.debut;
+
 function relacher(chemin, moi) {
-  const tenant = lire(chemin);
-  if (tenant && tenant.pid === moi.pid && tenant.machine === moi.machine) {
+  if (tenus.get(chemin) === moi) tenus.delete(chemin);
+  if (estLeMien(lire(chemin), moi)) {
     try { fs.unlinkSync(chemin); } catch { /* déjà parti */ }
   }
+}
+
+// Le battement : la date du verrou rafraîchie, s'il est toujours le nôtre. Un
+// verrou qui n'est plus le nôtre a été repris par un démarrage qui nous a crus
+// morts — le battement a manqué trois fois, une boucle d'événements bloquée
+// plus d'une minute, un disque gelé. Deux processus servent alors le même
+// répertoire : `perdu` est appelé, et c'est au serveur de s'arrêter.
+function battre(chemin, moi, perdu) {
+  const tenant = lire(chemin);
+  if (!estLeMien(tenant, moi)) { perdu(tenant); return false; }
+  const maintenant = new Date();
+  try { fs.utimesSync(chemin, maintenant, maintenant); } catch { /* relu au battement suivant */ }
+  return true;
 }
 
 // Pose le verrou et le rend à la sortie, quelle qu'en soit la cause. Un arrêt
 // brutal (kill -9, coupure) ne passe pas par là — d'où la reprise d'un verrou
 // périmé au démarrage suivant.
-function poserEtTenir(dossier) {
-  const v = prendre(dossier);
+function poserEtTenir(dossier, { battementMs = BATTEMENT_MS, perdu = () => {} } = {}) {
+  const v = prendre(dossier, { battementMs });
   if (v.leve || v.relacher === undefined) return v;
-  const rendre = () => v.relacher();
+  const minuterie = setInterval(() => {
+    if (!battre(v.chemin, v.moi, perdu)) clearInterval(minuterie);
+  }, battementMs);
+  minuterie.unref();
+  const rendre = () => { clearInterval(minuterie); v.relacher(); };
   process.once('exit', rendre);
   ['SIGINT', 'SIGTERM', 'SIGHUP'].forEach((signal) => {
     process.once(signal, () => { rendre(); process.exit(0); });
@@ -218,4 +302,4 @@ function poserEtTenir(dossier) {
   return v;
 }
 
-module.exports = { prendre, poserEtTenir, NOM };
+module.exports = { prendre, poserEtTenir, NOM, BATTEMENT_MS };

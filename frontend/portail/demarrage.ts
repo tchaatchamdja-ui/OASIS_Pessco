@@ -40,6 +40,7 @@ import { portailReinitialiserRecherche } from './barre';
 import { majBandeauInstance } from './instances';
 import { basculerPleinEcran, enregistrerVues, rouvrirModule } from './modules-hote';
 import { surveillerExpiration } from './expiration';
+import { permettreLaReconnexion } from './reconnexion';
 import { poserLangue, t } from './traductions';
 import { fmtDate, reglesMotDePasse } from './outils';
 
@@ -261,7 +262,9 @@ export function brancherGestes(): void {
   });
 
   document.getElementById('logoutBtn')?.addEventListener('click', async () => {
-    await appel('/api/logout', { method: 'POST' });
+    // Un `fetch` nu : session déjà expirée, il n'y a rien à fermer, et demander
+    // de se reconnecter pour pouvoir partir n'aurait pas de sens.
+    await fetch('/api/logout', { method: 'POST' });
     window.location.href = '/login.html';
   });
 
@@ -340,6 +343,7 @@ export async function demarrer(): Promise<void> {
   if (!reprise || !(await rouvrirModule(reprise))) naviguer('home');
   void rafraichirNotifications();
   window.setInterval(() => { void rafraichirNotifications(); }, 60000);
+  permettreLaReconnexion();
   surveillerExpiration();
 }
 

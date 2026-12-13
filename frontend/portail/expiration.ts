@@ -23,10 +23,8 @@
 //
 // ── Ce que l'avertissement ne fait pas ──
 //
-// Il ne sauve pas la saisie en cours. À l'échéance, la place est retenue
-// (`sessionPerdue`) et l'agent la retrouve après reconnexion, mais ce qu'il
-// avait tapé sans l'enregistrer est perdu : le garder demanderait que chaque
-// écran sache dire son état et le rendre. C'est un autre chantier.
+// Il ne garde pas la saisie en cours : à l'échéance, `sessionPerdue` ouvre la
+// reconnexion par-dessus l'écran, qui reste en place (`reconnexion.ts`).
 import { sessionPerdue } from '../socle/requete';
 import { t } from './traductions';
 
@@ -47,7 +45,7 @@ let decompte: number | null = null;
 async function lire(chemin: string, options: RequestInit): Promise<EtatSession | null> {
   try {
     const res = await fetch(chemin, { credentials: 'same-origin', ...options });
-    if (res.status === 401) { sessionPerdue(); return null; }
+    if (res.status === 401) { fermer(); sessionPerdue(); return null; }
     if (!res.ok) return null;
     const e = (await res.json()) as Partial<EtatSession>;
     return typeof e.restant_s === 'number' ? { restant_s: e.restant_s, duree_s: Number(e.duree_s) || 0 } : null;

@@ -104,7 +104,7 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
 | ~~[lu]~~ corrigé | Une portée de droits invalide est ôtée sans être signalée | P5 |
 | ~~[lu]~~ corrigé | `can()` et `/me` lisent différemment un compte sans liste de modules | P5 |
 | ~~[lu]~~ corrigé | Une session expirée pendant une coupure fait échouer toute la file hors ligne, sans rejeu après reconnexion | P2 |
-| [lu] | Pas de reprise après reconnexion : ~~la page~~ (corrigé, 8 décembre) et la saisie sont perdues | P2 |
+| ~~[lu]~~ corrigé | Pas de reprise après reconnexion : la page (corrigé, 8 décembre) et la saisie (mesuré et corrigé, 12 décembre) étaient perdues | P2 |
 | ~~[lu]~~ corrigé | Aucun avertissement avant l'expiration ; un portail ouvert n'expirait jamais, son relevé des notifications prolongeant la session (mesuré et corrigé, 10 décembre) | P2 |
 | ~~[lu]~~ corrigé | Le 401 d'un téléchargement par navigation sort en JSON brut : `requireAuth` précède `pageDeRefus` | P8 |
 | ~~[lu]~~ corrigé | ~~Reprise d'un verrou périmé non atomique ; verrou vide lu comme périmé~~ (corrigés, 8 décembre) ; ~~conteneur recréé refusé~~ (battement du verrou — mesuré et corrigé, 11 décembre) | P6 |

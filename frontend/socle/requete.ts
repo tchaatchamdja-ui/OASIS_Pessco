@@ -25,6 +25,11 @@ declare global {
     __oasisRequeteMarquee?: boolean;
     /** Vrai dès que le retour à la connexion est lancé : il ne part qu'une fois. */
     __oasisSessionPerdue?: boolean;
+    /**
+     * Posée par le portail démarré : reconnecte par-dessus l'écran. Résolue au
+     * retour du même compte, jamais si la page repart.
+     */
+    __oasisReconnecter?: () => Promise<void>;
   }
 }
 
@@ -37,7 +42,15 @@ declare global {
   // Un module vit en cadre dans le portail : `window.location` y ouvrirait la
   // page de connexion dans le cadre, entourée de la coquille du portail. C'est
   // la fenêtre entière qui doit y revenir.
+  //
+  // ── Sauf si le portail peut se reconnecter par-dessus ──
+  //
+  // Partir perdait la saisie en cours (BPMN P2). Quand le portail est là, la
+  // connexion se pose sur l'écran au lieu de le remplacer ; la page ne part que
+  // faute de portail — un module ouvert seul, ou le démarrage sans session.
 export function sessionPerdue(): void {
+    const surPlace = reconnexionSurPlace();
+    if (surPlace) { void surPlace(); return; }
     if (window.__oasisSessionPerdue) return;
     window.__oasisSessionPerdue = true;
     retenirLaPlace();
@@ -49,6 +62,14 @@ export function sessionPerdue(): void {
     try { (window.top || window).location.href = cible; }
     catch { window.location.href = cible; }
   }
+
+function reconnexionSurPlace(): (() => Promise<void>) | null {
+    try { return (window.top || window).__oasisReconnecter ?? null; }
+    catch { return null; }   // cadre d'une autre origine : pas notre portail
+  }
+
+  /** Ce que la page de connexion, posée en cadre, dit au portail qui l'attend. */
+export const RECONNEXION_FAITE = 'oasis:reconnexion-faite';
 
   // ── La place retenue, pour la reprendre après reconnexion (BPMN P2) ──
   //
@@ -109,15 +130,15 @@ function suivreLeChangement(entree: RequestInfo | URL, methode: string, envoi: P
     return reponse;
   });
 }
-const CLE_REPRISE = 'oasis_reprise';
+export const CLE_REPRISE = 'oasis_reprise';
 // Au-delà, la page d'hier n'est plus une reprise mais une surprise.
-const REPRISE_VALIDE_MS = 8 * 3600 * 1000;
+export const REPRISE_VALIDE_MS = 8 * 3600 * 1000;
 // Une page de module, et rien d'autre : jamais une adresse hors de `/modules/`,
 // ni un chemin qui en remonterait.
 const ADRESSE_DE_MODULE = /^\/modules\/[\w\-./]+(\?[^#]*)?(#.*)?$/;
 const adresseSure = (a: string): boolean => ADRESSE_DE_MODULE.test(a) && !a.includes('..') && !a.includes('//');
 
-function retenirLaPlace(): void {
+export function retenirLaPlace(): void {
     try {
       const compte = sessionStorage.getItem(CLE_COMPTE);
       if (!compte) return;
@@ -205,9 +226,34 @@ export function marquer(): boolean {
     return `${methode} ${url}\n${o.body || ''}`;
   };
 
-  window.fetch = function fetchMarque(entree: RequestInfo | URL, options?: RequestInit): Promise<Response> {
-    if (!versApplication(entree)) return fetchOrigine(entree, options);
+  // ── Une requête refusée faute de session attend, puis repart (BPMN P2) ──
+  //
+  // Le 401 vient de `requireAuth`, avant tout gestionnaire : rien n'a été fait,
+  // et la renvoyer n'écrit pas deux fois. L'écran ne voit qu'une réponse lente.
+  //
+  // Trois requêtes n'attendent pas : la connexion, dont le 401 dit un mot de
+  // passe faux ; la déconnexion, qui n'a plus rien à fermer ; et le relevé de
+  // fond, que personne n'a demandé et qui s'empilerait toutes les minutes.
+  const attendLaSession = (entree: RequestInfo | URL, options?: RequestInit): boolean => {
+    const demande = entree instanceof Request;
+    const chemin = new URL(demande ? entree.url : String(entree), window.location.href).pathname;
+    if (/^\/api\/(login|logout)(\/|$)/.test(chemin)) return false;
+    return new Headers(options?.headers ?? (demande ? entree.headers : {})).get('X-OASIS-Fond') !== '1';
+  };
 
+  window.fetch = async function fetchMarque(entree: RequestInfo | URL, options?: RequestInit): Promise<Response> {
+    if (!versApplication(entree)) return fetchOrigine(entree, options);
+    // Un objet `Request` ne se lit qu'une fois : la copie sert au second envoi.
+    const copie = entree instanceof Request ? entree.clone() : entree;
+    const reponse = await envoyer(entree, options);
+    if (reponse.status !== 401 || !attendLaSession(entree, options)) return reponse;
+    const reconnecter = reconnexionSurPlace();
+    if (!reconnecter) return reponse;
+    await reconnecter();
+    return envoyer(copie, options);
+  };
+
+  function envoyer(entree: RequestInfo | URL, options?: RequestInit): Promise<Response> {
     // Requête décrite par un objet Request : on le recrée avec l'en-tête.
     const instance = instanceDeclaree();
     if (entree instanceof Request && !options) {
@@ -233,5 +279,5 @@ export function marquer(): boolean {
       envoi.then(liberer, liberer);
     }
     return suivreLeChangement(entree, methode, (enRoute.get(cle) as Promise<Response>).then((reponse) => reponse.clone()));
-  };
+  }
   }

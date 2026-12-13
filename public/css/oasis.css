@@ -794,6 +794,13 @@ body.app-sidebar-collapsed .portal-body { margin-left: var(--sidebar-collapsed);
 }
 /* Chaque moitié tient sa ligne : la coupure est écrite, non subie. */
 .login-tagline span { display: block; }
+.login-sur-place-mot {
+    display: none; margin: 0 0 1rem; padding: 0.6rem 0.9rem; border-radius: 8px;
+    background: var(--bg); color: var(--text); border-left: 3px solid var(--primary);
+    font-size: 0.8rem; font-weight: 600;
+}
+/* Posée par-dessus un écran : ni lien qui navigue dans le cadre, ni réglages. */
+.login-sur-place .login-footer-bar, .login-sur-place .login-copy { display: none; }
 .login-error {
     background: #fee2e2; color: #991b1b; border-radius: 8px; border-left: 3px solid #dc2626;
     padding: 0.6rem 0.9rem; font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem; display: none;

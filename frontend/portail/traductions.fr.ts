@@ -282,6 +282,8 @@ export const FR = {
     desactivee: 'Désactivée',
     donnees_col: 'Données',
     session_expire_titre: 'Votre session va expirer',
-    session_expire_texte: 'Sans activité, vous serez déconnecté dans {0}. Ce qui n\'est pas enregistré serait perdu.',
+    session_expire_texte: 'Sans activité, vous devrez vous reconnecter dans {0}. Votre écran et votre saisie resteront en place.',
     session_rester: 'Rester connecté',
+    session_reconnexion: 'Votre session a expiré',
+    session_reconnexion_texte: 'Votre session a expiré. Reconnectez-vous : votre écran et votre saisie vous attendent.',
 } as const;

@@ -26,6 +26,7 @@
 // Le nom reste lu par le sas, et `app-demarrage.js` le pose encore pour
 // l'accueil : rien n'est retiré du contrat, c'est cette page seule qui n'en a
 // plus besoin.
+import { CLE_COMPTE, RECONNEXION_FAITE } from '../../socle/requete';
 import { poserLangue, t } from '../traductions';
 import { appliquerPalette } from '../theme';
 
@@ -93,6 +94,29 @@ const lire = async (r: Response): Promise<ReponseLogin> => {
   try { return (await r.json()) as ReponseLogin; } catch { return {}; }
 };
 
+// ── Posée en cadre par le portail, pour se reconnecter sur place (BPMN P2) ──
+//
+// L'écran de l'agent attend derrière, avec sa saisie : la page le dit, propose
+// le compte de la session perdue, et prévient le portail au lieu de naviguer —
+// aller à l'accueil ouvrirait un second portail dans le cadre. C'est le portail
+// qui vérifie qui est revenu : ce message ne dit pas qui, et n'ouvre rien.
+const surPlace = window.parent !== window;
+if (surPlace) {
+  document.body.classList.add('login-sur-place');
+  const mot = document.getElementById('loginSurPlace');
+  if (mot) mot.style.display = 'block';
+  const champ = document.getElementById('username') as HTMLInputElement | null;
+  try {
+    const compte = sessionStorage.getItem(CLE_COMPTE);
+    if (champ && compte) { champ.value = compte; champMdp?.focus(); }
+  } catch { /* stockage fermé : l'agent écrit son adresse */ }
+}
+
+function entrer(): void {
+  if (surPlace) window.parent.postMessage(RECONNEXION_FAITE, window.location.origin);
+  else window.location.href = '/';
+}
+
 let loginPending = false;
 document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -129,7 +153,7 @@ document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
   const data = await lire(res);
   if (res.ok) {
     if (data.mfaRequired) { showMfaStep(data); loginPending = false; rendreLeBouton(); return; }
-    window.location.href = '/';
+    entrer();
     return;
   }
   dire(data.error === 'locked' ? t('login_err_locked')
@@ -188,7 +212,7 @@ document.getElementById('mfaForm')?.addEventListener('submit', async (e) => {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ challengeId: mfaState?.challengeId ?? '', code: texte('mfaCode').trim() }),
   });
-  if (res.ok) { window.location.href = '/'; return; }
+  if (res.ok) { entrer(); return; }
   const data = await lire(res);
   // Le code était juste, mais le compte a été fermé entre-temps (bloqué,
   // temporaire échu, instance désactivée) : le dire comme `/api/login` le dit,

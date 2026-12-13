@@ -1,7 +1,7 @@
 {
- "releve": "2026-12-10",
- "gestesNommes": 87,
- "occurrences": 132,
+ "releve": "2026-12-12",
+ "gestesNommes": 88,
+ "occurrences": 134,
  "exerces": 68,
  "indecidables": 8,
  "gestes": [
@@ -185,7 +185,7 @@
   },
   {
    "fichier": "frontend/portail/demarrage.ts",
-   "ligne": 257,
+   "ligne": 258,
    "forme": "écouteur",
    "evenement": "click",
    "nom": "document.getElementById('sidebarNav'):click",
@@ -195,7 +195,7 @@
   },
   {
    "fichier": "frontend/portail/demarrage.ts",
-   "ligne": 263,
+   "ligne": 264,
    "forme": "écouteur",
    "evenement": "click",
    "nom": "document.getElementById('logoutBtn'):click",
@@ -205,7 +205,7 @@
   },
   {
    "fichier": "frontend/portail/demarrage.ts",
-   "ligne": 268,
+   "ligne": 271,
    "forme": "écouteur",
    "evenement": "click",
    "nom": "document.getElementById('notifBell'):click",
@@ -215,7 +215,7 @@
   },
   {
    "fichier": "frontend/portail/demarrage.ts",
-   "ligne": 285,
+   "ligne": 288,
    "forme": "écouteur",
    "evenement": "click",
    "nom": "document.getElementById('pwdSubmit'):click",
@@ -360,7 +360,7 @@
   },
   {
    "fichier": "frontend/portail/expiration.ts",
-   "ligne": 80,
+   "ligne": 78,
    "forme": "écouteur",
    "evenement": "click",
    "nom": "f.querySelector('#expirationRester'):click",
@@ -618,7 +618,7 @@
   },
   {
    "fichier": "frontend/portail/pages/login-page.ts",
-   "ligne": 54,
+   "ligne": 55,
    "forme": "écouteur",
    "evenement": "click",
    "nom": "d:click",
@@ -628,7 +628,7 @@
   },
   {
    "fichier": "frontend/portail/pages/login-page.ts",
-   "ligne": 57,
+   "ligne": 58,
    "forme": "écouteur",
    "evenement": "click",
    "nom": "b:click",
@@ -638,7 +638,7 @@
   },
   {
    "fichier": "frontend/portail/pages/login-page.ts",
-   "ligne": 60,
+   "ligne": 61,
    "forme": "écouteur",
    "evenement": "click",
    "nom": "oeil:click",
@@ -648,7 +648,7 @@
   },
   {
    "fichier": "frontend/portail/pages/login-page.ts",
-   "ligne": 97,
+   "ligne": 121,
    "forme": "écouteur",
    "evenement": "submit",
    "nom": "document.getElementById('loginForm'):submit",
@@ -658,7 +658,7 @@
   },
   {
    "fichier": "frontend/portail/pages/login-page.ts",
-   "ligne": 181,
+   "ligne": 205,
    "forme": "écouteur",
    "evenement": "click",
    "nom": "document.getElementById('mfaCancel'):click",
@@ -668,7 +668,7 @@
   },
   {
    "fichier": "frontend/portail/pages/login-page.ts",
-   "ligne": 183,
+   "ligne": 207,
    "forme": "écouteur",
    "evenement": "submit",
    "nom": "document.getElementById('mfaForm'):submit",
@@ -678,7 +678,7 @@
   },
   {
    "fichier": "frontend/portail/pages/login-page.ts",
-   "ligne": 208,
+   "ligne": 232,
    "forme": "écouteur",
    "evenement": "click",
    "nom": "document.getElementById('mfaResend'):click",
@@ -801,6 +801,26 @@
    "evenement": "click",
    "source": "saveProfileExtra('${key}')",
    "nom": "saveProfileExtra",
+   "exerce": false
+  },
+  {
+   "fichier": "frontend/portail/reconnexion.ts",
+   "ligne": 114,
+   "forme": "écouteur",
+   "evenement": "message",
+   "nom": "window:message",
+   "source": "window.addEventListener('message', surMessage);",
+   "id": null,
+   "exerce": true
+  },
+  {
+   "fichier": "frontend/portail/reconnexion.ts",
+   "ligne": 115,
+   "forme": "écouteur",
+   "evenement": "visibilitychange",
+   "nom": "document:visibilitychange",
+   "source": "document.addEventListener('visibilitychange', surRetour);",
+   "id": null,
    "exerce": false
   },
   {

@@ -283,6 +283,8 @@ export const EN: Readonly<Record<Cle, string>> = {
     desactivee: 'Disabled',
     donnees_col: 'Data',
     session_expire_titre: 'Your session is about to expire',
-    session_expire_texte: 'Without activity, you will be signed out in {0}. Anything not saved would be lost.',
+    session_expire_texte: 'Without activity, you will have to sign in again in {0}. Your screen and what you typed will stay in place.',
     session_rester: 'Stay signed in',
+    session_reconnexion: 'Your session has expired',
+    session_reconnexion_texte: 'Your session has expired. Sign in again: your screen and what you typed are waiting for you.',
 };

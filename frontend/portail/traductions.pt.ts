@@ -283,6 +283,8 @@ export const PT: Readonly<Record<Cle, string>> = {
     desactivee: 'Desativada',
     donnees_col: 'Dados',
     session_expire_titre: 'A sua sessão vai expirar',
-    session_expire_texte: 'Sem atividade, será desconectado em {0}. O que não estiver guardado seria perdido.',
+    session_expire_texte: 'Sem atividade, terá de voltar a ligar-se em {0}. O seu ecrã e o que escreveu ficarão no lugar.',
     session_rester: 'Permanecer ligado',
+    session_reconnexion: 'A sua sessão expirou',
+    session_reconnexion_texte: 'A sua sessão expirou. Volte a ligar-se: o seu ecrã e o que escreveu estão à sua espera.',
 };

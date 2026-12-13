@@ -90,10 +90,10 @@ module.exports = async function expirationNavigateurSmoke(port) {
       { statut: 401, corps: { error: 'unauthenticated' } },
     ];
     await page.reload({ waitUntil: 'networkidle2' });
-    await page.waitForFunction(() => window.location.pathname === '/login.html', { timeout: 15000 })
-      .catch(() => null);
-    verifier('à l’échéance, le serveur consulté, le portail revient à la connexion',
-      (await etat()).url === '/login.html', (await etat()).url);
+    await page.waitForSelector('#reconnexionSession iframe', { timeout: 15000 }).catch(() => null);
+    const echue = { ...(await etat()), voile: !!(await page.$('#reconnexionSession')) };
+    verifier('à l’échéance, le serveur consulté, le portail demande de se reconnecter sans quitter l’écran',
+      echue.voile && echue.url === '/' && !echue.ouverte, JSON.stringify(echue));
     verifier('aucune exception dans la page', exceptions.length === 0, exceptions.slice(0, 3).join(' · '));
   } finally {
     if (navigateur) await navigateur.close().catch(() => {});

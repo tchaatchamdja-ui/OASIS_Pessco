@@ -2360,6 +2360,7 @@ module.exports = async function unitairesSmoke() {
     await require('./configuration-et-instantane')();
     sondeDesSauvegardes();
     require('./sauvegarde-script')();
+    await require('./sauvegarde-planifiee')();
     require('./magasin-illisible')();
     porteeEnCourse();
     journalEnPanne();

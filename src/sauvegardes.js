@@ -17,8 +17,9 @@
 // ── Ce que ce module refuse de faire ──
 //
 // Il ne sauvegarde pas. `scripts/sauvegarde.sh` le fait, lancé par
-// l'ordonnanceur du système ou de l'hébergeur ; une application qui
-// s'archiverait elle-même ne survivrait pas à son propre arrêt.
+// l'ordonnanceur du système ou de l'hébergeur — ou, là où celui-ci n'atteint
+// pas le disque, par `src/sauvegarde-planifiee.js`. La sonde ne sait pas
+// lequel : elle ne croit que les archives qu'elle voit.
 //
 // Et surtout : **il ne dit jamais « ok » quand il ne voit rien**. Un répertoire
 // absent n'est pas un répertoire vide, et un répertoire vide n'est pas une

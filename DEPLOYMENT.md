@@ -57,17 +57,61 @@ réveil après les 15 minutes de mise en veille, `data/` repart vide :
 
 Ce déploiement vaut donc pour la **démonstration**, pas pour l'exploitation.
 
-### Passer à un stockage durable
+### Mettre la production en service
 
-1. Service en plan **Starter** (~7 $/mois) — les disques ne sont pas offerts sur le plan free.
-2. Ajouter un **disque** : *Settings → Disks* → nom `oasis-data`, point de montage
-   `/var/data`, taille 1 Go.
-3. Ajouter la variable **`OASIS_DATA_DIR=/var/data`**.
-4. Redéployer. Les données survivent alors aux redéploiements.
+`render-production.yaml` décrit l'instance durable : un service payant et son disque,
+une base PostgreSQL 16, le tout à Francfort. Il vit à côté de la démonstration, sans y
+toucher. Tarifs relevés le 13 décembre 2026 : 7 $ + 0,25 $ + 6 $ + 0,30 $, soit environ
+**13,55 $ par mois** hors taxes.
 
-Les données peuvent aussi vivre dans PostgreSQL (`DATABASE_URL`) : voir « Passer
-une instance sur PostgreSQL ». Le disque reste nécessaire, car les pièces
-déposées n'entrent pas dans la base.
+La base ne reçoit que les collections et les journaux : le disque reste nécessaire pour
+les pièces déposées et les archives.
+
+**1. Créer les ressources** (titulaire du compte Render : c'est une souscription).
+*New → Blueprint →* ce dépôt, « Blueprint Path » : `render-production.yaml`. Render montre ce
+qu'il va créer avant *Deploy Blueprint*. Saisir les variables demandées ; la messagerie
+peut être remplie plus tard.
+
+**2. Archiver l'instance actuelle**, son serveur arrêté, et déposer l'archive sur le disque
+(clé SSH ajoutée au compte Render ; l'adresse exacte est sous *Connect → SSH*) :
+
+```bash
+COPYFILE_DISABLE=1 scripts/sauvegarde.sh ~/oasis-bascule 30
+scp -s ~/oasis-bascule/oasis-data-AAAAMMJJ-HHMMSS.tgz ADRESSE_SSH:/var/data/
+```
+
+**3. Reprendre les données en base**, depuis l'onglet *Shell* du service :
+
+```bash
+mkdir /var/data/oasis && tar xzf /var/data/oasis-data-*.tgz -C /var/data/oasis --strip-components 1
+DATABASE_URL="$OASIS_REPRISE_URL" OASIS_DATA_DIR=/var/data/oasis node scripts/migrer-pg.js --verifier
+```
+
+N'aller plus loin que sur « Vérifié : la base rend exactement ce que les fichiers
+portaient ».
+
+**4. Basculer** : dans `render-production.yaml`, `OASIS_REPRISE_URL` devient `DATABASE_URL`,
+et `OASIS_DATA_DIR` devient `/var/data/oasis`. Envoyer, puis *Manual Deploy* si Render n'a pas
+redéployé.
+
+**5. Contrôler** : `GET /api/health` rend `"statut":"ok"` ; connecté en administrateur,
+`GET /api/audit/verify` rend la chaîne intacte ; une pièce jointe s'ouvre ; un rapport PDF se
+produit. Une minute après le démarrage, une première archive est écrite, et
+`/api/health` dit `sauvegardes : ok`.
+
+**6. Faire le ménage** : effacer `/var/data/attente` et l'archive déposée à l'étape 2.
+
+| Protection | Ce qu'elle couvre |
+|---|---|
+| Archive quotidienne du service (`OASIS_SAUVEGARDE_AUTO_H`), 14 jours | Base **et** pièces, restaurables ailleurs (§ 5, « Restaurer une archive ») |
+| Copie quotidienne du disque par Render, 7 jours | Les pièces et les archives |
+| Retour de la base à un instant donné, 3 jours (7 en offre Pro) | La base seule |
+
+Les trois vivent chez Render : **rapatrier une archive de temps en temps** (`scp -s`) reste
+la seule protection contre la perte du compte. Une archive porte les comptes et les
+données de l'administration : la ranger comme telle.
+
+Un service à disque s'arrête quelques secondes à chaque déploiement.
 
 ---
 
@@ -501,7 +545,7 @@ d'esbuild, de TypeScript et de React — ce téléchargement pèse plus que tout
 | « démarrage refusé — le répertoire de données est déjà servi » | Un autre processus tient le répertoire | Le message donne le `ps -p` qui le retrouve ; l'arrêter, ou servir un autre répertoire (`OASIS_DATA_DIR`) |
 | « le répertoire de données porte un verrou posé par … » | Verrou d'une autre machine qui bat encore — deux conteneurs sur un volume partagé ; ou verrou sans battement d'une version antérieure | N'en servir qu'un. Si c'est un reste, effacer `.verrou` dans le répertoire de données |
 | « verrou du répertoire de données perdu — un autre processus le tient ; arrêt » | Un autre démarrage a cru ce processus mort (boucle d'événements bloquée, disque gelé plus d'une minute) | Vérifier qu'un seul processus sert le répertoire, puis relancer |
-| Données disparues | Disque éphémère du plan free | Passer au plan Starter avec un disque (§ 2) |
+| Données disparues | Disque éphémère du plan free | Mettre la production en service (§ 2) |
 | Trace « sauvegardes : répertoire de sauvegardes introuvable » | La sonde ne voit pas le répertoire — elle ne prétend pas que tout va bien | Poser `OASIS_SAUVEGARDES_DIR` sur le répertoire réellement employé (§ 5) |
 | Trace « sauvegardes : la dernière archive est trop petite » | Une archive écrite par une version antérieure au 6 décembre 2026 et interrompue (disque plein) : le script n'en laisse plus sous son nom final | Libérer de la place, relancer `scripts/sauvegarde.sh`, **et ne pas compter sur cette archive** |
 | « collection illisible : …/data/X.json » au démarrage, ou une erreur 500 sur les écrans qui la lisent | Le fichier est abîmé (disque plein, copie interrompue, édition à la main). Jusqu'au 7 décembre 2026 il se lisait comme vide et la première écriture l'écrasait — un `users.json` abîmé faisait réamorcer les comptes initiaux | **Ne pas l'effacer.** Restaurer ce fichier depuis la dernière archive (« Restaurer une archive ») ; le serveur refuse de démarrer tant qu'il est illisible |

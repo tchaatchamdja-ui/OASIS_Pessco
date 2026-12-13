@@ -35,6 +35,28 @@ jobs:
         # Puppeteer installe avec les dépendances : rien à télécharger de plus.
         run: npm run smoke
 
+  # Les PDF, le serveur et la sauvegarde dans les 512 Mo de l'offre retenue
+  # (Render, 13 décembre 2026). La borne est celle du système : elle comprend
+  # Chromium, et le noyau tue ce qui la dépasse. Le script refuse de conclure
+  # s'il ne lit pas cette borne.
+  memoire:
+    name: Les PDF dans 512 Mo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Installer les dépendances
+        run: npm ci
+      - name: Rendre les PDF sous la borne
+        run: |
+          sudo systemd-run --scope --quiet -p MemoryMax=512M -p MemorySwapMax=0 \
+            --uid="$(id -u)" --gid="$(id -g)" \
+            env PATH="$PATH" HOME="$HOME" BORNE_EXIGEE=536870912 \
+            node tests/memoire/pdf-borne.js
+
   base:
     name: La campagne servie depuis PostgreSQL (ADR-001, ADR-002)
     runs-on: ubuntu-latest

@@ -1,0 +1,94 @@
+# OASIS — l'instance de production chez Render (Francfort), avec sa base.
+#
+# ⚠ CE FICHIER CRÉE DES RESSOURCES PAYANTES. Il n'est pas lu par défaut : Render
+# n'emploie que `render.yaml` (la démonstration gratuite). Pour s'en servir :
+# New → Blueprint → ce dépôt → « Blueprint Path » : render-production.yaml.
+# Une fois relié, tout envoi qui modifie ce fichier est appliqué par Render.
+#
+# Marche à suivre, dans l'ordre : DEPLOYMENT.md § 2, « Mettre la production en
+# service ». Tarifs relevés le 13 décembre 2026 : 7 $ le service, 0,25 $/Go le
+# disque, 6 $ la base, 0,30 $/Go son stockage — par mois.
+
+databases:
+  - name: oasis-production-base
+    plan: 0.1c-256mb
+    region: frankfurt
+    # La version contre laquelle la campagne tourne. Render prendrait la 18.
+    postgresMajorVersion: "16"
+    databaseName: oasis
+    user: oasis
+    # Sans cette ligne, Render en réserve quinze. Les données tiennent dans 5 Mo,
+    # et le stockage s'agrandit mais ne se réduit pas.
+    diskSizeGB: 1
+    # Vide : joignable depuis le réseau privé de Render seulement.
+    ipAllowList: []
+
+services:
+  - type: web
+    name: oasis-production
+    runtime: node
+    plan: starter
+    region: frankfurt
+    branch: main
+    # La production se déploie par décision, non à chaque envoi sur `main` :
+    # bouton « Manual Deploy », une fois la CI verte.
+    autoDeploy: false
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    # Les pièces déposées et les archives. La base, elle, est à côté.
+    disk:
+      name: oasis-donnees
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: OASIS_TRUST_PROXY
+        value: "1"
+      - key: OASIS_COMPRESSION
+        value: "0"
+      - key: PUPPETEER_CACHE_DIR
+        value: /opt/render/.cache/puppeteer
+
+      # ── Le magasin, en deux temps ──
+      #
+      # Premier temps, ci-dessous : le service démarre sur un répertoire
+      # d'attente, et l'adresse de la base porte un nom que le serveur ignore.
+      # On peut alors déposer les données et faire la reprise depuis son Shell.
+      #
+      # Second temps, la reprise vérifiée : `OASIS_REPRISE_URL` devient
+      # `DATABASE_URL`, et `OASIS_DATA_DIR` devient /var/data/oasis.
+      - key: OASIS_DATA_DIR
+        value: /var/data/attente
+      - key: OASIS_REPRISE_URL
+        fromDatabase:
+          name: oasis-production-base
+          property: connectionString
+
+      # ── La sauvegarde, lancée par le service ──
+      # Une tâche planifiée Render n'a pas accès au disque.
+      - key: OASIS_SAUVEGARDES_DIR
+        value: /var/data/sauvegardes
+      - key: OASIS_SAUVEGARDE_AUTO_H
+        value: "24"
+      - key: OASIS_SAUVEGARDE_JOURS
+        value: "14"
+
+      # Exige les quatre variables SMTP : sans messagerie joignable, personne ne
+      # peut se connecter. À passer à "1" une fois un courriel reçu.
+      - key: OASIS_MFA
+        value: "0"
+      - key: OASIS_SMTP_HOST
+        sync: false
+      - key: OASIS_SMTP_PORT
+        sync: false
+      - key: OASIS_SMTP_USER
+        sync: false
+      - key: OASIS_SMTP_PASS
+        sync: false
+      # Comptes provisoires du premier temps ; ceux de la reprise les remplacent.
+      - key: OASIS_SEED_PASSWORD
+        sync: false

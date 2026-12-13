@@ -1351,6 +1351,23 @@ if (process.env.OASIS_SONDE_SAUVEGARDES !== '0') {
   setInterval(() => sauvegardes.tracer(trace), 24 * 3600 * 1000).unref();
 }
 
+// ── La sauvegarde lancée d'ici, quand personne d'autre ne peut la lancer ──
+// Éteinte par défaut : voir `src/sauvegarde-planifiee.js`. Une valeur illisible
+// arrête le démarrage — l'ignorer laisserait croire l'instance sauvegardée.
+try {
+  const planifiee = require('./src/sauvegarde-planifiee').creer({
+    heures: process.env.OASIS_SAUVEGARDE_AUTO_H,
+    jours: process.env.OASIS_SAUVEGARDE_JOURS,
+    dossier: sauvegardes.etat().dossier,
+    trace,
+    env: { ...process.env, OASIS_DATA_DIR: DATA_DIR_SONDE },
+  });
+  if (planifiee) MAGASIN_PRET.then(() => planifiee.demarrer(), () => { /* le démarrage le dira */ });
+} catch (e) {
+  trace.erreur(`démarrage refusé — ${e.message}`);
+  process.exit(1);
+}
+
 MAGASIN_PRET.then(() => horloge.verifier(loadConfig())).then(async (h) => {
   ETAT_HORLOGE = h;
   await MAGASIN_PRET;

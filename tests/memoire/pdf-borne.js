@@ -25,6 +25,9 @@ function groupe() {
     return {
       borne: lire('memory.max'),
       pic: () => Math.round(Number(lire('memory.peak')) / 1048576),
+      navigateurs: () => lire('cgroup.procs').split('\n').filter((p) => {
+        try { return /chrom/i.test(fs.readFileSync(`/proc/${p}/cmdline`, 'utf8')); } catch (e) { return false; }
+      }).length,
       tues: () => Number((/^oom_kill (\d+)/m.exec(lire('memory.events')) || [])[1]),
     };
   } catch (e) { return null; }
@@ -73,6 +76,14 @@ function groupe() {
     }
     if (!fs.readdirSync(dossier).some((f) => f.endsWith('.tgz'))) rates.push('la sauvegarde planifiée n’a rien écrit');
     await rendre('après la sauvegarde');
+    // Une minute sans demande : le moteur s'est refermé, et la suivante le rouvre.
+    await new Promise((r) => setTimeout(r, 65000));
+    if (g) {
+      const restants = g.navigateurs();
+      console.log(`après une minute de repos : ${restants} processus de Chromium`);
+      if (restants) rates.push(`${restants} processus de Chromium encore là après le repos`);
+    }
+    await rendre('après le repos');
     const sante = await srv.appel('/api/health');
     if (sante.statut !== 200) rates.push(`le serveur ne répond plus : ${sante.statut}`);
     console.log(`sauvegardes : ${((sante.corps || {}).sauvegardes || {}).verdict}`);

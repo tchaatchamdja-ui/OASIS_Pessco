@@ -89,7 +89,9 @@ public class Magasin {
       "planification",
       "mesures",
       "ramp",
-      "execution");
+      "execution",
+      "instances",
+      "configuration");
 
   /**
    * Les journaux servis par la base. <b>Recopie de {@code JOURNAUX_MIGRES} dans

@@ -84,8 +84,7 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
   d'un verrou périmé qui pouvait encore emporter celui d'un autre (8 décembre),
   le journal d'un module sans référence de création ni statut atteint, le
   privilège non revérifié sur l'état écrit (9 décembre) — chacun mesuré par un contrôle rouge avant correction ;
-- **toujours là** : en mode PostgreSQL, la sauvegarde n'emporte pas les
-  collections migrées.
+- **corrigé le 13 décembre** : en mode PostgreSQL, la sauvegarde emporte la base.
 
 
 | | Écart | Processus |
@@ -94,7 +93,7 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
 | ~~**[mesuré]**~~ corrigé | L'historique des mots de passe ne refuse aucune réutilisation, pas même du mot de passe courant | P1 |
 | ~~[lu]~~ corrigé | Un fichier JSON illisible devient la valeur par défaut, puis est écrasé à l'écriture suivante | P3 |
 | ~~[lu]~~ corrigé | `PUT` des droits sans contrôle d'instance : un ADMIN peut toucher un compte d'une autre AAC | P5 |
-| [lu] | En mode PostgreSQL, la sauvegarde n'emporte pas les collections migrées ; ~~`config/` n'est jamais archivé~~ (corrigé) | P9 |
+| ~~[lu]~~ corrigé | En mode PostgreSQL, la sauvegarde n'emporte pas les collections migrées (mesuré et corrigé, 13 décembre) ; `config/` n'est jamais archivé | P9 |
 | ~~[lu]~~ corrigé | Archive interrompue sous son nom final ; rétention par l'âge seul ; aucune restauration écrite | P9 |
 | ~~[lu]~~ corrigé | Sans MFA, session et `LOGIN` posés avant le refus pour instance désactivée ; `/api/login/mfa` ne revérifie ni instance ni blocage | P1 |
 | ~~[lu]~~ corrigé | `locked` et `mustChange` ne sont pas vérifiés par `requireAuth` | S2 |
@@ -108,6 +107,6 @@ corrections ont touchés depuis — les autres n'ont pas été revérifiés :
 | ~~[lu]~~ corrigé | Aucun avertissement avant l'expiration ; un portail ouvert n'expirait jamais, son relevé des notifications prolongeant la session (mesuré et corrigé, 10 décembre) | P2 |
 | ~~[lu]~~ corrigé | Le 401 d'un téléchargement par navigation sort en JSON brut : `requireAuth` précède `pageDeRefus` | P8 |
 | ~~[lu]~~ corrigé | ~~Reprise d'un verrou périmé non atomique ; verrou vide lu comme périmé~~ (corrigés, 8 décembre) ; ~~conteneur recréé refusé~~ (battement du verrou — mesuré et corrigé, 11 décembre) | P6 |
-| [lu] | ~~Choix d'instance par compte, non par session~~ (gardé par compte ; l'onglet en retard ne peut plus écrire dans l'instance qu'un autre a prise — mesuré et corrigé, 10 décembre) ; ~~instance regardée mise en sommeil : écriture possible, régional enfermé dehors~~ (mesuré et corrigé, 10 décembre) ; `instances` hors de la base | P4 |
+| [lu] | ~~Choix d'instance par compte, non par session~~ (gardé par compte ; l'onglet en retard ne peut plus écrire dans l'instance qu'un autre a prise — mesuré et corrigé, 10 décembre) ; ~~instance regardée mise en sommeil : écriture possible, régional enfermé dehors~~ (mesuré et corrigé, 10 décembre) ; ~~`instances` hors de la base~~ (corrigé, 13 décembre) | P4 |
 | ~~[lu]~~ corrigé | Messages du module sans contrôle d'origine, cible `'*'` | P7 |
 | ~~[lu]~~ corrigé | Registre des modules en échec lu comme vide — l'accueil du portail ne s'affichait pas | P7 |

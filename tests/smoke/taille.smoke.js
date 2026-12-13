@@ -1747,6 +1747,35 @@ module.exports = async function tailleSmoke() {
   verifier('aucune collection passée en base n’est encore lue par « store »',
     enDouble.length === 0, enDouble.join(' · '));
 
+  // Et le magasin de fichiers lui-même n'est requis que par la façade. Le
+  // contrôle ci-dessus ne voit que les noms de la liste : une collection
+  // nouvelle, lue et écrite en direct, n'y figure pas — c'est ainsi que
+  // `configuration`, ajoutée le 5 décembre 2026, est restée sur le disque quand
+  // tout le reste partait en base, sans que rien ne le dise.
+  const enDirect = sources()
+    .filter((f) => /^(server\.js|src\/[^/]+\.js)$/.test(relatif(f)) && relatif(f) !== 'src/magasin.js')
+    .concat(sources().filter((f) => /^src\/modules\/.*\.js$/.test(relatif(f))))
+    .filter((f) => (relatif(f).startsWith('src/modules/')
+      ? /require\('\.\.\/\.\.\/store'\)/
+      : /require\('\.\/(src\/)?store'\)/).test(fs.readFileSync(f, 'utf8')))
+    .map(relatif);
+  verifier('le magasin de fichiers n’est requis que par la façade', enDirect.length === 0, enDirect.join(' · '));
+
+  // Les écritures d'`instances` et de la configuration s'attendent. Oubliée,
+  // la réponse part avant que l'écriture soit faite, et son échec se perd.
+  const ECRITURE = /(.{0,12})\b(instances\.(?:definir|ouvrir|basculerActivite|definirAac|supprimer)|saveConfig)\(/g;
+  const nonAttendues = [];
+  sources()
+    .filter((f) => /^(server\.js|src\/.*\.js)$/.test(relatif(f)))
+    .forEach((f) => fs.readFileSync(f, 'utf8').split('\n').forEach((ligne, i) => {
+      if (/^\s*\/\//.test(ligne)) return;
+      [...ligne.matchAll(ECRITURE)].forEach((m) => {
+        if (!/\bawait\s+$/.test(m[1])) nonAttendues.push(`${relatif(f)}:${i + 1}`);
+      });
+    }));
+  verifier('les écritures d’instances et de configuration sont attendues',
+    nonAttendues.length === 0, nonAttendues.join(' · '));
+
   // ── Le magasin d'un module en base ne se lit pas sans l'attendre ──
   //
   // Le jalon n° 13 fait passer les magasins de module en base : `db.list`,

@@ -46,8 +46,8 @@ jobs:
     # demandait d'éprouver ce magasin contre un vrai serveur.
     #
     # C'était fait — une fois, à la main, le 1ᵉʳ octobre 2026 — et **rien ne le
-    # rejouait**. La campagne par défaut rend 5 des 17 contrôles du magasin : les
-    # douze qui interrogent un vrai moteur se déclarent hors de portée faute de
+    # rejouait**. La campagne par défaut rend 5 des contrôles du magasin : tous
+    # ceux qui interrogent un vrai moteur se déclarent hors de portée faute de
     # `OASIS_PG_ESSAI`, et aucune des treize suites ne sert la base faute de
     # `DATABASE_URL`. Un jalon clos sur une épreuve que personne ne rejoue n'est
     # pas clos : un `json` devenu `jsonb`, un `rev` mal comparé, une chaîne
@@ -87,7 +87,7 @@ jobs:
         run: |
           PGPASSWORD=essai psql -h localhost -U postgres -c 'CREATE DATABASE oasis_recette'
 
-      - name: Les 12 contrôles du magasin contre un vrai serveur
+      - name: Le magasin, sa sauvegarde et sa restauration contre un vrai serveur
         # `OASIS_PG_ESSAI` est distincte de `DATABASE_URL` à dessein : cette
         # suite écrit, et on ne veut pas qu'une adresse posée pour autre chose
         # la dirige sur une base qui compte. Elle travaille dans son schéma.
@@ -183,3 +183,34 @@ jobs:
           docker logs epreuve | tail -30
           docker rm -f epreuve >/dev/null
           exit $echec
+
+      # La bascule et la sauvegarde se lancent sur l'instance en service : donc
+      # dans l'image, dont le `sh` et le `tar` ne sont pas ceux de la campagne.
+      # `users.json` est vidé après la reprise : s'il se retrouvait tel quel dans
+      # l'archive, c'est le fichier figé qui aurait été sauvé, non la base.
+      - name: Éprouver la reprise et la sauvegarde en base dans l'image
+        run: |
+          docker run -d --name base -p 5432:5432 -e POSTGRES_PASSWORD=essai postgres:16
+          for i in $(seq 1 30); do
+            docker exec base pg_isready -h 127.0.0.1 -U postgres >/dev/null && break
+            sleep 1
+          done
+          tar cf - -C tests/fixtures . | docker run --rm -i --network host \
+            -e DATABASE_URL=postgres://postgres:essai@127.0.0.1:5432/postgres \
+            oasis:${{ github.sha }} sh -euc '
+              tar xf - -C /app/data
+              mkdir -p /app/data/uploads && echo piece > /app/data/uploads/piece.txt
+              node scripts/migrer-pg.js --verifier
+              node -e "require(\"./src/regime\").marquer(\"/app/data\")"
+              echo "[]" > /app/data/users.json
+              sh scripts/sauvegarde.sh /tmp/svg 30
+              mkdir /tmp/x && tar xzf /tmp/svg/oasis-data-*.tgz -C /tmp/x
+              ls -lA /tmp/x/data
+              grep -q superadmin@anac.bj /tmp/x/data/users.json
+              grep -q piece /tmp/x/data/uploads/piece.txt
+              test ! -e /tmp/x/data/.magasin-en-base
+              if env -u DATABASE_URL sh scripts/sauvegarde.sh /tmp/svg2 30; then
+                echo "::error::une sauvegarde sans adresse a archivé les fichiers figés"; exit 1
+              fi
+            '
+          docker rm -f base >/dev/null

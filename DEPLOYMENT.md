@@ -16,7 +16,7 @@ Un seul **Web Service** Render suffit.
 | Port | `process.env.PORT`, écoute sur `0.0.0.0` |
 | Sonde de santé | `GET /api/health` |
 | Stockage | fichiers JSON dans `OASIS_DATA_DIR` (défaut `./data`) |
-| Base de données | aucune — PostgreSQL est la cible prévue, non branchée |
+| Base de données | PostgreSQL 16 si `DATABASE_URL` est posée ; sinon des fichiers JSON (§ 5, « Passer une instance sur PostgreSQL ») |
 
 ### 1.1 Les écrans se construisent
 
@@ -65,8 +65,9 @@ Ce déploiement vaut donc pour la **démonstration**, pas pour l'exploitation.
 3. Ajouter la variable **`OASIS_DATA_DIR=/var/data`**.
 4. Redéployer. Les données survivent alors aux redéploiements.
 
-À plus long terme, la configuration prévoit PostgreSQL (`config/oasis.config.json`,
-section `database`) : c'est un chantier de remplacement de `src/store.js`.
+Les données peuvent aussi vivre dans PostgreSQL (`DATABASE_URL`) : voir « Passer
+une instance sur PostgreSQL ». Le disque reste nécessaire, car les pièces
+déposées n'entrent pas dans la base.
 
 ---
 
@@ -360,12 +361,50 @@ scripts/sauvegarde.sh /var/data/sauvegardes 30
 
 Sur le plan gratuit, il n'y a rien à sauvegarder qui survive au réveil.
 
+Quand l'instance sert PostgreSQL, **la tâche de sauvegarde doit porter `DATABASE_URL`
+elle aussi** : le script exporte la base, au format des fichiers et dans une seule
+transaction, puis y joint les pièces déposées. Sans la variable, il refuse d'archiver
+(sortie 1) plutôt que de sauver les fichiers figés du jour de la bascule.
+
+### Passer une instance sur PostgreSQL
+
+À faire service arrêté, une sauvegarde prise avant. La base doit être **neuve**.
+
+```bash
+scripts/sauvegarde.sh /var/sauvegardes/oasis 30
+DATABASE_URL='postgres://…' OASIS_DATA_DIR=/chemin/vers/data node scripts/migrer-pg.js --verifier
+```
+
+« Vérifié : la base rend exactement ce que les fichiers portaient » : poser alors
+`DATABASE_URL` sur le service **et** sur la tâche de sauvegarde, puis redémarrer. À
+contrôler, connecté en administrateur : `GET /api/audit/verify` rend la chaîne intacte.
+Le répertoire de données reste nécessaire : les pièces déposées (`uploads/`) y vivent.
+
+Quatre refus protègent la suite, et disent quoi faire :
+
+| Geste | Ce qui se passe |
+|---|---|
+| Poser `DATABASE_URL` sans avoir fait la reprise | Démarrage refusé, rien n'est écrit : il amorcerait des comptes neufs dans une application vide |
+| Relancer le serveur sans `DATABASE_URL` sur un répertoire passé en base | Démarrage refusé : il servirait les fichiers du jour de la bascule |
+| Rejouer `migrer-pg.js` sur une base qui a servi depuis | Rien n'est écrit, les collections en cause sont nommées. `--ecraser` remplace les collections, jamais les journaux |
+| Sauvegarder sans `DATABASE_URL` | Rien n'est archivé |
+
+**Revenir aux fichiers** : service arrêté, exporter la base dans un répertoire vide, y
+copier `uploads/`, et servir ce répertoire sans `DATABASE_URL`.
+
+```bash
+mkdir /chemin/vers/data-fichiers
+DATABASE_URL='postgres://…' node scripts/exporter-pg.js /chemin/vers/data-fichiers
+cp -R /chemin/vers/data/uploads /chemin/vers/data-fichiers/
+```
+
 ### Ce que l'administration règle vit dans les données, non dans `config/`
 
 `config/oasis.config.json` est **livré, et jamais réécrit** : il est cuit dans l'image
 sur Render et monté en lecture seule sous Docker. Ce que l'écran « Paramètres » change —
 politique de sécurité, identité de l'instance, réplication, détails de l'Administration —
-et l'activation d'un module vont dans `data/configuration.json`, **l'écart seul** au
+et l'activation d'un module vont dans la collection `configuration`, avec les autres données
+(`data/configuration.json`, ou la base), **l'écart seul** au
 fichier livré. Il est donc sur le disque persistant, et dans chaque archive de
 `scripts/sauvegarde.sh`.
 
@@ -375,7 +414,8 @@ suivant**, alors que le journal d'audit gardait « configuration modifiée ». U
 de cette période doit donc revoir ses paramètres une fois : ce qu'il croit réglé ne l'est
 peut-être plus.
 
-Pour revenir aux valeurs livrées : effacer `data/configuration.json`, serveur arrêté.
+Pour revenir aux valeurs livrées, serveur arrêté : effacer `data/configuration.json` ; en base,
+`DELETE FROM collections WHERE nom = 'configuration'`.
 
 ### Restaurer une archive
 
@@ -395,6 +435,14 @@ Puis, sur ce second serveur, connecté en administrateur : `GET /api/health` ren
 `"statut":"ok"`, `GET /api/audit/verify` rend la chaîne du journal **intacte**, et les
 paramètres retrouvent leurs valeurs (ils sont dans l'archive). Le verrou n'y est pas :
 l'archive ne l'emporte pas, et le second serveur démarre à côté du premier.
+
+Instance servie par PostgreSQL : l'archive a le même format. Reprendre le répertoire
+extrait dans une base neuve, et lancer le second serveur dessus :
+
+```bash
+DATABASE_URL='postgres://…/oasis_restauration' OASIS_DATA_DIR=/tmp/restauration/data node scripts/migrer-pg.js --verifier
+env -u OASIS_SMTP_HOST DATABASE_URL='postgres://…/oasis_restauration' OASIS_DATA_DIR=/tmp/restauration/data PORT=4751 node server.js
+```
 
 Pour une vraie restauration : arrêter le service, mettre le répertoire de données courant
 de côté (ne pas l'effacer), extraire l'archive à sa place, redémarrer.
@@ -459,7 +507,7 @@ d'esbuild, de TypeScript et de React — ce téléchargement pèse plus que tout
 | « collection illisible : …/data/X.json » au démarrage, ou une erreur 500 sur les écrans qui la lisent | Le fichier est abîmé (disque plein, copie interrompue, édition à la main). Jusqu'au 7 décembre 2026 il se lisait comme vide et la première écriture l'écrasait — un `users.json` abîmé faisait réamorcer les comptes initiaux | **Ne pas l'effacer.** Restaurer ce fichier depuis la dernière archive (« Restaurer une archive ») ; le serveur refuse de démarrer tant qu'il est illisible |
 | Trace « sauvegardes : la dernière sauvegarde dépasse le seuil » | La planification s'est arrêtée | Vérifier la tâche `cron` ou l'ordonnanceur ; `age_h` dans la trace dit depuis quand |
 | Première requête très lente | Mise en veille du plan free | Normal : environ 30 secondes de réveil |
-| « Moteur de rendu PDF indisponible sur ce serveur » | Chromium n'a pas pu démarrer : les 512 Mo du plan free ne lui suffisent pas | Le reste de l'application n'est pas touché — le rendu PDF exige le plan Starter |
+| « Moteur de rendu PDF indisponible sur ce serveur » | Chromium n'a pas pu démarrer : les 512 Mo du plan free ne lui suffisent pas | Le reste de l'application n'est pas touché — le rendu PDF demande plus de mémoire. Le Starter de Render offre lui aussi 512 Mo (relevé le 13 décembre 2026) : y essayer un rapport avant de s'y engager, et prendre la formule au-dessus s'il échoue |
 | Build long ou en échec au premier déploiement | `npm ci` télécharge Chromium (≈ 170 Mo) | Normal une seule fois : `PUPPETEER_CACHE_DIR` le conserve d'une construction à l'autre |
 | Écran blanc sur un module, la page répondant 200 | Le paquet de l'écran n'a pas été construit : commande de construction sans `npm run build` | Rétablir `npm ci --include=dev && npm run build` (§ 1.1). Vérifier par `curl -I https://…/modules/droits/app/main.js` — un 404 est le symptôme |
 | Build en échec : « esbuild introuvable » | `NODE_ENV=production` a fait écarter les dépendances de développement | Ajouter `--include=dev` à `npm ci` (§ 1.1) |

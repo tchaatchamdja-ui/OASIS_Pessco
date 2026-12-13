@@ -184,7 +184,7 @@ async function surModule({
       const chemin = r.url().replace(srv.base, '');
       const motif = String(((r.failure() || {}).errorText) || '');
       if (abandons.attendu(motif, chemin)) return;
-      incidents.push(`[${etape}] requête : ${r.url().slice(0, 120)}`);
+      incidents.push(`[${etape}] requête : ${r.url().slice(0, 120)} (${(r.failure() || {}).errorText || 'sans motif'})`);
     });
     // ── La réponse, et non le seul message de console ──
     //

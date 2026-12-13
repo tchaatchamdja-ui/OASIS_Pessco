@@ -23,7 +23,9 @@ module.exports = function scriptDeSauvegarde() {
   fs.writeFileSync(path.join(donnees, 'users.json'), '[]');
   fs.writeFileSync(path.join(donnees, '.verrou'), '{}');
   const lancer = () => spawnSync('sh', [SCRIPT, dest, '30'], {
-    env: { ...process.env, OASIS_DATA_DIR: donnees }, encoding: 'utf8',
+    // Le régime des fichiers, quel que soit celui de la campagne : la base a sa
+    // suite, `sauvegarde-base.js`.
+    env: { ...process.env, OASIS_DATA_DIR: donnees, DATABASE_URL: '' }, encoding: 'utf8',
   });
   const archives = () => fs.readdirSync(dest).filter((f) => /^oasis-data-.*\.tgz$/.test(f)).sort();
   const partielles = () => fs.readdirSync(dest).filter((f) => f.endsWith('.partielle'));

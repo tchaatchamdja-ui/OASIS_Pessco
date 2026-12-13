@@ -847,7 +847,28 @@ d'être synchrone. Le magasin passe donc en tête, et non au moment du socle.
        > la même espèce : elles sont toutes **du côté rassurant**. Personne n'écrit par
        > inadvertance qu'un chantier est moins avancé qu'il ne l'est.
 
-14. [ ] **`instances`, la dernière** — mesurée le 6 octobre 2026, et **non engagée**.
+14. [x] **`instances`, la dernière** — mesurée le 6 octobre 2026, **faite le 13 décembre 2026**.
+
+       **Décision de la maîtrise d'ouvrage, 13 décembre 2026 : le backend reste en Node.**
+       La réécriture en Java, le passage des autres écrans en React et les autres briques de
+       la fiche sont suspendus ; la base PostgreSQL, elle, se finit. Le magasin étant
+       désormais asynchrone en Node, l'argument principal de cette ADR — éviter cette
+       conversion — est éteint ; reste la conformité au §3.2 de la fiche.
+
+       **Le coût annoncé ci-dessous n'a pas eu à être payé.** Les 135 appels sont des
+       lectures. `instances` est tenue par l'instantané, comme `users` : elles sont restées
+       synchrones, donc aucun filtre entre États ne pouvait se mettre à rendre une
+       promesse. Seules cinq écritures ont été converties, et un contrôle les garde.
+
+       **Une quinzième collection manquait au compte** : `configuration`, ajoutée le
+       5 décembre sur fichiers, sans que rien ne le dise. Elle a suivi la même voie, et
+       un contrôle refuse désormais tout accès au magasin de fichiers hors de la façade.
+
+       Trouvés en chemin : une instance supprimée ne se rouvrait pas (« ok », et elle ne
+       paraissait nulle part) ; une relecture lente de l'instantané pouvait recouvrir une
+       écriture plus récente, un droit retiré redevenant posé pour les requêtes en cours.
+
+       *Ce qui suit est la mesure du 6 octobre, gardée telle quelle.*
 
        Treize collections et les deux journaux sont en base. Il reste `instances`, et le
        chiffre « (18) » que l'étape B lui donnait était un **rang de propagation**, non un

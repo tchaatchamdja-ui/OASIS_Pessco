@@ -7,6 +7,10 @@
 le cadre du frontend »
 **Remplace :** la recommandation contraire de [PLAN-CONFORMITE.md](PLAN-CONFORMITE.md) § vague 4
 
+> **Suspendu le 13 décembre 2026**, sur décision de la maîtrise d'ouvrage : les écrans déjà
+> convertis restent, les autres ne le sont pas pour l'instant. La décision de cadre, elle,
+> demeure pour le jour où le chantier reprendra (voir ADR-002, jalon n° 14).
+
 ---
 
 ## Contexte

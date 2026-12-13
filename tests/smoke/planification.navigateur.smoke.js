@@ -190,7 +190,7 @@ module.exports = async function planificationNavigateurSmoke(port) {
       if (plan) incidents.push(`[${etape}] exception : ${String(e.message).slice(0, 160)}`);
     });
     page.on('requestfailed', (r) => {
-      if (plan) incidents.push(`[${etape}] requête : ${r.url().slice(0, 120)}`);
+      if (plan) incidents.push(`[${etape}] requête : ${r.url().slice(0, 120)} (${(r.failure() || {}).errorText || 'sans motif'})`);
     });
     // L'écouteur des réponses existait déjà — j'avais commencé par en ajouter
     // un second, qui dispensait les refus déclarés tandis que celui-ci les

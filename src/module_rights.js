@@ -6,7 +6,6 @@
 // Portées particulières : par domaine (et secteur) le privilège peut être
 // relevé, abaissé, ou mis à AUCUN — l'utilisateur n'accède alors pas aux
 // données de ce domaine / secteur.
-const store = require('./store');
 const { asynchrone } = require('./route');
 const referentiels = require('./referentiels');
 const moduleAudit = require('./module_audit');

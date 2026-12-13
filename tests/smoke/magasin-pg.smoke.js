@@ -282,10 +282,11 @@ module.exports = async function magasinPgSmoke() {
 
   const url = process.env.OASIS_PG_ESSAI;
   if (!url) {
-    horsPortee('magasin PostgreSQL : les 12 contrôles contre un vrai serveur',
+    horsPortee('magasin PostgreSQL : les 25 contrôles contre un vrai serveur',
       'poser OASIS_PG_ESSAI — voir l’en-tête du fichier');
     return bilan('Magasin PostgreSQL');
   }
   await contreUnVraiServeur(url);
+  await require('./sauvegarde-base')(url);
   return bilan('Magasin PostgreSQL');
 };

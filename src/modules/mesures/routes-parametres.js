@@ -64,7 +64,7 @@ module.exports = function register(app, deps, M) {
 
   app.get(`${M}/instance`, requireAuth, (req, res) => res.json(etatInstances(req)));
 
-  app.put(`${M}/instance`, requireAuth, (req, res) => {
+  app.put(`${M}/instance`, requireAuth, asynchrone(async (req, res) => {
     if (!instances.estRegional(req.user)) {
       return reserve(res, 'super_admin_regional');
     }
@@ -76,9 +76,9 @@ module.exports = function register(app, deps, M) {
     }
     // En sommeil, elle ne se prend pas — pas plus qu'en barre du portail.
     if (!instances.estActive(demandee)) return res.status(400).json({ error: 'instance_desactivee' });
-    instances.definir(req.user.username, demandee);
+    await instances.definir(req.user.username, demandee);
     return res.json({ status: 'ok', instance: demandee });
-  });
+  }));
 
   app.get(`${M}/moi`, requireAuth, (req, res) => res.json(vueUtilisateur(req.user)));
 

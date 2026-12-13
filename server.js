@@ -6,7 +6,6 @@ const { asynchrone } = require('./src/route');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const store = require('./src/store');
 // La façade du magasin : elle sait quelles collections sont passées en base, et
 // prépare celle-ci au démarrage (ADR-002, jalon n° 9).
 const magasin = require('./src/magasin');
@@ -426,7 +425,7 @@ app.get('/api/instances', requireAuth, requireRole('SUPERADMIN'), asynchrone(asy
 
 app.put('/api/instances/:nom/activite', requireAuth, requireRole('SUPERADMIN'), asynchrone(async (req, res) => {
   if (!instances.estRegional(req.user)) return res.status(403).json({ error: 'portee_nationale' });
-  const r = instances.basculerActivite(req.params.nom, loadConfig);
+  const r = await instances.basculerActivite(req.params.nom, loadConfig);
   if (r.error) return res.status(400).json(r);
   await audit.log(req.user.username, r.active ? 'INSTANCE_ACTIVEE' : 'INSTANCE_DESACTIVEE', { instance: r.instance });
   return res.json({ ok: true, ...r });
@@ -444,7 +443,7 @@ app.delete('/api/instances/:nom', requireAuth, requireRole('SUPERADMIN'), asynch
 // configuration. Réservé au régional, seul à voir au-delà de la sienne.
 app.post('/api/instances', requireAuth, requireRole('SUPERADMIN'), asynchrone(async (req, res) => {
   if (!instances.estRegional(req.user)) return res.status(403).json({ error: 'portee_nationale' });
-  const r = instances.ouvrir((req.body || {}).nom, loadConfig);
+  const r = await instances.ouvrir((req.body || {}).nom, loadConfig);
   if (r.error) return res.status(400).json(r);
   await audit.log(req.user.username, 'INSTANCE_OUVERTE', { instance: r.instance });
   return res.json({ ok: true, instance: r.instance, instances: instances.liste(loadConfig) });
@@ -463,7 +462,7 @@ app.put('/api/instance', requireAuth, requireRole('SUPERADMIN'), asynchrone(asyn
   if (demandee && !instances.estActive(demandee)) {
     return res.status(400).json({ error: 'instance_desactivee' });
   }
-  instances.definir(req.user.username, demandee);
+  await instances.definir(req.user.username, demandee);
   await audit.log(req.user.username, 'INSTANCE_CHANGEE', { instance: demandee || '(régionale)' });
   return res.json({ ok: true, instance: demandee });
 }));
@@ -531,11 +530,9 @@ app.get('/api/modules/cartes', requireAuth, (req, res) => res.json(moduleLoader.
 app.get('/api/services', requireAuth, requireRole('SUPERADMIN'), (req, res) => res.json(services.list()));
 
 app.put('/api/modules/:code', requireAuth, requireRole('SUPERADMIN'), asynchrone(async (req, res) => {
-  const cfg = loadConfig();
   const code = req.params.code;
-  if (!(code in cfg.modules)) return res.status(404).json({ error: 'unknown_module' });
-  cfg.modules[code] = !!req.body.enabled;
-  saveConfig(cfg);
+  if (!(code in loadConfig().modules)) return res.status(404).json({ error: 'unknown_module' });
+  const cfg = await saveConfig((c) => { c.modules[code] = !!req.body.enabled; });
   await audit.log(req.user.username, cfg.modules[code] ? 'MODULE_ACTIVE' : 'MODULE_DESACTIVE', { module: code });
   await auth.notify(`Module ${code} ${cfg.modules[code] ? 'activé' : 'désactivé'} par ${req.user.username}.`, 'info');
   res.json({ ok: true, code, enabled: cfg.modules[code] });
@@ -873,25 +870,34 @@ app.get('/api/config', requireAuth, requireRole('SUPERADMIN'), (req, res) => {
 });
 
 app.put('/api/config', requireAuth, requireRole('SUPERADMIN'), asynchrone(async (req, res) => {
-  const cfg = loadConfig();
   const { instance, security, replication, aac } = req.body || {};
   // « Détails sur l'Administration » : chaque État a la sienne. Celle de
   // l'instance installée ici reste au fichier de configuration, avec le reste
   // de son paramétrage ; celle des autres est tenue dans le magasin du socle.
   const retenue = instances.courante(req.user, loadConfig);
   const ailleurs = !!retenue && retenue !== instances.locale(loadConfig);
-  if (aac && ailleurs) {
-    instances.definirAac(retenue, aac);
-  } else if (aac) {
+  if (aac && ailleurs) await instances.definirAac(retenue, aac);
+  const cfg = await saveConfig((c) => {
+    reporterReglages(c, { instance: ailleurs ? null : instance, security, replication, aac: ailleurs ? null : aac });
+  });
+  await audit.log(req.user.username, 'CONFIGURATION_MODIFIEE', { instance: retenue || '(régionale)' });
+  await auth.notify(`Configuration modifiée par ${req.user.username}.`, 'info');
+  res.json({ ok: true, config: { ...cfg, aac: instances.aac(req.user, loadConfig) } });
+}));
+
+// Reporte sur la configuration ce que l'écran envoie : les seuls champs connus,
+// et rien de ce que la page ajouterait.
+function reporterReglages(cfg, { instance, security, replication, aac }) {
+  if (aac) {
     cfg.aac = cfg.aac || {};
     for (const key of instances.CHAMPS_AAC) {
       if (typeof aac[key] === 'string') cfg.aac[key] = aac[key];
     }
   }
   // Le bloc « instance » nomme l'État installé ici : au poste d'un autre, on
-  // ne le réécrit pas — sinon régler l'identité du Togo déplacerait le
-  // déploiement tout entier.
-  if (instance && !ailleurs) {
+  // ne le réécrit pas — l'appelant ne le passe pas —, sinon régler l'identité du
+  // Togo déplacerait le déploiement tout entier.
+  if (instance) {
     Object.assign(cfg.instance, {
       etat: instance.etat, codeEtat: instance.codeEtat, defaultLang: instance.defaultLang,
     });
@@ -909,11 +915,7 @@ app.put('/api/config', requireAuth, requireRole('SUPERADMIN'), asynchrone(async 
     if (typeof replication.enabled === 'boolean') cfg.replication.enabled = replication.enabled;
     if (replication.centralUrl) cfg.replication.centralUrl = String(replication.centralUrl);
   }
-  saveConfig(cfg);
-  await audit.log(req.user.username, 'CONFIGURATION_MODIFIEE', { instance: retenue || '(régionale)' });
-  await auth.notify(`Configuration modifiée par ${req.user.username}.`, 'info');
-  res.json({ ok: true, config: { ...cfg, aac: instances.aac(req.user, loadConfig) } });
-}));
+}
 
 // ── Référentiels du portail (Configuration PESSCO) ──
 // Servis dans la vue de l'instance regardée : ses organismes, ses inspecteurs,
@@ -1248,6 +1250,16 @@ app.use(async (err, req, res, next) => {
   return res.status(500).json({ error: 'erreur_serveur', reference });
 });
 
+// ── Le bon magasin, ou pas de service ──
+// Un répertoire qui a servi la base garde les fichiers du jour de la bascule.
+// Relancé sans `DATABASE_URL`, le serveur les servirait comme si de rien n'était.
+try {
+  if (!process.env.DATABASE_URL) require('./src/regime').verifierFichiers(DATA_DIR_SONDE);
+} catch (e) {
+  trace.erreur(`démarrage refusé — ${e.message}`, { repertoire: DATA_DIR_SONDE, code: e.code });
+  process.exit(1);
+}
+
 // ── Un seul processus par répertoire de données (ADR-001) ──
 // Le magasin par fichiers n'a pas de verrou : deux processus sur le même
 // répertoire s'effacent l'un l'autre en silence. C'est la condition qui rend
@@ -1310,7 +1322,20 @@ async function controlerMfa() {
 // inscription au journal, elle, ne peut pas partir avant que les tables
 // existent. Sans cette attente, l'entrée était perdue — et le `catch` de fin la
 // perdait sans rien dire.
-const MAGASIN_PRET = magasin.preparer();
+//
+// L'instantané est pris aussitôt : `loadConfig` et `instances` lisent dedans, et
+// les contrôles de démarrage les lisent avant toute requête.
+//
+// En base, deux choses avant elle : la reprise a été faite, et le répertoire
+// garde la marque de ce régime (`src/regime.js`).
+const MAGASIN_PRET = magasin.preparer().then(async (enBase) => {
+  if (enBase) {
+    const regime = require('./src/regime');
+    regime.verifierReprise(DATA_DIR_SONDE, await magasin.load('users', undefined));
+    regime.marquer(DATA_DIR_SONDE);
+  }
+  return require('./src/instantane').rafraichir();
+});
 
 // ── L'état des sauvegardes, dit au démarrage puis chaque jour ──
 //
@@ -1326,7 +1351,7 @@ if (process.env.OASIS_SONDE_SAUVEGARDES !== '0') {
   setInterval(() => sauvegardes.tracer(trace), 24 * 3600 * 1000).unref();
 }
 
-horloge.verifier(loadConfig()).then(async (h) => {
+MAGASIN_PRET.then(() => horloge.verifier(loadConfig())).then(async (h) => {
   ETAT_HORLOGE = h;
   await MAGASIN_PRET;
   if (h.verifiee && !h.derive) {
@@ -1410,7 +1435,7 @@ MAGASIN_PRET
   // d'inspections sur aire de trafic. Idempotente : silencieuse une fois
   // passée. Elle est entrée dans cette chaîne le jour où le registre des
   // envois est passé en base : elle le reprend, donc elle attend.
-  .then(() => require('./src/migration_ramp').migrer(store, loadConfig, saveConfig))
+  .then(() => require('./src/migration_ramp').migrer(loadConfig, saveConfig))
   .then(() => moduleLoader.seedAll(MODULES_MONTES))
   .then(ecouter)
   .catch((e) => {
@@ -1420,7 +1445,9 @@ MAGASIN_PRET
       // remède est la restauration, que le message d'erreur nomme déjà.
       remede: e.code === 'COLLECTION_ILLISIBLE'
         ? 'restaurer le fichier nommé depuis la dernière archive (DEPLOYMENT.md, « Restaurer une archive ») ; ne pas l’effacer : la collection repartirait vide, et un annuaire effacé serait réamorcé'
-        : 'vérifier DATABASE_URL et que la base répond, ou retirer la variable pour rester sur fichiers',
+        : e.code === 'REPRISE_A_FAIRE'
+          ? 'lancer scripts/migrer-pg.js --verifier (DEPLOYMENT.md, « Passer une instance sur PostgreSQL »), ou retirer DATABASE_URL pour rester sur fichiers'
+          : 'vérifier DATABASE_URL et que la base répond, ou retirer la variable pour rester sur fichiers',
     });
     process.exit(1);
   });

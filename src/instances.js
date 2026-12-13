@@ -11,7 +11,7 @@
 // régionale.
 //
 // Le choix est celui d'un compte, pas celui d'un module : il est rangé ici,
-// dans data/instances.json, et non dans le magasin de chacun. Sans cela, un
+// dans la collection `instances`, et non dans le magasin de chacun. Sans cela, un
 // module en tiendrait une et son voisin une autre — « Exécution de la
 // Surveillance », qui lit les plans de « Planification », déclencherait des
 // activités d'un État depuis le poste d'un autre. Changer d'instance quelque
@@ -23,12 +23,34 @@
 // champ n'existe n'en porte pas : cela revient à l'instance locale, la seule
 // qui ait jamais écrit dans ces fichiers de données — les écrans montrent donc
 // exactement ce qu'ils montraient.
-const store = require('./store');
+//
+// ── Les lectures restent synchrones, les écritures ne le sont plus ──
+//
+// `instances` était la dernière collection sur fichiers (ADR-002, n° 14), et le
+// relevé du 6 octobre 2026 comptait 135 appels à convertir. Ils n'ont pas eu à
+// l'être : `courante`, `filtrer` et `visibles` sont des lectures, et elles
+// décident ce qu'un agent voit des autres États — un `await` oublié y aurait
+// rendu un filtre qui ne filtre pas. La collection est donc tenue par
+// l'instantané (`src/instantane.js`), comme `users` et pour la même raison,
+// relue à chaque requête. Seules les cinq écritures — `definir`, `ouvrir`,
+// `basculerActivite`, `definirAac`, `supprimer` — s'attendent, et un contrôle de
+// la suite « taille » le vérifie.
+const instantane = require('./instantane');
+const { INCHANGE } = require('./magasin');
 const referentiels = require('./referentiels');
 
 // États membres de l'UEMOA, à défaut de liste au fichier de configuration.
 const ETATS_UEMOA = ['Bénin', 'Burkina Faso', "Côte d'Ivoire", 'Guinée-Bissau',
   'Mali', 'Niger', 'Sénégal', 'Togo'];
+
+const NOM = 'instances';
+const lues = () => instantane.lire(NOM) || {};
+// `changer(tout)` rend ce qui change, ou `INCHANGE`. Il reçoit ce que le magasin
+// vient de rendre, et peut être rejoué : il ne fait que calculer.
+const ecrire = (changer) => instantane.modifier(NOM, (tout) => {
+  const change = changer(tout || {});
+  return change === INCHANGE ? INCHANGE : { ...tout, ...change, date_maj: new Date().toISOString() };
+});
 
 const config = (loadConfig) => (typeof loadConfig === 'function' ? (loadConfig() || {}) : {});
 
@@ -40,13 +62,13 @@ const locale = (loadConfig) => String((config(loadConfig).instance || {}).etat |
 // fichier de configuration déclare les États membres à l'installation ; le
 // dispositif s'étend ensuite sans y toucher — une AAC qui rejoint l'Union,
 // une instance d'essai.
-const ajoutees = () => ((store.load('instances', {}) || {}).ajoutees || [])
+const ajoutees = () => (lues().ajoutees || [])
   .map((e) => String(e || '').trim()).filter(Boolean);
 
 // Instances retirées du dispositif. Le fichier de configuration déclare les
 // États membres à l'installation et le socle ne le réécrit pas : supprimer une
 // instance déclarée, c'est la retenir ici.
-const retirees = () => ((store.load('instances', {}) || {}).retirees || [])
+const retirees = () => (lues().retirees || [])
   .map((e) => String(e || '').trim()).filter(Boolean);
 
 // Instances connues : celles que la configuration déclare — à défaut les États
@@ -69,41 +91,52 @@ function liste(loadConfig) {
 // dispositif — ses données ne sont pas touchées — mais elle ne se prend plus
 // en barre supérieure, et ses comptes ne se connectent plus. C'est le geste
 // réversible ; la suppression, elle, ne l'est pas.
-const desactivees = () => ((store.load('instances', {}) || {}).desactivees || [])
+const desactivees = () => (lues().desactivees || [])
   .map((e) => String(e || '').trim()).filter(Boolean);
 
 const estActive = (nom) => !desactivees().includes(String(nom || '').trim());
 
 // L'instance installée ici ne se désactive ni ne se supprime : le déploiement
 // tourne pour elle, et la fermer fermerait l'application sur elle-même.
-function basculerActivite(nom, loadConfig) {
+async function basculerActivite(nom, loadConfig) {
   const n = String(nom || '').trim();
   if (!n || !liste(loadConfig).includes(n)) return { error: 'instance_inconnue' };
   if (n === locale(loadConfig)) return { error: 'instance_locale' };
-  const tout = store.load('instances', {}) || {};
-  const off = new Set(tout.desactivees || []);
-  const active = off.has(n);
-  if (active) off.delete(n); else off.add(n);
-  store.save('instances', { ...tout, desactivees: [...off], date_maj: new Date().toISOString() });
+  let active = false;
+  await ecrire((tout) => {
+    const off = new Set(tout.desactivees || []);
+    active = off.has(n);
+    if (active) off.delete(n); else off.add(n);
+    return { desactivees: [...off] };
+  });
   return { instance: n, active };
 }
 
 // Ouvre une instance. Elle part vide : ni organismes, ni inspecteurs, ni
 // nomenclatures — c'est son super-administrateur national qui la garnira.
-function ouvrir(nom, loadConfig) {
+//
+// Le doublon se vérifie **dans** l'écriture : deux demandes du même nom parties
+// ensemble passeraient toutes deux un contrôle fait avant. Et une instance
+// retirée qu'on rouvre sort des retirées — mesuré le 13 décembre 2026 : elle y
+// restait, l'ouverture répondait « ok » et l'instance ne paraissait nulle part.
+async function ouvrir(nom, loadConfig) {
   const n = String(nom || '').trim();
   if (!n || n.length > 60) return { error: 'nom_invalide' };
   if (liste(loadConfig).includes(n)) return { error: 'instance_existe' };
-  const tout = store.load('instances', {}) || {};
-  store.save('instances', {
-    ...tout,
-    ajoutees: [...(tout.ajoutees || []), n],
-    date_maj: new Date().toISOString(),
+  let prise = false;
+  await ecrire((tout) => {
+    const hors = tout.retirees || [];
+    prise = (tout.ajoutees || []).includes(n) && !hors.includes(n);
+    if (prise) return INCHANGE;
+    return {
+      ajoutees: [...new Set([...(tout.ajoutees || []), n])],
+      retirees: hors.filter((e) => e !== n),
+    };
   });
-  return { instance: n };
+  return prise ? { error: 'instance_existe' } : { instance: n };
 }
 
-const choix = () => (store.load('instances', {}) || {}).choix || {};
+const choix = () => lues().choix || {};
 
 // Instance retenue par un compte. Aucun choix enregistré : l'instance locale —
 // c'est chez elle que l'on travaille, et c'est ce que les écrans montraient
@@ -152,14 +185,9 @@ const courante = (user, loadConfig) => (estRegional(user)
   ? choisie(user.username, loadConfig)
   : (String((user || {}).instance || '') || locale(loadConfig)));
 
-function definir(username, valeur) {
+async function definir(username, valeur) {
   const v = String(valeur || '');
-  const tout = store.load('instances', {}) || {};
-  store.save('instances', {
-    ...tout,
-    choix: { ...(tout.choix || {}), [username]: v },
-    date_maj: new Date().toISOString(),
-  });
+  await ecrire((tout) => ({ choix: { ...(tout.choix || {}), [username]: v } }));
   return v;
 }
 
@@ -236,7 +264,7 @@ function refs(user, loadConfig) {
 const CHAMPS_AAC = ['nom', 'sigle', 'etat', 'bigramme', 'pays', 'ville',
   'adresse1', 'adresse2', 'emailAdmin', 'logo'];
 
-const identites = () => (store.load('instances', {}) || {}).aac || {};
+const identites = () => lues().aac || {};
 
 function aacDe(instance, loadConfig) {
   const cfg = config(loadConfig);
@@ -254,16 +282,13 @@ const aac = (user, loadConfig) => aacDe(courante(user, loadConfig), loadConfig);
 // Enregistre l'identité d'une instance autre que celle installée ici. Celle de
 // l'instance locale reste au fichier de configuration, avec le reste de son
 // paramétrage.
-function definirAac(instance, patch) {
-  const tout = store.load('instances', {}) || {};
-  const avant = (tout.aac || {})[instance] || {};
-  const suite = { ...avant };
-  CHAMPS_AAC.forEach((k) => { if (typeof patch[k] === 'string') suite[k] = patch[k]; });
-  suite.etat = suite.etat || instance;
-  store.save('instances', {
-    ...tout,
-    aac: { ...(tout.aac || {}), [instance]: suite },
-    date_maj: new Date().toISOString(),
+async function definirAac(instance, patch) {
+  let suite = {};
+  await ecrire((tout) => {
+    suite = { ...((tout.aac || {})[instance] || {}) };
+    CHAMPS_AAC.forEach((k) => { if (typeof patch[k] === 'string') suite[k] = patch[k]; });
+    suite.etat = suite.etat || instance;
+    return { aac: { ...(tout.aac || {}), [instance]: suite } };
   });
   return suite;
 }
@@ -322,16 +347,13 @@ async function supprimer(nom, loadConfig, deps) {
   if (n === locale(loadConfig)) return { error: 'instance_locale' };
   const porte = await volume(n, deps, loadConfig);
   if (porte) return { error: 'instance_non_vide', donnees: porte };
-  const tout = store.load('instances', {}) || {};
-  store.save('instances', {
-    ...tout,
+  await ecrire((tout) => ({
     ajoutees: (tout.ajoutees || []).filter((e) => e !== n),
     retirees: [...new Set([...(tout.retirees || []), n])],
     desactivees: (tout.desactivees || []).filter((e) => e !== n),
     aac: Object.fromEntries(Object.entries(tout.aac || {}).filter(([k]) => k !== n)),
     choix: Object.fromEntries(Object.entries(tout.choix || {}).map(([k, v]) => [k, v === n ? '' : v])),
-    date_maj: new Date().toISOString(),
-  });
+  }));
   return { instance: n };
 }
 

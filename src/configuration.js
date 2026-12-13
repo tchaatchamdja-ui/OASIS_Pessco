@@ -17,8 +17,9 @@
 //
 // D'où le partage : le fichier livré reste **en lecture seule** et porte les
 // valeurs par défaut ; ce que l'administration change va au magasin, dans la
-// collection `configuration` — sur le disque des données, donc persistant,
-// sauvegardé, restauré avec elles.
+// collection `configuration` — avec les données, donc persistant, sauvegardé,
+// restauré avec elles. Elle est tenue par l'instantané : `loadConfig` reste
+// synchrone, et lit la même chose que le magasin serve les fichiers ou la base.
 //
 // **Seul l'écart est retenu**, champ par champ. Une valeur ramenée à celle du
 // fichier sort de la surcharge ; un défaut que la livraison suivante change
@@ -30,7 +31,8 @@
 // représentable — aucun des gestes actuels n'en retire.
 const fs = require('fs');
 const path = require('path');
-const store = require('./store');
+const instantane = require('./instantane');
+const { INCHANGE } = require('./magasin');
 
 const COLLECTION = 'configuration';
 
@@ -64,13 +66,21 @@ function fusion(base, surcharge) {
 function fabriquer(cheminFichier) {
   const livree = () => JSON.parse(fs.readFileSync(cheminFichier, 'utf-8'));
 
-  const charger = () => fusion(livree(), store.load(COLLECTION, null) || undefined);
+  const charger = () => fusion(livree(), instantane.lire(COLLECTION) || undefined);
 
-  const enregistrer = (cfg) => {
-    const diff = ecart(livree(), cfg) || {};
-    const avant = store.load(COLLECTION, null) || {};
-    if (egal(avant, diff)) return;
-    store.save(COLLECTION, diff);
+  // `changer(cfg)` modifie la configuration qu'il reçoit : celle que le magasin
+  // porte **au moment d'écrire**, et non une copie lue plus tôt. Depuis que
+  // l'écriture s'attend, deux administrateurs qui enregistrent ensemble
+  // s'effaceraient l'un l'autre s'ils rendaient chacun une configuration entière.
+  // Peut être rejoué : il ne fait que calculer. Rend la configuration écrite.
+  const enregistrer = async (changer) => {
+    await instantane.modifier(COLLECTION, (surcharge) => {
+      const cfg = fusion(livree(), surcharge || undefined);
+      changer(cfg);
+      const diff = ecart(livree(), cfg) || {};
+      return egal(surcharge || {}, diff) ? INCHANGE : diff;
+    });
+    return charger();
   };
 
   return { charger, enregistrer, livree };

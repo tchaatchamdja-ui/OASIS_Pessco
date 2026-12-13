@@ -28,24 +28,24 @@ const NOUVEAU = 'RAMP';
 const ANCIEN_PREFIXE = 'safa:';
 const NOUVEAU_PREFIXE = 'ramp:';
 
-// Asynchrone depuis que `emails` vit en base (ADR-002, étape B) : la reprise
-// des courriels passe par la façade, tout le reste reste sur fichiers et donc
-// synchrone. Le serveur l'attend avant d'écouter.
-async function migrer(store, loadConfig, saveConfig) {
+// Asynchrone : tout ce qu'elle reprend passe par la façade. Le serveur l'attend
+// avant d'écouter.
+async function migrer(loadConfig, saveConfig) {
   const faits = [];
 
   // 1. Activation du module dans la configuration.
   try {
     const cfg = loadConfig();
     if (cfg && cfg.modules && ANCIEN in cfg.modules) {
-      // La clé garde sa place : l'ordre de cette liste se lit dans le fichier.
-      const repris = {};
-      Object.entries(cfg.modules).forEach(([code, actif]) => {
-        if (code === ANCIEN) { if (!(NOUVEAU in cfg.modules)) repris[NOUVEAU] = actif; }
-        else repris[code] = actif;
+      await saveConfig((c) => {
+        // La clé garde sa place : l'ordre de cette liste se lit dans le fichier.
+        const repris = {};
+        Object.entries(c.modules).forEach(([code, actif]) => {
+          if (code === ANCIEN) { if (!(NOUVEAU in c.modules)) repris[NOUVEAU] = actif; }
+          else repris[code] = actif;
+        });
+        c.modules = repris;
       });
-      cfg.modules = repris;
-      saveConfig(cfg);
       faits.push('configuration : module activé sous son nouveau code');
     }
   } catch (e) {

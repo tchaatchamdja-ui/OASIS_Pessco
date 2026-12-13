@@ -243,7 +243,7 @@ module.exports = async function profilRisqueNavigateurSmoke(port) {
       const chemin = r.url().replace(srv.base, '');
       const motif = String(((r.failure() || {}).errorText) || '');
       if (abandons.attendu(motif, chemin)) return;
-      incidents.push(`[${etape}] requête : ${r.url().slice(0, 120)}`);
+      incidents.push(`[${etape}] requête : ${r.url().slice(0, 120)} (${(r.failure() || {}).errorText || 'sans motif'})`);
     });
     page.on('response', (r) => {
       if (!pr || r.status() < 400) return;

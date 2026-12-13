@@ -113,7 +113,7 @@ OASIS/
 │   ├── oasis.config.json     # Instance, politique de sécurité, modules actifs, messagerie
 │   └── modules.json          # Registre des modules du TDR (D.1–D.10)
 ├── src/
-│   ├── store.js              # Persistance (fichiers JSON — cible : PostgreSQL 16)
+│   ├── store.js              # Persistance en fichiers JSON (PostgreSQL : store_pg.js)
 │   ├── auth.js  mfa.js       # Sessions, mots de passe, code à usage unique
 │   ├── audit.js              # Journal chaîné du socle
 │   ├── module_audit.js       # Journal chaîné par module
@@ -140,7 +140,7 @@ OASIS/
 | `docs/SPECIFICATIONS-TECHNIQUES.md` | **L'état technique mesuré** : pile, magasin, frontend, sécurité, et ce qui n'est pas fait |
 | `docs/SECURITE.md` | Politique de sécurité : mesures, emplacements, points ouverts |
 | `docs/architecture-uml.md` | Modèle de données et enchaînements |
-| `docs/MAGASIN-POSTGRESQL.md` | Le magasin PostgreSQL : ce qui est fait, ce qui bloque la bascule |
+| `docs/MAGASIN-POSTGRESQL.md` | Le magasin PostgreSQL : l'état du chantier, et ce que chaque bascule a appris |
 | `docs/ADR-001-magasin-de-donnees.md` | ~~Différer la bascule~~ — clos, remplacé par ADR-002 |
 | `docs/ADR-002-migration-spring-boot.md` | **Décision : réécriture Java 21 / Spring Boot, puis PostgreSQL** |
 | `docs/ADR-003-cadre-du-frontend.md` | **Décision : React + TypeScript, module par module, DROITS d'abord** |
@@ -161,14 +161,12 @@ suivie par `render.yaml`. Le détail est dans `DEPLOYMENT.md`.
 
 ## En production
 
-Le stockage par fichiers JSON de `src/store.js` est la couche de démonstration :
-la cible est PostgreSQL 16, une base par État, avec réplication logique
-asynchrone vers le serveur central UEMOA.
-
-Le magasin PostgreSQL est écrit (`src/store_pg.js`) et la reprise des données
-éprouvée sur les données réelles (`scripts/migrer-pg.js`) ; la bascule, elle,
-demande de rendre asynchrones les quelque 450 accès des modules. L'état du
-chantier et les chemins possibles : `docs/MAGASIN-POSTGRESQL.md`.
+Le même code sert deux magasins : PostgreSQL 16 quand `DATABASE_URL` est posée,
+des fichiers JSON sinon. Toutes les collections et les deux journaux d'audit y
+passent, et la CI joue la campagne entière dans les deux régimes. La marche à
+suivre, la sauvegarde et le retour arrière : `DEPLOYMENT.md` § 5, « Passer une
+instance sur PostgreSQL ». La réplication vers le serveur central UEMOA n'est
+pas écrite.
 
 Les autres points ouverts sont recensés au §8 de `docs/SECURITE.md`.
 

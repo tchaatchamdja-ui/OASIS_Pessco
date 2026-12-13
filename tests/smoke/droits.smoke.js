@@ -169,7 +169,8 @@ async function droitsDansLaChaineDuModule(srv) {
 // succès (BPMN P3, P5). Un droit accordé sans que le registre le dise, c'est
 // précisément ce que le registre doit rendre impossible.
 //
-// Mesuré en rendant le journal du socle non inscriptible le temps d'un `PUT`.
+// Mesuré en rendant le journal du socle non inscriptible le temps d'un `PUT` —
+// dans le fichier, ou dans la table quand le serveur sert la base.
 async function droitsSansJournal(srv) {
   if (!srv.local) {
     horsPortee('journal indisponible : le droit n’est pas posé', 'le journal ne se protège que sur un serveur local');
@@ -177,24 +178,22 @@ async function droitsSansJournal(srv) {
   }
   const cible = ((await srv.appel('/api/m/droits/SURV/users')).corps || [])
     .find((u) => u.role === 'AAC' && u.modifiable !== false);
-  const fichier = srv.cheminDonnees('audit.jsonl');
-  if (!cible || !fs.existsSync(fichier)) {
-    verifier('journal indisponible : un compte AAC et un journal du socle à protéger', false,
-      `cible ${!!cible} · journal ${fs.existsSync(fichier)}`);
+  if (!cible) {
+    verifier('journal indisponible : un compte AAC à régler', false, 'aucun');
     return;
   }
   const lire = async () => (((await srv.appel('/api/m/droits/SURV/users')).corps || [])
     .find((u) => u.username === cible.username) || {}).privilege;
   const avant = await lire();
   const nouveau = avant === 'GESTIONNAIRE' ? 'CONTRIBUTEUR' : 'GESTIONNAIRE';
-  fs.chmodSync(fichier, 0o444);
+  const rendre = await srv.pannerJournal('audit');
   let pose;
   try {
     pose = await srv.appel(`/api/m/droits/SURV/users/${encodeURIComponent(cible.username)}`, {
       method: 'PUT', body: JSON.stringify({ privilege: nouveau, scopes: [] }),
     });
   } finally {
-    fs.chmodSync(fichier, 0o644);
+    await rendre();
   }
   const apres = await lire();
   verifier('journal indisponible : le PUT échoue et le privilège reste celui d’avant',

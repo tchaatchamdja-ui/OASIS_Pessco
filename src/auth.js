@@ -3,7 +3,6 @@
 // blocage après tentatives infructueuses, session unique, déconnexion après inactivité.
 const crypto = require('crypto');
 const trace = require('./trace');
-const store = require('./store');
 // Les avis du socle vivent dans une collection migrée : ils passent par la
 // façade (ADR-002, étape B).
 const magasin = require('./magasin');

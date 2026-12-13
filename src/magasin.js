@@ -112,6 +112,9 @@ const { INCHANGE } = storePg;
 //     pour permettre. `execution` a reçu `transformer` à cette occasion, par la
 //     façade : sur fichiers elle sérialise par une file d'attente, et le jour de sa
 //     bascule il n'y aura que son nom à ajouter ici.
+// `instances` et `configuration` — les deux dernières, le 13 décembre 2026.
+// Tenues par l'instantané, comme `users` : leurs lectures restent synchrones.
+// Plus aucune collection du socle ne vit hors de cette liste.
 const MIGREES = new Set([
   'ramp_aeronefs',
   'emails',
@@ -126,6 +129,8 @@ const MIGREES = new Set([
   'mesures',
   'ramp',
   'execution',
+  'instances',
+  'configuration',
 ]);
 
 let socle = null;

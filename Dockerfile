@@ -52,6 +52,10 @@ COPY server.js ./
 COPY src ./src
 COPY public ./public
 COPY config ./config
+# La reprise vers PostgreSQL, l'export et la sauvegarde se lancent sur l'instance
+# en service : sans eux dans l'image, un conteneur ne saurait ni basculer ni se
+# sauver. Les autres scripts sont des outils de développement.
+COPY scripts/migrer-pg.js scripts/exporter-pg.js scripts/sauvegarde.sh ./scripts/
 # Tout ce que l'étage de construction a produit, par-dessus `public/` :
 # `express.static` le sert comme le reste. Sans cette ligne, la page se charge et
 # l'écran reste blanc — la réponse HTTP est 200, et c'est bien le problème.

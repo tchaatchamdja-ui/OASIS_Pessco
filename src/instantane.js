@@ -1,6 +1,6 @@
 // OASIS — Les collections lues en mémoire, prises en instantané par requête.
 //
-// ── Trois collections ne pouvaient pas devenir asynchrones ──
+// ── Des collections ne pouvaient pas devenir asynchrones ──
 //
 // La bascule sur PostgreSQL s'est faite collection par collection (ADR-002,
 // étape B), en rendant asynchrone ce qui lit chacune. Pour trois d'entre elles,
@@ -15,6 +15,15 @@
 //   · `module_rights` — lu par `getRights`, `can`, `effectivePrivilege` et
 //     `accesAuModule`, qui sont eux-mêmes des prédicats.
 //
+// Deux les ont rejointes le 13 décembre 2026, les dernières restées sur
+// fichiers, et pour la même raison :
+//
+//   · `instances` — lu par `courante()`, `filtrer()` et `visibles()`, 135 appels
+//     au milieu de gardes et de filtres qui décident ce qu'un agent voit des
+//     autres États ;
+//   · `configuration` — les réglages de l'administration, lus par `loadConfig()`
+//     partout, et avant tout le reste au démarrage.
+//
 // Les rendre asynchrones aurait transformé chaque `liste.filter(canRead)` en
 // `await Promise.all(liste.map(…))`. Ce n'aurait plus été un portage mais une
 // réécriture de la couche module, et le résultat se lirait beaucoup plus mal pour
@@ -22,7 +31,7 @@
 //
 // ── L'instantané, et quand il est pris ──
 //
-// Ces trois collections sont donc tenues en mémoire et **rafraîchies ensemble,
+// Ces collections sont donc tenues en mémoire et **rafraîchies ensemble,
 // une fois par requête**, au seul endroit déjà asynchrone par lequel toute route
 // protégée passe : `requireAuth`. Les lectures restent synchrones.
 //
@@ -70,22 +79,31 @@ const SUIVIES = {
   users: () => [],
   referentiels: () => ({}),
   module_rights: () => ({}),
+  instances: () => ({}),
+  configuration: () => ({}),
 };
+
+// Combien d'écritures ce processus a faites sur chacune. Une relecture partie
+// avant une écriture et revenue après rapporte l'état d'avant : la poser
+// effacerait de l'instantané ce qu'on vient d'écrire — un droit retiré
+// redeviendrait posé pour les requêtes en cours. Elle est donc écartée.
+const ecritures = {};
 
 const etat = {};
 let priseLe = null;
 
 /**
- * Relit les trois collections. Appelée une fois par requête, au démarrage, et
+ * Relit ces collections. Appelée une fois par requête, au démarrage, et
  * après chaque écriture que nous faisons nous-mêmes.
  *
- * Les trois lectures partent ensemble : ce sont trois allers-retours vers la
- * même base, et les enchaîner tripleraient la latence de chaque requête.
+ * Les lectures partent ensemble : les enchaîner multiplierait la latence de
+ * chaque requête par leur nombre.
  */
 async function rafraichir() {
   const noms = Object.keys(SUIVIES);
+  const avant = noms.map((n) => ecritures[n]);
   const valeurs = await Promise.all(noms.map((n) => magasin.load(n, SUIVIES[n]())));
-  noms.forEach((n, i) => { etat[n] = valeurs[i]; });
+  noms.forEach((n, i) => { if (ecritures[n] === avant[i]) etat[n] = valeurs[i]; });
   priseLe = Date.now();
   return etat;
 }
@@ -100,6 +118,11 @@ async function rafraichir() {
  */
 const lire = (nom) => (nom in etat ? etat[nom] : SUIVIES[nom]());
 
+function poser(nom, valeur) {
+  ecritures[nom] = (ecritures[nom] || 0) + 1;
+  etat[nom] = valeur;
+}
+
 /** Quand l'instantané a été pris — `null` s'il ne l'a jamais été. */
 const pris = () => priseLe;
 
@@ -113,7 +136,7 @@ const pris = () => priseLe;
  */
 async function modifier(nom, transformer) {
   const apres = await magasin.modifier(nom, SUIVIES[nom](), transformer);
-  etat[nom] = apres;
+  poser(nom, apres);
   priseLe = Date.now();
   return apres;
 }
@@ -125,7 +148,7 @@ async function modifier(nom, transformer) {
  */
 async function remplacer(nom, valeur) {
   await magasin.save(nom, valeur);
-  etat[nom] = valeur;
+  poser(nom, valeur);
   priseLe = Date.now();
   return valeur;
 }

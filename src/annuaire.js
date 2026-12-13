@@ -12,7 +12,7 @@ const instantane = require('./instantane');
 
 const NOM = 'users';
 
-/** Relit **les trois** collections tenues en mémoire, dont l'annuaire. */
+/** Relit **toutes** les collections tenues en mémoire, dont l'annuaire. */
 const rafraichir = async () => (await instantane.rafraichir())[NOM];
 
 /** L'annuaire tel qu'il était au dernier rafraîchissement. Synchrone. */

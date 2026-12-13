@@ -102,7 +102,7 @@ module.exports = async function mesuresNavigateurSmoke(port) {
       if (care) incidents.push(`[${etape}] exception : ${String(e.message).slice(0, 160)}`);
     });
     page.on('requestfailed', (r) => {
-      if (care) incidents.push(`[${etape}] requête : ${r.url().slice(0, 120)}`);
+      if (care) incidents.push(`[${etape}] requête : ${r.url().slice(0, 120)} (${(r.failure() || {}).errorText || 'sans motif'})`);
     });
     page.on('response', (r) => {
       if (!care || r.status() < 400) return;

@@ -334,6 +334,7 @@ module.exports = async function socleSmoke(port) {
 
     await connexionDansUneInstanceEnSommeil(srv, boite);
     await regionalDansUneInstanceEnSommeil(srv);
+    await instancesEtConfigurationAuMagasin(srv);
     await sessionSuitLEtatDuCompte(srv, boite);
     await refusDeNavigationEnPage(srv);
   } finally {
@@ -527,6 +528,59 @@ async function controlerDoubleEnvoi() {
     coupure.n === 1 && coupure.r.every((x) => x === 'rejet'), JSON.stringify(coupure));
   verifier('après la coupure, la création repart',
     (await compter(() => creer())).r.envoi === 1);
+}
+
+// ── Instances et configuration vivent où vit le magasin ──
+//
+// Les deux dernières collections restées sur fichiers quand le serveur sert la
+// base (13 décembre 2026) : les instances ouvertes, le choix de chacun, les
+// réglages de l'administration restaient sur le disque, que la base ne sauve pas.
+async function instancesEtConfigurationAuMagasin(srv) {
+  const envoyer = (methode, url, corps) => srv.appel(url, { method: methode, body: JSON.stringify(corps || {}) });
+  const noms = Array.from({ length: 8 }, (_, i) => `Essai-Magasin-${i}`);
+  const ouvertes = await Promise.all(noms.map((nom) => envoyer('POST', '/api/instances', { nom })));
+  const liste = (await srv.appel('/api/instances')).corps.map((x) => x.nom);
+  verifier('instances : huit ouvertures parties ensemble, aucune perdue',
+    ouvertes.every((r) => r.statut === 200) && noms.every((n) => liste.includes(n)),
+    `${noms.filter((n) => liste.includes(n)).length}/8`);
+  const jumelles = await Promise.all([1, 2, 3].map(() => envoyer('POST', '/api/instances', { nom: 'Essai-Jumelle' })));
+  verifier('instances : le même nom demandé trois fois ensemble ne s’ouvre qu’une fois',
+    jumelles.filter((r) => r.statut === 200).length === 1, jumelles.map((r) => r.statut).join(' '));
+
+  await envoyer('DELETE', `/api/instances/${noms[0]}`);
+  const rouverte = await envoyer('POST', '/api/instances', { nom: noms[0] });
+  verifier('instances : une instance supprimée se rouvre',
+    rouverte.statut === 200 && rouverte.corps.instances.includes(noms[0]), JSON.stringify(rouverte.corps).slice(0, 120));
+
+  // L'identité d'une autre instance, et un réglage, posés depuis l'écran.
+  await envoyer('PUT', '/api/instance', { instance: noms[1] });
+  await envoyer('PUT', '/api/config', { aac: { sigle: 'ESSAI', ville: 'Ici' } });
+  const identite = ((await srv.appel('/api/config')).corps || {}).aac || {};
+  const locale = ((await srv.appel('/api/instance')).corps || {}).locale;
+  await envoyer('PUT', '/api/instance', { instance: locale });
+  const seuil = ((await srv.appel('/api/config')).corps.security || {}).passwordMaxAgeDays;
+  await envoyer('PUT', '/api/config', { security: { passwordMaxAgeDays: seuil + 1 } });
+  const regle = (await srv.appel('/api/config')).corps;
+  verifier('configuration : l’identité d’une autre instance et un réglage se relisent, chacun à sa place',
+    identite.sigle === 'ESSAI' && regle.security.passwordMaxAgeDays === seuil + 1 && regle.aac.sigle !== 'ESSAI',
+    JSON.stringify({ identite: identite.sigle, seuil: regle.security.passwordMaxAgeDays, ici: regle.aac.sigle }));
+
+  if (!srv.local) {
+    horsPortee('instances et configuration au magasin, et non sur le disque', 'se lit là où la donnée vit');
+  } else {
+    const enBase = !!process.env.DATABASE_URL;
+    const surDisque = ['instances', 'configuration'].filter((n) => srv.fichierExiste(`${n}.json`));
+    verifier(`instances et configuration : ${enBase ? 'en base, rien sur le disque' : 'dans leurs fichiers'}`,
+      surDisque.length === (enBase ? 0 : 2), surDisque.join(' '));
+    const lues = surDisque.length && enBase ? [null, null]
+      : [await srv.donnees('instances'), await srv.donnees('configuration')];
+    verifier('instances et configuration : le magasin porte ce qui a été réglé',
+      !!lues[0] && lues[0].aac[noms[1]].sigle === 'ESSAI'
+        && lues[1].security.passwordMaxAgeDays === seuil + 1, JSON.stringify(lues).slice(0, 160));
+  }
+
+  await envoyer('PUT', '/api/config', { security: { passwordMaxAgeDays: seuil } });
+  for (const nom of [...noms, 'Essai-Jumelle']) await envoyer('DELETE', `/api/instances/${nom}`);
 }
 
 // ── Une session ouverte suit l'état du compte ──

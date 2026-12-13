@@ -4,6 +4,17 @@
 [ADR-001](ADR-001-magasin-de-donnees.md) : ce document dit l'état du chantier,
 l'ADR dit ce qu'on en fait et pourquoi.*
 
+> **État au 13 décembre 2026 : complet.** Les quinze collections et les deux journaux
+> vivent en base quand `DATABASE_URL` est posée — `instances` et `configuration` les
+> dernières, tenues par l'instantané. La sauvegarde exporte la base au format des fichiers
+> et se restaure dans les deux régimes (`scripts/exporter-pg.js`, `scripts/sauvegarde.sh`) ;
+> quatre refus protègent une instance passée en base (`src/regime.js`, `scripts/migrer-pg.js`).
+> Répété sur une copie des données réelles : 14 collections, 3 414 entrées de journal, cinq
+> chaînes intactes, export identique ; relecture de l'instantané par requête : 1 ms. Reste
+> la mise en service, décrite dans [DEPLOYMENT.md](../DEPLOYMENT.md) § 5. *Le reste de ce
+> document est le journal du chantier, dans l'ordre où il s'est fait : ce qu'il dit
+> « restant » l'était à sa date.*
+
 Depuis l'origine, `src/store.js` porte en tête : « Production : remplacée par
 PostgreSQL 16 ». L'application sert aujourd'hui six modules sur des fichiers
 JSON. Ce document dit ce qui est fait, ce qui ne l'est pas, et pourquoi.
@@ -1034,7 +1045,7 @@ La bascule était déclarée complète — elle ne l'est pas tout à fait, `inst
 fichiers (voir l'encadré plus haut) ; mais elle l'est pour les treize collections qui y sont
 passées, et c'est de celles-là qu'il s'agit ici. Ce qui manquait n'était pas une
 vérification mais sa **répétition** : elle avait été faite une fois, à la main, et rien ne
-la rejouait. La campagne par défaut rend 5 des 17 contrôles du magasin, et aucune de ses
+la rejouait. La campagne par défaut ne rend que 5 des contrôles du magasin, et aucune de ses
 treize suites ne sert la base.
 
 La tâche `base` de la CI rejoue les deux épreuves à chaque poussée. Pour les rejouer à la
@@ -1045,7 +1056,7 @@ docker run -d --name oasis-pg -e POSTGRES_PASSWORD=essai -p 5433:5432 postgres:1
 docker exec oasis-pg psql -U postgres -c 'CREATE DATABASE oasis_recette'
 ```
 
-Les 17 contrôles du magasin, pris à part :
+Les 30 contrôles du magasin, de sa sauvegarde et de sa restauration, pris à part :
 
 ```bash
 OASIS_PG_ESSAI='postgres://postgres:essai@localhost:5433/oasis_recette' npm run smoke -- magasin-pg

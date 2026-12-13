@@ -3,6 +3,10 @@
 # Usage :  scripts/sauvegarde.sh [répertoire de destination] [jours de rétention]
 # Exemple de planification quotidienne (crontab) :
 #   0 2 * * * /chemin/vers/oasis/scripts/sauvegarde.sh /var/sauvegardes/oasis 30
+#
+# Quand l'instance sert PostgreSQL, `DATABASE_URL` doit être posée pour cette
+# tâche aussi : la base est alors exportée au format des fichiers, et l'archive
+# se restaure de la même façon (DEPLOYMENT.md, « Restaurer une archive »).
 set -eu
 
 RACINE="$(cd "$(dirname "$0")/.." && pwd)"
@@ -13,6 +17,16 @@ HORODATAGE="$(date +%Y%m%d-%H%M%S)"
 ARCHIVE="$DESTINATION/oasis-data-$HORODATAGE.tgz"
 
 [ -d "$SOURCE" ] || { echo "Répertoire de données introuvable : $SOURCE" >&2; exit 1; }
+SOURCE="$(cd "$SOURCE" && pwd)"
+NOM="$(basename "$SOURCE")"
+
+# Les données vivent en base et cette tâche ne sait pas laquelle : les fichiers
+# du répertoire datent de la bascule. Les archiver donnerait une sauvegarde
+# fraîche, de bonne taille, et périmée — que la sonde dirait « ok ».
+if [ -e "$SOURCE/.magasin-en-base" ] && [ -z "${DATABASE_URL:-}" ]; then
+  echo "Les données de cette instance vivent en PostgreSQL, et DATABASE_URL est absente : rien n'est archivé." >&2
+  exit 1
+fi
 mkdir -p "$DESTINATION"
 
 # ── Une archive ne porte son nom qu'une fois entière ──
@@ -29,7 +43,12 @@ mkdir -p "$DESTINATION"
 # lisible ; un échec ne laisse rien derrière lui, et le script sort en erreur
 # avant la rétention.
 PARTIELLE="$ARCHIVE.partielle"
-trap 'rm -f "$PARTIELLE"' EXIT
+ASSEMBLAGE=""
+nettoyer() {
+  rm -f "$PARTIELLE"
+  if [ -n "$ASSEMBLAGE" ]; then rm -rf "$ASSEMBLAGE"; fi
+}
+trap nettoyer EXIT
 trap 'exit 1' HUP INT TERM
 
 # L'écriture du store est atomique (fichier temporaire puis renommage) : une
@@ -38,8 +57,23 @@ trap 'exit 1' HUP INT TERM
 # machine, elle y porterait un verrou qu'aucun processus ne tient et que rien ne
 # peut vérifier — le serveur refuserait de démarrer. Ses brouillons non plus
 # (`.verrou.pose.*`, `.verrou.perime.*`), qu'un arrêt brutal peut laisser.
-tar czf "$PARTIELLE" --exclude='.verrou' --exclude='.verrou.*' --exclude='.sonde' \
-  -C "$(dirname "$SOURCE")" "$(basename "$SOURCE")"
+if [ -n "${DATABASE_URL:-}" ]; then
+  # La base d'abord, en fichiers, puis des liens vers le reste du répertoire :
+  # les pièces déposées n'y sont pas copiées. Un fichier de collection resté de
+  # la bascule porte le nom de celui qu'on vient d'exporter : il est laissé.
+  ASSEMBLAGE="$(mktemp -d "${TMPDIR:-/tmp}/oasis-sauvegarde.XXXXXX")"
+  mkdir "$ASSEMBLAGE/$NOM"
+  (cd "$RACINE" && node scripts/exporter-pg.js "$ASSEMBLAGE/$NOM")
+  for f in "$SOURCE"/* "$SOURCE"/.[!.]*; do
+    n="$(basename "$f")"
+    case "$n" in .verrou|.verrou.*|.sonde|.magasin-en-base) continue ;; esac
+    if [ -e "$f" ] && [ ! -e "$ASSEMBLAGE/$NOM/$n" ]; then ln -s "$f" "$ASSEMBLAGE/$NOM/$n"; fi
+  done
+  tar czhf "$PARTIELLE" -C "$ASSEMBLAGE" "$NOM"
+else
+  tar czf "$PARTIELLE" --exclude='.verrou' --exclude='.verrou.*' --exclude='.sonde' \
+    -C "$(dirname "$SOURCE")" "$NOM"
+fi
 tar tzf "$PARTIELLE" > /dev/null
 mv "$PARTIELLE" "$ARCHIVE"
 echo "Sauvegarde : $ARCHIVE ($(du -h "$ARCHIVE" | cut -f1))"

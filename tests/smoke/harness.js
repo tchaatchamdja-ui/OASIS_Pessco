@@ -296,7 +296,9 @@ async function demarrer({ port = 4788, env: envSup = {} } = {}) {
     // Le répertoire de configuration est en lecture seule : on lui rend
     // l'écriture, sans quoi ses fichiers ne s'effacent pas.
     try { fs.chmodSync(path.join(tmp, 'config'), 0o755); } catch (e) { /* déjà parti */ }
-    fs.rmSync(tmp, { recursive: true, force: true });
+    // `maxRetries` : le serveur qu'on vient d'arrêter peut encore écrire une
+    // pièce, et l'effacement levait `ENOTEMPTY` (CI, 8 et 9 décembre 2026).
+    fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 });
     // Le schéma part avec la suite. L'effacement n'est pas attendu : la suite
     // est finie, et un schéma oublié ne gêne que l'espace disque — le prochain
     // passage en crée un autre. L'échec part aux traces plutôt que de faire
@@ -344,11 +346,28 @@ async function demarrer({ port = 4788, env: envSup = {} } = {}) {
     ? fs.existsSync(path.join(tmp, 'data', relatif))
     : seulementEnLocal('fichierExiste()'));
 
-  // Chemin d'un fichier du dossier de données du serveur d'essai — pour le
-  // rendre indisponible le temps d'un geste (journal protégé en écriture).
-  const cheminDonnees = (relatif) => (tmp
-    ? path.join(tmp, 'data', relatif)
-    : seulementEnLocal('cheminDonnees()'));
+  // Met un journal en panne d'écriture, **là où il vit**, et rend de quoi le
+  // rétablir. Sur fichiers, le fichier passe en lecture seule ; en base, un
+  // déclencheur refuse l'insertion. Le contrôle qui cherchait le fichier dans les
+  // deux régimes a tenu la CI rouge du 8 au 13 décembre 2026, en mode base.
+  const pannerJournal = async (nom) => {
+    if (!tmp) return seulementEnLocal('pannerJournal()');
+    if (!schema) {
+      const fichier = path.join(tmp, 'data', `${nom}.jsonl`);
+      fs.chmodSync(fichier, 0o444);
+      return async () => fs.chmodSync(fichier, 0o644);
+    }
+    const requete = async (sql) => {
+      // eslint-disable-next-line global-require
+      const { Pool } = require('pg');
+      const p = new Pool({ connectionString: schema.url });
+      try { await p.query(sql); } finally { await p.end(); }
+    };
+    await requete(`CREATE OR REPLACE FUNCTION panne_journal() RETURNS trigger LANGUAGE plpgsql AS
+      $$ BEGIN IF NEW.nom = '${nom}' THEN RAISE EXCEPTION 'journal en panne (essai)'; END IF; RETURN NEW; END $$;
+      CREATE TRIGGER panne_journal BEFORE INSERT ON journal FOR EACH ROW EXECUTE FUNCTION panne_journal()`);
+    return () => requete('DROP TRIGGER panne_journal ON journal');
+  };
 
   return {
     base,
@@ -360,7 +379,7 @@ async function demarrer({ port = 4788, env: envSup = {} } = {}) {
     arreter,
     donnees,
     fichierExiste,
-    cheminDonnees,
+    pannerJournal,
     logs: () => (proc ? sortie : seulementEnLocal('logs()')),
   };
 }
